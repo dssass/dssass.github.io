@@ -57,7 +57,7 @@ a { color: inherit; }
   background-image: linear-gradient(#ece8e1 1px, transparent 1px), linear-gradient(90deg, #ece8e1 1px, transparent 1px);
   background-size: 26px 26px;
   transition: opacity .38s ease, visibility .38s;
-  animation: spAuto .3s ease 7s forwards;            /* 保險：程式出錯也會自己消失 */
+  animation: spAuto .3s ease 9s forwards;            /* 保險：程式出錯也會自己消失 */
 }
 .splash.out { opacity: 0; visibility: hidden; }
 @keyframes spAuto { to { opacity: 0; visibility: hidden; } }
@@ -70,7 +70,7 @@ a { color: inherit; }
   fill: #1d1a16; fill-opacity: 0;
   stroke: #1d1a16; stroke-width: 1.5; stroke-linejoin: round;
   stroke-dasharray: 1100; stroke-dashoffset: 1100;
-  animation: spWrite 1.45s cubic-bezier(.45,.05,.55,.95) .15s forwards, spFill .35s ease 1.45s forwards;
+  animation: spWrite 2.6s cubic-bezier(.37,.1,.5,.95) .2s forwards, spFill .5s ease 2.65s forwards;
 }
 @keyframes spWrite { to { stroke-dashoffset: 0; } }
 @keyframes spFill { to { fill-opacity: 1; } }
@@ -78,7 +78,7 @@ a { color: inherit; }
   position: absolute; left: 0; top: -48px; width: 30px; height: 112px;
   transform-origin: 50% 100%;
   transform: translate(4px, 0) rotate(30deg);
-  animation: spPen 1.45s cubic-bezier(.45,.05,.55,.95) .15s forwards, spLift .4s ease 1.6s forwards;
+  animation: spPen 2.6s cubic-bezier(.37,.1,.5,.95) .2s forwards, spLift .5s ease 2.85s forwards;
   filter: drop-shadow(2px 3px 0 rgba(29,26,22,.12));
 }
 @keyframes spPen {
@@ -200,8 +200,13 @@ a { color: inherit; }
 /* ---------- Map + sheet ---------- */
 /* 手機：地圖永遠滿版，面板疊在上面用 transform 移動 → 拖曳時不重排版、不重算地圖 */
 .stage { flex: 1; min-height: 0; position: relative; overflow: hidden; border-top: var(--bw) solid var(--ink); }
-.map-wrap { position: absolute; inset: 0; isolation: isolate; background: #ece6d8; }
-#map { position: absolute; left: 0; right: 0; top: 0; bottom: 76px; }  /* 地圖大小固定不變（拖面板時不重畫才不會閃）；底邊對齊面板收到最底時，Google 標誌看得到 */
+.map-wrap { position: absolute; inset: 0; isolation: isolate; background: #f6efe3; }
+#map {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 76px;
+  touch-action: none;                                   /* 手勢全部交給地圖，Safari 不要插手捲動頁面 */
+  -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0);   /* 固定一個合成層，拖曳時不反覆切換 */
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}  /* 地圖大小固定不變（拖面板時不重畫才不會閃）；底邊對齊面板收到最底時，Google 標誌看得到 */
 .map-ctl { position: absolute; left: 12px; top: 12px; z-index: 1000; display: flex; flex-wrap: wrap; gap: 8px; }
 .mbtn {
   height: 36px; padding: 0 12px;
@@ -1344,7 +1349,8 @@ a { color: inherit; }
   <span id="toastMsg"></span>
   <button type="button" id="toastBtn" hidden>查看行程</button>
 </div>
-
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4126375387744366"
+     crossorigin="anonymous"></script>
 <script>
 // =====================================================
 //  景點資料 (全球精選代表性 45+ 大地標)
@@ -3681,7 +3687,7 @@ function segments(stops) {
 //  地圖
 // =====================================================
 // ⬇⬇⬇ 把你的 Google Maps API 金鑰貼在這裡（記得在 Google Cloud 把金鑰限制成只能在你的網域使用）
-const GMAPS_KEY = 'AIzaSyC65iia9wO9Ze88YlwTflHlIMiTinClO4';
+const GMAPS_KEY = 'AIzaSyC65iia9wO9Ze88YlwTflHlIMiTinClO4c';
 // 進階標記（AdvancedMarker）需要 Map ID。DEMO_MAP_ID 只適合測試，正式上線請到 Google Cloud「地圖管理」建立自己的 Map ID
 const GMAPS_MAP_ID = 'DEMO_MAP_ID';
 
@@ -3771,14 +3777,12 @@ function initMap() {
     zoom: 2,
     minZoom: 2,
     mapId: GMAPS_MAP_ID,
-    // 手機用點陣地圖：iPhone Safari 上 WebGL 向量地圖拖動時會閃；電腦維持向量地圖
-    ...(google.maps.RenderingType ? { renderingType: mq.matches ? google.maps.RenderingType.VECTOR : google.maps.RenderingType.RASTER } : {}),
     disableDefaultUI: true,
     zoomControl: mq.matches,                                                   // 手機用兩指縮放就好，不放按鈕
     zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },   // 放右上，才不會被底部面板蓋住
     gestureHandling: 'greedy',                                                 // 手機單指就能拖地圖
     clickableIcons: true,                                                      // 底圖上的商家／景點可以點
-    backgroundColor: '#ece6d8'
+    backgroundColor: '#f6efe3'   // 跟地圖陸地同色：還沒載到的區塊看起來就像空地，不會閃一塊深色
   });
 
   // 點地圖上的商家／景點（Google 底圖內建的 POI）→ 直接加入目前這天
@@ -4518,6 +4522,7 @@ function applyPreset(r) {
   save();
   render();
   toast(`已套用「${r.title}」到 D${state.active + 1}`);
+  tipsAfterNewTrip();
 }
 
 function handleAct(b) {
@@ -4561,6 +4566,7 @@ function handleAct(b) {
       ui.overview = false;
       save(); render();
       toast('已套用環球奇觀行程示範 🌍');
+      tipsAfterNewTrip();
       return;
     case 'auto': {
       const days = autoDays();
@@ -4571,6 +4577,7 @@ function handleAct(b) {
       ui.overview = false;
       save(); render();
       toast(`已排好 ${days.length} 天草稿 ✨ 可以拖曳調整`);
+      tipsAfterNewTrip();
       return;
     }
     case 'pickcc': openPicker(false); return;
@@ -5805,7 +5812,7 @@ function finishWizard(withPlaces) {
   save();
   closePicker();
   render();
-  if (added) toast(`已建立 ${added} 天行程 ✨ 可以拖曳調整順序`);
+  if (added) { toast(`已建立 ${added} 天行程 ✨ 可以拖曳調整順序`); tipsAfterNewTrip(); }
   else if (state.cc.length && !state.days.some(d => d.stops.length)) toast('可以一鍵自動排出草稿，或到「探索」挑景點');
 }
 
@@ -6040,9 +6047,10 @@ function fixRootScroll() {
     document.body.scrollTop = 0;
   }
 }
-window.addEventListener('scroll', fixRootScroll, { passive: true });
-document.addEventListener('focusout', () => setTimeout(fixRootScroll, 60));   // 鍵盤收起來後歸位
-if (window.visualViewport) window.visualViewport.addEventListener('resize', () => setTimeout(fixRootScroll, 60));
+// 只在「鍵盤收起來後」檢查一次位置（滑動地圖、捲動時不要插手，不然會跟手勢搶而跳一下）
+document.addEventListener('focusout', e => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) setTimeout(fixRootScroll, 300);
+});
 
 // =====================================================
 //  第一次使用提示：點地圖上的店家／景點就能加入行程（需要 Google 地圖，只出現一次）
@@ -6052,27 +6060,38 @@ const tipBox = $('#tipBox');
 const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function homeScreenTip() {
   const standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  if (standalone) return '';                                  // 已經是從主畫面打開的
+  if (standalone) return '';                                  // 已經是從主畫面打開的，不用再教
   const ua = navigator.userAgent;
   const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/.test(ua);
-  let how = '';
-  if (ios) how = `點 Safari 視窗下方的<em>${SHARE_ICON}分享</em>按鈕 → <em>加入主畫面</em>`;
-  else if (android) how = `點瀏覽器右上角的<em>⋮</em> → <em>加到主畫面</em>`;
-  else return '';                                             // 電腦不需要
+  const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|Messenger/i.test(ua);   // LINE、FB、IG 裡面開的網頁不能加主畫面
+  const share = `<em>${SHARE_ICON}分享</em>`;
+  let how;
+  if (inApp && ios) how = `先點右下角<em>⋯</em>選「用 Safari 開啟」，再點 Safari 下方的${share}→<em>加入主畫面</em>`;
+  else if (inApp) how = `先點右上角<em>⋮</em>選「用瀏覽器開啟」，再點<em>⋮</em>→<em>加到主畫面</em>`;
+  else if (ios) how = `點 Safari 視窗下方的${share}按鈕 →<em>加入主畫面</em>`;
+  else if (android) how = `點瀏覽器右上角的<em>⋮</em>→<em>加到主畫面</em>`;
+  else how = `用手機打開這個網站：iPhone 點 Safari 下方的${share}→<em>加入主畫面</em>；Android 點右上角<em>⋮</em>→<em>加到主畫面</em>`;
   return `<li class="hs"><div><b>📲 加入主畫面變成 App</b>
     <p>${how}。手機桌面就會出現全螢幕、沒有網址列、像原生 App 一樣的「全球自由行攻略」圖示！</p></div></li>`;
 }
-function maybeShowCoach() {
-  if (splashOn) return;                         // 等載入畫面結束再說
-  if (!tipBox.hidden || !map || mapWrap.classList.contains('nomap') || !picker.hidden || ui.view !== 'plan') return;
-  try { if (localStorage.getItem(COACH_KEY)) return; } catch (e) {}
+// 顯示小技巧視窗。force＝不管之前看過沒（每次新建行程都會跳）
+function showTips(force) {
+  if (splashOn || !tipBox.hidden || !picker.hidden) return;
+  if (!force) {
+    if (!map || mapWrap.classList.contains('nomap') || ui.view !== 'plan') return;
+    try { if (localStorage.getItem(COACH_KEY)) return; } catch (e) {}
+  }
+  const hasMap = !!map && !mapWrap.classList.contains('nomap');
   $('#tipList').innerHTML = `
-    <li><div><b>🗺️ 點地圖就能加景點</b><p>點地圖上的店家、餐廳或景點，就會直接加進目前這一天</p></div></li>
+    ${hasMap ? '<li><div><b>🗺️ 點地圖就能加景點</b><p>點地圖上的店家、餐廳或景點，就會直接加進目前這一天</p></div></li>' : ''}
     ${homeScreenTip()}
     <li><div><b>✋ 調整行程</b><p>往左滑可以移到別天或刪除；按住 <em>⋮⋮</em> 拖曳可以換順序</p></div></li>`;
+  $('#tipTry').hidden = !hasMap;
   tipBox.hidden = false;
 }
+function maybeShowCoach() { showTips(false); }
+function tipsAfterNewTrip() { setTimeout(() => showTips(true), 650); }   // 等提示訊息和畫面先出來
 function dismissCoach() {
   tipBox.hidden = true;
   try { localStorage.setItem(COACH_KEY, '1'); } catch (e) {}
@@ -6085,7 +6104,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tipBox.hi
 // =====================================================
 //  啟動
 // =====================================================
-// 載入畫面：至少給鉛筆寫完（約 1.9 秒）；有地圖就等地圖好，最多 3.2 秒
+// 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒
 let splashOn = !!$('#splash'), mapReady = false;
 const splashT0 = performance.now();
 function hideSplash() {
@@ -6097,11 +6116,11 @@ function hideSplash() {
 }
 function trySplash() {
   const t = performance.now() - splashT0;
-  if (t < 1900) { setTimeout(trySplash, 1900 - t); return; }
+  if (t < 3400) { setTimeout(trySplash, 3400 - t); return; }
   if (mapReady || !GMAPS_KEY || mapWrap.classList.contains('nomap')) hideSplash();
 }
-setTimeout(trySplash, 1900);
-setTimeout(hideSplash, 3200);
+setTimeout(trySplash, 3400);
+setTimeout(hideSplash, 4800);
 
 const sharedNew = location.hash.match(/^#t=([jz][A-Za-z0-9_-]+)$/);
 const loaded = load();
