@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+    # Travel.html 由 deploy-travel.yml 單獨部署；只改這些檔案時不要重新上傳整個 Jekyll 站
+    paths-ignore:
+      - '_src/**'
+      - '.github/**'
   workflow_dispatch:
 
 jobs:
