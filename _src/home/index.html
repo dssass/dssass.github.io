@@ -121,6 +121,7 @@
         .t-travel { --c1: #43cea2; --c2: #185a9d; --g: linear-gradient(135deg, #43cea2 0%, #185a9d 100%); --glow: rgba(67, 206, 162, 0.4); }
         .t-food   { --c1: #ff9a9e; --c2: #fecfef; --g: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); --glow: rgba(255, 154, 158, 0.4); }
         .t-stock  { --c1: #4facfe; --c2: #00f2fe; --g: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); --glow: rgba(79, 172, 254, 0.45); }
+        .t-timezone { --c1: #8b6cff; --c2: #c6f432; --g: linear-gradient(135deg, #8b6cff 0%, #c6f432 100%); --glow: rgba(139, 108, 255, 0.45); }
 
         .tile:hover { border-color: rgba(255, 255, 255, 0.28); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 60px var(--glow); }
         .tile:hover::after { opacity: 1; }
@@ -252,6 +253,7 @@
                         <ellipse cx="50" cy="50" rx="33" ry="14.2" />
                         <ellipse cx="50" cy="50" rx="40" ry="17.2" class="dash" />
                         <ellipse cx="50" cy="50" rx="47" ry="20.2" />
+                        <ellipse cx="50" cy="50" rx="54" ry="23.2" class="dash" />
                     </svg>
 
                     <div class="core"><span>DSSASS</span></div>
@@ -275,6 +277,10 @@
                     <a class="planet" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener"
                        data-r="0.47" data-speed="0.15" data-start="3.6" style="--s: 62px; --c1: #b8322a; --c2: #1c2a44">
                         <span class="planet-body"></span><span class="p-label">Work and Travel USA Guide</span>
+                    </a>
+                    <a class="planet ringed" href="https://www.dssass.com/Timezone" target="_blank" rel="noopener"
+                       data-r="0.54" data-speed="0.11" data-start="5.2" style="--s: 66px; --c1: #8b6cff; --c2: #c6f432">
+                        <span class="planet-body"></span><span class="p-label">跨時區約時間</span>
                     </a>
                 </div>
             </div>
@@ -341,7 +347,16 @@
                     <span class="tile-go" aria-hidden="true">→</span>
                 </a>
 
-                <div class="tile wide soon reveal" aria-disabled="true">
+                <a class="tile t-timezone reveal" href="https://www.dssass.com/Timezone" target="_blank" rel="noopener">
+                    <div class="bg"></div>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">實用工具</span>
+                    <h3 class="tile-title">跨時區約時間</h3>
+                    <p class="tile-text">選好城市和日期，一眼看出台灣、美國、歐洲的朋友什麼時候都醒著，點一下就能複製會議時間。</p>
+                    <span class="tile-go" aria-hidden="true">→</span>
+                </a>
+
+                <div class="tile soon reveal" aria-disabled="true">
                     <span class="tile-orb" aria-hidden="true"></span>
                     <span class="tile-tag">Coming Soon</span>
                     <h3 class="tile-title typing">Project X</h3>
