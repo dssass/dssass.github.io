@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨時區約時間｜dssass.com</title>
+<meta name="description" content="選好城市和日期，一眼看出台灣、美國、歐洲的朋友什麼時候都醒著，點一下就能複製會議時間。">
+<meta name="theme-color" content="#14111f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14111f;
+    --bg2: #1c1830;
+    --panel: #221d39;
+    --line: #342d55;
+    --text: #efeaff;
+    --muted: #a69ec7;
+    --violet: #8b6cff;
+    --violet-soft: rgba(139, 108, 255, .22);
+    --lime: #c6f432;
+    --lime-soft: rgba(198, 244, 50, .2);
+    --sleep: #1a1729;
+    --radius: 14px;
+    --num: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(139,108,255,.28), transparent 60%),
+      radial-gradient(700px 400px at -10% 10%, rgba(198,244,50,.10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body.has-sheet { padding-bottom: 260px; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* top bar */
+  .topbar { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+  .home {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-family: var(--num); font-weight: 700; font-size: 14px; color: var(--muted);
+    padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 999px;
+    transition: color .2s, border-color .2s;
+  }
+  .home:hover { color: var(--lime); border-color: var(--lime); }
+  .home svg { width: 16px; height: 16px; }
+
+  /* hero */
+  .hero { padding: 18px 0 8px; }
+  .eyebrow { font-family: var(--num); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); font-weight: 700; }
+  h1 { font-size: clamp(30px, 7vw, 52px); line-height: 1.12; margin: 6px 0 10px; font-weight: 900; letter-spacing: -.01em; }
+  h1 .hl { background: linear-gradient(90deg, var(--violet), var(--lime)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); margin: 0; max-width: 620px; font-size: 15px; }
+
+  /* clocks */
+  .clocks { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 22px 0 18px; }
+  .clock {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 12px 10px; position: relative; overflow: hidden;
+  }
+  .clock.base { border-color: var(--lime); }
+  .clock .c-name { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .clock .c-time { font-family: var(--num); font-size: 28px; font-weight: 700; letter-spacing: .02em; line-height: 1.2; }
+  .clock .c-date { font-size: 12px; color: var(--muted); }
+  .clock .dot { position: absolute; right: 10px; bottom: 12px; width: 9px; height: 9px; border-radius: 50%; }
+  .tag-base { font-family: var(--num); font-size: 10px; letter-spacing: .1em; color: var(--bg); background: var(--lime); padding: 0 6px; border-radius: 6px; font-weight: 700; }
+
+  /* controls */
+  .panel { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .panel h2 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .panel h2::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--lime); transform: rotate(45deg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 4px 4px 12px; font-size: 14px;
+  }
+  .chip.base { border-color: var(--lime); background: linear-gradient(90deg, rgba(198,244,50,.14), var(--panel)); }
+  .chip .mk { background: none; border: 0; padding: 4px 6px; font-size: 12px; color: var(--muted); border-radius: 999px; }
+  .chip .mk:hover { color: var(--lime); }
+  .chip .rm { background: none; border: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+  .chip .rm:hover { background: rgba(255,255,255,.08); color: var(--text); }
+  .chip .rm svg { width: 12px; height: 12px; }
+  .add-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  select, input[type=date] {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 10px; font: inherit; font-size: 15px; min-width: 0;
+  }
+  select { flex: 1 1 200px; }
+  input[type=date] { color-scheme: dark; flex: 1 1 150px; }
+  .btn {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--violet); }
+  .btn.primary { background: var(--lime); color: #1a1a0a; border-color: var(--lime); font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn svg { width: 16px; height: 16px; }
+  .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  .date-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .icon-btn { width: 40px; padding: 9px 0; }
+
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+  .seg button { background: none; border: 0; border-radius: 9px; padding: 7px 12px; font-size: 13px; color: var(--muted); }
+  .seg button.on { background: var(--violet); color: #fff; }
+  .filter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .sw.work { background: var(--lime); }
+  .sw.awake { background: var(--violet); }
+  .sw.sleep { background: var(--sleep); border: 1px solid var(--line); }
+  .sw.all { width: 4px; height: 14px; background: var(--lime); border-radius: 2px; }
+
+  /* DST alert */
+  .alerts { display: grid; gap: 8px; margin-bottom: 14px; }
+  .alert {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: linear-gradient(90deg, rgba(139,108,255,.18), rgba(139,108,255,.05));
+    border: 1px solid rgba(139,108,255,.45); border-radius: 12px; padding: 10px 12px; font-size: 14px;
+  }
+  .alert svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--violet); }
+
+  /* grid */
+  .grid-wrap { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 8px; }
+  .grid { width: 100%; border-collapse: separate; border-spacing: 0 3px; table-layout: fixed; }
+  .grid th {
+    font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; padding: 6px 2px 8px;
+    position: sticky; top: 0; background: var(--bg2); z-index: 2; vertical-align: bottom;
+  }
+  .grid th .h-name { color: var(--text); font-weight: 700; font-size: 13px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grid th.base .h-name { color: var(--lime); }
+  .grid th .h-off { font-family: var(--num); font-size: 11px; }
+  .grid th.mark, .grid td.mark { width: 10px; padding: 0; }
+  .grid tr.slot { cursor: pointer; }
+  .grid td { padding: 0 2px; }
+  .cell {
+    height: 40px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: var(--num); font-size: 15px; font-weight: 700; line-height: 1.05; position: relative;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .cell.work { background: var(--lime); color: #1b2005; }
+  .cell.awake { background: var(--violet-soft); color: #e4dcff; box-shadow: inset 0 0 0 1px rgba(139,108,255,.45); }
+  .cell.sleep { background: var(--sleep); color: #6e6790; }
+  .cell .dd { font-size: 10px; font-weight: 700; font-family: "Noto Sans TC", sans-serif; opacity: .85; }
+  .bar { width: 5px; height: 40px; border-radius: 3px; margin: 0 auto; background: transparent; }
+  tr.all-awake .bar { background: rgba(198,244,50,.55); }
+  tr.all-work .bar { background: var(--lime); box-shadow: 0 0 10px rgba(198,244,50,.6); }
+  tr.slot:hover .cell { transform: translateY(-1px); }
+  tr.slot.sel .cell { box-shadow: 0 0 0 2px #fff; }
+  tr.hidden { display: none; }
+  .empty { text-align: center; color: var(--muted); padding: 24px 10px; font-size: 14px; }
+
+  /* bottom sheet */
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    transform: translateY(110%); transition: transform .25s ease;
+    padding: 0 12px 12px; pointer-events: none;
+  }
+  .sheet.open { transform: none; }
+  .sheet-in {
+    max-width: 720px; margin: 0 auto; pointer-events: auto;
+    background: #2a2347; border: 1px solid var(--violet); border-radius: 18px; padding: 14px;
+    box-shadow: 0 -10px 40px rgba(0,0,0,.45);
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .sheet-head strong { font-size: 15px; }
+  .sheet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin: 0 0 12px; padding: 0; list-style: none; max-height: 34vh; overflow: auto; }
+  .sheet-list li { font-size: 13px; color: var(--muted); }
+  .sheet-list b { display: block; color: var(--text); font-family: var(--num); font-size: 16px; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .toast {
+    position: fixed; left: 50%; top: 18px; transform: translate(-50%, -80px); z-index: 30;
+    background: var(--lime); color: #1a1a0a; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px;
+    transition: transform .25s, visibility .25s; visibility: hidden;
+  }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+  footer { color: var(--muted); font-size: 12px; padding: 26px 0 40px; }
+  footer ul { padding-left: 18px; margin: 6px 0 10px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--lime); }
+
+  @media (max-width: 520px) {
+    .clocks { grid-template-columns: repeat(2, 1fr); }
+    .clock .c-time { font-size: 24px; }
+    .cell { font-size: 13px; height: 38px; }
+    .bar { height: 38px; }
+    .grid th .h-name { font-size: 12px; }
+    .grid th .h-off { font-size: 10px; }
+    .grid td { padding: 0 1px; }
+    .panel { padding: 14px 12px; }
+  }
+  @media (min-width: 900px) {
+    .controls { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .controls .panel { margin-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" aria-label="回 dssass.com 首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      dssass.com
+    </a>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Time Zone Planner</div>
+    <h1>跨時區<span class="hl">約時間</span></h1>
+    <p class="lead">選好城市和日期，一眼看出台灣、美國、歐洲的朋友什麼時候都醒著。點任一列，就能複製給大家的會議時間。</p>
+  </header>
+
+  <section class="clocks" id="clocks" aria-label="各城市現在時間"></section>
+
+  <div class="controls">
+    <section class="panel">
+      <h2>城市（最多 6 個）</h2>
+      <div class="chips" id="chips"></div>
+      <div class="add-row">
+        <select id="citySelect" aria-label="選擇要加入的城市"></select>
+        <button class="btn primary" id="addBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>加入
+        </button>
+      </div>
+      <p class="hint">第一個城市是基準（表格以它的 24 小時排列），點「設為基準」可以換。</p>
+    </section>
+
+    <section class="panel">
+      <h2>日期（基準城市）</h2>
+      <div class="date-row">
+        <button class="btn icon-btn" id="prevDay" type="button" aria-label="前一天">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <input type="date" id="dateInput" aria-label="日期">
+        <button class="btn icon-btn" id="nextDay" type="button" aria-label="後一天">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn" id="todayBtn" type="button">今天</button>
+      </div>
+      <div class="filter-row">
+        <div class="seg" role="group" aria-label="篩選時段">
+          <button type="button" data-f="all" class="on">全部 24 小時</button>
+          <button type="button" data-f="awake">大家都醒著</button>
+          <button type="button" data-f="work">都在上班時間</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="alerts" id="alerts"></div>
+
+  <section class="grid-wrap">
+    <div class="filter-row" style="margin: 4px 6px 8px;">
+      <div class="legend">
+        <span><i class="sw work"></i>上班 09–18</span>
+        <span><i class="sw awake"></i>醒著 07–23</span>
+        <span><i class="sw sleep"></i>睡覺</span>
+        <span><i class="sw all"></i>大家都方便</span>
+      </div>
+    </div>
+    <table class="grid" id="grid" aria-label="時區對照表"></table>
+    <div class="empty" id="empty" hidden>這一天沒有符合條件的時段，試試其他篩選或日期。</div>
+  </section>
+
+  <footer>
+    <p>時間換算使用瀏覽器內建的 IANA 時區資料庫（Intl API），日光節約時間會自動計算。城市清單只存在你的瀏覽器，不會上傳。</p>
+    <strong>資料來源</strong>
+    <ul>
+      <li><a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst" target="_blank" rel="noopener">NIST：美國日光節約時間（3 月第二個週日 02:00 開始、11 月第一個週日 02:00 結束）</a></li>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2000/84/oj/eng" target="_blank" rel="noopener">EU Directive 2000/84/EC：歐盟夏令時間（3 月與 10 月最後一個週日 01:00 GMT 切換）</a></li>
+      <li><a href="https://www.iana.org/time-zones" target="_blank" rel="noopener">IANA Time Zone Database</a></li>
+    </ul>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet" aria-live="polite">
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <strong id="sheetTitle">選定時段</strong>
+      <button class="btn icon-btn" id="sheetClose" type="button" aria-label="關閉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="sheet-list" id="sheetList"></ul>
+    <div class="sheet-actions">
+      <button class="btn primary" id="copyText" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>複製文字
+      </button>
+      <button class="btn" id="copyLink" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>複製分享連結
+      </button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CITIES = [
+    { id: "taipei", name: "台北", region: "亞洲・大洋洲", tz: "Asia/Taipei" },
+    { id: "tokyo", name: "東京", region: "亞洲・大洋洲", tz: "Asia/Tokyo" },
+    { id: "seoul", name: "首爾", region: "亞洲・大洋洲", tz: "Asia/Seoul" },
+    { id: "hongkong", name: "香港", region: "亞洲・大洋洲", tz: "Asia/Hong_Kong" },
+    { id: "shanghai", name: "上海", region: "亞洲・大洋洲", tz: "Asia/Shanghai" },
+    { id: "singapore", name: "新加坡", region: "亞洲・大洋洲", tz: "Asia/Singapore" },
+    { id: "bangkok", name: "曼谷", region: "亞洲・大洋洲", tz: "Asia/Bangkok" },
+    { id: "hcmc", name: "胡志明市", region: "亞洲・大洋洲", tz: "Asia/Ho_Chi_Minh" },
+    { id: "manila", name: "馬尼拉", region: "亞洲・大洋洲", tz: "Asia/Manila" },
+    { id: "jakarta", name: "雅加達", region: "亞洲・大洋洲", tz: "Asia/Jakarta" },
+    { id: "delhi", name: "新德里", region: "亞洲・大洋洲", tz: "Asia/Kolkata" },
+    { id: "dubai", name: "杜拜", region: "亞洲・大洋洲", tz: "Asia/Dubai" },
+    { id: "sydney", name: "雪梨", region: "亞洲・大洋洲", tz: "Australia/Sydney" },
+    { id: "melbourne", name: "墨爾本", region: "亞洲・大洋洲", tz: "Australia/Melbourne" },
+    { id: "perth", name: "伯斯", region: "亞洲・大洋洲", tz: "Australia/Perth" },
+    { id: "auckland", name: "奧克蘭", region: "亞洲・大洋洲", tz: "Pacific/Auckland" },
+    { id: "london", name: "倫敦", region: "歐洲", tz: "Europe/London" },
+    { id: "dublin", name: "都柏林", region: "歐洲", tz: "Europe/Dublin" },
+    { id: "paris", name: "巴黎", region: "歐洲", tz: "Europe/Paris" },
+    { id: "berlin", name: "柏林", region: "歐洲", tz: "Europe/Berlin" },
+    { id: "amsterdam", name: "阿姆斯特丹", region: "歐洲", tz: "Europe/Amsterdam" },
+    { id: "madrid", name: "馬德里", region: "歐洲", tz: "Europe/Madrid" },
+    { id: "rome", name: "羅馬", region: "歐洲", tz: "Europe/Rome" },
+    { id: "zurich", name: "蘇黎世", region: "歐洲", tz: "Europe/Zurich" },
+    { id: "stockholm", name: "斯德哥爾摩", region: "歐洲", tz: "Europe/Stockholm" },
+    { id: "prague", name: "布拉格", region: "歐洲", tz: "Europe/Prague" },
+    { id: "athens", name: "雅典", region: "歐洲", tz: "Europe/Athens" },
+    { id: "istanbul", name: "伊斯坦堡", region: "歐洲", tz: "Europe/Istanbul" },
+    { id: "newyork", name: "紐約", region: "美洲", tz: "America/New_York" },
+    { id: "boston", name: "波士頓", region: "美洲", tz: "America/New_York" },
+    { id: "cincinnati", name: "辛辛那提", region: "美洲", tz: "America/New_York" },
+    { id: "chicago", name: "芝加哥", region: "美洲", tz: "America/Chicago" },
+    { id: "dallas", name: "達拉斯", region: "美洲", tz: "America/Chicago" },
+    { id: "denver", name: "丹佛", region: "美洲", tz: "America/Denver" },
+    { id: "phoenix", name: "鳳凰城", region: "美洲", tz: "America/Phoenix" },
+    { id: "losangeles", name: "洛杉磯", region: "美洲", tz: "America/Los_Angeles" },
+    { id: "seattle", name: "西雅圖", region: "美洲", tz: "America/Los_Angeles" },
+    { id: "toronto", name: "多倫多", region: "美洲", tz: "America/Toronto" },
+    { id: "vancouver", name: "溫哥華", region: "美洲", tz: "America/Vancouver" },
+    { id: "honolulu", name: "檀香山", region: "美洲", tz: "Pacific/Honolulu" }
+  ];
+  var BY_ID = {};
+  CITIES.forEach(function (c) { BY_ID[c.id] = c; });
+  var MAX = 6;
+  var STORE_KEY = "dssass-timezone-cities";
+  var DEFAULT = ["taipei", "cincinnati", "losangeles", "london"];
+  var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
+  var HOUR = 3600000, DAY = 86400000;
+
+  var state = { cities: [], date: "", filter: "all", sel: null };
+
+  // ---------- time helpers ----------
+  var fmtCache = {};
+  function fmt(tz) {
+    if (!fmtCache[tz]) {
+      fmtCache[tz] = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "short"
+      });
+    }
+    return fmtCache[tz];
+  }
+  var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function parts(tz, ms) {
+    var o = {};
+    fmt(tz).formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    var h = +o.hour; if (h === 24) h = 0;
+    return { y: +o.year, mo: +o.month, d: +o.day, h: h, mi: +o.minute, s: +o.second, wd: WD[o.weekday] };
+  }
+  function offsetMin(tz, ms) {
+    var p = parts(tz, ms);
+    var asUtc = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
+    return Math.round((asUtc - Math.floor(ms / 1000) * 1000) / 60000);
+  }
+  function localToUtc(tz, y, mo, d, h) {
+    var guess = Date.UTC(y, mo - 1, d, h, 0, 0);
+    var utc = guess - offsetMin(tz, guess) * 60000;
+    utc = guess - offsetMin(tz, utc) * 60000;
+    return utc;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function offLabel(min) {
+    var s = min < 0 ? "-" : "+"; var a = Math.abs(min);
+    return "UTC" + s + Math.floor(a / 60) + (a % 60 ? ":" + pad(a % 60) : "");
+  }
+  function diffLabel(min) {
+    if (min === 0) return "時間相同";
+    var a = Math.abs(min), h = Math.floor(a / 60), m = a % 60;
+    var t = h + " 小時" + (m ? " " + m + " 分" : "");
+    return (min > 0 ? "快 " : "慢 ") + t;
+  }
+  function ymd(p) { return p.y + "-" + pad(p.mo) + "-" + pad(p.d); }
+  function dayNum(y, mo, d) { return Math.round(Date.UTC(y, mo - 1, d) / DAY); }
+  function kind(h) { return h >= 9 && h < 18 ? "work" : (h >= 7 && h < 23 ? "awake" : "sleep"); }
+  function base() { return BY_ID[state.cities[0]]; }
+
+  // ---------- storage ----------
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr.filter(function (id) { return BY_ID[id]; }).slice(0, MAX);
+      }
+    } catch (e) { /* storage unavailable */ }
+    return null;
+  }
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state.cities)); } catch (e) { /* ignore */ }
+  }
+
+  // ---------- init from URL ----------
+  function init() {
+    var q = new URLSearchParams(location.search);
+    var fromUrl = (q.get("c") || "").split(",").filter(function (id, i, a) { return BY_ID[id] && a.indexOf(id) === i; }).slice(0, MAX);
+    state.cities = fromUrl.length ? fromUrl : (load() || DEFAULT.slice());
+    if (!state.cities.length) state.cities = DEFAULT.slice();
+    var d = q.get("d");
+    state.date = /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : ymd(parts(base().tz, Date.now()));
+    var h = parseInt(q.get("h"), 10);
+    if (h >= 0 && h <= 23) state.sel = h;
+    if (fromUrl.length) save();
+  }
+
+  // ---------- DOM ----------
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function renderSelect() {
+    var sel = $("citySelect");
+    var html = '<option value="">選擇城市…</option>';
+    var regions = [];
+    CITIES.forEach(function (c) { if (regions.indexOf(c.region) < 0) regions.push(c.region); });
+    regions.forEach(function (r) {
+      html += '<optgroup label="' + r + '">';
+      CITIES.forEach(function (c) {
+        if (c.region !== r || state.cities.indexOf(c.id) >= 0) return;
+        html += '<option value="' + c.id + '">' + c.name + "（" + offLabel(offsetMin(c.tz, Date.now())) + "）</option>";
+      });
+      html += "</optgroup>";
+    });
+    sel.innerHTML = html;
+    var full = state.cities.length >= MAX;
+    sel.disabled = full; $("addBtn").disabled = full;
+  }
+
+  function renderChips() {
+    var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    $("chips").innerHTML = state.cities.map(function (id, i) {
+      var c = BY_ID[id];
+      return '<span class="chip' + (i === 0 ? " base" : "") + '">' + esc(c.name) +
+        (i === 0 ? ' <span class="tag-base">基準</span>' : '<button class="mk" type="button" data-base="' + id + '">設為基準</button>') +
+        (state.cities.length > 1 ? '<button class="rm" type="button" data-rm="' + id + '" aria-label="移除' + esc(c.name) + '">' + X + "</button>" : "") +
+        "</span>";
+    }).join("");
+  }
+
+  function renderClocks() {
+    var now = Date.now();
+    var bo = offsetMin(base().tz, now);
+    $("clocks").innerHTML = state.cities.map(function (id, i) {
+      var c = BY_ID[id], p = parts(c.tz, now), o = offsetMin(c.tz, now);
+      var k = kind(p.h);
+      var col = k === "work" ? "var(--lime)" : k === "awake" ? "var(--violet)" : "#4a4366";
+      return '<div class="clock' + (i === 0 ? " base" : "") + '"><div class="c-name"><span>' + esc(c.name) + "</span>" +
+        (i === 0 ? '<span class="tag-base">基準</span>' : "<span>" + diffLabel(o - bo) + "</span>") + "</div>" +
+        '<div class="c-time">' + pad(p.h) + ":" + pad(p.mi) + "</div>" +
+        '<div class="c-date">' + p.mo + "/" + p.d + "（" + WEEK[p.wd] + "）" + offLabel(o) + "</div>" +
+        '<span class="dot" style="background:' + col + '"></span></div>';
+    }).join("");
+  }
+
+  function slots() {
+    var b = base(), dp = state.date.split("-").map(Number);
+    var bDay = dayNum(dp[0], dp[1], dp[2]);
+    var out = [];
+    for (var h = 0; h < 24; h++) {
+      var utc = localToUtc(b.tz, dp[0], dp[1], dp[2], h);
+      var bp = parts(b.tz, utc);
+      // skip hours that do not exist on DST start day (they map to another hour)
+      if (bp.h !== h || dayNum(bp.y, bp.mo, bp.d) !== bDay) continue;
+      var cells = state.cities.map(function (id) {
+        var c = BY_ID[id], p = parts(c.tz, utc);
+        return { city: c, p: p, k: kind(p.h), dd: dayNum(p.y, p.mo, p.d) - bDay };
+      });
+      var allAwake = cells.every(function (x) { return x.k !== "sleep"; });
+      var allWork = cells.every(function (x) { return x.k === "work"; });
+      out.push({ h: h, utc: utc, cells: cells, allAwake: allAwake, allWork: allWork });
+    }
+    return out;
+  }
+
+  var currentSlots = [];
+  function renderGrid() {
+    var now = Date.now();
+    currentSlots = slots();
+    var head = '<thead><tr><th class="mark" aria-label="大家都方便"></th>' + state.cities.map(function (id, i) {
+      var c = BY_ID[id];
+      return '<th class="' + (i === 0 ? "base" : "") + '"><span class="h-name">' + esc(c.name) + '</span><span class="h-off">' + offLabel(offsetMin(c.tz, currentSlots.length ? currentSlots[12 < currentSlots.length ? 12 : 0].utc : now)) + "</span></th>";
+    }).join("") + "</tr></thead>";
+    var shown = 0;
+    var body = "<tbody>" + currentSlots.map(function (s, idx) {
+      var hide = (state.filter === "awake" && !s.allAwake) || (state.filter === "work" && !s.allWork);
+      if (!hide) shown++;
+      var cls = "slot" + (s.allWork ? " all-work" : s.allAwake ? " all-awake" : "") + (hide ? " hidden" : "") + (state.sel === s.h ? " sel" : "");
+      return '<tr class="' + cls + '" data-i="' + idx + '" tabindex="0"><td class="mark"><div class="bar"></div></td>' + s.cells.map(function (x) {
+        var dd = x.dd === 0 ? "" : '<span class="dd">' + (x.dd > 0 ? "+" : "") + x.dd + "</span>";
+        return '<td><div class="cell ' + x.k + '">' + pad(x.p.h) + ":" + pad(x.p.mi) + dd + "</div></td>";
+      }).join("") + "</tr>";
+    }).join("") + "</tbody>";
+    $("grid").innerHTML = head + body;
+    $("empty").hidden = shown > 0;
+  }
+
+  function renderAlerts() {
+    var now = Date.now(), b = base();
+    var seen = {}, out = [];
+    state.cities.forEach(function (id) {
+      var c = BY_ID[id];
+      if (seen[c.tz]) return; seen[c.tz] = 1;
+      var prev = offsetMin(c.tz, now);
+      for (var t = now + DAY; t <= now + 60 * DAY; t += DAY) {
+        var o = offsetMin(c.tz, t);
+        if (o !== prev) {
+          var lo = t - DAY, hi = t;
+          while (hi - lo > 60000) { var mid = Math.floor((lo + hi) / 2); if (offsetMin(c.tz, mid) === prev) lo = mid; else hi = mid; }
+          var p = parts(c.tz, hi);
+          var names = state.cities.filter(function (x) { return BY_ID[x].tz === c.tz; }).map(function (x) { return BY_ID[x].name; }).join("、");
+          var what = o > prev ? "開始日光節約時間（時鐘撥快 1 小時）" : "結束日光節約時間（時鐘撥慢 1 小時）";
+          var rel = "";
+          if (c.tz !== b.tz) rel = "，之後比" + b.name + diffLabel(o - offsetMin(b.tz, hi + HOUR));
+          out.push({ t: hi, html: "<b>" + esc(names) + "</b> " + p.mo + "/" + p.d + "（" + WEEK[p.wd] + "）" + what + rel + "。" });
+          break;
+        }
+      }
+    });
+    out.sort(function (a, b2) { return a.t - b2.t; });
+    var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+    $("alerts").innerHTML = out.map(function (a) { return '<div class="alert">' + icon + "<div><b>未來 60 天時差會變：</b>" + a.html + "</div></div>"; }).join("");
+    // note: base city change is listed too, relative text omitted for itself
+  }
+
+  function slotText(s) {
+    return s.cells.map(function (x) {
+      return x.city.name + " " + x.p.mo + "/" + x.p.d + "（" + WEEK[x.p.wd] + "）" + pad(x.p.h) + ":" + pad(x.p.mi);
+    }).join("\n");
+  }
+  function shareUrl(s) {
+    var baseUrl = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/Timezone/";
+    return baseUrl + "?c=" + state.cities.join(",") + "&d=" + state.date + "&h=" + s.h;
+  }
+  function selected() {
+    for (var i = 0; i < currentSlots.length; i++) if (currentSlots[i].h === state.sel) return currentSlots[i];
+    return null;
+  }
+  function renderSheet() {
+    var s = selected();
+    $("sheet").classList.toggle("open", !!s);
+    document.body.classList.toggle("has-sheet", !!s);
+    if (!s) return;
+    $("sheetTitle").textContent = s.allWork ? "大家都在上班時間" : s.allAwake ? "大家都醒著" : "有人在睡覺喔";
+    $("sheetList").innerHTML = s.cells.map(function (x) {
+      return "<li>" + esc(x.city.name) + "<b>" + pad(x.p.h) + ":" + pad(x.p.mi) + "</b>" + x.p.mo + "/" + x.p.d + "（" + WEEK[x.p.wd] + "）</li>";
+    }).join("");
+  }
+
+  function renderAll() {
+    renderSelect(); renderChips(); renderClocks(); renderGrid(); renderAlerts(); renderSheet();
+    $("dateInput").value = state.date;
+  }
+
+  // ---------- clipboard ----------
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+  }
+  function copy(text, msg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? msg : "無法自動複製，請手動選取");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+    } else fallback();
+  }
+
+  // ---------- events ----------
+  function shiftDate(n) {
+    var p = state.date.split("-").map(Number);
+    var t = new Date(Date.UTC(p[0], p[1] - 1, p[2]) + n * DAY);
+    state.date = t.getUTCFullYear() + "-" + pad(t.getUTCMonth() + 1) + "-" + pad(t.getUTCDate());
+    renderAll();
+  }
+  $("addBtn").addEventListener("click", function () {
+    var id = $("citySelect").value;
+    if (!id || state.cities.length >= MAX || state.cities.indexOf(id) >= 0) return;
+    state.cities.push(id); save(); renderAll();
+  });
+  $("chips").addEventListener("click", function (e) {
+    var rm = e.target.closest("[data-rm]"), mk = e.target.closest("[data-base]");
+    if (rm) {
+      state.cities = state.cities.filter(function (x) { return x !== rm.getAttribute("data-rm"); });
+    } else if (mk) {
+      var id = mk.getAttribute("data-base");
+      var s = selected();
+      state.cities = [id].concat(state.cities.filter(function (x) { return x !== id; }));
+      if (s) {
+        // keep the same moment selected under the new base
+        var p = parts(BY_ID[id].tz, s.utc);
+        state.date = ymd(p); state.sel = p.h;
+      } else {
+        state.date = ymd(parts(BY_ID[id].tz, Date.now()));
+      }
+    } else return;
+    save(); renderAll();
+  });
+  $("dateInput").addEventListener("change", function (e) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { state.date = e.target.value; renderAll(); }
+  });
+  $("prevDay").addEventListener("click", function () { shiftDate(-1); });
+  $("nextDay").addEventListener("click", function () { shiftDate(1); });
+  $("todayBtn").addEventListener("click", function () { state.date = ymd(parts(base().tz, Date.now())); renderAll(); });
+  document.querySelector(".seg").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-f]"); if (!b) return;
+    state.filter = b.getAttribute("data-f");
+    Array.prototype.forEach.call(this.children, function (x) { x.classList.toggle("on", x === b); });
+    renderGrid();
+  });
+  function pick(tr) {
+    var s = currentSlots[+tr.getAttribute("data-i")];
+    state.sel = state.sel === s.h ? null : s.h;
+    renderGrid(); renderSheet();
+  }
+  $("grid").addEventListener("click", function (e) { var tr = e.target.closest("tr.slot"); if (tr) pick(tr); });
+  $("grid").addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var tr = e.target.closest("tr.slot"); if (tr) { e.preventDefault(); pick(tr); }
+  });
+  $("sheetClose").addEventListener("click", function () { state.sel = null; renderGrid(); renderSheet(); });
+  $("copyText").addEventListener("click", function () { var s = selected(); if (s) copy(slotText(s), "已複製時間文字"); });
+  $("copyLink").addEventListener("click", function () { var s = selected(); if (s) copy(shareUrl(s), "已複製分享連結"); });
+
+  init();
+  renderAll();
+  setInterval(renderClocks, 30000);
+})();
+</script>
+</body>
+</html>
