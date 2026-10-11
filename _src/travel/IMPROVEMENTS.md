@@ -1,9 +1,13 @@
 # Travel.html 每日優化紀錄
 
-這個資料夾放「全球自由行攻略」(Travel.html) 的原始檔。資料夾名稱以底線開頭，GitHub Pages / Jekyll 不會把它發佈出去，網站實際上線仍是用 FileZilla 上傳到 Namecheap。
+這個資料夾放「全球自由行攻略」(Travel.html) 的原始檔。資料夾名稱以底線開頭，Jekyll 不會把它發佈出去。
 
 每天的排程會：檢查 Travel.html → 挑 1–2 個改進 → 在新分支改好 → 開 Pull Request。
-合併 PR 後，記得把新的 Travel.html 上傳到網站；自己在電腦上改了檔案，也要推回這裡，排程才看得到最新版。
+
+**自動上線**：PR 合併到 main 後，`.github/workflows/deploy-travel.yml` 會自動用 SFTP 把 Travel.html 傳到 Namecheap（public_html/Travel.html），不需要 FileZilla。
+- 上傳前會先備份主機上的舊版（在該次 Actions 執行的 Artifacts，保留 90 天）。
+- 如果主機上的檔案不是 git 裡的任何版本（例如用 FileZilla 直接改過），會停止部署，避免蓋掉你的修改。
+- 以後要改 Travel.html，請改這裡的檔案再推上來，不要直接改主機。
 
 ## 紀錄（排程每次追加一行，避免重複提同樣的建議）
 
