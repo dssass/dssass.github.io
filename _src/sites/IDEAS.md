@@ -3,7 +3,7 @@
 | 日期 | Slug | 名稱 | 一句話說明 | PR 連結 | 狀態 |
 |---|---|---|---|---|---|
 | 2026-10-11 | Timezone | 跨時區約時間 | 選城市和日期，看出各地朋友都醒著的時段，一鍵複製會議時間 | [dssass/dssass.github.io#2](https://github.com/dssass/dssass.github.io/pull/2) | 已上線 |
-| 2026-10-11 | Compound | 定期定額複利試算 | 輸入每月投入、報酬率和年數，用圖表看本金和獲利怎麼長大 | （開 PR 後補上） | 待審 |
+| 2026-10-11 | Compound | 定期定額複利試算 | 輸入每月投入、報酬率和年數，用圖表看本金和獲利怎麼長大 | [dssass/dssass.github.io#3](https://github.com/dssass/dssass.github.io/pull/3) | 待審 |
 
 ## 已用星球軌道 data-r
 
