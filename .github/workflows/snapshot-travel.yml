@@ -1,0 +1,36 @@
+name: Snapshot Travel.html from server
+
+# 手動執行：把主機上目前的 Travel.html 抓下來，推到 server-snapshot 分支（不動 main、不動主機）
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REMOTE_FILE: /home/dssagkuo/public_html/Travel.html
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安裝 sshpass
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+      - name: 下載主機版本
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          echo "get ${REMOTE_FILE} /tmp/Travel.live.html" > get.batch
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b get.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+      - name: 推到 server-snapshot 分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git checkout -B server-snapshot
+          cp /tmp/Travel.live.html _src/travel/Travel.html
+          git add _src/travel/Travel.html
+          git commit -m "Snapshot of server Travel.html ($(date -u +%F\ %H:%MZ))" || echo "與 main 相同"
+          git push -f origin server-snapshot
