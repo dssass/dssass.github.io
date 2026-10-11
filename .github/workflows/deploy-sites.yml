@@ -1,0 +1,183 @@
+name: Deploy daily sites
+
+# 每日新子網站：_src/sites/<Slug>/index.html → 主機 public_html/<Slug>/index.html
+# - PR：只試跑（連線、備份、檢查主機版本），不上傳
+# - 合併到 main：自動上傳有變動的子網站
+# - 手動執行：指定 Slug，可選只檢查或強制覆蓋
+# 共用 deploy.yml 已設定好的 secrets：FTP_HOST / FTP_PORT / FTP_USERNAME / FTP_PASSWORD
+on:
+  pull_request:
+    paths: ['_src/sites/*/index.html']
+  push:
+    branches: [main]
+    paths: ['_src/sites/*/index.html']
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: '子網站資料夾名稱（例如 Timezone）'
+        required: true
+      dry_run:
+        description: '只檢查、不上傳'
+        type: boolean
+        default: true
+      force:
+        description: '主機上的版本不在 git 紀錄裡也照樣覆蓋（會蓋掉直接在主機上的修改）'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-sites-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: false
+
+env:
+  REMOTE_ROOT: /home/dssagkuo/public_html
+  PUBLIC_ROOT: https://www.dssass.com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要完整歷史來比對主機上的版本
+
+      - name: 找出要部署的子網站
+        id: slugs
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          case "$EVENT" in
+            workflow_dispatch) list="$INPUT_SLUG" ;;
+            pull_request) files=$(git diff --name-only "$PR_BASE...$PR_HEAD") ;;
+            *)
+              if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+                files=$(git diff-tree --no-commit-id --name-only -r -m "$AFTER")
+              else
+                files=$(git diff --name-only "$BEFORE" "$AFTER")
+              fi ;;
+          esac
+          if [ "$EVENT" != workflow_dispatch ]; then
+            list=$(printf '%s\n' "$files" | sed -n 's#^_src/sites/\([^/]*\)/index\.html$#\1#p' | sort -u)
+          fi
+          ok=""
+          for s in $list; do
+            if ! printf '%s' "$s" | grep -Eq '^[A-Za-z0-9_-]+$'; then
+              echo "::error::Slug 不合法：$s"; exit 1
+            fi
+            if [ ! -f "_src/sites/$s/index.html" ]; then
+              echo "略過 $s（這個版本裡沒有 index.html，可能被刪除了；主機上的檔案不會動）"; continue
+            fi
+            ok="$ok $s"
+          done
+          echo "要部署的子網站：${ok:-（無）}"
+          echo "list=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: 安裝 sshpass
+        if: steps.slugs.outputs.list != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+
+      - name: 下載主機上目前的版本（備份 + 比對）
+        if: steps.slugs.outputs.list != ''
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+          LIST: ${{ steps.slugs.outputs.list }}
+        run: |
+          mkdir -p backup
+          : > get.batch
+          for s in $LIST; do
+            mkdir -p "backup/$s"
+            # 前面加 - ：檔案不存在（全新子網站）時不要讓整批失敗
+            echo "-get ${REMOTE_ROOT}/$s/index.html backup/$s/index.html" >> get.batch
+          done
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b get.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+          ls -laR backup
+
+      - name: 保存上線前的版本（可從這次執行的 Artifacts 下載還原）
+        if: steps.slugs.outputs.list != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: sites-before-${{ github.sha }}
+          path: backup/
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: 檢查主機版本是否來自 git（防止覆蓋直接在主機上的修改）
+        id: drift
+        if: steps.slugs.outputs.list != ''
+        env:
+          LIST: ${{ steps.slugs.outputs.list }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          upload=""
+          for s in $LIST; do
+            local_file="_src/sites/$s/index.html"
+            live="backup/$s/index.html"
+            if [ ! -f "$live" ]; then
+              echo "$s：主機上還沒有這個子網站，會新建 public_html/$s/"
+              upload="$upload $s"; continue
+            fi
+            live_sum=$(sha256sum "$live" | cut -d' ' -f1)
+            if [ "$live_sum" = "$(sha256sum "$local_file" | cut -d' ' -f1)" ]; then
+              echo "$s：主機上已經是最新版本，不需要上傳。"; continue
+            fi
+            known=no
+            for c in $(git log --format=%H -- "$local_file"); do
+              if [ "$(git show "$c:$local_file" | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
+                known=yes; echo "$s：主機版本對應 commit $c"; break
+              fi
+            done
+            if [ "$known" = no ] && [ "$FORCE" != "true" ]; then
+              echo "::error::主機上的 $s/index.html 不是 git 裡的任何版本（可能用 FileZilla 直接改過，或是同名的舊資料夾）。為了不蓋掉它，已停止部署。請先把主機版本推回 _src/sites/$s/，或手動執行時勾選 force。"
+              exit 1
+            fi
+            git diff --no-index --stat "$live" "$local_file" || true
+            upload="$upload $s"
+          done
+          echo "要上傳：${upload:-（無）}"
+          echo "upload=$upload" >> "$GITHUB_OUTPUT"
+
+      - name: 上傳新版本
+        if: steps.drift.outputs.upload != '' && github.event_name != 'pull_request' && inputs.dry_run != true
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+          LIST: ${{ steps.drift.outputs.upload }}
+        run: |
+          : > put.batch
+          for s in $LIST; do
+            r="${REMOTE_ROOT}/$s/index.html"
+            # 先上傳成暫存檔再改名，避免訪客讀到傳到一半的檔案
+            printf '%s\n' \
+              "-mkdir ${REMOTE_ROOT}/$s" \
+              "put _src/sites/$s/index.html ${r}.uploading" \
+              "-rm ${r}.old" \
+              "-rename ${r} ${r}.old" \
+              "rename ${r}.uploading ${r}" \
+              "-rm ${r}.old" >> put.batch
+          done
+          cat put.batch
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b put.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+
+      - name: 確認網站正常
+        if: steps.drift.outputs.upload != '' && github.event_name != 'pull_request' && inputs.dry_run != true
+        env:
+          LIST: ${{ steps.drift.outputs.upload }}
+        run: |
+          sleep 5
+          for s in $LIST; do
+            url="${PUBLIC_ROOT}/$s/"
+            code=$(curl -sL -o page.html -w '%{http_code}' "${url}?v=${GITHUB_SHA}")
+            echo "$s：HTTP ${code}"
+            test "$code" = 200
+            title=$(sed -n 's#.*<title>\(.*\)</title>.*#\1#p' "_src/sites/$s/index.html" | head -1)
+            grep -qF "$title" page.html
+            echo "✅ ${url} 已更新"
+          done
