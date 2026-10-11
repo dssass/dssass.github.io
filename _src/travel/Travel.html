@@ -3465,13 +3465,16 @@ function load() {
       const raw = decodeTrip(m[1]);
       const obj = Array.isArray(raw) ? { days: raw } : raw;
       const days = cleanDays(obj.days);
-      if (days && days.length) {
+      let mine = null;
+      try { mine = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (days && days.length && okToReplace(mine && mine.days, days)) {
         state = { start: cleanDate(obj.start), days, active: 0, cc: cleanCC(obj.cc), cities: cleanCities(obj.cities), picked: true };
         save();
         history.replaceState(null, '', location.pathname + location.search);
         return 'shared';
       }
     } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.search);   // 沒採用也把網址清掉，重新整理才不會一直問
   }
 
   try {
@@ -3574,6 +3577,13 @@ async function unpackTrip(str) {
     bytes = new Uint8Array(await new Response(st).arrayBuffer());
   }
   return expandTrip(JSON.parse(new TextDecoder().decode(bytes)));
+}
+// 打開分享連結時，如果自己已經排了行程而且內容不一樣，先問一下，免得自己的行程被整個蓋掉
+function okToReplace(mineDays, newDays) {
+  const mine = cleanDays(mineDays);
+  if (!mine || !mine.some(d => d.stops.length)) return true;
+  if (JSON.stringify(mine) === JSON.stringify(cleanDays(newDays))) return true;   // 同一份行程（例如點自己的連結）
+  return confirm('要用分享連結的行程「取代」你目前排好的行程嗎？\n\n按「取消」會保留你自己的行程。想兩份都留，可以先到「行前準備」下載備份檔，再重新打開連結。');
 }
 // 用新的資料取代目前的行程（分享連結、備份檔都走這裡）
 function adoptTrip(obj) {
@@ -6116,6 +6126,8 @@ else if (!sharedNew && !state.picked && !state.days.length) openPicker(true);
 if (sharedNew) {
   history.replaceState(null, '', location.pathname + location.search);
   unpackTrip(sharedNew[1]).then(obj => {
+    if (!cleanDays(obj && obj.days) || !cleanDays(obj.days).length) throw new Error('empty');
+    if (!okToReplace(state.days, obj.days)) { toast('已保留你原本的行程'); return; }
     if (!adoptTrip(obj)) throw new Error('empty');
     if (!picker.hidden) closePicker();
     render();
