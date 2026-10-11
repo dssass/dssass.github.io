@@ -8,6 +8,7 @@ on:
     paths-ignore:
       - '_src/**'
       - '.github/**'
+      - '.claude/**'
   workflow_dispatch:
 
 jobs:
