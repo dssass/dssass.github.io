@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期定額複利試算｜dssass.com</title>
+<meta name="description" content="輸入每月投入、年化報酬率和年數，用圖表看本金和獲利怎麼一年年長大。">
+<meta name="theme-color" content="#fbf6ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4ece0;
+    --paper: #fbf6ee;
+    --ink: #2b1d14;
+    --ink2: #6b5646;
+    --muted: #9a8676;
+    --line: #e4d6c3;
+    --grid: #ece1d1;
+    --principal: #8c4a24;
+    --gain: #c9822a;
+    --accent: #8c4a24;
+    --radius: 16px;
+    --num: "Fraunces", Georgia, "Noto Sans TC", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.6;
+    font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 31px, rgba(140,74,36,.05) 31px 32px),
+      var(--bg);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  .topbar { padding: 14px 0; }
+  .home {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px;
+    color: var(--ink2); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px;
+  }
+  .home:hover { color: var(--accent); border-color: var(--accent); }
+  .home svg { width: 16px; height: 16px; }
+
+  header.hero { padding: 14px 0 6px; }
+  .eyebrow { font-family: var(--num); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(30px, 7vw, 50px); line-height: 1.15; margin: 4px 0 10px; font-weight: 900; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--ink2); margin: 0; max-width: 640px; }
+
+  .layout { display: grid; gap: 16px; margin-top: 22px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 340px 1fr; align-items: start; } .inputs { position: sticky; top: 16px; } }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: 0 1px 0 rgba(43,29,20,.04), 0 10px 30px -18px rgba(43,29,20,.25); }
+  .card h2 { font-size: 15px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--accent); }
+
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .num-in { display: inline-flex; align-items: baseline; gap: 4px; }
+  .num-in input {
+    width: 120px; text-align: right; font-family: var(--num); font-size: 18px; font-weight: 600; color: var(--ink);
+    border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 8px;
+  }
+  .num-in input.short { width: 72px; }
+  .num-in input:focus { outline: 2px solid var(--gain); outline-offset: 1px; }
+  .num-in span { font-size: 13px; color: var(--ink2); }
+  input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .presets button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--ink2); }
+  .presets button:hover { border-color: var(--accent); color: var(--accent); }
+  .switch { display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; user-select: none; }
+  .switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+  .result { display: grid; gap: 4px; }
+  .result .label { font-size: 14px; color: var(--ink2); }
+  .big { font-family: var(--num); font-weight: 800; font-size: clamp(38px, 10vw, 60px); line-height: 1.05; letter-spacing: -.01em; }
+  .big small { font-size: .45em; font-weight: 600; margin-left: 4px; color: var(--ink2); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .stat { border-top: 3px solid var(--c); padding-top: 8px; }
+  .stat .k { font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+  .stat .k i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); display: inline-block; }
+  .stat .v { font-family: var(--num); font-size: 22px; font-weight: 700; }
+  .stat .p { font-size: 12px; color: var(--muted); }
+  .bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin-top: 12px; gap: 2px; background: var(--paper); }
+  .bar span { display: block; height: 100%; border-radius: 4px; transition: width .3s; }
+
+  /* chart */
+  .chart-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chart-box { position: relative; touch-action: pan-y; }
+  svg.chart { display: block; width: 100%; overflow: visible; }
+  svg.chart text { font-family: "Noto Sans TC", sans-serif; font-size: 11px; fill: var(--muted); }
+  svg.chart .dl { font-size: 12px; font-weight: 700; fill: var(--ink); }
+  .tip {
+    position: absolute; top: 0; pointer-events: none; background: var(--ink); color: #fbf6ee; border-radius: 10px;
+    padding: 8px 10px; font-size: 12px; line-height: 1.5; min-width: 150px; opacity: 0; transition: opacity .12s; z-index: 3;
+  }
+  .tip.show { opacity: 1; }
+  .tip b { font-family: var(--num); font-size: 14px; }
+  .tip .row { display: flex; justify-content: space-between; gap: 12px; }
+  .tip i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .tile { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .tile .k { font-size: 13px; color: var(--ink2); }
+  .tile .v { font-family: var(--num); font-size: 24px; font-weight: 700; margin: 2px 0; }
+  .tile .d { font-size: 12px; color: var(--muted); }
+
+  table.sens { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.sens th, table.sens td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  table.sens th:first-child, table.sens td:first-child { text-align: left; }
+  table.sens th { font-size: 12px; color: var(--muted); font-weight: 500; }
+  table.sens tr.cur td { font-weight: 700; background: rgba(201,130,42,.10); }
+  table.sens td.n { font-family: var(--num); }
+
+  details { margin-top: 4px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 15px; padding: 4px 0; }
+  .tbl-wrap { overflow-x: auto; margin-top: 10px; max-height: 420px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table.years { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 420px; }
+  table.years th, table.years td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  table.years th { position: sticky; top: 0; background: var(--paper); color: var(--muted); font-weight: 500; }
+  table.years th:first-child, table.years td:first-child { text-align: left; }
+
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 9px 14px; font-size: 14px; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+  .btn.primary:hover { filter: brightness(1.08); color: #fff; }
+  .btn svg { width: 16px; height: 16px; }
+  .stack { display: grid; gap: 16px; min-width: 0; }
+
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+
+  footer { color: var(--ink2); font-size: 12px; padding: 26px 0 40px; }
+  footer ul { padding-left: 18px; margin: 6px 0 10px; }
+  footer strong { color: var(--ink); }
+
+  @media (max-width: 520px) {
+    .card { padding: 14px; }
+    .num-in input { width: 110px; font-size: 17px; }
+    .stat .v { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" aria-label="回 dssass.com 首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      dssass.com
+    </a>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Compound Planner</div>
+    <h1>定期定額<em>複利</em>試算</h1>
+    <p class="lead">輸入每月投入、年化報酬率和年數，看本金和獲利怎麼一年年長大，也比較「晚 5 年開始」差多少。</p>
+  </header>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="試算條件">
+      <h2>試算條件</h2>
+
+      <div class="field">
+        <div class="field-top"><label for="pIn">一開始投入</label><span class="num-in"><input id="pIn" inputmode="numeric" data-k="p"><span>元</span></span></div>
+        <input type="range" id="pR" min="0" max="2000000" step="10000" data-k="p" aria-label="一開始投入">
+      </div>
+
+      <div class="field">
+        <div class="field-top"><label for="mIn">每月投入</label><span class="num-in"><input id="mIn" inputmode="numeric" data-k="m"><span>元</span></span></div>
+        <input type="range" id="mR" min="0" max="60000" step="500" data-k="m" aria-label="每月投入">
+        <div class="presets" data-k="m">
+          <button type="button" data-v="3000">3,000</button><button type="button" data-v="5000">5,000</button><button type="button" data-v="10000">1 萬</button><button type="button" data-v="20000">2 萬</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><label for="rIn">預估年化報酬率</label><span class="num-in"><input id="rIn" class="short" inputmode="decimal" data-k="r"><span>%</span></span></div>
+        <input type="range" id="rR" min="0" max="15" step="0.5" data-k="r" aria-label="預估年化報酬率">
+        <p class="hint">這是你自己假設的數字，不是保證報酬；可以多試幾個看差別。</p>
+      </div>
+
+      <div class="field">
+        <div class="field-top"><label for="yIn">投資年數</label><span class="num-in"><input id="yIn" class="short" inputmode="numeric" data-k="y"><span>年</span></span></div>
+        <input type="range" id="yR" min="1" max="50" step="1" data-k="y" aria-label="投資年數">
+      </div>
+
+      <div class="field">
+        <div class="field-top"><label for="iIn">預估通膨率</label><span class="num-in"><input id="iIn" class="short" inputmode="decimal" data-k="i"><span>%</span></span></div>
+        <input type="range" id="iR" min="0" max="6" step="0.5" data-k="i" aria-label="預估通膨率">
+        <label class="switch"><input type="checkbox" id="realT"> 以「今天的購買力」顯示金額</label>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <div class="result">
+          <div class="label" id="resLabel">20 年後大約會有</div>
+          <div class="big" id="resBig">—</div>
+        </div>
+        <div class="split">
+          <div class="stat" style="--c: var(--principal)"><div class="k"><i></i>投入本金</div><div class="v" id="resP">—</div><div class="p" id="resPp"></div></div>
+          <div class="stat" style="--c: var(--gain)"><div class="k"><i></i>複利獲利</div><div class="v" id="resG">—</div><div class="p" id="resGp"></div></div>
+        </div>
+        <div class="bar" aria-hidden="true"><span id="barP" style="background: var(--principal)"></span><span id="barG" style="background: var(--gain)"></span></div>
+      </section>
+
+      <section class="card">
+        <div class="chart-head">
+          <h2 style="margin:0">資產怎麼長大</h2>
+          <div class="legend"><span><i style="background: var(--principal)"></i>投入本金</span><span><i style="background: var(--gain)"></i>複利獲利</span></div>
+        </div>
+        <div class="chart-box" id="chartBox">
+          <svg class="chart" id="chart" role="img" aria-label="逐年資產堆疊面積圖"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+        <p class="hint">手指或滑鼠移到圖上，可以看每一年的數字。</p>
+      </section>
+
+      <section class="tiles" id="tiles"></section>
+
+      <section class="card">
+        <h2>報酬率差一點，結果差多少？</h2>
+        <table class="sens" id="sens"></table>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary>逐年明細表</summary>
+          <div class="tbl-wrap"><table class="years" id="years"></table></div>
+        </details>
+      </section>
+
+      <div class="actions">
+        <button class="btn primary" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>複製這組試算的連結
+        </button>
+        <button class="btn" id="resetBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>恢復預設
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>計算方式：</strong>把年化報酬率換成等效月報酬率 (1 + 年化)^(1/12) − 1，每月先計息，月底再投入當月金額；一開始投入的金額在第一個月初就投入。沒有計算手續費、內扣費用和稅。開啟「今天的購買力」時，每一年的金額會除以 (1 + 通膨率)^年數。</p>
+    <p><strong>提醒：</strong>這是試算工具，不是投資建議；實際報酬每年會上下波動，也可能虧損。你的輸入只存在自己的瀏覽器，不會上傳。</p>
+    <strong>參考</strong>
+    <ul>
+      <li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener">U.S. SEC Investor.gov：Compound Interest Calculator（可用來交叉比對；它的計息與投入時點設定可能和本頁不同）</a></li>
+    </ul>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+(function () {
+  "use strict";
+  var DEF = { p: 100000, m: 10000, r: 6, y: 20, i: 2, real: false };
+  var LIM = { p: [0, 100000000], m: [0, 10000000], r: [-20, 50], y: [1, 60], i: [0, 20] };
+  var KEY = "dssass-compound-v1";
+  var S = {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- format ----------
+  function wan(v) {
+    var a = Math.abs(v), s = v < 0 ? "-" : "";
+    if (a >= 1e8) return s + trim(a / 1e8, 2) + " 億";
+    if (a >= 1e4) return s + trim(a / 1e4, a >= 1e6 ? 0 : 1) + " 萬";
+    return s + Math.round(a).toLocaleString("zh-TW");
+  }
+  function trim(n, d) { return String(+n.toFixed(d)); }
+  function full(v) { return "NT$ " + Math.round(v).toLocaleString("zh-TW"); }
+  function pct(v) { return (Math.round(v * 10) / 10) + "%"; }
+
+  // ---------- state ----------
+  function clamp(k, v) { v = +v; if (!isFinite(v)) v = DEF[k]; return Math.min(LIM[k][1], Math.max(LIM[k][0], v)); }
+  function load() {
+    S = Object.assign({}, DEF);
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw); Object.keys(DEF).forEach(function (k) { if (k in o) S[k] = o[k]; }); }
+    } catch (e) { /* storage unavailable */ }
+    var q = new URLSearchParams(location.search);
+    ["p", "m", "r", "y", "i"].forEach(function (k) { if (q.has(k)) S[k] = q.get(k); });
+    if (q.has("real")) S.real = q.get("real") === "1";
+    ["p", "m", "r", "y", "i"].forEach(function (k) { S[k] = clamp(k, S[k]); });
+    S.y = Math.round(S.y);
+    S.real = !!S.real;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+  // ---------- model ----------
+  function simulate(p, m, rPct, years, iPct, real) {
+    var rm = Math.pow(1 + rPct / 100, 1 / 12) - 1;
+    var bal = p, contrib = p, rows = [{ y: 0, bal: p, contrib: p }];
+    for (var y = 1; y <= years; y++) {
+      for (var k = 0; k < 12; k++) { bal = bal * (1 + rm) + m; contrib += m; }
+      rows.push({ y: y, bal: bal, contrib: contrib });
+    }
+    if (real) {
+      var inf = 1 + iPct / 100;
+      rows.forEach(function (r) { var d = Math.pow(inf, r.y); r.bal /= d; r.contrib /= d; });
+    }
+    rows.forEach(function (r) { r.gain = r.bal - r.contrib; });
+    return rows;
+  }
+
+  // ---------- inputs ----------
+  var inputs = {};
+  ["p", "m", "r", "y", "i"].forEach(function (k) {
+    inputs[k] = { n: $(k + "In"), r: $(k + "R") };
+    inputs[k].r.addEventListener("input", function () { S[k] = +this.value; sync(k, "r"); update(); });
+    inputs[k].n.addEventListener("change", function () {
+      var v = this.value.replace(/[,\s]/g, "");
+      S[k] = clamp(k, v === "" ? 0 : v); if (k === "y") S[k] = Math.round(S[k]);
+      sync(k); update();
+    });
+  });
+  document.querySelectorAll(".presets button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.parentNode.getAttribute("data-k");
+      S[k] = +b.getAttribute("data-v"); sync(k); update();
+    });
+  });
+  $("realT").addEventListener("change", function () { S.real = this.checked; update(); });
+  function sync(k, skip) {
+    var v = S[k];
+    inputs[k].n.value = (k === "p" || k === "m") ? Math.round(v).toLocaleString("zh-TW") : String(v);
+    if (skip !== "r") inputs[k].r.value = v;
+  }
+  function syncAll() { ["p", "m", "r", "y", "i"].forEach(function (k) { sync(k); }); $("realT").checked = S.real; }
+
+  // ---------- render ----------
+  var rows = [];
+  function update() {
+    save();
+    rows = simulate(S.p, S.m, S.r, S.y, S.i, S.real);
+    var last = rows[rows.length - 1];
+    $("resLabel").textContent = S.y + " 年後大約會有" + (S.real ? "（以今天的購買力計算）" : "");
+    $("resBig").innerHTML = wan(last.bal) + "<small>元</small>";
+    $("resBig").setAttribute("title", full(last.bal));
+    var gp = last.bal > 0 ? last.gain / last.bal * 100 : 0;
+    $("resP").textContent = wan(last.contrib);
+    $("resG").textContent = wan(last.gain);
+    $("resPp").textContent = "佔 " + pct(100 - gp);
+    $("resGp").textContent = "佔 " + pct(gp);
+    var pw = Math.max(0, Math.min(100, 100 - gp));
+    $("barP").style.width = pw + "%"; $("barG").style.width = (100 - pw) + "%";
+    drawChart();
+    renderTiles(last);
+    renderSens();
+    renderYears();
+  }
+
+  function renderTiles(last) {
+    var html = [];
+    // crossover year
+    var cross = null;
+    for (var i = 1; i < rows.length; i++) if (rows[i].gain > rows[i].contrib) { cross = rows[i].y; break; }
+    html.push(tile("獲利超過本金", cross ? "第 " + cross + " 年" : (S.y + " 年內還沒有"), cross ? "從這一年起，錢幫你賺的比你自己存的多" : "拉長年數或提高報酬率試試看"));
+    // milestones
+    var goals = [1e6, 5e6, 1e7], hit = [];
+    goals.forEach(function (g) {
+      for (var i = 0; i < rows.length; i++) if (rows[i].bal >= g) { hit.push(wan(g) + "：第 " + rows[i].y + " 年"); return; }
+    });
+    html.push(tile("里程碑", hit.length ? hit[0].split("：")[1] : "未達 100 萬", hit.length ? hit.join("　") : "在 " + S.y + " 年內還沒到 100 萬"));
+    // late start
+    if (S.y > 5) {
+      var late = simulate(S.p, S.m, S.r, S.y - 5, S.i, S.real);
+      var lb = late[late.length - 1].bal;
+      if (S.real) lb = lb / Math.pow(1 + S.i / 100, 5);
+      html.push(tile("晚 5 年才開始", "少 " + wan(last.bal - lb), "同樣的條件只投 " + (S.y - 5) + " 年，最後約 " + wan(lb) + "元"));
+    }
+    // monthly passive
+    var withdraw = last.bal * 0.04 / 12;
+    html.push(tile("如果每年提領 4%", "每月約 " + wan(withdraw) + " 元", "只是用最後金額 × 4% ÷ 12 換算，沒有考慮之後的報酬與通膨"));
+    $("tiles").innerHTML = html.join("");
+  }
+  function tile(k, v, d) { return '<div class="tile"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="d">' + d + "</div></div>"; }
+
+  function renderSens() {
+    var base = S.r, list = [];
+    [-2, -1, 0, 1, 2].forEach(function (d) { var r = Math.round((base + d) * 10) / 10; if (r >= LIM.r[0] && r <= LIM.r[1]) list.push(r); });
+    var h = "<tr><th>年化報酬率</th><th>最後金額</th><th>其中獲利</th></tr>";
+    list.forEach(function (r) {
+      var l = simulate(S.p, S.m, r, S.y, S.i, S.real); l = l[l.length - 1];
+      h += '<tr class="' + (r === base ? "cur" : "") + '"><td>' + r + "%" + (r === base ? "（目前）" : "") + '</td><td class="n">' + wan(l.bal) + '</td><td class="n">' + wan(l.gain) + "</td></tr>";
+    });
+    $("sens").innerHTML = h;
+  }
+
+  function renderYears() {
+    var h = "<tr><th>年</th><th>累積投入</th><th>累積獲利</th><th>總資產</th></tr>";
+    rows.forEach(function (r) {
+      if (r.y === 0) return;
+      h += "<tr><td>第 " + r.y + " 年</td><td>" + Math.round(r.contrib).toLocaleString("zh-TW") + "</td><td>" + Math.round(r.gain).toLocaleString("zh-TW") + "</td><td><b>" + Math.round(r.bal).toLocaleString("zh-TW") + "</b></td></tr>";
+    });
+    $("years").innerHTML = h;
+  }
+
+  // ---------- chart ----------
+  var geo = null;
+  function niceMax(v) {
+    if (v <= 0) return 1;
+    var e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e;
+    var n = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return n * e;
+  }
+  function drawChart() {
+    var svg = $("chart"), box = $("chartBox");
+    var W = box.clientWidth || 600, H = W < 520 ? 250 : 320;
+    var padL = 46, padR = 14, padT = 14, padB = 26;
+    var iw = W - padL - padR, ih = H - padT - padB;
+    var maxV = Math.max.apply(null, rows.map(function (r) { return Math.max(r.bal, r.contrib); }));
+    var minG = Math.min(0, Math.min.apply(null, rows.map(function (r) { return r.bal; })));
+    var top = niceMax(maxV * 1.04);
+    var n = rows.length - 1 || 1;
+    var x = function (i) { return padL + iw * i / n; };
+    var y = function (v) { return padT + ih * (1 - (v - minG) / (top - minG)); };
+    geo = { x: x, y: y, padL: padL, iw: iw, n: n, W: W, H: H };
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("height", H);
+
+    var out = [];
+    // grid
+    for (var g = 0; g <= 4; g++) {
+      var v = minG + (top - minG) * g / 4, gy = y(v);
+      out.push('<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + gy + '" y2="' + gy + '" stroke="var(--grid)" stroke-width="1"/>');
+      out.push('<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end">' + (v === 0 ? "0" : wan(v)) + "</text>");
+    }
+    // x ticks
+    var step = n <= 10 ? 1 : n <= 20 ? 5 : 10;
+    for (var t = 0; t <= n; t += step) {
+      out.push('<text x="' + x(t) + '" y="' + (H - 6) + '" text-anchor="middle">' + (t === 0 ? "現在" : t + " 年") + "</text>");
+    }
+    // areas: principal bottom (0 → contrib), gain on top (contrib → bal)
+    var base = y(Math.max(0, minG));
+    var pTop = rows.map(function (r, i) { return x(i) + "," + y(Math.min(r.contrib, Math.max(r.bal, 0))); });
+    var bTop = rows.map(function (r, i) { return x(i) + "," + y(Math.max(r.bal, r.contrib)); });
+    var pPath = "M" + x(0) + "," + base + " L" + pTop.join(" L") + " L" + x(n) + "," + base + " Z";
+    var gPath = "M" + bTop.join(" L") + " L" + pTop.slice().reverse().join(" L") + " Z";
+    out.push('<path d="' + gPath + '" fill="var(--gain)" />');
+    out.push('<path d="' + pPath + '" fill="var(--principal)" />');
+    // 2px surface gap between fills
+    out.push('<polyline points="' + pTop.join(" ") + '" fill="none" stroke="var(--paper)" stroke-width="2"/>');
+    // top line
+    out.push('<polyline points="' + bTop.join(" ") + '" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round"/>');
+    // direct labels at end (only if bands are tall enough)
+    var last = rows[n], lx = x(n) - 6;
+    var gMid = (y(last.bal) + y(last.contrib)) / 2, pMid = (y(last.contrib) + base) / 2;
+    if (y(last.contrib) - y(last.bal) > 18) out.push('<text class="dl" x="' + lx + '" y="' + (gMid + 4) + '" text-anchor="end" style="fill:#fff">獲利</text>');
+    if (base - y(last.contrib) > 18) out.push('<text class="dl" x="' + lx + '" y="' + (pMid + 4) + '" text-anchor="end" style="fill:#fff">本金</text>');
+    // hover layer
+    out.push('<line id="xh" y1="' + padT + '" y2="' + (padT + ih) + '" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>');
+    out.push('<circle id="dot" r="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2" opacity="0"/>');
+    out.push('<rect id="hit" x="' + padL + '" y="' + padT + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>');
+    svg.innerHTML = out.join("");
+    hideTip();
+  }
+
+  function showAt(clientX) {
+    if (!geo) return;
+    var rect = $("chart").getBoundingClientRect();
+    var sx = (clientX - rect.left) * (geo.W / rect.width);
+    var i = Math.round((sx - geo.padL) / geo.iw * geo.n);
+    i = Math.max(0, Math.min(geo.n, i));
+    var r = rows[i], px = geo.x(i);
+    var xh = $("xh"), dot = $("dot");
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("opacity", ".6");
+    dot.setAttribute("cx", px); dot.setAttribute("cy", geo.y(r.bal)); dot.setAttribute("opacity", "1");
+    var tip = $("tip");
+    tip.innerHTML = "<div>" + (r.y === 0 ? "現在" : "第 " + r.y + " 年") + "</div><b>" + full(r.bal) + "</b>" +
+      '<div class="row"><span><i style="background:var(--principal)"></i>本金</span><span>' + wan(r.contrib) + "</span></div>" +
+      '<div class="row"><span><i style="background:var(--gain)"></i>獲利</span><span>' + wan(r.gain) + "</span></div>";
+    tip.classList.add("show");
+    var bw = $("chartBox").clientWidth, tw = tip.offsetWidth;
+    var left = px * (rect.width / geo.W) + 12;
+    if (left + tw > bw) left = px * (rect.width / geo.W) - tw - 12;
+    tip.style.left = Math.max(0, left) + "px";
+  }
+  function hideTip() {
+    $("tip").classList.remove("show");
+    var xh = $("xh"), dot = $("dot");
+    if (xh) xh.setAttribute("opacity", "0");
+    if (dot) dot.setAttribute("opacity", "0");
+  }
+  var box = $("chartBox");
+  box.addEventListener("pointermove", function (e) { showAt(e.clientX); });
+  box.addEventListener("pointerdown", function (e) { showAt(e.clientX); });
+  box.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+
+  var rt;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(drawChart, 120); });
+
+  // ---------- share / reset ----------
+  var toastT;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  function copy(text) {
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? "已複製連結" : "無法自動複製，請手動選取");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast("已複製連結"); }, fb); else fb();
+  }
+  $("shareBtn").addEventListener("click", function () {
+    var base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/Compound/";
+    copy(base + "?p=" + S.p + "&m=" + S.m + "&r=" + S.r + "&y=" + S.y + "&i=" + S.i + "&real=" + (S.real ? 1 : 0));
+  });
+  $("resetBtn").addEventListener("click", function () { S = Object.assign({}, DEF); syncAll(); update(); });
+
+  load(); syncAll(); update();
+})();
+</script>
+</body>
+</html>
