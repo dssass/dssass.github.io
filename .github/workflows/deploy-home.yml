@@ -1,0 +1,139 @@
+name: Deploy homepage
+
+# 首頁：_src/home/index.html ↔ 主機 public_html/index.html
+# - 手動執行 snapshot：把主機上目前的首頁抓下來，跟 main 不同就直接 commit 到 main（不動主機）
+# - PR：只試跑（連線、備份、檢查主機版本），不上傳
+# - 合併到 main：自動上傳首頁
+# 共用 deploy.yml 已設定好的 secrets：FTP_HOST / FTP_PORT / FTP_USERNAME / FTP_PASSWORD
+on:
+  pull_request:
+    paths: ['_src/home/index.html']
+  push:
+    branches: [main]
+    paths: ['_src/home/index.html']
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'snapshot＝把主機首頁存進 main；check＝只檢查；deploy＝上傳'
+        type: choice
+        options: [snapshot, check, deploy]
+        default: snapshot
+      force:
+        description: '主機上的首頁不在 git 紀錄裡也照樣覆蓋（會蓋掉直接在主機上的修改）'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-home
+  cancel-in-progress: false
+
+env:
+  REMOTE_FILE: /home/dssagkuo/public_html/index.html
+  LOCAL_FILE: _src/home/index.html
+  PUBLIC_URL: https://www.dssass.com/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # 需要完整歷史來比對主機上的版本
+
+      - name: 安裝 sshpass
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+
+      - name: 下載主機上目前的首頁（備份 + 比對）
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p backup
+          echo "get ${REMOTE_FILE} backup/index.html" > get.batch
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b get.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+          ls -la backup
+
+      - name: 保存上線前的首頁（可從這次執行的 Artifacts 下載還原）
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-before-${{ github.sha }}
+          path: backup/
+          retention-days: 90
+
+      - name: snapshot：把主機首頁存進 main
+        if: github.event_name == 'workflow_dispatch' && inputs.action == 'snapshot'
+        run: |
+          mkdir -p "$(dirname "$LOCAL_FILE")"
+          if [ -f "$LOCAL_FILE" ] && cmp -s backup/index.html "$LOCAL_FILE"; then
+            echo "main 上的首頁已經跟主機一樣，不需要 commit。"; exit 0
+          fi
+          cp backup/index.html "$LOCAL_FILE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add "$LOCAL_FILE"
+          git commit -m "首頁：同步主機目前的版本（$(date -u +%F\ %H:%MZ)）"
+          git push origin HEAD:main
+          echo "✅ 已把主機首頁存到 main 的 $LOCAL_FILE"
+
+      - name: 檢查主機版本是否來自 git（防止覆蓋直接在主機上的修改）
+        id: drift
+        if: github.event_name != 'workflow_dispatch' || inputs.action != 'snapshot'
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          test -f "$LOCAL_FILE" || { echo "::error::repo 裡沒有 $LOCAL_FILE，請先手動執行 snapshot"; exit 1; }
+          live_sum=$(sha256sum backup/index.html | cut -d' ' -f1)
+          if [ "$live_sum" = "$(sha256sum "$LOCAL_FILE" | cut -d' ' -f1)" ]; then
+            echo "主機上已經是最新版本，不需要上傳。"; echo "upload=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          known=no
+          for c in $(git log --all --format=%H -- "$LOCAL_FILE"); do
+            if [ "$(git show "$c:$LOCAL_FILE" 2>/dev/null | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
+              known=yes; echo "主機版本對應 commit $c"; break
+            fi
+          done
+          if [ "$known" = no ] && [ "$FORCE" != "true" ]; then
+            echo "::error::主機上的首頁不是 git 裡的任何版本（可能用 FileZilla 直接改過）。為了不蓋掉它，已停止部署。請手動執行這個流程、選 snapshot，把主機版本存回 main 後再重來；或勾選 force。"
+            exit 1
+          fi
+          git diff --no-index --stat backup/index.html "$LOCAL_FILE" || true
+          echo "upload=yes" >> "$GITHUB_OUTPUT"
+
+      - name: 上傳新首頁
+        if: >-
+          steps.drift.outputs.upload == 'yes' &&
+          (github.event_name == 'push' || inputs.action == 'deploy')
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          r="${REMOTE_FILE}"
+          # 先上傳成暫存檔再改名，避免訪客讀到傳到一半的檔案
+          printf '%s\n' \
+            "put ${LOCAL_FILE} ${r}.uploading" \
+            "-rm ${r}.old" \
+            "-rename ${r} ${r}.old" \
+            "rename ${r}.uploading ${r}" \
+            "-rm ${r}.old" > put.batch
+          cat put.batch
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b put.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+
+      - name: 確認首頁正常
+        if: >-
+          steps.drift.outputs.upload == 'yes' &&
+          (github.event_name == 'push' || inputs.action == 'deploy')
+        run: |
+          sleep 5
+          code=$(curl -sL -o page.html -w '%{http_code}' "${PUBLIC_URL}?v=${GITHUB_SHA}")
+          echo "HTTP ${code}"
+          test "$code" = 200
+          # 每個 git 裡有的連結都要出現在線上的首頁
+          for href in $(grep -o 'href="https://www.dssass.com/[A-Za-z0-9_-]*"' "$LOCAL_FILE" | sort -u); do
+            grep -qF "$href" page.html || { echo "::error::線上首頁找不到 $href"; exit 1; }
+          done
+          echo "✅ ${PUBLIC_URL} 已更新"
