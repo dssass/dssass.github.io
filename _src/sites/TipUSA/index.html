@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美國小費怎麼給｜dssass.com</title>
+<meta name="description" content="餐廳、酒吧、飯店、計程車要給多少小費？一頁看懂行情，再用計算機算好分帳。">
+<meta name="theme-color" content="#f3f1ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9ece4;
+    --paper: #fffef9;
+    --ink: #17241d;
+    --ink2: #4c5a51;
+    --muted: #7d8a81;
+    --line: #d9ded4;
+    --green: #2d6a4f;
+    --green2: #40916c;
+    --mint: #d8f3dc;
+    --red: #b23a2b;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.6;
+    font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 500px at 50% -200px, #d8f3dc, transparent 70%), var(--bg);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .topbar { padding: 14px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink2); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .home:hover { color: var(--green); border-color: var(--green); }
+  .home svg { width: 16px; height: 16px; }
+
+  header.hero { padding: 10px 0 4px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--green); font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: clamp(30px, 7vw, 50px); line-height: 1.15; margin: 4px 0 10px; font-weight: 900; }
+  h1 .dollar { font-family: var(--mono); color: var(--green); }
+  .lead { color: var(--ink2); margin: 0; max-width: 640px; }
+
+  .layout { display: grid; gap: 18px; margin-top: 22px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 1fr 380px; align-items: start; column-gap: 24px; } .s1, .rest { grid-column: 1; } .receipt-col { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 16px; } }
+  .rest > section + section { margin-top: 26px; }
+
+  h2 { font-size: 18px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  h2 .no { font-family: var(--mono); font-size: 12px; color: #fff; background: var(--green); border-radius: 6px; padding: 1px 7px; }
+
+  /* scenarios */
+  .scen { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .scen button {
+    text-align: left; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px;
+    display: grid; gap: 4px; transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .scen button:hover { border-color: var(--green2); transform: translateY(-1px); }
+  .scen button.on { border-color: var(--green); box-shadow: 0 0 0 3px var(--mint); }
+  .scen svg { width: 26px; height: 26px; color: var(--green); }
+  .scen .t { font-weight: 700; font-size: 15px; }
+  .scen .r { font-family: var(--mono); font-size: 13px; color: var(--ink2); }
+
+  .detail { margin-top: 12px; background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 16px; }
+  .detail h3 { margin: 0 0 4px; font-size: 17px; }
+  .detail .big { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--green); }
+  .detail ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink2); font-size: 14px; }
+  .mini { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+  .mini input { width: 70px; }
+  .mini b { font-family: var(--mono); color: var(--green); }
+
+  /* receipt */
+  .receipt {
+    background: var(--paper); border-radius: 6px 6px 0 0; padding: 20px 18px 26px; position: relative;
+    box-shadow: 0 18px 30px -20px rgba(23,36,29,.35);
+    font-family: var(--mono);
+  }
+  .receipt::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+    background: linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 10px repeat-x,
+                linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 10px repeat-x;
+  }
+  .receipt .head { text-align: center; border-bottom: 1.5px dashed var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+  .receipt .head b { font-size: 16px; letter-spacing: .12em; }
+  .receipt .head span { display: block; font-size: 11px; color: var(--muted); font-family: "Noto Sans TC", sans-serif; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+  .row label { font-family: "Noto Sans TC", sans-serif; font-weight: 500; }
+  .row label small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+  .money { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 0 8px; }
+  .money span { color: var(--muted); }
+  input.num { font-family: var(--mono); font-size: 17px; font-weight: 700; color: var(--ink); width: 110px; border: 0; background: transparent; padding: 7px 4px; text-align: right; }
+  input.num:focus { outline: none; }
+  .money:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px var(--mint); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 4px; }
+  .chips button { font-family: var(--mono); font-weight: 700; font-size: 14px; border: 1.5px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 10px; }
+  .chips button.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .chips .custom { display: inline-flex; align-items: center; gap: 2px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 6px; background: #fff; }
+  .chips .custom.on { border-color: var(--green); }
+  .chips .custom input { width: 42px; font-family: var(--mono); font-weight: 700; font-size: 14px; border: 0; padding: 6px 0; text-align: right; background: transparent; }
+  .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .step button { width: 36px; height: 36px; border: 0; background: none; font-size: 18px; font-weight: 700; color: var(--green); }
+  .step output { min-width: 34px; text-align: center; font-weight: 700; font-size: 16px; }
+  .toggle { display: flex; align-items: center; gap: 8px; font-family: "Noto Sans TC", sans-serif; font-size: 13px; cursor: pointer; }
+  .toggle input { width: 17px; height: 17px; accent-color: var(--green); }
+  .sum { border-top: 1.5px dashed var(--line); margin-top: 12px; padding-top: 10px; }
+  .sum .row { margin: 4px 0; }
+  .sum .row span:first-child { font-family: "Noto Sans TC", sans-serif; color: var(--ink2); }
+  .sum .tot { font-size: 18px; font-weight: 700; }
+  .per { margin-top: 12px; background: var(--ink); color: #fff; border-radius: 10px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .per span { font-family: "Noto Sans TC", sans-serif; font-size: 13px; opacity: .8; }
+  .per b { font-size: 28px; }
+  .note { font-family: "Noto Sans TC", sans-serif; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-family: "Noto Sans TC", sans-serif; }
+  .btn:hover { border-color: var(--green); color: var(--green); }
+  .btn svg { width: 15px; height: 15px; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+  section.block { margin-top: 26px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  table.quick { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.quick th, table.quick td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; font-family: var(--mono); }
+  table.quick th { font-family: "Noto Sans TC", sans-serif; font-weight: 500; color: var(--muted); font-size: 12px; }
+  table.quick td:first-child, table.quick th:first-child { text-align: left; }
+  table.quick tr.hl td { background: var(--mint); font-weight: 700; }
+
+  .phr { display: grid; gap: 8px; }
+  .phr button { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .phr button:hover { border-color: var(--green); }
+  .phr .en { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+  .phr .zh { font-size: 13px; color: var(--ink2); grid-column: 1; }
+  .phr svg { width: 16px; height: 16px; color: var(--muted); grid-row: 1 / span 2; grid-column: 2; }
+
+  .tips { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .tips .card h3 { margin: 0 0 4px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .tips .card h3 svg { width: 18px; height: 18px; color: var(--green); flex: none; }
+  .tips .card p { margin: 0; font-size: 14px; color: var(--ink2); }
+
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  footer { color: var(--ink2); font-size: 12px; padding: 30px 0 40px; }
+  footer ul { padding-left: 18px; margin: 6px 0 10px; }
+  @media (max-width: 520px) { input.num { width: 96px; } .per b { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" aria-label="回 dssass.com 首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
+    </a>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">US Tipping Guide</div>
+    <h1>美國<span class="dollar">$</span>小費怎麼給</h1>
+    <p class="lead">餐廳、酒吧、飯店、計程車各給多少？先點情境看行情，再用帳單計算機算小費和分帳。</p>
+  </header>
+
+  <div class="layout">
+    <section class="s1">
+        <h2><span class="no">01</span>你在哪裡？</h2>
+        <div class="scen" id="scen"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+    </section>
+
+    <aside class="receipt-col">
+      <h2><span class="no">02</span>帳單計算機</h2>
+      <div class="receipt">
+        <div class="head"><b>TIP &amp; SPLIT</b><span>輸入帳單上的數字</span></div>
+        <div class="row"><label for="sub">餐點金額<small>Subtotal（稅前）</small></label><span class="money"><span>$</span><input class="num" id="sub" inputmode="decimal" placeholder="0.00"></span></div>
+        <div class="row"><label for="tax">稅金<small>Tax（沒有就留空）</small></label><span class="money"><span>$</span><input class="num" id="tax" inputmode="decimal" placeholder="0.00"></span></div>
+        <div class="row" style="display:block"><label>小費比例</label>
+          <div class="chips" id="chips">
+            <button type="button" data-p="15">15%</button><button type="button" data-p="18">18%</button><button type="button" data-p="20">20%</button>
+            <span class="custom" id="customWrap"><input id="custom" inputmode="decimal" aria-label="自訂比例" placeholder="自訂">%</span>
+          </div>
+        </div>
+        <div class="row"><label>幾個人分</label><span class="step"><button type="button" id="minus" aria-label="減一人">−</button><output id="ppl">1</output><button type="button" id="plus" aria-label="加一人">+</button></span></div>
+        <label class="toggle"><input type="checkbox" id="roundUp"> 每人金額進位到整數美元</label>
+        <div class="sum">
+          <div class="row"><span>餐點</span><span id="oSub">$0.00</span></div>
+          <div class="row"><span>稅金</span><span id="oTax">$0.00</span></div>
+          <div class="row"><span>小費 <span id="oPct">18%</span></span><span id="oTip">$0.00</span></div>
+          <div class="row tot"><span>總共</span><span id="oTot">$0.00</span></div>
+        </div>
+        <div class="per"><span id="perLabel">每人付</span><b id="oPer">$0.00</b></div>
+        <p class="note" id="roundNote"></p>
+        <div class="actions">
+          <button class="btn" type="button" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>複製分帳結果</button>
+          <button class="btn" type="button" id="clearBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>清除</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="rest">
+      <section>
+        <h2><span class="no">03</span>小費速查表</h2>
+        <div class="card"><table class="quick" id="quick"></table>
+        <p class="note">以帳單計算機輸入的稅前金額計算；綠色是你目前選的比例。</p></div>
+      </section>
+
+      <section class="block">
+        <h2><span class="no">04</span>結帳常用英文</h2>
+        <div class="phr" id="phr"></div>
+        <p class="note">點一下就能複製。</p>
+      </section>
+
+      <section class="block">
+        <h2><span class="no">05</span>結帳前看一眼</h2>
+        <div class="tips">
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>先看帳單有沒有含服務費</h3><p>帳單上出現 Gratuity、Service charge、Service included 的字樣，代表小費可能已經算進去了，不用再加一次。</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg>用稅前金額算</h3><p>依 Emily Post 指南，餐廳小費是用「稅前」金額計算，所以這個計算機把餐點金額和稅金分開輸入。</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>刷卡怎麼給</h3><p>刷卡結帳時，服務生通常會拿回簽單，上面有 Tip 欄位，把小費和總額寫上去再簽名。</p></div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>小費行情整理自 Emily Post Institute 的 General Tipping Guide（建議範圍，不是法律規定；各地、各店習慣可能不同）。網約車（Uber、Lyft）的小費在這份指南裡沒有列出，所以本頁不提供建議數字。計算機的數字只存在你的瀏覽器，不會上傳。</p>
+    <strong>資料來源</strong>
+    <ul>
+      <li><a href="https://emilypost.com/advice/general-tipping-guide" target="_blank" rel="noopener">Emily Post Institute：General Tipping Guide</a></li>
+    </ul>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var ICON = {
+    dine: '<path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5M9 3v5M17 3c-2 2-2 6 0 8v10"/>',
+    buffet: '<path d="M3 15h18M5 15a7 7 0 0 1 14 0M12 6V4M2 19h20"/>',
+    bar: '<path d="M5 4h14l-7 8zM12 12v7M8 20h8"/>',
+    takeout: '<path d="M5 8h14l-1.5 12h-11zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    delivery: '<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M3 12h9l2-5h3l3 5v5"/>',
+    coffee: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',
+    house: '<path d="M3 20V9l9-5 9 5v11M9 20v-6h6v6"/>',
+    bell: '<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>',
+    taxi: '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM9 3h6"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',
+    valet: '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    hair: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>'
+  };
+  // 數字整理自 Emily Post Institute General Tipping Guide
+  var SCEN = [
+    { id: "dine", t: "餐廳內用", r: "15–20%", big: "稅前金額的 15–20%", pct: true,
+      pts: ["有服務生帶位、點餐、送餐的餐廳。", "用稅前金額（Subtotal）計算。", "先確認帳單沒有含服務費再給。"] },
+    { id: "buffet", t: "自助餐", r: "10%", big: "稅前金額的 10%", pct: true,
+      pts: ["服務生負責收盤子、補飲料的 Buffet。", "一樣用稅前金額計算。"] },
+    { id: "bar", t: "酒吧", r: "$1–2／杯", big: "每杯 $1–2，或帳單的 15–20%", unit: { label: "杯數", lo: 1, hi: 2, def: 3 },
+      pts: ["每點一杯就給，或開帳單（tab）時最後一起給 15–20%。"] },
+    { id: "takeout", t: "外帶", r: "不需要", big: "不需要給",
+      pts: ["自己去店裡拿的外帶，不需要給小費。", "如果有特別服務（例如送到車上、很大量或很複雜的訂單），可以給約 10%。"] },
+    { id: "delivery", t: "外送", r: "10–15%", big: "帳單的 10–15%", pct: true,
+      pts: ["披薩外送：依訂單大小和送餐難度給 $2–5。"] },
+    { id: "coffee", t: "咖啡店小費罐", r: "隨意", big: "沒有義務",
+      pts: ["櫃檯的小費罐沒有規定要給。", "常去的店，或店員多幫了你一些時，可以偶爾給一點。"] },
+    { id: "house", t: "飯店房務", r: "$2–5／天", big: "每天 $2–5", unit: { label: "住幾晚", lo: 2, hi: 5, def: 3 },
+      pts: ["每天都留，因為每天整理房間的人可能不同。", "留一張寫 Housekeeping 或 Thank you 的紙條，讓對方知道是給他的。"] },
+    { id: "bell", t: "飯店行李員", r: "$2 起", big: "第一件 $2，之後每件 $1", bags: true,
+      pts: ["幫忙把行李送到房間時給。", "幫你送東西到房間等額外服務：$2–3。"] },
+    { id: "taxi", t: "計程車", r: "15–20%", big: "車資的 15–20%，至少 $1", pct: true, min: 1,
+      pts: ["司機幫忙搬行李的話，比照行李員再加一點。"] },
+    { id: "valet", t: "代客泊車", r: "$2–5", big: "$2–5", pts: ["取車、車子開回來交給你的時候給。"] },
+    { id: "hair", t: "美髮", r: "15–20%", big: "費用的 15–20%", pct: true,
+      pts: ["有好幾個人幫你服務（洗頭、剪髮）時，可以請櫃檯幫忙分。"] }
+  ];
+  var PHR = [
+    ["Can I get the check, please?", "可以幫我結帳嗎？"],
+    ["Could we split the check?", "我們可以分開結帳嗎？"],
+    ["Is the tip included?", "小費已經包含了嗎？"],
+    ["Keep the change.", "不用找了（零錢當小費）。"],
+    ["Can I pay by card?", "可以刷卡嗎？"],
+    ["Could I get a box for this?", "可以給我一個外帶盒嗎？"]
+  ];
+
+  var state = { scen: "dine", sub: "", tax: "", pct: 18, custom: "", ppl: 1, round: false, unitN: 3, bags: 2 };
+  var KEY = "dssass-tipusa-v1";
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in state) if (k in o) state[k] = o[k]; } } catch (e) { /* ignore */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } }
+
+  function num(v) { v = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isFinite(v) && v >= 0 ? v : 0; }
+  function usd(v) { return "$" + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function svg(id) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[id] + "</svg>"; }
+
+  // ----- scenarios -----
+  $("scen").innerHTML = SCEN.map(function (s) {
+    return '<button type="button" data-id="' + s.id + '">' + svg(s.id) + '<span class="t">' + s.t + '</span><span class="r">' + s.r + "</span></button>";
+  }).join("");
+  $("scen").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-id]"); if (!b) return;
+    state.scen = b.getAttribute("data-id"); save(); renderScen();
+    if (window.innerWidth < 900) $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  function renderScen() {
+    var s = SCEN.filter(function (x) { return x.id === state.scen; })[0] || SCEN[0];
+    Array.prototype.forEach.call($("scen").children, function (b) { b.classList.toggle("on", b.getAttribute("data-id") === s.id); });
+    var h = "<h3>" + s.t + '</h3><div class="big">' + s.big + "</div><ul>" + s.pts.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ul>";
+    if (s.unit) {
+      h += '<div class="mini"><label for="unitN">' + s.unit.label + '</label><span class="money"><input class="num" id="unitN" inputmode="numeric" value="' + state.unitN + '"></span>' +
+        '<span>大約給 <b id="unitOut"></b></span></div>';
+    } else if (s.bags) {
+      h += '<div class="mini"><label for="bagN">行李件數</label><span class="money"><input class="num" id="bagN" inputmode="numeric" value="' + state.bags + '"></span><span>大約給 <b id="bagOut"></b></span></div>';
+    } else if (s.pct) {
+      h += '<div class="mini">要算金額的話，用帳單計算機' + (s.id === "buffet" ? "，比例選「自訂 10」" : s.id === "delivery" ? "，比例選「15%」或自訂 10" : "") + "。</div>";
+    }
+    $("detail").innerHTML = h;
+    if (s.unit) {
+      var upd = function () { var n = Math.round(num($("unitN").value)); state.unitN = n; save(); $("unitOut").textContent = n ? usd(n * s.unit.lo) + "–" + usd(n * s.unit.hi) : "—"; };
+      $("unitN").addEventListener("input", upd); upd();
+    }
+    if (s.bags) {
+      var ub = function () { var n = Math.round(num($("bagN").value)); state.bags = n; save(); $("bagOut").textContent = n ? usd(2 + Math.max(0, n - 1)) : "—"; };
+      $("bagN").addEventListener("input", ub); ub();
+    }
+  }
+
+  // ----- calculator -----
+  $("sub").value = state.sub; $("tax").value = state.tax; $("custom").value = state.custom; $("roundUp").checked = state.round;
+  function pct() { return state.custom !== "" ? num(state.custom) : state.pct; }
+  function calc() {
+    var sub = num(state.sub), tax = num(state.tax), p = pct();
+    var tip = sub * p / 100, tot = sub + tax + tip, n = Math.max(1, state.ppl);
+    var per = tot / n, note = "";
+    if (state.round && tot > 0) {
+      var r = Math.ceil(per - 1e-9);
+      var extra = r * n - tot;
+      note = "進位後每人多付一點，多出的 " + usd(extra) + " 可以一起當小費。";
+      per = r;
+    }
+    return { sub: sub, tax: tax, p: p, tip: tip, tot: tot, n: n, per: per, note: note };
+  }
+  function render() {
+    var c = calc();
+    Array.prototype.forEach.call($("chips").querySelectorAll("button"), function (b) { b.classList.toggle("on", state.custom === "" && +b.getAttribute("data-p") === state.pct); });
+    $("customWrap").classList.toggle("on", state.custom !== "");
+    $("ppl").textContent = state.ppl;
+    $("oSub").textContent = usd(c.sub); $("oTax").textContent = usd(c.tax);
+    $("oPct").textContent = (Math.round(c.p * 10) / 10) + "%"; $("oTip").textContent = usd(c.tip);
+    $("oTot").textContent = usd(c.tot);
+    $("perLabel").textContent = c.n > 1 ? c.n + " 人，每人付" : "你要付";
+    $("oPer").textContent = usd(c.per);
+    $("roundNote").textContent = c.note;
+    // quick table
+    var rows = [10, 15, 18, 20, 25], cur = Math.round(c.p * 10) / 10;
+    if (rows.indexOf(cur) < 0 && cur > 0) { rows.push(cur); rows.sort(function (a, b) { return a - b; }); }
+    $("quick").innerHTML = "<tr><th>比例</th><th>小費</th><th>含稅總額</th><th>每人（" + c.n + " 人）</th></tr>" + rows.map(function (p) {
+      var t = c.sub * p / 100, tt = c.sub + c.tax + t;
+      return '<tr class="' + (p === cur ? "hl" : "") + '"><td>' + p + "%</td><td>" + usd(t) + "</td><td>" + usd(tt) + "</td><td>" + usd(tt / c.n) + "</td></tr>";
+    }).join("");
+    save();
+  }
+  $("sub").addEventListener("input", function () { state.sub = this.value; render(); });
+  $("tax").addEventListener("input", function () { state.tax = this.value; render(); });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-p]"); if (!b) return;
+    state.pct = +b.getAttribute("data-p"); state.custom = ""; $("custom").value = ""; render();
+  });
+  $("custom").addEventListener("input", function () { state.custom = this.value.trim(); render(); });
+  $("minus").addEventListener("click", function () { state.ppl = Math.max(1, state.ppl - 1); render(); });
+  $("plus").addEventListener("click", function () { state.ppl = Math.min(30, state.ppl + 1); render(); });
+  $("roundUp").addEventListener("change", function () { state.round = this.checked; render(); });
+  $("clearBtn").addEventListener("click", function () {
+    state.sub = ""; state.tax = ""; state.custom = ""; state.pct = 18; state.ppl = 1; state.round = false;
+    $("sub").value = ""; $("tax").value = ""; $("custom").value = ""; $("roundUp").checked = false; render();
+  });
+
+  // ----- phrases -----
+  var copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+  $("phr").innerHTML = PHR.map(function (p, i) { return '<button type="button" data-i="' + i + '"><span class="en">' + p[0] + '</span><span class="zh">' + p[1] + "</span>" + copyIcon + "</button>"; }).join("");
+  $("phr").addEventListener("click", function (e) { var b = e.target.closest("button[data-i]"); if (b) copy(PHR[+b.getAttribute("data-i")][0], "已複製英文句子"); });
+
+  // ----- copy -----
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  function copy(text, msg) {
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? msg : "無法自動複製，請手動選取");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(msg); }, fb); else fb();
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var c = calc();
+    var lines = ["餐點 " + usd(c.sub), "稅金 " + usd(c.tax), "小費 " + (Math.round(c.p * 10) / 10) + "% " + usd(c.tip), "總共 " + usd(c.tot)];
+    if (c.n > 1) lines.push(c.n + " 人平分，每人 " + usd(c.per));
+    copy(lines.join("\n"), "已複製分帳結果");
+  });
+
+  renderScen(); render();
+})();
+</script>
+</body>
+</html>
