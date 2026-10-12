@@ -3,17 +3,22 @@
 | 日期 | Slug | 名稱 | 一句話說明 | PR 連結 | 狀態 |
 |---|---|---|---|---|---|
 | 2026-10-11 | Timezone | 跨時區約時間 | 選城市和日期，看出各地朋友都醒著的時段，一鍵複製會議時間 | [dssass/dssass.github.io#2](https://github.com/dssass/dssass.github.io/pull/2) | 已上線 |
-| 2026-10-11 | Compound | 定期定額複利試算 | 輸入每月投入、報酬率和年數，用圖表看本金和獲利怎麼長大 | [dssass/dssass.github.io#3](https://github.com/dssass/dssass.github.io/pull/3) | 待審 |
+| 2026-10-11 | Compound | 定期定額複利試算 | 輸入每月投入、報酬率和年數，用圖表看本金和獲利怎麼長大 | [dssass/dssass.github.io#3](https://github.com/dssass/dssass.github.io/pull/3) | 已上線 |
+| 2026-10-12 | TipUSA | 美國小費怎麼給 | 各種情境的小費行情＋帳單計算機與分帳 | [dssass/dssass.github.io#9](https://github.com/dssass/dssass.github.io/pull/9) | 已上線 |
 | 2026-10-12 | ColorEye | 色感挑戰 | 60 秒內找出顏色不一樣的那一格的小遊戲 | [dssass/dssass.github.io#10](https://github.com/dssass/dssass.github.io/pull/10) | 待審 |
 
 ## 已用星球軌道 data-r
 
-- Timezone：0.94
-- Compound：0.86
+首頁軌道每條間隔 0.07（0.19、0.26、0.33、0.40、0.47、0.54…），星系最多 7 顆；實際用了哪些以 `_src/home/index.html` 為準。
+
+- 台南美食 0.19、世界旅遊 0.26、Stock 0.33、Kings Island 0.40、Work and Travel 0.47、Timezone 0.54
+- Compound：不放首頁（見 `_src/home/NOT_ON_HOMEPAGE.md`）
+- 下一個空位：0.61（第 7 顆）
 
 ## 想過但還沒做的點子
 
-- 美國小費＋分帳計算機（2026-10-11）
 - 出國打包清單產生器（2026-10-11）
 - 各國插頭與電壓速查（2026-10-11）
 - 美國 50 州地圖問答小遊戲（2026-10-11）
+- 一週便當菜單＋採買清單產生器（2026-10-12）
+- 台灣國道服務區速查（2026-10-12）
