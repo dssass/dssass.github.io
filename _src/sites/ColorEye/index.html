@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>色感挑戰｜dssass.com</title>
+<meta name="description" content="60 秒內找出顏色不一樣的那一格，越後面差異越小。你能過幾關？">
+<meta name="theme-color" content="#0b1636">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1636;
+    --bg2: #12224d;
+    --line: #233a77;
+    --text: #f4f6ff;
+    --muted: #9fb0dc;
+    --blue: #3a86ff;
+    --sun: #ffbe0b;
+    --bad: #ff5a5f;
+    --disp: "Unbounded", "Noto Sans TC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text); font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif; line-height: 1.55;
+    background:
+      radial-gradient(600px 400px at 100% 0%, rgba(58,134,255,.35), transparent 70%),
+      radial-gradient(500px 360px at 0% 100%, rgba(255,190,11,.16), transparent 70%),
+      var(--bg);
+    min-height: 100vh; overflow-x: hidden;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar { padding: 14px 0 6px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .home:hover { color: var(--sun); border-color: var(--sun); }
+  .home svg { width: 16px; height: 16px; }
+
+  .game { display: grid; gap: 18px; margin-top: 10px; }
+  .game { gap: 14px 32px; }
+  .head { order: 0; } .play { order: 1; } .side { order: 2; }
+  @media (min-width: 860px) {
+    .game { grid-template-columns: 1fr 520px; align-items: start; }
+    .head { grid-column: 1; grid-row: 1; padding-top: 24px; }
+    .side { grid-column: 1; grid-row: 2; }
+    .play { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  @media (max-width: 859px) { .lead { margin-bottom: 0; font-size: 14px; } }
+
+  h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(28px, 6.4vw, 48px); line-height: 1.1; margin: 0 0 8px; letter-spacing: -.01em; }
+  h1 .y { color: var(--sun); }
+  .lead { color: var(--muted); margin: 0 0 16px; }
+
+  .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; text-align: center; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-family: var(--disp); font-weight: 800; font-size: 24px; line-height: 1.2; }
+  .stat.time .v { color: var(--sun); }
+  .stat.time.low .v { color: var(--bad); animation: pulse .6s ease-in-out infinite alternate; }
+  @keyframes pulse { to { opacity: .55; } }
+  .bar { height: 6px; background: var(--bg2); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
+  .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--blue), var(--sun)); transform-origin: left; transition: transform .1s linear; }
+
+  .board-wrap { position: relative; }
+  .board {
+    display: grid; gap: var(--gap, 8px); width: 100%; aspect-ratio: 1; padding: 10px; border-radius: 22px;
+    background: var(--bg2); border: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.6);
+  }
+  .board.shake { animation: shake .3s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+  .tile { border: 0; border-radius: var(--r, 12px); padding: 0; transition: transform .08s; touch-action: manipulation; }
+  .tile:active { transform: scale(.94); }
+  .tile.hint { animation: hint .5s ease-in-out 3; }
+  @keyframes hint { 50% { box-shadow: 0 0 0 4px var(--sun), 0 0 22px var(--sun); } }
+  .tile.found { box-shadow: 0 0 0 4px #fff; }
+
+  .overlay {
+    position: absolute; inset: 0; border-radius: 22px; display: grid; place-items: center; text-align: center; padding: 20px;
+    background: rgba(11,22,54,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .overlay[hidden] { display: none; }
+  .ov-in { max-width: 340px; }
+  .ov-in .label { font-size: 13px; color: var(--muted); letter-spacing: .1em; }
+  .ov-in .score { font-family: var(--disp); font-weight: 800; font-size: 64px; line-height: 1.05; color: var(--sun); }
+  .ov-in .title { font-size: 20px; font-weight: 900; margin: 4px 0 6px; }
+  .ov-in p { color: var(--muted); font-size: 14px; margin: 6px 0 14px; }
+  .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--line); background: transparent; border-radius: 12px; padding: 11px 16px; font-weight: 700; font-size: 15px; }
+  .btn:hover { border-color: var(--sun); color: var(--sun); }
+  .btn.primary { background: var(--sun); color: #1a1400; border-color: var(--sun); }
+  .btn.primary:hover { color: #1a1400; filter: brightness(1.06); }
+  .btn svg { width: 17px; height: 17px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  .tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .diff { font-size: 13px; color: var(--muted); }
+  .diff b { color: var(--text); font-family: var(--disp); font-weight: 600; }
+
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+  .card h2 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .card h2 svg { width: 18px; height: 18px; color: var(--sun); }
+  .card ol, .card ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+  .card li { margin: 3px 0; }
+  .ranks { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
+  .ranks li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.03); }
+  .ranks li.me { background: rgba(255,190,11,.14); color: var(--text); }
+  .ranks b { font-family: var(--disp); font-weight: 600; font-size: 13px; color: var(--text); }
+  .best { font-family: var(--disp); font-weight: 800; font-size: 28px; color: var(--sun); }
+
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--sun); color: #1a1400; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  footer { color: var(--muted); font-size: 12px; padding-top: 26px; }
+  @media (max-width: 520px) { .stat .v { font-size: 20px; } .board { padding: 8px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" aria-label="回 dssass.com 首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
+    </a>
+  </div>
+
+  <div class="game">
+    <div class="head">
+      <h1>色感<span class="y">挑戰</span></h1>
+      <p class="lead">每一關都有一格顏色不一樣，60 秒內能找到幾格？越後面格子越多、差異越小。</p>
+    </div>
+
+    <div class="side">
+
+      <div class="card">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>玩法</h2>
+        <ol>
+          <li>點一下顏色不一樣的那一格，就進到下一關。</li>
+          <li>點錯扣 3 秒；用「提示」會閃出答案，但扣 5 秒。</li>
+          <li>時間從你點下第一格開始算。切到別的分頁會自動暫停。</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>稱號</h2>
+        <ul class="ranks" id="ranks"></ul>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">你的最佳紀錄：<span class="best" id="best">0</span> 關</p>
+      </div>
+    </div>
+
+    <div class="play">
+      <div class="hud">
+        <div class="stat"><div class="k">關卡</div><div class="v" id="lv">1</div></div>
+        <div class="stat time" id="timeBox"><div class="k">剩餘秒數</div><div class="v" id="time">60</div></div>
+        <div class="stat"><div class="k">最佳</div><div class="v" id="best2">0</div></div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="board-wrap">
+        <div class="board" id="board" role="grid" aria-label="色塊，找出顏色不一樣的那一格"></div>
+        <div class="overlay" id="over" hidden>
+          <div class="ov-in">
+            <div class="label">時間到，你過了</div>
+            <div class="score" id="oScore">0</div>
+            <div class="title" id="oTitle"></div>
+            <p id="oMsg"></p>
+            <div class="btns">
+              <button class="btn primary" type="button" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>再玩一次</button>
+              <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>分享成績</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tools">
+        <span class="diff">這關的色差：<b id="diff">—</b></span>
+        <span class="btns">
+          <button class="btn" type="button" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>提示 −5 秒</button>
+          <button class="btn" type="button" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重來</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>這是好玩的小遊戲，不是醫學上的色覺檢查；結果會受螢幕亮度、色彩設定和環境光影響。最佳紀錄只存在你的瀏覽器。</p>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast">已複製</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var TOTAL = 60, PENALTY = 3, HINT = 5, KEY = "dssass-coloreye-best";
+  var RANKS = [[0, "還在暖身"], [10, "眼力不錯"], [18, "色感敏銳"], [26, "鷹眼"], [33, "人體色票"]];
+  var S = { state: "ready", level: 1, left: TOTAL, odd: -1, last: 0, raf: 0, best: 0 };
+  try { S.best = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { S.best = 0; }
+
+  function gridSize(n) { return n <= 1 ? 2 : n <= 3 ? 3 : n <= 6 ? 4 : n <= 10 ? 5 : n <= 15 ? 6 : n <= 21 ? 7 : 8; }
+  function delta(n) { return Math.max(3, 24 - n * 0.9); }          // 亮度差（HSL L 的百分點）
+  function rankOf(s) { var t = RANKS[0][1]; RANKS.forEach(function (r) { if (s >= r[0]) t = r[1]; }); return t; }
+
+  function renderRanks(score) {
+    var me = typeof score === "number" ? rankOf(score) : null;
+    $("ranks").innerHTML = RANKS.map(function (r, i) {
+      var nx = RANKS[i + 1];
+      var rg = nx ? r[0] + "–" + (nx[0] - 1) + " 關" : r[0] + " 關以上";
+      return '<li class="' + (r[1] === me ? "me" : "") + '"><span>' + r[1] + "</span><b>" + rg + "</b></li>";
+    }).join("");
+    $("best").textContent = S.best; $("best2").textContent = S.best;
+  }
+
+  function newLevel() {
+    var g = gridSize(S.level), n = g * g;
+    var h = Math.floor(Math.random() * 360), sat = 55 + Math.floor(Math.random() * 30), l = 42 + Math.floor(Math.random() * 16);
+    var d = delta(S.level), l2 = Math.random() < .5 ? l + d : l - d;
+    if (l2 > 88) l2 = l - d; if (l2 < 12) l2 = l + d;
+    S.odd = Math.floor(Math.random() * n);
+    var base = "hsl(" + h + "," + sat + "%," + l + "%)", odd = "hsl(" + h + "," + sat + "%," + l2 + "%)";
+    var board = $("board");
+    board.style.gridTemplateColumns = "repeat(" + g + ", 1fr)";
+    board.style.setProperty("--gap", (g >= 7 ? 5 : g >= 5 ? 6 : 8) + "px");
+    board.style.setProperty("--r", (g >= 7 ? 7 : g >= 5 ? 9 : 14) + "px");
+    var html = "";
+    for (var i = 0; i < n; i++) html += '<button class="tile" type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 格" style="background:' + (i === S.odd ? odd : base) + '"></button>';
+    board.innerHTML = html;
+    $("lv").textContent = S.level;
+    $("diff").textContent = (Math.round(d * 10) / 10) + "%";
+  }
+
+  function tick(now) {
+    if (S.state !== "playing") return;
+    S.left -= (now - S.last) / 1000; S.last = now;
+    if (S.left <= 0) { S.left = 0; drawTime(); return end(); }
+    drawTime();
+    S.raf = requestAnimationFrame(tick);
+  }
+  function drawTime() {
+    $("time").textContent = Math.ceil(S.left);
+    $("bar").style.transform = "scaleX(" + (S.left / TOTAL) + ")";
+    $("timeBox").classList.toggle("low", S.state === "playing" && S.left <= 10);
+  }
+  function startClock() { S.state = "playing"; S.last = performance.now(); S.raf = requestAnimationFrame(tick); }
+  function pauseClock() { if (S.state === "playing") { cancelAnimationFrame(S.raf); S.state = "paused"; } }
+  function resumeClock() { if (S.state === "paused") startClock(); }
+
+  function end() {
+    S.state = "over"; cancelAnimationFrame(S.raf);
+    var score = S.level - 1, isBest = score > S.best;
+    if (isBest) { S.best = score; try { localStorage.setItem(KEY, String(score)); } catch (e) { /* ignore */ } }
+    var t = $("board").querySelector('[data-i="' + S.odd + '"]'); if (t) t.classList.add("found");
+    setTimeout(function () {
+      $("oScore").textContent = score + " 關";
+      $("oTitle").textContent = rankOf(score);
+      $("oMsg").textContent = isBest && score > 0 ? "新的最佳紀錄！" : (S.best > score ? "你的最佳紀錄是 " + S.best + " 關，再試一次？" : "再試一次，看能不能更進一步。");
+      $("over").hidden = false; $("again").focus();
+    }, 650);
+    renderRanks(score);
+  }
+
+  function reset() {
+    cancelAnimationFrame(S.raf);
+    S.state = "ready"; S.level = 1; S.left = TOTAL;
+    $("over").hidden = true; drawTime(); newLevel(); renderRanks();
+    $("hintBtn").disabled = false;
+  }
+
+  function penalty(sec) {
+    S.left = Math.max(0, S.left - sec); drawTime();
+    var b = $("board"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    if (S.left <= 0) end();
+  }
+
+  $("board").addEventListener("click", function (e) {
+    var t = e.target.closest(".tile"); if (!t || S.state === "over") return;
+    if (S.state === "ready") startClock();
+    if (S.state === "paused") resumeClock();
+    if (+t.getAttribute("data-i") === S.odd) { S.level++; newLevel(); }
+    else penalty(PENALTY);
+  });
+  $("hintBtn").addEventListener("click", function () {
+    if (S.state === "over") return;
+    if (S.state === "ready") startClock();
+    var t = $("board").querySelector('[data-i="' + S.odd + '"]');
+    if (t) { t.classList.remove("hint"); void t.offsetWidth; t.classList.add("hint"); }
+    penalty(HINT);
+  });
+  $("restart").addEventListener("click", reset);
+  $("again").addEventListener("click", reset);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pauseClock(); });
+
+  // share
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  $("share").addEventListener("click", function () {
+    var score = S.level - 1;
+    var url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/ColorEye/";
+    var text = "我在「色感挑戰」60 秒過了 " + score + " 關，稱號是「" + rankOf(score) + "」。你能贏我嗎？";
+    if (navigator.share) { navigator.share({ title: "色感挑戰", text: text, url: url }).catch(function () {}); return; }
+    var full = text + " " + url;
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = full; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? "已複製成績，可以貼給朋友" : "無法自動複製");
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(full).then(function () { toast("已複製成績，可以貼給朋友"); }, fb); else fb();
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>
