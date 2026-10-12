@@ -15,6 +15,7 @@
 
 - 每日子網站放在 `_src/sites/<Slug>/index.html`（單一自包含 HTML），點子紀錄在 `_src/sites/IDEAS.md`。
 - PR 合併到 main 後，`.github/workflows/deploy-sites.yml` 會自動把它上傳到 `https://www.dssass.com/<Slug>/`，所以「合併＝上線」。
+- 使用者 2026-10-12 決定：每日子網站「檢查通過就自動上線」。每日 routine 自己做品質檢查（node --check、playwright 手機／桌機截圖、實際操作主要功能）和 PR 上的部署試跑，全部通過就由 Claude 自己合併，不用等使用者按 Merge；沒通過就不合併並回報原因。
 - Travel 的原始檔是 `_src/travel/Travel.html`，由 `deploy-travel.yml` 部署。
 - 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
 - 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
