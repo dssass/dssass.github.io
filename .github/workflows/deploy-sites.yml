@@ -128,14 +128,21 @@ jobs:
               echo "$s：主機上已經是最新版本，不需要上傳。"; continue
             fi
             known=no
+            # 只差在換行格式（CRLF）或空行的，視為同一個版本（FileZilla 等工具常會改到這些）
+            norm() { tr -d '\r' | grep -v '^[[:space:]]*$' | sha256sum | cut -d' ' -f1; }
+            live_norm=$(norm < "$live")
             for c in $(git log --format=%H -- "$local_file"); do
-              if [ "$(git show "$c:$local_file" | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
+              v=$(git show "$c:$local_file")
+              if [ "$(printf '%s\n' "$v" | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
                 known=yes; echo "$s：主機版本對應 commit $c"; break
+              fi
+              if [ "$(printf '%s\n' "$v" | norm)" = "$live_norm" ]; then
+                known=yes; echo "$s：主機版本和 commit $c 只差在換行格式或空行，內容相同"; break
               fi
             done
             if [ "$known" = no ] && [ "$FORCE" != "true" ]; then
-              echo "---- 主機版本和這次要上傳的版本差在哪（前 200 行）----"
-              diff -u "$local_file" "$live" | head -200 || true
+              echo "---- 主機版本和這次要上傳的版本差在哪（忽略換行格式和空行，前 200 行）----"
+              diff -u -B --strip-trailing-cr "$local_file" "$live" | head -200 || true
               echo "---- 差異結束 ----"
               echo "::error::主機上的 $s/index.html 不是 git 裡的任何版本（可能用 FileZilla 直接改過，或是同名的舊資料夾）。為了不蓋掉它，已停止部署。請先把主機版本推回 _src/sites/$s/，或手動執行時勾選 force。"
               exit 1
