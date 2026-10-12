@@ -134,6 +134,9 @@ jobs:
               fi
             done
             if [ "$known" = no ] && [ "$FORCE" != "true" ]; then
+              echo "---- 主機版本和這次要上傳的版本差在哪（前 200 行）----"
+              diff -u "$local_file" "$live" | head -200 || true
+              echo "---- 差異結束 ----"
               echo "::error::主機上的 $s/index.html 不是 git 裡的任何版本（可能用 FileZilla 直接改過，或是同名的舊資料夾）。為了不蓋掉它，已停止部署。請先把主機版本推回 _src/sites/$s/，或手動執行時勾選 force。"
               exit 1
             fi
