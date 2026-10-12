@@ -1,0 +1,46 @@
+name: Snapshot a daily site from server
+
+# 手動執行：把主機上 public_html/<Slug>/index.html 抓下來，推到 snapshot-site/<Slug> 分支（不動 main、不動主機）
+# 用在部署時被擋下「主機版本不在 git 裡」的時候，先把主機上的修改存回 repo，再接著改
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: '子網站資料夾名稱（例如 Timezone）'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查 Slug
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: printf '%s' "$SLUG" | grep -Eq '^[A-Za-z0-9_-]+$' || { echo "::error::Slug 不合法"; exit 1; }
+      - name: 安裝 sshpass
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq sshpass
+      - name: 下載主機版本
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+          SLUG: ${{ inputs.slug }}
+        run: |
+          echo "get /home/dssagkuo/public_html/${SLUG}/index.html /tmp/live.html" > get.batch
+          sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
+            -P "${{ secrets.FTP_PORT }}" -b get.batch \
+            "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
+      - name: 推到 snapshot-site/<Slug> 分支
+        env:
+          SLUG: ${{ inputs.slug }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "snapshot-site/${SLUG}"
+          mkdir -p "_src/sites/${SLUG}"
+          cp /tmp/live.html "_src/sites/${SLUG}/index.html"
+          git add "_src/sites/${SLUG}/index.html"
+          git commit -m "Snapshot of server ${SLUG}/index.html ($(date -u +%F\ %H:%MZ))" || echo "與 main 相同"
+          git push -f origin "snapshot-site/${SLUG}"
