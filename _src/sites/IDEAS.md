@@ -6,6 +6,7 @@
 | 2026-10-11 | Compound | 定期定額複利試算 | 輸入每月投入、報酬率和年數，用圖表看本金和獲利怎麼長大 | [dssass/dssass.github.io#3](https://github.com/dssass/dssass.github.io/pull/3) | 已上線 |
 | 2026-10-12 | TipUSA | 美國小費怎麼給 | 各種情境的小費行情＋帳單計算機與分帳 | [dssass/dssass.github.io#9](https://github.com/dssass/dssass.github.io/pull/9) | 已上線 |
 | 2026-10-12 | ColorEye | 色感挑戰 | 60 秒內找出顏色不一樣的那一格的小遊戲 | [dssass/dssass.github.io#10](https://github.com/dssass/dssass.github.io/pull/10) | 已上線 |
+| 2026-10-13 | VocabRPG | 留學單字冒險 | 使用者的留學單字講義（Story 1、2）改編成文字冒險，點字查義、答題拼字（使用者要求，非每日 routine） | [dssass/dssass.github.io#18](https://github.com/dssass/dssass.github.io/pull/18) | 已上線 |
 
 ## 已用星球軌道 data-r
 

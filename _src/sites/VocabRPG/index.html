@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Abroad Vocab RPG | dssass.com</title>
+<meta name="description" content="A story game for learning English words: talk with characters, tap words to see what they mean, and pass quizzes to reach the ending.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Study Abroad Vocab RPG | dssass.com">
+<meta property="og:description" content="A story game for learning English words: talk with characters, tap words to see what they mean, and pass quizzes to reach the ending.">
+<meta property="og:url" content="https://www.dssass.com/VocabRPG/">
+<meta property="og:image" content="https://www.dssass.com/VocabRPG/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1114">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one-screen visual novel. HUD on top, illustrated stage in the middle, dialogue box at the bottom. Deliberately single dark theme (game UI). */
+:root{
+  --bg:#0d1114; --panel:#161d22; --panel2:#1e272d; --line:#2c3940;
+  --ink:#eef3f2; --muted:#9aaaa8; --accent:#2cc4b0; --accent-ink:#06201c;
+  --word:#7ce8d8; --good:#4ade80; --bad:#ff7a59; --gold:#f2b84b;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;padding-inline:16px;padding-block:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden;-webkit-text-size-adjust:100%}
+.lang{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-family:var(--mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+.lang span.on{color:var(--accent);font-weight:700}
+.titlebar{display:flex;justify-content:flex-end}
+.note{font-size:.8rem;color:var(--muted);text-align:center;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:560px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;position:relative}
+
+/* HUD */
+.hud{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.hud .chap{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .chap b{color:var(--ink);font-family:var(--body);font-weight:700;font-size:.9rem;margin-left:6px}
+.wallet{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hearts{display:flex;gap:2px}
+.hearts svg{width:14px;height:14px}
+.dexbtn,.homebtn{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;color:var(--ink);font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.dexbtn svg,.homebtn svg{width:15px;height:15px}
+
+/* Stage */
+.stage{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden;background:#20282d;cursor:pointer}
+.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.por{position:absolute;bottom:0;height:86%;max-width:50%;transition:filter .25s,transform .25s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.por svg{height:100%;width:auto;display:block;max-width:100%}
+.por.left{left:2%}
+.por.right{right:2%}
+.por.dim{filter:brightness(.5) saturate(.6)}
+.por.talk{transform:translateY(-4px)}
+.nameplate{position:absolute;bottom:6px;font-family:var(--mono);font-size:.66rem;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:5px;color:#fff;left:50%;transform:translateX(-50%);white-space:nowrap}
+.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(10,14,16,.85);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-family:var(--mono);font-size:.8rem;white-space:nowrap;animation:pop 2.2s forwards;pointer-events:none;z-index:4}
+.toast.minus{color:var(--bad)} .toast.plus{color:var(--good)}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-6px)}10%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+
+/* Phone */
+.phone{position:absolute;left:50%;top:4%;bottom:4%;transform:translateX(-50%);width:min(280px,86%);background:#eef1f3;border-radius:24px;border:6px solid #111;display:flex;flex-direction:column;overflow:hidden;color:#1b2227;cursor:pointer}
+.phone .ph{background:#2f8f5b;color:#fff;font-size:.8rem;font-weight:700;padding:8px 12px;display:flex;justify-content:space-between}
+.phone .ph span{font-family:var(--mono);font-weight:500;opacity:.8}
+.msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:85%;display:grid;gap:1px}
+.msg small{font-size:.66rem;color:#66737a}
+.msg div{background:#fff;border-radius:4px 12px 12px 12px;padding:6px 10px;font-size:.88rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.me{align-self:flex-end;text-align:right}
+.msg.me div{background:#a6e9b8;border-radius:12px 4px 12px 12px;text-align:left}
+.msg .vw{color:#0b6b5f}
+.msg.new{animation:rise .25s}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+
+/* Chapter card */
+.card{position:absolute;inset:0;background:rgba(9,12,14,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;z-index:3}
+.card code{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:5px}
+.card h2{font-size:1.9rem;font-weight:900;margin:6px 0 0;text-wrap:balance}
+.card p{margin:0;color:var(--muted);font-size:.85rem}
+
+/* Dialogue box */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;min-height:150px;position:relative;cursor:pointer}
+.who{position:absolute;top:-12px;left:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:6px}
+.who.nar{background:var(--panel2);color:var(--muted)}
+.line{font-size:1.02rem;line-height:1.75;margin:4px 0 0;min-height:3.5em}
+.cont{position:absolute;right:14px;bottom:8px;font-size:.72rem;color:var(--muted);font-family:var(--mono);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.vw{font-family:var(--display);font-weight:600;color:var(--word);border-bottom:1.5px dashed currentColor;padding:0 1px;line-height:1.2}
+.vw.got{border-bottom-style:solid}
+
+/* Challenges */
+.qtag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--gold);margin-bottom:2px}
+.blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--gold);color:var(--gold);text-align:center;font-family:var(--display);font-weight:600}
+.zhint{color:var(--muted);font-size:.85rem}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;text-align:left;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.opt:hover{border-color:var(--accent)}
+.opt.wrong{border-color:var(--bad);color:var(--bad);opacity:.6;cursor:default;animation:shake .35s}
+.opt.right{border-color:var(--good);color:var(--good);background:rgba(74,222,128,.08)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.react{font-size:.85rem;min-height:1.4em;margin-top:6px;color:var(--bad)}
+.react.ok{color:var(--good)}
+.slots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 8px}
+.slot{width:30px;height:36px;border-bottom:2px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.2rem}
+.slot.f{border-color:var(--gold);color:var(--gold)}
+.slots.no{animation:shake .35s}.slots.no .slot{color:var(--bad);border-color:var(--bad)}
+.slots.yes .slot{color:var(--good);border-color:var(--good)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tile{width:36px;height:40px;background:var(--panel2);border:1.5px solid var(--line);border-radius:8px;font-family:var(--display);font-weight:800;font-size:1.15rem}
+.tile:disabled{visibility:hidden}
+.small{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.8rem;color:var(--muted);margin-left:auto}
+.choices{display:grid;gap:8px;margin-top:10px}
+.choice{background:var(--panel2);border:1.5px solid var(--gold);border-radius:10px;padding:10px 14px;text-align:left;font-size:.95rem}
+.choice b{font-family:var(--display);color:var(--gold)}
+
+/* Word popover */
+.pop{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:var(--panel2);border:1px solid var(--accent);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;z-index:6;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:default}
+.pop .pw{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.15}
+.pop .pp{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-left:6px;font-weight:500}
+.pop .pz{color:var(--ink);font-size:.95rem}
+.pop .pi{flex:1;min-width:0}
+.ibtn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;flex:0 0 auto}
+.ibtn svg{width:20px;height:20px}
+
+/* Overlays */
+.ov{position:absolute;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow-y:auto;border-radius:12px}
+.ov[hidden]{display:none!important}
+.title{gap:14px;padding:16px 2px 24px;align-items:stretch}
+.title>header{text-align:center;display:grid;gap:4px}
+.title code{font-family:var(--mono);color:var(--accent);letter-spacing:.2em;font-size:.72rem}
+.title h1{font-size:1.7rem;font-weight:900;line-height:1.25;margin:0;text-wrap:balance}
+.how{list-style:none;margin:0;padding:12px 14px;display:grid;gap:6px;font-size:.85rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.how li{display:flex;gap:10px;align-items:flex-start}
+.how li i{flex:0 0 auto;font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-top:2px}
+.scard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.scard code{justify-self:start;letter-spacing:.14em;font-size:.68rem;border:1px solid var(--accent);padding:1px 7px;border-radius:4px}
+.scard h2{margin:0;font-size:1.25rem;font-weight:900;line-height:1.3}
+.scard p{margin:0;font-family:var(--display);color:var(--word);font-size:.92rem}
+.sprog{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.sprog .pbar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.sprog .pbar i{display:block;height:100%;background:var(--accent)}
+.sbtns{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.big{background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:1rem;padding:11px 22px;border-radius:12px;flex:1;min-width:130px}
+.ghost{border:1px solid var(--line);color:var(--ink);font-weight:500;padding:10px 20px;border-radius:12px;flex:1;min-width:130px}
+.ending{padding:24px 4px;gap:14px;align-items:center;text-align:center}
+.ending .big,.ending .ghost{flex:0 0 auto;width:100%;max-width:320px}
+.ending .badge{font-family:var(--mono);letter-spacing:.2em;font-size:.72rem;padding:3px 10px;border-radius:5px}
+.ending .badge.good{color:var(--good);border:1px solid var(--good)}
+.ending .badge.bad{color:var(--bad);border:1px solid var(--bad)}
+.ending h2{font-size:1.8rem;font-weight:900;margin:0}
+.ending p{margin:0;color:var(--muted);max-width:380px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:400px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px}
+.stat b{display:block;font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.stat span{font-size:.72rem;color:var(--muted)}
+.lesson{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;text-align:left;max-width:400px;font-size:.88rem}
+.lesson b{color:var(--gold)}
+.dex{padding:16px 4px 30px;gap:14px}
+.dexh{display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding-bottom:8px;z-index:1}
+.dexh h2{margin:0;font-size:1.3rem;flex:1}
+.dexh span{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.dexh .ghost{flex:0 0 auto;min-width:0;padding:6px 14px}
+.dsec h3{font-size:.85rem;margin:0 0 6px;color:var(--accent);font-weight:700}
+.dsec h3 code{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-right:6px;font-weight:500}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.dw{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left;display:grid;min-width:0}
+.dw b{font-family:var(--display);font-size:1rem;overflow-wrap:anywhere}
+.dw span{font-size:.75rem;color:var(--muted)}
+.dw.m{border-color:var(--good)} .dw.m b{color:var(--good)}
+.dw.x{border-color:var(--bad)}
+.dw.lock{opacity:.4;cursor:default}
+.legend{display:flex;gap:12px;font-size:.75rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-height:640px){.box{min-height:130px}.line{font-size:.95rem}}
+@media (max-width:400px){.hud{gap:5px}.hud .chap b{display:none}.hearts svg{width:12px;height:12px}}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="hud">
+    <button class="homebtn" id="homeBtn" aria-label="Back to stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></button>
+    <div class="chap" id="chap">STORY</div>
+    <div class="wallet" id="wallet"></div>
+    <div class="hearts" id="hearts" aria-label="理智值"></div>
+    <button class="dexbtn" id="dexBtn" aria-label="Word book"></button>
+    <button class="lang" id="langBtn" aria-label="Switch language"></button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="box" id="box"></div>
+
+  <div class="ov title" id="ovTitle"></div>
+  <div class="ov ending" id="ovEnd" hidden></div>
+  <div class="ov dex" id="ovDex" hidden></div>
+</div>
+
+<script>
+/* ================= Language ================= */
+const T={
+ en:{doc:"Study Abroad Vocab RPG | dssass.com",desc:"A story game for learning English words: talk with characters, tap words to see what they mean, and pass quizzes to reach the ending.",
+  kicker:"STUDY ABROAD RPG",h1:"Pick a story to start",
+  how:[["TAP","Tap the scene or the dialogue box to move the story on"],["WORD","Tap any green English word to see its meaning, hear it, and save it to your word book"],["QUIZ","Wrong answers in quizzes and spelling cost sanity"],["PICK","Your choices at key moments change the story"]],
+  note:"Made for Chinese speakers learning English, so the story and word meanings are in Chinese. Switch to 中 for the full Chinese interface.",
+  words:"Words",start:"Start",cont:"Continue",over:"Start over",tapStart:"Tap to begin",narr:"Narrator",group:"Group chat",
+  msgSent:n=>`${n} sent a message. You can tap English words in messages too.`,you:"You",sanity:"Sanity −1",sanityLabel:"Sanity",
+  oops:["Hmm, not quite…","(Mind goes blank)","Think again!","So close!"],right:"Correct!",first:"First try!",spellNo:"Not quite. Try again.",undo:"Undo",
+  good:"GOOD ENDING",bad:"BAD ENDING",firstTry:"First try",found:"Words found",review:"Review in the word book",menu:"Back to stories",
+  book:"Word Book",back:"Back",lgRight:m=>`Answered right ${m}`,lgMiss:"Missed before",lgSeen:"Seen",lgTap:"Tap a card to hear it",locked:"Find it in the story",
+  home:"Back to stories",dex:"Word book",lang:"切換成中文"},
+ zh:{doc:"留學單字冒險 | dssass.com",desc:"邊玩劇情邊背單字的文字冒險：跟角色對話、點英文看意思、答題闖關解鎖結局。",
+  kicker:"留學生存 RPG",h1:"選一篇故事開始冒險",
+  how:[["點","點畫面或對話框，劇情往下走"],["字","綠色英文可以點，看中文、聽發音，同時收進圖鑑"],["題","選擇題和拼字題答錯會扣理智值"],["選","關鍵時刻的選擇會改變劇情"]],
+  note:"",
+  words:"單字",start:"開始遊戲",cont:"繼續",over:"從頭開始",tapStart:"點一下開始",narr:"旁白",group:"群組訊息",
+  msgSent:n=>`${n} 傳了一則訊息。訊息裡的英文字也能點。`,you:"你",sanity:"理智值 −1",sanityLabel:"理智值",
+  oops:["欸？好像不太對……","（腦袋一片空白）","再想想！","差一點點！"],right:"答對了！",first:"一次答對！",spellNo:"拼錯了，再試一次",undo:"退一格",
+  good:"GOOD ENDING",bad:"BAD ENDING",firstTry:"一次答對",found:"收集單字",review:"打開單字圖鑑複習",menu:"回到故事選單",
+  book:"單字圖鑑",back:"返回",lgRight:m=>`答題答對 ${m}`,lgMiss:"答錯過",lgSeen:"已遇到",lgTap:"點卡片聽發音",locked:"劇情中解鎖",
+  home:"回到選單",dex:"單字圖鑑",lang:"Switch to English"}
+};
+let LANG=(()=>{
+  try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")return q}catch(e){}
+  try{const s=localStorage.getItem("vocabrpg-lang");if(s==="en"||s==="zh")return s}catch(e){}
+  return /^zh/i.test(navigator.language||"")?"zh":"en";
+})();
+const t=k=>T[LANG][k];
+const L2=o=>typeof o==="string"?o:o[LANG];
+
+/* ================= Shared characters ================= */
+const CH={
+ me:{n:{zh:"你",en:"You"},skin:"#f2c9a0",hair:"#1d1b22",style:"messy",shirt:"#8d99a3",glasses:1},
+ kai:{n:{zh:"室友小凱",en:"Kai (roommate)"},skin:"#f0c49b",hair:"#7a4b2a",style:"short",shirt:"#b4b8bf",hood:"#9ea3aa"},
+ staff:{n:{zh:"櫃台小姐姐",en:"Check-in staff"},skin:"#f3cda8",hair:"#5e3a22",style:"pony",shirt:"#263a5c",scarf:1},
+ clerk:{n:{zh:"前台阿姨",en:"Front desk"},skin:"#e9bf98",hair:"#a3a3a3",style:"bun",shirt:"#6d4b6e"},
+ raj:{n:{zh:"房東 Raj",en:"Raj (landlord)"},skin:"#a86f45",hair:"#5b5b5b",style:"short",shirt:"#f1ece2",stache:1},
+ mike:{n:{zh:"仲介 Mike",en:"Mike (agent)"},skin:"#edc39c",hair:"#2b2b2b",style:"side",shirt:"#3d5a4a"},
+ kevin:{n:{zh:"學長 Kevin",en:"Kevin (senior)"},skin:"#f1c8a0",hair:"#b98b52",style:"side",shirt:"#24324d",tie:"#8a2d3b"},
+ officer:{n:{zh:"海關大哥",en:"Customs officer"},skin:"#efc59c",hair:"#2a2420",style:"short",shirt:"#a9c8e8",tie:"#1f2d4a",cap:1},
+ jess:{n:{zh:"室友 Jessica",en:"Jessica (roommate)"},skin:"#f4d2b4",hair:"#7b5236",style:"long",shirt:"#4f7a64",hood:"#3f6653"},
+ arjun:{n:{zh:"同學 Arjun",en:"Arjun"},skin:"#8d5a3b",hair:"#151515",style:"messy",shirt:"#f3eee4",tie:"#2b4f8a"},
+ prof:{n:{zh:"教授",en:"Professor"},skin:"#efc9a6",hair:"#c9c9c9",style:"bald",shirt:"#4a3a32",glasses:1,stache:1},
+ dir:{n:{zh:"學務主任",en:"Dean of students"},skin:"#ecc39d",hair:"#5a5a5a",style:"side",shirt:"#f4f4f4",tie:"#2a2a2a",glasses:1}
+};
+function avatar(c,m){
+  const H=c.hair,K=c.skin;let s=`<svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  if(c.style==="pony")s+=`<path d="M140 80 Q178 110 160 170 Q150 140 136 120Z" fill="${H}"/>`;
+  if(c.style==="bun")s+=`<circle cx="100" cy="40" r="20" fill="${H}"/>`;
+  if(c.style==="long")s+=`<path d="M46 96 Q38 190 58 226 L142 226 Q162 190 154 96Z" fill="${H}"/>`;
+  s+=`<path d="M26 260 Q30 182 100 172 Q170 182 174 260Z" fill="${c.shirt}"/>`;
+  if(c.hood)s+=`<path d="M52 196 Q100 230 148 196 Q140 178 100 176 Q60 178 52 196Z" fill="${c.hood}"/>`;
+  s+=`<rect x="86" y="138" width="28" height="42" rx="12" fill="${K}"/>`;
+  if(c.tie)s+=`<path d="M78 178 L100 196 L122 178 L128 188 L100 206 L72 188Z" fill="#fff"/><path d="M96 196 L104 196 L108 244 L100 254 L92 244Z" fill="${c.tie}"/>`;
+  else if(!c.hood)s+=`<path d="M80 178 Q100 194 120 178" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="3"/>`;
+  if(c.scarf)s+=`<path d="M84 180 L100 192 L116 180 L112 198 L100 192 L88 198Z" fill="#c9a24a"/>`;
+  s+=`<ellipse cx="50" cy="104" rx="8" ry="11" fill="${K}"/><ellipse cx="150" cy="104" rx="8" ry="11" fill="${K}"/>`;
+  s+=`<ellipse cx="100" cy="100" rx="50" ry="56" fill="${K}"/>`;
+  const hairs={
+   messy:`<path d="M46 100 Q38 40 98 36 Q160 36 154 100 Q146 74 134 80 Q128 60 112 72 Q100 54 86 72 Q72 58 64 80 Q52 80 46 100Z" fill="${H}"/><path d="M70 44 L60 22 L86 38 L96 16 L106 36 L128 20 L124 44Z" fill="${H}"/>`,
+   short:`<path d="M48 94 Q46 42 100 40 Q154 42 152 94 Q140 66 100 64 Q62 66 48 94Z" fill="${H}"/>`,
+   side:`<path d="M48 98 Q44 40 104 40 Q156 44 152 96 Q146 70 120 62 Q90 78 62 74 Q52 82 48 98Z" fill="${H}"/>`,
+   pony:`<path d="M50 104 Q44 42 100 42 Q156 42 150 104 Q146 74 122 64 Q100 82 72 72 Q56 82 50 104Z" fill="${H}"/>`,
+   bun:`<path d="M50 100 Q48 48 100 48 Q152 48 150 100 Q140 72 100 70 Q60 72 50 100Z" fill="${H}"/>`,
+   long:`<path d="M48 104 Q42 40 102 40 Q158 42 152 104 Q148 72 124 62 Q96 80 66 72 Q52 84 48 104Z" fill="${H}"/>`,
+   bald:`<path d="M50 112 Q46 88 58 78 L64 114Z M150 112 Q154 88 142 78 L136 114Z" fill="${H}"/><ellipse cx="88" cy="58" rx="14" ry="6" fill="#fff" opacity=".35"/>`
+  };
+  s+=hairs[c.style];
+  if(c.cap)s+=`<path d="M46 76 Q100 26 154 76Z" fill="#1f2d4a"/><rect x="40" y="70" width="120" height="11" rx="5" fill="#111a2c"/><circle cx="100" cy="56" r="7" fill="#f2b84b"/>`;
+  const ink="#2a2023",bc=H==="#a3a3a3"||H==="#c9c9c9"?"#777":H;
+  const br={sad:`<path d="M70 86 L88 92 M130 86 L112 92"`,shock:`<path d="M70 82 Q79 76 88 82 M112 82 Q121 76 130 82"`,happy:`<path d="M70 88 Q79 84 88 88 M112 88 Q121 84 130 88"`,norm:`<path d="M70 89 L88 88 M112 88 L130 89"`,angry:`<path d="M70 84 L88 92 M130 84 L112 92"`}[m];
+  s+=br+` stroke="${bc}" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+  if(m==="happy")s+=`<path d="M72 106 Q80 98 88 106 M112 106 Q120 98 128 106" stroke="${ink}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  else if(m==="shock")s+=`<circle cx="80" cy="104" r="9" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="120" cy="104" r="9" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="80" cy="104" r="3" fill="${ink}"/><circle cx="120" cy="104" r="3" fill="${ink}"/>`;
+  else s+=`<ellipse cx="80" cy="105" rx="5" ry="7" fill="${ink}"/><ellipse cx="120" cy="105" rx="5" ry="7" fill="${ink}"/><circle cx="82" cy="102" r="1.8" fill="#fff"/><circle cx="122" cy="102" r="1.8" fill="#fff"/>`;
+  if(c.glasses)s+=`<g fill="none" stroke="#2a2a2e" stroke-width="3"><circle cx="80" cy="105" r="14"/><circle cx="120" cy="105" r="14"/><path d="M94 104 L106 104 M66 102 L52 98 M134 102 L148 98"/></g>`;
+  s+=`<path d="M100 112 Q96 122 102 124" stroke="rgba(0,0,0,.25)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(c.stache)s+=`<path d="M82 132 Q92 124 100 130 Q108 124 118 132 Q108 136 100 133 Q92 136 82 132Z" fill="${c.style==="bald"?"#9a9a9a":"#3b3b3b"}"/>`;
+  s+={happy:`<path d="M84 136 Q100 156 116 136Z" fill="#7a2e34"/>`,shock:`<ellipse cx="100" cy="142" rx="9" ry="11" fill="#7a2e34"/>`,sad:`<path d="M86 144 Q100 132 114 144" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,norm:`<path d="M88 138 Q100 146 112 138" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,angry:`<path d="M84 142 L116 142" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`}[m];
+  if(m==="happy")s+=`<ellipse cx="68" cy="122" rx="8" ry="4" fill="#ef8f8f" opacity=".45"/><ellipse cx="132" cy="122" rx="8" ry="4" fill="#ef8f8f" opacity=".45"/>`;
+  if(m==="angry")s+=`<path d="M138 66 l8 -8 M146 70 l10 -4 M142 60 l2 -10" stroke="#e5484d" stroke-width="3.5" stroke-linecap="round"/>`;
+  if(m==="shock"||m==="sad")s+=`<path d="M150 66 Q160 82 150 88 Q140 82 150 66Z" fill="#7cc7ef"/><path d="M162 92 Q168 102 162 106 Q156 102 162 92Z" fill="#7cc7ef"/>`;
+  return s+`</svg>`;
+}
+
+/* ================= Backgrounds ================= */
+function bg(k){
+  const o=`<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`;
+  const airportBase=`<rect width="400" height="300" fill="#d6e8f2"/><rect x="0" y="0" width="400" height="190" fill="#bfe0f2"/><path d="M0 40 H400 M80 0 V190 M180 0 V190 M280 0 V190 M380 0 V190" stroke="#e9f2f6" stroke-width="6"/><rect x="0" y="190" width="400" height="110" fill="#e8ecef"/>`;
+  const B={
+   room:`<rect width="400" height="300" fill="#bccbc8"/><rect x="250" y="30" width="110" height="90" fill="#1f3550"/><path d="M305 30 V120 M250 75 H360" stroke="#d9e2e0" stroke-width="5"/><circle cx="330" cy="52" r="8" fill="#f5e7b0"/><rect x="0" y="210" width="400" height="90" fill="#8a6a4e"/><rect x="40" y="110" width="140" height="92" rx="6" fill="#262b30"/><rect x="48" y="118" width="124" height="74" fill="#4fae8a" opacity=".55"/><rect x="100" y="202" width="20" height="10" fill="#262b30"/><rect x="230" y="190" width="40" height="22" fill="#e9e3d6"/>`,
+   airport:airportBase+`<path d="M210 90 L300 82 L320 70 L328 72 L318 84 L360 82 L362 88 L318 92 L330 106 L322 108 L300 94 L210 96Z" fill="#fff"/><rect x="230" y="170" width="170" height="60" fill="#f4f6f8"/><rect x="230" y="166" width="170" height="8" fill="#c7cfd5"/><rect x="290" y="140" width="80" height="22" rx="4" fill="#20476b"/><text x="330" y="156" text-anchor="middle" font-family="monospace" font-size="11" fill="#f2b84b">CHECK-IN</text>`,
+   customs:airportBase+`<rect x="0" y="170" width="400" height="16" fill="#c7cfd5"/><rect x="0" y="186" width="400" height="50" fill="#f4f6f8"/><rect x="40" y="100" width="110" height="24" rx="4" fill="#20476b"/><text x="95" y="117" text-anchor="middle" font-family="monospace" font-size="12" fill="#f2b84b">CUSTOMS</text><path d="M330 80 L370 150 L290 150Z" fill="#f5d33f" stroke="#222" stroke-width="4" stroke-linejoin="round"/><circle cx="330" cy="125" r="9" fill="none" stroke="#222" stroke-width="4"/><path d="M330 100 V112" stroke="#222" stroke-width="4"/><rect x="326" y="150" width="8" height="40" fill="#888"/>`,
+   hostel:`<rect width="400" height="300" fill="#8eab95"/><defs><radialGradient id="hv" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#f7f1c9" stop-opacity=".35"/><stop offset="1" stop-color="#1a241f" stop-opacity=".55"/></radialGradient></defs><rect width="400" height="300" fill="url(#hv)"/><path d="M60 40 L72 70 L64 90 M330 60 L320 90 L334 120" stroke="#5e7563" stroke-width="2" fill="none"/><path d="M120 300 L300 120 L400 120" stroke="#5a3b2a" stroke-width="10" fill="none"/><path d="M140 300 L140 260 M180 260 L180 220 M220 220 L220 180 M260 180 L260 140" stroke="#5a3b2a" stroke-width="5"/><rect x="20" y="120" width="70" height="180" fill="#6a4c39"/><circle cx="78" cy="215" r="4" fill="#d4b26a"/><rect x="180" y="12" width="40" height="8" rx="4" fill="#f7f1c9"/>`,
+   basement:`<rect width="400" height="300" fill="#a29d95"/><path d="M0 50 H400 M0 100 H400 M0 150 H400 M0 200 H400 M0 250 H400 M50 0 V50 M150 0 V50 M250 0 V50 M350 0 V50 M100 50 V100 M200 50 V100 M300 50 V100 M50 100 V150 M150 100 V150 M250 100 V150 M350 100 V150 M100 150 V200 M200 150 V200 M300 150 V200" stroke="#8d877f" stroke-width="3"/><rect x="290" y="20" width="80" height="30" fill="#cfe6ef"/><path d="M330 20 V50" stroke="#6d6760" stroke-width="3"/><path d="M200 0 V40" stroke="#333" stroke-width="2"/><circle cx="200" cy="46" r="8" fill="#ffe9a8"/><rect x="0" y="250" width="400" height="50" fill="#77716a"/><rect x="40" y="200" width="60" height="50" fill="#7a5b3e"/>`,
+   roof:`<rect width="400" height="300" fill="#e3ddd2"/><rect x="250" y="30" width="120" height="100" fill="#f3a65a"/><circle cx="310" cy="110" r="26" fill="#ffd27a"/><rect x="250" y="110" width="120" height="20" fill="#8c5a6e" opacity=".6"/><path d="M250 30 H370 V130 H250Z" fill="none" stroke="#b7ad9e" stroke-width="6"/><path d="M0 0 H400 V18 H0Z" fill="#b7ad9e"/><path d="M120 30 Q126 42 120 46 Q114 42 120 30Z M140 60 Q146 72 140 76 Q134 72 140 60Z M200 24 Q206 36 200 40 Q194 36 200 24Z" fill="#6fb8e0"/><path d="M0 300 L220 150 L240 150" stroke="#444" stroke-width="8" fill="none"/><path d="M40 300 V272 M90 272 V238 M140 238 V204 M190 204 V170" stroke="#444" stroke-width="4"/><text x="40" y="60" font-family="monospace" font-size="28" font-weight="700" fill="#b7ad9e">18F</text>`,
+   cafe:`<rect width="400" height="300" fill="#c79a6b"/><rect x="0" y="0" width="400" height="140" fill="#b88a5c"/><rect x="20" y="30" width="120" height="8" fill="#6e4a2e"/><rect x="20" y="80" width="120" height="8" fill="#6e4a2e"/><rect x="30" y="12" width="14" height="18" fill="#e9dcc6"/><rect x="52" y="16" width="14" height="14" fill="#5d7a6a"/><path d="M220 0 V40 M300 0 V50 M370 0 V36" stroke="#333" stroke-width="2"/><path d="M208 40 H232 L226 52 H214Z M288 50 H312 L306 62 H294Z M358 36 H382 L376 48 H364Z" fill="#2f2a26"/><circle cx="220" cy="56" r="5" fill="#ffd98a"/><circle cx="300" cy="66" r="5" fill="#ffd98a"/><circle cx="370" cy="52" r="5" fill="#ffd98a"/><rect x="0" y="230" width="400" height="70" fill="#7a5638"/><ellipse cx="200" cy="232" rx="110" ry="14" fill="#9b7350"/>`,
+   dinner:`<rect width="400" height="300" fill="#f2d39b"/><circle cx="40" cy="70" r="26" fill="#e6584f"/><circle cx="80" cy="40" r="22" fill="#f2b84b"/><circle cx="350" cy="60" r="26" fill="#5aa9e6"/><circle cx="380" cy="100" r="20" fill="#8b6bd6"/><path d="M40 96 Q44 140 36 180 M80 62 Q76 100 84 140 M350 86 Q356 130 346 170 M380 120 Q374 150 382 180" stroke="#8a6a3a" stroke-width="1.5" fill="none"/><rect x="0" y="235" width="400" height="65" fill="#7d4b2a"/><ellipse cx="200" cy="246" rx="70" ry="14" fill="#fff"/><ellipse cx="200" cy="242" rx="38" ry="9" fill="#7b3f24"/>`,
+   dorm:`<rect width="400" height="300" fill="#e4d9c6"/><rect x="20" y="40" width="110" height="160" fill="#7a8f86"/><rect x="20" y="40" width="110" height="10" fill="#5d6f68"/><rect x="20" y="120" width="110" height="10" fill="#5d6f68"/><rect x="28" y="100" width="94" height="20" fill="#d9dfe6"/><rect x="28" y="180" width="94" height="20" fill="#d9dfe6"/><rect x="300" y="60" width="80" height="140" fill="#c9b18e"/><circle cx="310" cy="135" r="3" fill="#6b5232"/><rect x="190" y="150" width="60" height="40" fill="#f2f2f0"/><path d="M200 150 V130 M240 150 V130" stroke="#999" stroke-width="3"/><rect x="0" y="230" width="400" height="70" fill="#b39672"/>`,
+   hall:`<rect width="400" height="300" fill="#efe2c8"/><rect x="40" y="20" width="320" height="34" fill="#c0392b"/><text x="200" y="43" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffe9b0" letter-spacing="3">WELCOME PARTY</text><path d="M20 70 Q60 90 100 70 Q140 90 180 70 Q220 90 260 70 Q300 90 340 70 Q370 85 390 72" stroke="#f2b84b" stroke-width="3" fill="none"/><rect x="0" y="210" width="400" height="90" fill="#cdb894"/><g fill="#5c4a3a"><circle cx="30" cy="190" r="14"/><circle cx="70" cy="196" r="13"/><circle cx="110" cy="188" r="14"/><circle cx="290" cy="192" r="14"/><circle cx="330" cy="186" r="13"/><circle cx="372" cy="194" r="14"/></g><g fill="#7b8fa6"><rect x="16" y="204" width="28" height="40" rx="8"/><rect x="56" y="208" width="28" height="40" rx="8"/><rect x="96" y="202" width="28" height="40" rx="8"/><rect x="276" y="206" width="28" height="40" rx="8"/><rect x="316" y="200" width="28" height="40" rx="8"/><rect x="358" y="208" width="28" height="40" rx="8"/></g>`,
+   board:`<rect width="400" height="300" fill="#e7e3d6"/><rect x="30" y="30" width="200" height="150" fill="#3f5a48" stroke="#7a5a3c" stroke-width="8"/><rect x="60" y="44" width="110" height="126" fill="#fbf8ef" transform="rotate(-3 115 107)"/><text x="112" y="72" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#c0392b" transform="rotate(-3 115 107)">NOTICE</text><g stroke="#888" stroke-width="3" transform="rotate(-3 115 107)"><path d="M76 92 H156 M76 110 H150 M76 128 H156 M76 146 H140"/></g><path d="M74 88 l5 5 l9 -10" stroke="#c0392b" stroke-width="3" fill="none" transform="rotate(-3 115 107)"/><rect x="0" y="230" width="400" height="70" fill="#9fc6b5"/><path d="M0 230 H400" stroke="#7fae9b" stroke-width="4"/><rect x="270" y="190" width="110" height="10" fill="#c8a477"/><rect x="280" y="200" width="6" height="30" fill="#8d7254"/><rect x="364" y="200" width="6" height="30" fill="#8d7254"/>`,
+   office:`<rect width="400" height="300" fill="#d6d6d2"/><rect x="250" y="20" width="130" height="130" fill="#e9eef0"/><g stroke="#a7aeb2" stroke-width="5"><path d="M250 34 H380 M250 50 H380 M250 66 H380 M250 82 H380 M250 98 H380 M250 114 H380 M250 130 H380"/></g><rect x="20" y="40" width="70" height="150" fill="#8c8478"/><g fill="#5b6b8a"><rect x="28" y="50" width="14" height="40"/><rect x="46" y="54" width="14" height="36"/><rect x="28" y="110" width="14" height="40"/></g><rect x="0" y="236" width="400" height="64" fill="#9e9a92"/><rect x="110" y="170" width="200" height="70" fill="#6e6a62"/><rect x="100" y="160" width="220" height="14" fill="#56524b"/>`,
+   night:`<rect width="400" height="300" fill="#1e2a3e"/><rect x="230" y="20" width="150" height="120" fill="#0d1526"/><circle cx="320" cy="62" r="22" fill="#f4efd5"/><circle cx="260" cy="40" r="1.5" fill="#fff"/><circle cx="360" cy="110" r="1.5" fill="#fff"/><path d="M230 20 H380 V140 H230Z M305 20 V140" fill="none" stroke="#3a4a63" stroke-width="5"/><rect x="0" y="210" width="400" height="90" fill="#6b4e35"/><ellipse cx="200" cy="214" rx="90" ry="20" fill="#8a8f96"/><ellipse cx="200" cy="208" rx="80" ry="14" fill="#c0442b"/><g stroke="#e9e3d6" stroke-width="4" fill="none" opacity=".7" stroke-linecap="round"><path d="M170 196 Q160 176 172 160 Q182 146 172 130"/><path d="M204 192 Q194 170 206 152 Q216 138 206 118"/><path d="M236 196 Q228 178 238 162"/></g>`,
+   fest:`<rect width="400" height="300" fill="#bfe3f5"/><circle cx="60" cy="50" r="22" fill="#fff3b0"/><rect x="0" y="210" width="400" height="90" fill="#7cc06e"/><path d="M200 40 L380 90 L20 90Z" fill="#e8743b"/><g fill="#fff4e0"><path d="M65 78 L110 54 L130 90 L85 90Z"/><path d="M175 90 L200 44 L225 90Z"/><path d="M270 90 L290 54 L335 78 L315 90Z"/></g><rect x="20" y="90" width="360" height="26" fill="#d9572b"/><text x="200" y="108" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#fff4e0" letter-spacing="2">ORIENTAL TASTE BUDS</text><rect x="30" y="116" width="8" height="100" fill="#8a5a3a"/><rect x="362" y="116" width="8" height="100" fill="#8a5a3a"/><rect x="40" y="180" width="320" height="34" fill="#f7e7c6"/>`,
+   home:`<rect width="400" height="300" fill="#2b2f3a"/><rect x="250" y="24" width="120" height="100" fill="#121726"/><path d="M250 24 H370 V124 H250Z M310 24 V124" fill="none" stroke="#48506a" stroke-width="5"/><g fill="#fff"><circle cx="270" cy="50" r="1.5"/><circle cx="296" cy="90" r="1.5"/><circle cx="340" cy="44" r="1.5"/><circle cx="352" cy="100" r="1.5"/></g><rect x="0" y="220" width="400" height="80" fill="#5a4636"/><rect x="20" y="150" width="120" height="70" fill="#b98d5a"/><path d="M20 168 H140" stroke="#8d6a40" stroke-width="3"/><g><rect x="30" y="122" width="22" height="28" rx="3" fill="#e9d7b5"/><rect x="30" y="118" width="22" height="8" rx="2" fill="#c0392b"/><rect x="58" y="122" width="22" height="28" rx="3" fill="#e9d7b5"/><rect x="58" y="118" width="22" height="8" rx="2" fill="#c0392b"/><rect x="86" y="122" width="22" height="28" rx="3" fill="#e9d7b5"/><rect x="86" y="118" width="22" height="8" rx="2" fill="#c0392b"/></g><g fill="#6aa86a"><rect x="250" y="200" width="60" height="14" rx="2"/><rect x="256" y="190" width="60" height="14" rx="2"/><rect x="320" y="204" width="60" height="14" rx="2"/></g>`
+  };
+  return o+B[k]+`</svg>`;
+}
+
+/* ================= Stories ================= */
+const STORIES=[
+{
+ id:"s1",tag:"STORY 1",title:{zh:"剛到國外要做什麼？",en:"Survive Your First 3 Days Abroad"},
+ meter:{start:5000,label:{zh:"剩餘存款",en:"Money left"},fmt:v=>"$"+v.toLocaleString("en-US"),toast:d=>(d<0?"−$":"+$")+Math.abs(d)},
+ phone:"新生互助群",
+ scenes:[
+ ["出發前","新生群求房",[["adventurous","adj.","愛冒險的"],["sneak","v.","偷偷溜進"],["anxious","adj.","焦慮的"],["accommodation","n.","住宿"],["overwhelm","v.","使應接不暇；淹沒"],["bargain","n.","划算的交易；便宜貨"],["confuse","v.","使困惑"],["auction","n.","拍賣會"]]],
+ ["出發前","Excel 比價",[["optimum","adj.","最佳的"],["meticulously","adv.","一絲不苟地"],["compare","v.","比較"],["negotiate","v.","談判；協商"],["calculate","v.","計算"],["deposit","n.","押金；訂金"],["refundable","adj.","可退還的"],["non-refundable","adj.","不可退還的"],["obsess","v.","過度執著"],["declare","v.","宣稱；宣布"],["strategic","adj.","有策略的"],["understand","v.","理解"]]],
+ ["第 1 天","機場驚魂",[["eventually","adv.","最終"],["transit","v. / n.","轉機；過境"],["budget","adj.","廉價的；預算"],["departure","n.","出發；起飛"],["ridiculous","adj.","荒謬的"],["check-in","n.","報到；登機手續"],["glance","v.","瞥一眼"],["overweight","adj.","超重的"],["gesture","v.","做手勢；示意"],["fork","phr. v.","fork out：掏出大筆錢"],["reluctant","adj.","不情願的"],["visa","n.","Visa 卡；簽證"],["howl","v.","哀號；嚎叫"],["equivalent","adj.","相等的"],["allowance","n.","零用錢；津貼"]]],
+ ["第 1 天","鬧鬼青旅",[["swift","adj.","迅速的"],["immigration","n.","入境審查"],["locate","v.","找到…的位置"],["reserve","v.","預訂"],["hostel","n.","青年旅舍"],["hand","v.","遞給"],["ancient","adj.","古老的"],["mutter","v.","低聲嘀咕"],["beware","v.","小心；提防"],["haunt","v.","鬧鬼；縈繞"],["tremble","v.","發抖"],["ascend","v.","登上；上升"],["fragrant","adj.","芳香的"],["tenant","n.","房客"],["durian","n.","榴槤"],["ferment","v.","發酵"],["gag","v.","作嘔"],["echo","v.","迴盪；回音"],["spectacular","adj.","壯觀的"],["symphony","n.","交響樂"]]],
+ ["第 2 天","郊區地下室",[["dawn","n.","黎明"],["schedule","v.","安排；排定"],["inspection","n.","檢查；看房"],["suburb","n.","郊區"],["basement","n.","地下室"],["landlord","n.","房東"],["eloquent","adj.","口才好的"],["claim","v.","聲稱"],["facilities","n.","設施"],["spacious","adj.","寬敞的"],["squeeze","v.","擠進"],["measure","v.","測量"],["dimension","n.","尺寸"],["accommodate","v.","容納"],["cactus","n.","仙人掌"],["polite","adj.","有禮貌的"],["reject","v.","拒絕"],["roar","v.","怒吼"],["description","n.","描述"],["misleading","adj.","誤導的"]]],
+ ["第 2 天","夢幻頂樓",[["dramatic","adj.","戲劇性的"],["penthouse","n.","頂樓豪華公寓"],["fantasy","n.","幻想"],["balcony","n.","陽台"],["sunset","n.","日落"],["elevator","n.","電梯"],["pant","v.","喘氣"],["leak","n. / v.","漏水"],["ceiling","n.","天花板"],["drip","v.","滴落"],["forehead","n.","額頭"],["temperature","n.","溫度"],["boil","v.","沸騰"],["scream","v.","尖叫"],["descend","v.","下降；走下"],["frustrate","v.","使沮喪"],["murmur","v.","低聲抱怨"],["defect","n.","缺陷"],["disclose","v.","揭露；透露"],["complain","v.","抱怨；投訴"],["ombudsman","n.","申訴專員"]]],
+ ["第 3 天","好心學長",[["exhaust","v.","使筋疲力盡"],["encounter","v.","偶遇"],["generous","adj.","慷慨的"],["senior","n.","學長姐"],["transfer","v.","轉讓"],["studio","n.","套房"],["rent","n.","租金"],["market","n.","市場行情"],["condition","n.","條件"],["immediately","adv.","立刻"],["cash","n.","現金"],["hesitate","v.","猶豫"],["photograph","n.","照片"],["identical","adj.","完全相同的"],["trust","v.","信任"],["count","v.","數（錢）"],["bundle","v.","捆成一束"],["brick","n.","磚塊"],["naive","adj.","天真的"],["request","v.","要求；請求"],["receipt","n.","收據"],["grin","v.","咧嘴笑"],["verbal","adj.","口頭的"],["authentic","adj.","真正的；可信的"]]],
+ ["第 3 天晚上","慶祝與打臉",[["celebrate","v.","慶祝"],["splash","phr. v.","splash out：揮霍"],["steak","n.","牛排"],["upload","v.","上傳"],["caption","n.","圖片說明文字"],["prosperous","adj.","興旺的；富足的"],["instant","adj.","立即的"],["comment","n.","留言；評論"],["scam","n.","詐騙"],["graduate","v.","畢業"],["freeze","v.","僵住"],["sweat","n.","汗"],["napkin","n.","餐巾"],["soak","v.","浸濕"]]]
+ ],
+ endings:{
+  good:{t:{zh:"防詐達人",en:"Scam Spotter"},d:{zh:"你守住了 3000 美金，還順便救了自己的理智。留學第一課，滿分。",en:"You kept your $3,000 and your sanity. First lesson abroad: full marks."},again:{zh:"再玩一次（試試另一條路）",en:"Play again (try the other path)"}},
+  bad:{t:{zh:"學長跑路了",en:"The Senior Ran Off"},d:{zh:"你經歷了留學生最經典的租屋詐騙。錢沒了，但這些單字你一輩子都會記得。",en:"You fell for the classic rental scam. The money is gone, but you will never forget these words."},again:{zh:"重來，這次不被騙",en:"Try again and don't get scammed"}}
+ },
+ lesson:{zh:"<b>防詐三警訊：</b>只收 <b>cash</b>、要你 <b>immediately</b> 付款、只有 <b>verbal</b> 協議。三個中一個就要停下來，先找學校住宿中心確認。",en:"<b>Three scam warning signs:</b> they only take <b>cash</b>, they want it <b>immediately</b>, and there is only a <b>verbal</b> agreement. If you see even one, stop and check with your school housing office first."},
+ build:function(){
+// ==S1 script==
+ch("出發前 8 個月","新生群求房","room");
+nar("你，一個自稱 [[adventurous]]、其實超怕生的社恐，出發前八個月就 [[sneaked|sneak]] 進了學校的新生群。");
+say("me","sad","好緊張……我 [[anxious]] 地打下第一句話：");
+pick("me","各位大佬，求 ___！","住宿","accommodation",["accommodation","accomplishment","acquaintance"]);
+phone(true);
+msg("你","各位大佬，求 [[accommodation]]！");
+msg("Leo","轉租找我！");
+msg("Amy","住我家地板，超便宜！");
+msg("房仲 Jason","[[bargain]]！[[bargain]]！限時特價！");
+msg("Leo","轉租找我！！！");
+phone(false);
+say("me","shock","訊息在幾秒內把我 [[overwhelmed|overwhelm]]，我整個 [[confused|confuse]]……");
+say("me","shock","這到底是留學群，還是 [[auction]] 拍賣會？");
+pick("me","群組訊息瞬間 ___ 了我。","淹沒、使應接不暇","overwhelm",["overwhelm","overlook","overcome"]);
+
+ch("出發前 6 個月","Excel 比價大作戰","room");
+cast("kai");
+nar("為了找到 [[optimum]] 的方案，你 [[meticulously]] 做了一張 Excel。");
+say("me","norm","[[compare]] 房租、[[negotiate]] 價格、[[calculate]] 一年總開銷……");
+say("me","norm","連 [[deposit]] 是 [[refundable]] 還是 [[non-refundable]]，我都標紅加粗。");
+say("kai","happy","哈哈哈，你也太 [[obsess]] 了吧！這欄「押金」英文你會拼嗎？");
+spell("kai","「押金」英文怎麼拼？","deposit");
+say("me","happy","我鄭重 [[declare]]：這叫 [[strategic]] 省錢，[[understand]]？");
+pick("kai","好啦好啦，你很 ___。","有策略的","strategic",["strategic","statistic","sympathetic"]);
+pick("kai","那押金「可以退」的話，英文是？","可退還的","refundable",["refundable","refillable","renewable"]);
+
+ch("第 1 天 · 03:00","機場驚魂","airport");
+cast("staff");
+nar("機票你 [[eventually]] 選了在吉隆坡 [[transit]] 的 [[budget]] 航班。");
+say("me","sad","[[departure]] 時間凌晨三點，有夠 [[ridiculous]]……");
+nar("到了 [[check-in]] 櫃台，小姐姐 [[glanced|glance]] 了你的 28 吋大箱子一眼。");
+say("staff","norm","Sir, your suitcase is [[overweight]].");
+pick("staff","Your suitcase is ___.","超重的","overweight",["overweight","overtime","overseas"]);
+nar("她 [[gestured|gesture]] 指向隔壁櫃台，要你 [[fork]] out 180 美金。");
+pay(-180,"行李超重費");
+say("me","sad","我 [[reluctant]] 地掏出 [[Visa|visa]] 卡，內心 [[howl]]……");
+say("me","shock","這錢 [[equivalent]] 我半年的 [[allowance]] 啊！");
+pick("me","這筆錢 ___ to 我半年的零用錢。","相等的","equivalent",["equivalent","eventual","equipment"]);
+spell("staff","「轉機」英文怎麼拼？","transit");
+
+ch("第 1 天 · 深夜","鬧鬼青旅","hostel");
+cast("clerk");
+nar("落地後你 [[swift]] 衝出 [[immigration]]，終於 [[located|locate]] 到提前 [[reserved|reserve]] 的 [[hostel]]。");
+nar("前台阿姨 [[handed|hand]] 給你一把 [[ancient]] 的銅鑰匙。");
+say("clerk","norm","（[[mutter]]）[[Beware|beware]] 二樓……那裡會 [[haunt]]……");
+pick("me","阿姨剛剛在「低聲嘀咕」：she ___ed","低聲嘀咕","mutter",["mutter","matter","motor"]);
+say("me","shock","我 [[trembled|tremble]] 著 [[ascend]] 樓梯，一推開門——");
+nar("一股濃郁到不行的「[[fragrant]]」氣味撲面而來！");
+say("me","shock","原來上一位 [[tenant]] 把 [[durian]] 藏在衣櫃裡 [[fermented|ferment]] 了！");
+pick("me","上一位「房客」：the last ___","房客","tenant",["tenant","tenor","talent"]);
+nar("你 [[gag]] 的聲音 [[echoed|echo]] 整條走廊，[[spectacular]] 得像一首 [[symphony]]。");
+spell("clerk","衣櫃裡那顆「榴槤」怎麼拼？","durian");
+
+ch("第 2 天","看房：郊區地下室","basement");
+cast("raj");
+nar("第二天 [[dawn]]，你 [[scheduled|schedule]] 了 8 場 [[inspection]]。");
+nar("第一站：[[suburb]] 的 [[basement]]。[[landlord]] 是位 [[eloquent]] 的大哥 Raj。");
+say("raj","happy","My friend! [[facilities]] 齊全，超級 [[spacious]]！");
+pick("raj","This room is very ___!","寬敞的","spacious",["spacious","special","gracious"]);
+nar("他 [[claimed|claim]] 得天花亂墜。結果你要 [[squeeze]] 才進得了門。");
+say("me","norm","我 [[measured|measure]] 了一下 [[dimension]]……");
+say("me","sad","剛好能 [[accommodate]] 我家那盆 [[cactus]]。");
+spell("raj","你那盆「仙人掌」怎麼拼？","cactus");
+say("me","norm","我 [[polite]] 地 [[rejected|reject]]，內心卻在 [[roar]]：");
+say("me","shock","這 [[description]] 也太 [[misleading]] 了吧！");
+pick("me","The ad is so ___!","誤導的","misleading",["misleading","mislaid","missing"]);
+
+ch("第 2 天 · 第 5 間","看房：夢幻頂樓","roof");
+cast("mike");
+nar("最 [[dramatic]] 的是第 5 間，廣告寫著「[[penthouse]]」。");
+say("me","happy","我已經開始 [[fantasy]]：在 [[balcony]] 上看 [[sunset]]……");
+say("mike","norm","Sorry, the [[elevator]] is broken today.");
+pick("mike","The ___ is broken.","電梯","elevator",["elevator","escalator","elevation"]);
+nar("你 [[panted|pant]] 著爬了 18 層，一開門——");
+say("me","shock","[[leak]] 的 [[ceiling]] 正 [[dripping|drip]] 在我的 [[forehead]] 上！");
+pick("me","The ceiling has a ___!","漏水","leak",["leak","leek","league"]);
+nar("屋裡的 [[temperature]] 熱到可以 [[boil]] 開水。");
+say("me","shock","啊啊啊——！（[[scream]] 著 [[descend]] 樓梯）");
+say("me","sad","我 [[frustrated|frustrate]] 地 [[murmur]]：這種 [[defect]] 怎麼都不 [[disclose]]？");
+say("me","shock","我要 [[complain]] 到 [[ombudsman]] 那裡！");
+say("mike","sad","……（電話掛斷）");
+pick("me","房東必須 ___ 房子的缺陷。","揭露","disclose",["disclose","enclose","dispose"]);
+spell("mike","滴水的「天花板」怎麼拼？","ceiling");
+
+ch("第 3 天","好心學長","cafe");
+cast("kevin");
+nar("第三天你已經 [[exhausted|exhaust]]，卻 [[encountered|encounter]] 一位看起來很 [[generous]] 的 [[senior]]。");
+say("kevin","happy","學弟，我要 [[transfer]] 市中心的 [[studio]]，[[rent]] 比 [[market]] 價低 20%。");
+say("kevin","norm","唯一的 [[condition]]：[[immediately]] 用 [[cash]] 付 3 個月 [[deposit]]。");
+pick("kevin","You must pay ___, in cash.","立刻","immediately",["immediately","intimately","immensely"]);
+nar("你 [[hesitated|hesitate]] 三秒，[[glance]] 他學生證上的 [[photograph]]，跟本人 [[identical]]。");
+choice("你要怎麼做？",[
+  {t:"相信學長，當場付 3000 現金",en:"trust",go:"paid"},
+  {t:"先要書面合約和收據，拿去學校住宿中心確認",en:"request",go:"safe"}
+]);
+label("paid");
+nar("你決定 [[trust]] 他。當場 [[counted|count]] 出 3000 美金，[[bundled|bundle]] 成一塊 [[brick]] 交給他。");
+pay(-3000,"學長的押金");
+say("me","happy","我還 [[naive]] 地 [[requested|request]] 一張 [[receipt]]……");
+say("kevin","happy","（[[grin]]）[[verbal]] 協議最 [[authentic]] 啦！");
+pick("me","我真是太 ___ 了。","天真的","naive",["naive","native","navy"]);
+go("dinner");
+label("safe");
+say("me","norm","學長，可以先給我書面合約跟 [[receipt]] 嗎？我想 [[request]] 學校幫忙確認。");
+say("kevin","shock","（[[grin]] 瞬間僵住）[[verbal]] 協議才最 [[authentic]] 啦……");
+nar("他看你完全沒有要 [[count]] 錢的意思，眼神開始飄。");
+say("me","norm","我才沒那麼 [[naive]]。把現金 [[bundle]] 成一塊 [[brick]] 交出去？不可能。");
+pick("me","先給我一張 ___。","收據","receipt",["receipt","recipe","receive"]);
+go("dinner2");
+
+label("dinner");
+ch("第 3 天 · 晚上","慶祝與打臉","dinner");
+nar("晚上你 [[celebrate]] 撿到便宜，[[splash]] out 15 美金點了一塊 [[steak]]。");
+pay(-15,"慶祝牛排");
+nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「[[prosperous]] 人生開始！」");
+phone(true);
+msg("你","新家到手！[[prosperous]] 人生開始！");
+msg("小雨學姊","等等，這不是 Kevin 嗎？");
+msg("小雨學姊","那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 跑路了！");
+phone(false);
+say("me","shock","[[instant]] 被一則 [[comment]] 打臉。我當場 [[froze|freeze]]……");
+say("me","sad","[[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了。");
+pick("me","汗把餐巾紙都 ___ed 了。","浸濕","soak",["soak","sock","soap"]);
+spell("me","害你損失 3000 的「詐騙」怎麼拼？","scam");
+end("bad");
+
+label("dinner2");
+ch("第 3 天 · 晚上","慶祝（沒被）打臉","dinner");
+nar("晚上你 [[celebrate]] 自己守住荷包，[[splash]] out 15 美金點了一塊 [[steak]]。");
+pay(-15,"慶祝牛排");
+nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「省下 3000，[[prosperous]] 人生開始！」");
+phone(true);
+msg("你","差點租到超便宜套房，但我堅持要合約！");
+msg("小雨學姊","你說 Kevin？那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 回國了！");
+msg("小雨學姊","還好你沒付錢！！");
+phone(false);
+say("me","shock","[[instant]] 跳出的 [[comment]] 讓我 [[froze|freeze]] 了三秒……");
+say("me","happy","冷 [[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了，但這次是嚇出來的。");
+pick("me","冷汗把餐巾紙都 ___ed 了。","浸濕","soak",["soak","sock","soap"]);
+spell("me","你成功躲過的「詐騙」怎麼拼？","scam");
+end("good");
+// ==S1 end==
+ }
+},
+{
+ id:"s2",tag:"STORY 2",title:{zh:"留學生與豆腐乳的緣分",en:"How a Jar of Fermented Tofu Changed My Life"},
+ meter:{start:50,label:{zh:"人氣值",en:"Popularity"},fmt:v=>(LANG==="zh"?"人氣 ":"POP ")+v,toast:d=>(LANG==="zh"?"人氣 ":"Popularity ")+(d<0?"−":"+")+Math.abs(d)},
+ phone:"群組",
+ scenes:[
+ ["如今","出國胖 20 斤",[["fastidious","adj.","挑剔的；講究的"],["fermented bean curd","n.","豆腐乳"],["devour","v.","狼吞虎嚥"],["swell","v.","膨脹；變胖"],["picky","adj.","挑食的；挑剔的"],["selective","adj.","有選擇性的；挑剔的"]]],
+ ["落地那天","海關驚魂",[["Kangaroo-land","n.","袋鼠國（口語，指澳洲）"],["customs","n.","海關"],["biological weapon","n.","生化武器"],["declaration form","n.","申報表"],["soul sauce","n.","靈魂醬料"],["evidently","adv.","明顯地；顯然"],["Caucasian chick","n.","白人女生（chick 為口語，對女性略不禮貌）"],["a scornful snort","phr.","一聲不屑的冷哼"],["pervade","v.","瀰漫；遍布"],["awkwardness","n.","尷尬"],["cumin aroma","n.","孜然香味"]]],
+ ["第 1 天","素食室友 Jessica",[["scurry","v.","快步跑"],["roommate","n.","室友"],["vegan","n.","純素者"],["ballet dancer","n.","芭蕾舞者"],["extract","v.","取出；拿出"],["distort","v.","扭曲"],["abstract art","n.","抽象藝術"],["obligingly","adv.","樂意幫忙地"],["sample","v.","品嚐；試吃"],["sorcery","n.","巫術；魔法"],["hesitate","v.","猶豫"],["heroically","adv.","英勇地"],["pupil","n.","瞳孔"],["throat","n.","喉嚨"],["prehistoric","adj.","史前的"],["wail","n.","哀號"],["dash","v.","衝"],["sink","n.","水槽；洗手台"],["gargle","v.","漱口"],["guilty","adj.","內疚的"],["backhand","adv.","反手；順手"],["smear","v.","塗抹"],["toast","n.","吐司"],["crunch","v.","嘎吱地咬"],["soul","n.","靈魂"],["sublimate","v.","昇華"]]],
+ ["第 3 天","迎新會滑鐵盧",[["socialize","v.","社交"],["Waterloo","n.","滑鐵盧；慘敗"],["welcome party","n.","迎新派對"],["hold aloft","phr.","高高舉起"],["fermented-tofu fried rice","n.","腐乳炒飯"],["sniff","v.","嗅；聞"],["collectively","adv.","集體地"],["as though","conj.","彷彿"],["be holding","phr.","正拿著"],["radioactive","adj.","放射性的"],["waste","n.","廢料"],["bro","n.","兄弟（口語）"],["muster courage","phr.","鼓起勇氣"],["the next second","phr.","下一秒"],["spray","v.","噴"],["grains","n.","米粒；顆粒"],["trace","v.","描出（軌跡）"],["perfect","adj.","完美的"],["parabola","n.","拋物線"],["precisely","adv.","精準地"],["professor","n.","教授"],["bald head","n.","禿頭"],["dead silence","n.","一片死寂"],["my toes dig a trench","phr.","尷尬到腳趾摳地"],["extract a whole set","phr.","摳出一整套（三室一廳）"]]],
+ ["第 2 週","腐乳變違禁品",[["socially dead","adj.","社死"],["cafeteria","n.","學生餐廳"],["surreptitiously","adv.","偷偷地"],["list as","phr.","列為"],["contraband","n.","違禁品"],["durian","n.","榴槤"],["self-heating hotpot","n.","自熱火鍋"],["alongside","prep.","與…並列"],["defiant","adj.","不服的；反抗的"],["overnight","adv.","連夜"],["petition","n.","請願書；連署書"],["flowery wording","n.","華麗的辭藻"],["argue","v.","主張；據理力爭"],["Oriental cheese","n.","東方起司"],["be rich in","phr.","富含"],["protein","n.","蛋白質"],["nostalgia","n.","鄉愁；懷舊"],["signature","n.","簽名"],["forge","v.","偽造"],["foreigners","n.","外國人"],["student affairs","n.","學務處"],["summon","v.","傳喚"],["livid","adj.","暴怒的"],["director","n.","主任"],["slam the table","phr.","拍桌"],["be suspected of","phr.","涉嫌"],["falsifying documents","n.","偽造文書"],["instantly","adv.","立刻"],["chicken out","phr.","臨陣退縮；慫了"],["confess","v.","坦白；招認"],["hunger","n.","飢餓"],["homesickness","n.","思鄉"],["fault","n.","過錯"]]],
+ ["那天午夜","主任的祕密",[["assume","v.","以為；假定"],["be expelled","phr.","被退學"],["plot twist","n.","劇情反轉"],["note","n.","紙條"],["midnight","n.","午夜"],["something nice","phr.","好東西"],["tremble","v.","發抖"],["push the door","phr.","推門"],["holy moly","int.","天啊（驚嘆）"],["sit upright","phr.","端坐"],["in front of","phr.","在…前面"],["a pot","n.","一鍋"],["steaming","adj.","冒著熱氣的"],["fermented-tofu hotpot","n.","腐乳火鍋"],["lower his voice","phr.","壓低聲音"],["actually","adv.","其實"],["be into","phr.","很喜歡；迷上"],["afraid of losing face","phr.","怕丟臉"],["bridge","v.","跨越；搭起橋樑"],["culture","n.","文化"],["class","n.","階級"],["chasm","n.","鴻溝"],["moonlight","n.","月光"],["clink bowls","phr.","碰碗"],["stench","n.","惡臭"],["aroma","n.","香氣"],["autumn water","n.","秋水"],["same color as the sky","phr.","共長天一色"]]],
+ ["一個月後","東方味蕾攤位",[["deploy","v.","動用；部署"],["connections","n.","人脈"],["legalize","v.","使合法化"],["specialty seasoning","n.","特色調味料"],["campus festival","n.","校園園遊會"],["launch","v.","推出"],["taste buds","n.","味蕾"],["stall","n.","攤位"],["improved version","n.","改良版"],["pasta","n.","義大利麵"],["be moved to","phr.","被感動得…"],["shed tears","phr.","流淚"],["choke up","phr.","哽咽"],["turning point","n.","轉折點"],["on the spot","phr.","當場"],["confer","v.","授予"],["title","n.","稱號"],["thrilled","adj.","興奮的"],["right there","phr.","就在那裡"],["do the splits","phr.","劈一字馬"]]],
+ ["如今","腐乳代購之王",[["weight","n.","體重"],["skyrocket","v.","飆升"],["wallet","n.","錢包"],["bulge","v.","鼓起"],["inaugurate","v.","開創；正式開始"],["business","n.","生意"],["monthly sales","n.","月銷量"],["clients","n.","客戶"],["cover","v.","涵蓋；遍及"],["late at night","phr.","深夜"],["count cash","phr.","數錢"],["be grateful","phr.","感激"],["tiny","adj.","微小的"],["it was it","phr.","正是它"],["realize","v.","意識到"],["being picky","phr.","挑食"],["skinny","adj.","瘦的"],["privilege","n.","特權"],["non-selective","adj.","不挑的"],["chubby","adj.","胖嘟嘟的"],["destiny","n.","命運"]]]
+ ],
+ endings:{
+  good:{t:{zh:"腐乳代購之王",en:"Fermented Tofu Tycoon"},d:{zh:"從海關的白眼到園遊會的眼淚，一罐腐乳讓你交到朋友、還做起了生意。體重回不去了，但錢包也鼓了。",en:"From a customs officer's glare to happy tears at the campus festival, one jar of tofu got you friends and a business. The weight stayed, but so did the money."},again:{zh:"再玩一次（試試另一個選擇）",en:"Play again (try the other choice)"}}
+ },
+ lesson:{zh:"<b>本篇好用片語：</b><b>chicken out</b> 慫了、<b>be into</b> 很喜歡、<b>on the spot</b> 當場、<b>choke up</b> 哽咽、<b>muster courage</b> 鼓起勇氣。這幾個口說很常用，記得拿來造句。",en:"<b>Useful phrases from this story:</b> <b>chicken out</b>, <b>be into</b>, <b>on the spot</b>, <b>choke up</b>, <b>muster courage</b>. You will hear these a lot in everyday English, so try making your own sentences with them."},
+ build:function(){
+// ==S2 script==
+ch("如今","出國胖 20 斤","home");
+nar("都說出國能瘦。能瘦的，說明你還是太 [[fastidious]]。");
+say("me","happy","像我，一塊 [[fermented bean curd]] 就能 [[devour]] 一大碗白飯。");
+say("me","sad","結果出國直接 [[swelled|swell]] 了 20 多斤……");
+say("me","happy","別人可能不是 [[picky]]，但我是真的不 [[selective]]！");
+pick("me","我是真的不 ___！","有選擇性的；挑剔的","selective",["selective","selfish","sensitive"]);
+spell("me","一口氣「狼吞虎嚥」一碗飯，英文怎麼拼？","devour");
+
+ch("落地那天","海關驚魂","customs");
+cast("officer");
+nar("事情要從我落地 [[Kangaroo-land|kangaroo-land]] 那天說起。");
+nar("過 [[customs]] 時，海關大哥指著我行李箱裡 6 瓶王致和腐乳。");
+say("officer","shock","（眼神像看到 [[biological weapon]]）Sir, what is THIS?");
+say("officer","angry","Please fill in this [[declaration form]].");
+pick("officer","Fill in this ___ form.","申報","declaration",["declaration","decoration","dedication"],"declaration form");
+say("me","happy","（大手一揮）Sir, this is 我的 [[soul sauce]]！");
+nar("那一刻，我 [[evidently]] 聽見身後一位 [[Caucasian chick|caucasian chick]] 發出 [[a scornful snort]]。");
+nar("空氣裡瞬間 [[pervaded|pervade]] 著 [[awkwardness]] 與 [[cumin aroma]]。");
+pay(-10,"海關的白眼");
+pick("me","尷尬 ___s 在空氣中。","瀰漫","pervade",["pervade","persuade","prevail"]);
+
+ch("第 1 天","素食室友 Jessica","dorm");
+cast("jess");
+nar("我 [[scurried|scurry]] 到學生公寓。[[roommate]] 是個 [[vegan]] 的 [[ballet dancer]]，叫 Jessica。");
+say("jess","happy","Hi! Nice to meet you!");
+nar("她看我 [[extract]] 出一罐腐乳，整張臉 [[distorted|distort]] 成 [[abstract art]]。");
+say("jess","shock","What... is that smell?");
+pick("me","她的臉 ___ 成了抽象畫。","扭曲","distort",["distort","disturb","distract"]);
+say("me","happy","我 [[obligingly]] 遞上一勺：「來，[[sample]] 一下東方 [[sorcery]]！」");
+pick("me","Here, ___ some Eastern magic!","品嚐","sample",["sample","simple","symbol"]);
+nar("Jessica [[hesitated|hesitate]] 了 0.1 秒，[[heroically]] 吞了下去——");
+nar("三秒後，她 [[pupil]] 地震，[[throat]] 裡發出 [[prehistoric]] 的 [[wail]]。");
+say("jess","shock","AAAAH——！（[[dashed|dash]] 到 [[sink]] 邊 [[gargle]] 自來水）");
+pay(-10,"室友的心理陰影");
+pick("jess","她衝到水槽邊 ___。","漱口","gargle",["gargle","giggle","gobble"]);
+say("me","sad","我 [[guilty]] 了三秒……");
+say("me","happy","然後立刻 [[backhand]] 把腐乳 [[smear]] 在 [[toast]] 上，[[crunch]] 一口——");
+say("me","happy","[[soul]] 瞬間 [[sublimate]]。");
+spell("jess","把腐乳「塗抹」在吐司上，怎麼拼？","smear");
+
+ch("第 3 天","迎新會滑鐵盧","hall");
+cast("arjun");
+nar("從此，腐乳成了我 [[socialize]] 的 [[Waterloo|waterloo]]。");
+nar("學校 [[welcome party]] 上，我 [[held aloft|hold aloft]] 一盤 [[fermented-tofu fried rice]] 閃亮登場。");
+nar("眾人 [[sniffed|sniff]] 了一下，[[collectively]] 後退一步，[[as though]] 我 [[were holding|be holding]] [[radioactive]] [[waste]]。");
+pick("me","眾人 ___ 後退一步。","集體地","collectively",["collectively","correctly","constantly"]);
+say("arjun","happy","I'll try it!（一位印度 [[bro]] [[mustered courage|muster courage]] 嚐了一口）");
+nar("[[the next second|the next second]]，他 [[sprayed|spray]] 了出來——");
+cast("prof");
+nar("[[grains]] 在空中 [[traced|trace]] 出一道 [[perfect]] 的 [[parabola]]……");
+say("prof","shock","……");
+nar("……[[precisely]] 命中 [[professor]] 的 [[bald head]]。");
+pick("me","米粒畫出一道完美的 ___。","拋物線","parabola",["parabola","paragraph","parachute"]);
+nar("全場 [[dead silence]]。[[my toes dig a trench]]，當場 [[extract a whole set]] 三室一廳。");
+pay(-30,"迎新會社死");
+spell("prof","被米粒命中的「禿頭」：___ head","bald","bald head");
+
+ch("第 2 週","腐乳變違禁品","board");
+nar("更 [[socially dead]] 的是，[[cafeteria]] 居然 [[surreptitiously]] 把我的腐乳 [[listed as|list as]]「[[contraband]]」，");
+nar("跟 [[durian]]、[[self-heating hotpot]] [[alongside]] 列在一起。");
+say("me","angry","我不服！我很 [[defiant]]！");
+pick("me","公告把腐乳列為 ___！","違禁品","contraband",["contraband","contract","contrast"]);
+nar("我 [[overnight]] 寫了一份 [[petition]]，用 [[flowery wording]] [[argue]]：");
+say("me","happy","腐乳是「[[Oriental cheese|oriental cheese]]」，[[be rich in]] [[protein]] 與 [[nostalgia]]！");
+pick("me","腐乳富含 ___。","蛋白質","protein",["protein","proton","protest"]);
+nar("連署人數不夠。於是在 [[signature]] 欄裡，我 [[forged|forge]] 了 233 個 [[foreigners]] 的名字，包括英國女王和蜘蛛人。");
+spell("me","「偽造」簽名，英文怎麼拼？","forge");
+cast("dir");
+nar("第二天，[[student affairs]] 把我 [[summoned|summon]] 過去。");
+nar("[[livid]] 的 [[director]] [[slammed the table|slam the table]]：");
+say("dir","angry","同學，你 [[are suspected of|be suspected of]] [[falsifying documents]]！");
+pick("dir","You are suspected of ___ documents!","偽造","falsifying",["falsifying","fascinating","finalizing"],"falsifying documents");
+choice("主任盯著你，等你回答……",[
+  {t:"當場認慫，全部招了",en:"confess",go:"conf"},
+  {t:"嘴硬：女王真的有簽！",en:"argue",go:"stubborn"}
+]);
+label("stubborn");
+say("me","norm","報告主任，伊莉莎白女王真的有簽……");
+say("dir","angry","（再拍一次桌）你再說一次？");
+pay(-10,"嘴硬被拍桌");
+label("conf");
+say("me","sad","我 [[instantly]] [[chickened out|chicken out]]。");
+say("me","sad","我 [[confessed|confess]]：一切都是 [[hunger]] 與 [[homesickness]] 的 [[fault]]……");
+pick("me","我 ___ed 了一切。","坦白","confess",["confess","confuse","conflict"]);
+
+ch("那天午夜","主任的祕密","night");
+cast("dir");
+nar("正當我 [[assumed|assume]] 自己要 [[be expelled]] 了，[[plot twist]]——");
+nar("主任 [[surreptitiously]] 塞給我一張 [[note]]：「[[midnight]] 來我辦公室，有 [[something nice]]。」");
+pick("me","主任 ___ 塞給我一張紙條。","偷偷地","surreptitiously",["surreptitiously","suspiciously","successfully"]);
+say("me","shock","我 [[trembled|tremble]] 著赴約，[[pushed the door|push the door]] 一看——");
+say("me","shock","[[holy moly]]！");
+nar("主任 [[sat upright|sit upright]]，[[in front of]] 他擺著 [[a pot]] [[steaming]] 的 [[fermented-tofu hotpot]]！");
+say("dir","happy","（[[lowered his voice|lower his voice]]）[[actually]]，我也 [[am into|be into]] 這口，只是 [[afraid of losing face]]……");
+pick("dir","Actually, I'm ___ this too.","很喜歡","into",["into","onto","unto"],"be into");
+nar("那一刻，我們 [[bridged|bridge]] 了 [[culture]] 與 [[class]] 的 [[chasm]]。");
+nar("在 [[moonlight]] 下 [[clinked bowls|clink bowls]]，[[stench]] 與 [[aroma]] 齊飛，[[autumn water]] [[same color as the sky]]。");
+pay(30,"主任成了腐乳同好");
+pick("me","___ 與香氣齊飛。","惡臭","stench",["stench","stretch","stencil"]);
+spell("dir","文化與階級的「鴻溝」怎麼拼？","chasm");
+
+ch("一個月後","東方味蕾攤位","fest");
+cast("jess");
+nar("後來，主任 [[deployed|deploy]] 他的 [[connections]]，把腐乳 [[legalized|legalize]] 成「[[specialty seasoning]]」。");
+nar("還在 [[campus festival]] 上 [[launched|launch]] 了「[[Oriental taste buds|taste buds]]」[[stall]]。");
+pick("me","主任動用了他的 ___。","人脈","connections",["connections","collections","corrections"]);
+nar("Jessica 嚐了 [[improved version]] 的腐乳 [[pasta]]——");
+say("jess","sad","（[[was moved to|be moved to]] [[shed tears]]，[[choked up|choke up]]）This is 我 [[soul]] 的 [[turning point]]！");
+say("me","happy","我 [[on the spot]] [[conferred|confer]] 給她「腐乳天使」的 [[title]]！");
+say("jess","happy","（[[thrilled]] 得 [[right there]] [[did the splits|do the splits]]）");
+pay(40,"腐乳天使誕生");
+pick("me","我當場 ___ 給她一個稱號。","授予","confer",["confer","conform","confirm"]);
+spell("jess","園遊會的「攤位」怎麼拼？","stall");
+
+ch("如今","腐乳代購之王","home");
+say("me","sad","如今，我的 [[weight]] 依舊 [[skyrocket]]……");
+say("me","happy","但 [[wallet]] 也 [[bulged|bulge]] 了！");
+pick("me","我的錢包也 ___ 了！","鼓起","bulge",["bulge","budget","bundle"]);
+nar("我 [[inaugurated|inaugurate]] 了腐乳代購 [[business]]，[[monthly sales]] 破千瓶，[[clients]] [[cover]] 五大洲。");
+pay(20,"代購生意興隆");
+nar("每當 [[late at night]] 我 [[count cash]] 時，都會 [[be grateful]] 那塊 [[tiny]] 的腐乳。");
+say("me","happy","[[it was it]] 讓我 [[realize]]：");
+say("me","happy","[[being picky]] 是 [[skinny]] 的 [[privilege]]，而 [[non-selective]] 才是 [[chubby]] 的 [[destiny]]！");
+pick("me","挑食是瘦子的 ___。","特權","privilege",["privilege","prestige","pilgrimage"]);
+spell("me","胖子的「命運」怎麼拼？","destiny");
+end("good");
+// ==S2 end==
+ }
+}
+];
+
+/* ================= Script builder ================= */
+let P=[],L={};
+const ch=(code,title,bgk)=>P.push({t:"ch",code,title,bg:bgk});
+const cast=c=>P.push({t:"cast",c});
+const say=(who,mood,text)=>P.push({t:"say",who,mood,text});
+const nar=text=>P.push({t:"say",who:null,text});
+const msg=(from,text)=>P.push({t:"msg",from,text});
+const phone=on=>P.push({t:"phone",on});
+const pay=(d,why)=>P.push({t:"wallet",d,why});
+const pick=(who,q,hint,a,o,k)=>P.push({t:"pick",who,q,hint,a,o,k:k||a});
+const spell=(who,q,a,k)=>P.push({t:"spell",who,q,a,k:k||a});
+const choice=(q,o)=>P.push({t:"choice",q,o});
+const label=n=>{L[n]=P.length};
+const go=n=>P.push({t:"goto",l:n});
+const end=k=>P.push({t:"end",k});
+
+/* ================= State ================= */
+let ST=STORIES[0],V={},TOTAL=0;
+const skey=id=>"story-rpg-"+id;
+const fresh=()=>({i:0,wallet:ST.meter.start,sanity:5,bg:"room",code:"",title:"",right:null,mood:{},phone:false,msgs:[],msgAt:-1,askedAt:-1,seen:{},mastered:{},missed:{},first:0,asked:0,started:false});
+let S;
+function loadSave(id){try{return JSON.parse(localStorage.getItem(skey(id))||"null")}catch(e){return null}}
+const save=()=>{try{localStorage.setItem(skey(ST.id),JSON.stringify(S))}catch(e){}};
+function useStory(st){
+  ST=st;V={};TOTAL=0;
+  st.scenes.forEach((s,si)=>s[2].forEach(w=>{V[w[0].toLowerCase()]={w:w[0],pos:w[1],zh:w[2],sc:si};TOTAL++}));
+  P=[];L={};st.build();
+  const sv=loadSave(st.id);S=Object.assign(fresh(),sv||{});
+}
+
+const $=s=>document.querySelector(s);
+const stage=$("#stage"),box=$("#box");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rt(s){return esc(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(m,a,b)=>{const k=(b||a).toLowerCase();if(V[k])S.seen[k]=1;return `<button class="vw${S.mastered[k]?" got":""}" data-k="${esc(k)}">${a}</button>`})}
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>';
+const heart=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.3 4.3 2.5h2c.7-1.2 2.1-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="${f?"#ff6b81":"none"}" stroke="${f?"#ff6b81":"#4a585e"}" stroke-width="2"/></svg>`;
+
+/* ================= HUD & stage ================= */
+function hud(){
+  $("#chap").innerHTML=S.code?`${esc(S.code)}<b>${esc(S.title)}</b>`:ST.tag;
+  $("#wallet").textContent=ST.meter.fmt(S.wallet);
+  $("#hearts").innerHTML=Array.from({length:5},(_,i)=>heart(i<S.sanity)).join("");
+  $("#dexBtn").innerHTML=BOOK+`${Object.keys(S.seen).filter(k=>V[k]).length}/${TOTAL}`;
+}
+function drawStage(speaker,card){
+  let h=bg(S.bg);
+  if(S.phone){
+    h+=`<div class="phone"><div class="ph">${esc(ST.phone)}<span>238 人</span></div><div class="msgs" id="msgs">`+
+      S.msgs.map((m,i)=>`<div class="msg${m.from==="你"?" me":""}${i===S.msgs.length-1?" new":""}"><small>${esc(m.from)}</small><div>${rt(m.text)}</div></div>`).join("")+`</div></div>`;
+  }else{
+    const mm=k=>S.mood[k]||"norm";
+    h+=`<div class="por left${speaker&&speaker!=="me"?" dim":""}${speaker==="me"?" talk":""}">${avatar(CH.me,mm("me"))}<span class="nameplate">${t("you")}</span></div>`;
+    if(S.right)h+=`<div class="por right${speaker&&speaker!==S.right?" dim":""}${speaker===S.right?" talk":""}">${avatar(CH[S.right],mm(S.right))}<span class="nameplate">${L2(CH[S.right].n)}</span></div>`;
+  }
+  if(card)h+=`<div class="card"><code>${esc(S.code)}</code><h2>${esc(S.title)}</h2><p>${t("tapStart")}</p></div>`;
+  stage.innerHTML=h;
+  const ms=$("#msgs");if(ms)ms.scrollTop=ms.scrollHeight;
+}
+function toast(t,cls){const d=document.createElement("div");d.className="toast "+cls;d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),2300)}
+
+/* ================= Engine ================= */
+let waiting=false;
+function next(){S.i++;save();run()}
+function run(){
+  const n=P[S.i];waiting=false;closePop();delete box.dataset.done;
+  if(!n)return;
+  switch(n.t){
+   case "ch":S.bg=n.bg;S.code=n.code;S.title=n.title;S.right=null;S.mood={};S.phone=false;S.msgs=[];hud();drawStage(null,true);
+     box.innerHTML=`<span class="who nar">${t("narr")}</span><p class="line">${esc(n.code)}……</p><span class="cont">TAP ▸</span>`;waiting=true;save();return;
+   case "cast":S.right=n.c;S.i++;return run();
+   case "phone":S.phone=n.on;if(!n.on)S.msgs=[];S.i++;return run();
+   case "goto":S.i=L[n.l];return run();
+   case "label":S.i++;return run();
+   case "wallet":S.wallet+=n.d;hud();S.i++;run();toast(ST.meter.toast(n.d)+"  "+n.why,n.d<0?"minus":"plus");return;
+   case "say":
+     if(n.who)S.mood[n.who]=n.mood||"norm";
+     drawStage(n.who);
+     box.innerHTML=(n.who?`<span class="who">${L2(CH[n.who].n)}</span>`:`<span class="who nar">${t("narr")}</span>`)+`<p class="line">${rt(n.text)}</p><span class="cont">TAP ▸</span>`;
+     hud();waiting=true;save();return;
+   case "msg":
+     if(S.msgAt!==S.i){S.msgs.push({from:n.from,text:n.text});S.msgAt=S.i}drawStage(null);
+     box.innerHTML=`<span class="who nar">${t("group")}</span><p class="line">${t("msgSent")(esc(n.from))}</p><span class="cont">TAP ▸</span>`;
+     hud();waiting=true;save();return;
+   case "pick":return doPick(n);
+   case "spell":return doSpell(n);
+   case "choice":return doChoice(n);
+   case "end":return doEnd(n);
+  }
+}
+function lose(){S.sanity=Math.max(0,S.sanity-1);hud();toast(t("sanity"),"minus")}
+function doPick(n){
+  if(n.who)S.mood[n.who]="norm";drawStage(n.who);
+  let wrong=false;if(S.askedAt!==S.i){S.asked++;S.askedAt=S.i}
+  const q=esc(n.q).replace("___",`<span class="blank">?</span>`);
+  box.innerHTML=`${n.who?`<span class="who">${L2(CH[n.who].n)}</span>`:""}<span class="qtag">CHALLENGE</span><p class="line" style="min-height:0">${q} <span class="zhint">（${esc(n.hint)}）</span></p>
+    <div class="opts">${shuffle(n.o).map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join("")}</div><div class="react" id="react"></div>`;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=e=>{e.stopPropagation();
+    if(b.classList.contains("wrong")||box.dataset.done)return;
+    if(b.dataset.o===n.a){
+      box.dataset.done=1;b.classList.add("right");S.mastered[n.k]=1;S.seen[n.k]=1;if(!wrong)S.first++;
+      {const bl=box.querySelector(".blank");if(bl)bl.textContent=n.a}speak(n.a);
+      $("#react").className="react ok";$("#react").textContent=wrong?t("right"):t("first");
+      if(n.who)S.mood[n.who]="happy";drawStage(n.who);hud();
+      setTimeout(next,1000);
+    }else{
+      wrong=true;S.missed[n.k]=1;b.classList.add("wrong");lose();
+      if(n.who)S.mood[n.who]="shock";drawStage(n.who);
+      $("#react").className="react";$("#react").textContent=t("oops")[Math.floor(Math.random()*4)];
+    }
+  });
+}
+function doSpell(n){
+  if(n.who)S.mood[n.who]="norm";drawStage(n.who);
+  if(S.askedAt!==S.i){S.asked++;S.askedAt=S.i}let wrong=false,cur=[];
+  const a=n.a,letters=a.split("");let sh=shuffle(letters),tries=0;while(sh.join("")===a&&tries++<10)sh=shuffle(letters);
+  box.innerHTML=`${n.who?`<span class="who">${L2(CH[n.who].n)}</span>`:""}<span class="qtag">SPELLING</span><p class="line" style="min-height:0">${esc(n.q)} <span class="zhint">（${V[n.k].pos}）</span></p>
+    <div class="slots" id="slots">${letters.map(()=>`<span class="slot"></span>`).join("")}</div>
+    <div class="tiles">${sh.map((c,i)=>`<button class="tile" data-i="${i}">${c}</button>`).join("")}<button class="small" id="undo">${t("undo")}</button></div>
+    <div class="react" id="react"></div>`;
+  const slots=[...box.querySelectorAll(".slot")],tiles=[...box.querySelectorAll(".tile")];
+  const paint=()=>slots.forEach((s,i)=>{s.textContent=cur[i]?cur[i].c:"";s.classList.toggle("f",!!cur[i])});
+  $("#undo").onclick=()=>{const t=cur.pop();if(t)tiles[t.i].disabled=false;paint()};
+  tiles.forEach(tl=>tl.onclick=()=>{
+    if(cur.length>=a.length||box.dataset.done)return;
+    tl.disabled=true;cur.push({c:tl.textContent,i:+tl.dataset.i});paint();
+    if(cur.length===a.length){
+      const ok=cur.map(x=>x.c).join("")===a,sl=$("#slots");
+      if(ok){box.dataset.done=1;sl.classList.add("yes");S.mastered[n.k]=1;S.seen[n.k]=1;if(!wrong)S.first++;speak(a);
+        $("#react").className="react ok";$("#react").textContent=`${V[n.k].w}：${V[n.k].zh}`;
+        if(n.who)S.mood[n.who]="happy";drawStage(n.who);hud();
+        setTimeout(next,1100);
+      }else{wrong=true;S.missed[n.k]=1;sl.classList.add("no");lose();
+        if(n.who)S.mood[n.who]="shock";drawStage(n.who);
+        $("#react").className="react";$("#react").textContent=t("spellNo");
+        setTimeout(()=>{sl.classList.remove("no");cur.forEach(x=>tiles[x.i].disabled=false);cur=[];paint()},700);
+      }
+    }
+  });
+}
+function doChoice(n){
+  S.mood.me="norm";drawStage("me");
+  n.o.forEach(o=>{if(V[o.en])S.seen[o.en]=1});
+  box.innerHTML=`<span class="who">${t("you")}</span><span class="qtag">DECISION</span><p class="line" style="min-height:0">${esc(n.q)}</p>
+   <div class="choices">${n.o.map((o,i)=>`<button class="choice" data-i="${i}"><b>${o.en}</b>　${esc(o.t)}</button>`).join("")}</div>`;
+  box.querySelectorAll(".choice").forEach(b=>b.onclick=e=>{e.stopPropagation();S.i=L[n.o[+b.dataset.i].go];save();run()});
+}
+function doEnd(n){
+  hud();save();
+  const E=ST.endings[n.k],good=n.k==="good",seen=Object.keys(S.seen).filter(k=>V[k]).length;
+  const e=$("#ovEnd");
+  e.innerHTML=`<span class="badge ${good?"good":"bad"}">${ST.tag} · ${good?"GOOD ENDING":"BAD ENDING"}</span>
+   <h2>${L2(E.t)}</h2><p>${L2(E.d)}</p>
+   <div class="stats"><div class="stat"><b>${ST.id==="s2"?S.wallet:ST.meter.fmt(S.wallet)}</b><span>${L2(ST.meter.label)}</span></div>
+     <div class="stat"><b>${S.first}/${S.asked}</b><span>${t("firstTry")}</span></div>
+     <div class="stat"><b>${seen}/${TOTAL}</b><span>${t("found")}</span></div></div>
+   <div class="lesson">${L2(ST.lesson)}</div>
+   <button class="big" id="dexEnd">${t("review")}</button>
+   <button class="ghost" id="again">${L2(E.again)}</button>
+   <button class="ghost" id="menuEnd">${t("menu")}</button>`;
+  e.hidden=false;
+  $("#dexEnd").onclick=()=>openDex();
+  $("#again").onclick=()=>{restart();e.hidden=true;run()};
+  $("#menuEnd").onclick=()=>{e.hidden=true;showTitle()};
+}
+function restart(){const keep={seen:S.seen,mastered:S.mastered,missed:S.missed};S=Object.assign(fresh(),keep,{started:true});save()}
+
+/* ================= Word popover ================= */
+let popEl=null;
+function closePop(){if(popEl){popEl.remove();popEl=null}}
+function openPop(k){
+  closePop();const v=V[k];if(!v)return;S.seen[k]=1;hud();save();
+  popEl=document.createElement("div");popEl.className="pop";
+  popEl.innerHTML=`<div class="pi"><div class="pw">${esc(v.w)}<span class="pp">${v.pos}</span></div><div class="pz">${v.zh}</div></div><button class="ibtn" aria-label="發音">${SPEAK}</button>`;
+  popEl.onclick=e=>e.stopPropagation();
+  popEl.querySelector(".ibtn").onclick=()=>speak(v.w);
+  box.appendChild(popEl);speak(v.w);
+}
+document.addEventListener("click",e=>{const w=e.target.closest(".vw");if(w){e.stopPropagation();openPop(w.dataset.k)}},true);
+function advance(){if(popEl){closePop();return}if(waiting)next()}
+stage.addEventListener("click",()=>advance());
+box.addEventListener("click",e=>{if(e.target.closest(".vw,.opt,.tile,.choice,.small,.pop"))return;advance()});
+document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&waiting&&$("#ovTitle").hidden&&$("#ovDex").hidden&&$("#ovEnd").hidden){e.preventDefault();advance()}});
+
+/* ================= Dex ================= */
+function openDex(){
+  const d=$("#ovDex"),seen=Object.keys(S.seen).filter(k=>V[k]).length,m=Object.keys(S.mastered).filter(k=>V[k]).length;
+  d.innerHTML=`<div class="dexh"><h2>${ST.tag} ${t("book")}</h2><span>${seen}/${TOTAL}</span><button class="ghost" id="dexClose">${t("back")}</button></div>
+   <div class="legend"><span><i style="border-color:var(--good)"></i>${t("lgRight")(m)}</span><span><i style="border-color:var(--bad)"></i>${t("lgMiss")}</span><span><i style="border-color:var(--line)"></i>${t("lgSeen")}</span><span>${t("lgTap")}</span></div>`+
+   ST.scenes.map(s=>`<section class="dsec"><h3><code>${s[0]}</code>${s[1]}</h3><div class="dgrid">`+
+     s[2].map(w=>{const k=w[0].toLowerCase();if(!S.seen[k])return `<div class="dw lock"><b>???</b><span>${t("locked")}</span></div>`;
+       return `<button class="dw${S.mastered[k]?" m":""}${S.missed[k]?" x":""}" data-k="${esc(k)}"><b>${esc(w[0])}</b><span>${w[1]} ${w[2]}</span></button>`}).join("")+`</div></section>`).join("");
+  d.hidden=false;d.scrollTop=0;
+  $("#dexClose").onclick=()=>{d.hidden=true};
+  d.querySelectorAll(".dw[data-k]").forEach(b=>b.onclick=()=>speak(V[b.dataset.k].w));
+}
+$("#dexBtn").onclick=e=>{e.stopPropagation();openDex()};
+$("#homeBtn").onclick=e=>{e.stopPropagation();save();showTitle()};
+
+/* ================= Title / story select ================= */
+function showTitle(){
+  const ov=$("#ovTitle");
+  ov.innerHTML=`<div class="titlebar"><button class="lang" data-lang aria-label="${t("lang")}">${langLabel()}</button></div>
+   <header><code>${t("kicker")}</code><h1>${t("h1")}</h1></header>
+   <ul class="how">${t("how").map(h=>`<li><i>${h[0]}</i>${h[1]}</li>`).join("")}</ul>`+
+   (t("note")?`<p class="note">${t("note")}</p>`:"")+
+   STORIES.map(st=>{
+     const sv=loadSave(st.id);let tot=0;st.scenes.forEach(s=>tot+=s[2].length);
+     const seen=sv?Object.keys(sv.seen||{}).length:0,inprog=sv&&sv.started&&sv.i>0;
+     return `<div class="scard"><code>${st.tag}</code><h2>${L2(st.title)}</h2><p>${LANG==="zh"?st.title.en:`${tot} words · ${st.scenes.length} chapters`}</p>
+       <div class="sprog"><span>${t("words")} ${Math.min(seen,tot)}/${tot}</span><span class="pbar"><i style="width:${Math.min(100,seen/tot*100)}%"></i></span></div>
+       <div class="sbtns">${inprog?`<button class="big" data-cont="${st.id}">${t("cont")}</button><button class="ghost" data-new="${st.id}">${t("over")}</button>`:`<button class="big" data-new="${st.id}">${t("start")}</button>`}</div></div>`}).join("");
+  ov.hidden=false;
+  ov.querySelector("[data-lang]").onclick=toggleLang;
+  ov.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>{useStory(STORIES.find(s=>s.id===b.dataset.new));restart();ov.hidden=true;run()});
+  ov.querySelectorAll("[data-cont]").forEach(b=>b.onclick=()=>{useStory(STORIES.find(s=>s.id===b.dataset.cont));ov.hidden=true;hud();run()});
+}
+
+/* ================= Language switch ================= */
+function langLabel(){return `<span class="${LANG==="en"?"on":""}">EN</span>/<span class="${LANG==="zh"?"on":""}">中</span>`}
+function applyLang(){
+  document.documentElement.lang=LANG==="zh"?"zh-TW":"en";
+  document.title=t("doc");
+  const md=document.querySelector('meta[name="description"]');if(md)md.setAttribute("content",t("desc"));
+  $("#homeBtn").setAttribute("aria-label",t("home"));
+  $("#dexBtn").setAttribute("aria-label",t("dex"));
+  $("#hearts").setAttribute("aria-label",t("sanityLabel"));
+  $("#langBtn").setAttribute("aria-label",t("lang"));
+  $("#langBtn").innerHTML=langLabel();
+}
+function toggleLang(e){
+  if(e)e.stopPropagation();
+  LANG=LANG==="en"?"zh":"en";
+  try{localStorage.setItem("vocabrpg-lang",LANG)}catch(err){}
+  try{const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.set("lang",LANG);history.replaceState(null,"",u)}}catch(err){}
+  applyLang();hud();
+  if(!$("#ovTitle").hidden)return showTitle();
+  if(!$("#ovDex").hidden)openDex();
+  if(!$("#ovEnd").hidden&&P[S.i]&&P[S.i].t==="end")return doEnd(P[S.i]);
+  const n=P[S.i];if(n&&["say","msg","ch"].includes(n.t))run();
+}
+$("#langBtn").onclick=toggleLang;
+
+useStory(STORIES[0]);applyLang();hud();drawStage(null);showTitle();
+</script>
+</body>
+</html>
