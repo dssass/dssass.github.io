@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>色感挑戰｜dssass.com</title>
-<meta name="description" content="60 秒內找出顏色不一樣的那一格，越後面差異越小。你能過幾關？">
+<title>Color Eye Challenge | dssass.com</title>
+<meta name="description" content="Find the one tile that's a different color. It gets harder every level. How far can you go in 60 seconds?">
 <meta name="theme-color" content="#0b1636">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,13 +128,13 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
     </a>
     <div class="lang" role="group" aria-label="Language / 語言">
-      <button type="button" data-lang="zh" lang="zh-TW">中</button><button type="button" data-lang="en" lang="en">EN</button>
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
     </div>
   </div>
 
   <div class="game">
     <div class="head">
-      <h1><span data-i18n="h1a">色感</span><span class="y" data-i18n="h1b">挑戰</span></h1>
+      <h1><span data-i18n="h1a">Color Eye </span><span class="y" data-i18n="h1b">Challenge</span></h1>
       <p class="lead" data-i18n="lead"></p>
     </div>
 
@@ -239,13 +239,13 @@
       copied: "Score copied. Paste it to a friend!", copyFail: "Couldn't copy automatically"
     }
   };
-  var LKEY = "dssass-coloreye-lang", lang = "zh";
+  var LKEY = "dssass-coloreye-lang", lang = "en";
   (function () {
     var q = new URLSearchParams(location.search).get("lang"), saved = null;
     try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
     if (q === "zh" || q === "en") lang = q;
     else if (saved === "zh" || saved === "en") lang = saved;
-    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    else lang = "en";   // 預設英文，中文用切換按鈕
   })();
   function T() { return I18N[lang]; }
   function applyLang() {
