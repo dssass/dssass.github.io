@@ -87,15 +87,23 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .card p{margin:0;color:var(--muted);font-size:.85rem}
 
 /* Dialogue box */
-.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;min-height:150px;position:relative;cursor:pointer}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px 26px;min-height:150px;position:relative;cursor:pointer}
 .who{position:absolute;top:-12px;left:14px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:6px}
 .who.nar{background:var(--panel2);color:var(--muted)}
-.line{font-size:1.02rem;line-height:1.75;margin:4px 0 0;min-height:3.5em}
+.line{font-size:1.02rem;line-height:1.7;margin:4px 0 0;min-height:2.2em}
 .cont{position:absolute;right:14px;bottom:8px;font-size:.72rem;color:var(--muted);font-family:var(--mono);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.35}}
 .vw{font-family:var(--display);font-weight:600;color:var(--word);border-bottom:1.5px dashed currentColor;padding:0 1px;line-height:1.2}
 .vw.got{border-bottom-style:solid}
 
+.eng{display:flex;gap:10px;align-items:flex-start;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.eng p{margin:0;flex:1;min-width:0;font-family:var(--display);font-size:.98rem;line-height:1.55;color:#d3dedc}
+.eng .vw{color:var(--gold)}
+.sp{flex:0 0 auto;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.sp svg{width:17px;height:17px}
+.entog{position:absolute;top:-12px;right:14px;font-family:var(--mono);font-size:.68rem;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.entog.on{border-color:var(--gold);color:var(--gold)}
+.ce{display:block;font-family:var(--display);font-size:.85rem;color:var(--muted);margin-top:2px}
 /* Challenges */
 .qtag{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;color:var(--gold);margin-bottom:2px}
 .blank{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--gold);color:var(--gold);text-align:center;font-family:var(--display);font-weight:600}
@@ -215,7 +223,7 @@ const T={
   oops:["Hmm, not quite…","(Mind goes blank)","Think again!","So close!"],right:"Correct!",first:"First try!",spellNo:"Not quite. Try again.",undo:"Undo",
   good:"GOOD ENDING",bad:"BAD ENDING",firstTry:"First try",found:"Words found",review:"Review in the word book",menu:"Back to stories",
   book:"Word Book",back:"Back",lgRight:m=>`Answered right ${m}`,lgMiss:"Missed before",lgSeen:"Seen",lgTap:"Tap a card to hear it",locked:"Find it in the story",
-  home:"Back to stories",dex:"Word book",lang:"切換成中文"},
+  home:"Back to stories",dex:"Word book",lang:"切換成中文",fullEn:"Full English",readAll:"Read the whole sentence"},
  zh:{doc:"留學單字冒險 | dssass.com",desc:"邊玩劇情邊背單字的文字冒險：跟角色對話、點英文看意思、答題闖關解鎖結局。",
   kicker:"留學生存 RPG",h1:"選一篇故事開始冒險",
   how:[["點","點畫面或對話框，劇情往下走"],["字","綠色英文可以點，看中文、聽發音，同時收進圖鑑"],["題","選擇題和拼字題答錯會扣理智值"],["選","關鍵時刻的選擇會改變劇情"]],
@@ -225,7 +233,7 @@ const T={
   oops:["欸？好像不太對……","（腦袋一片空白）","再想想！","差一點點！"],right:"答對了！",first:"一次答對！",spellNo:"拼錯了，再試一次",undo:"退一格",
   good:"GOOD ENDING",bad:"BAD ENDING",firstTry:"一次答對",found:"收集單字",review:"打開單字圖鑑複習",menu:"回到故事選單",
   book:"單字圖鑑",back:"返回",lgRight:m=>`答題答對 ${m}`,lgMiss:"答錯過",lgSeen:"已遇到",lgTap:"點卡片聽發音",locked:"劇情中解鎖",
-  home:"回到選單",dex:"單字圖鑑",lang:"Switch to English"}
+  home:"回到選單",dex:"單字圖鑑",lang:"Switch to English",fullEn:"全英文句",readAll:"朗讀整句英文"}
 };
 let LANG=(()=>{
   try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")return q}catch(e){}
@@ -338,143 +346,143 @@ const STORIES=[
  build:function(){
 // ==S1 script==
 ch("出發前 8 個月","新生群求房","room");
-nar("你，一個自稱 [[adventurous]]、其實超怕生的社恐，出發前八個月就 [[sneaked|sneak]] 進了學校的新生群。");
-say("me","sad","好緊張……我 [[anxious]] 地打下第一句話：");
+nar("你，一個自稱 [[adventurous]]、其實超怕生的社恐，出發前八個月就 [[sneaked|sneak]] 進了學校的新生群。","I call myself [[adventurous]], but I'm actually super shy online. Eight months before leaving, I [[sneaked|sneak]] into my school's new-student group chat.");
+say("me","sad","好緊張……我 [[anxious]] 地打下第一句話：","So nervous… I [[anxiously|anxious]] typed my first message:");
 pick("me","各位大佬，求 ___！","住宿","accommodation",["accommodation","accomplishment","acquaintance"]);
 phone(true);
-msg("你","各位大佬，求 [[accommodation]]！");
-msg("Leo","轉租找我！");
-msg("Amy","住我家地板，超便宜！");
-msg("房仲 Jason","[[bargain]]！[[bargain]]！限時特價！");
-msg("Leo","轉租找我！！！");
+msg("你","各位大佬，求 [[accommodation]]！","Hi everyone, I'm looking for [[accommodation]]!");
+msg("Leo","轉租找我！","Sublet from me!");
+msg("Amy","住我家地板，超便宜！","Sleep on my floor, super cheap!");
+msg("房仲 Jason","[[bargain]]！[[bargain]]！限時特價！","[[Bargain|bargain]]! [[Bargain|bargain]]! Limited-time deal!");
+msg("Leo","轉租找我！！！","Sublet from me!!!");
 phone(false);
-say("me","shock","訊息在幾秒內把我 [[overwhelmed|overwhelm]]，我整個 [[confused|confuse]]……");
-say("me","shock","這到底是留學群，還是 [[auction]] 拍賣會？");
+say("me","shock","訊息在幾秒內把我 [[overwhelmed|overwhelm]]，我整個 [[confused|confuse]]……","Within seconds, the messages [[overwhelmed|overwhelm]] me, and I was totally [[confused|confuse]]…");
+say("me","shock","這到底是留學群，還是 [[auction]] 拍賣會？","Is this a student group or an [[auction]]?");
 pick("me","群組訊息瞬間 ___ 了我。","淹沒、使應接不暇","overwhelm",["overwhelm","overlook","overcome"]);
 
 ch("出發前 6 個月","Excel 比價大作戰","room");
 cast("kai");
-nar("為了找到 [[optimum]] 的方案，你 [[meticulously]] 做了一張 Excel。");
-say("me","norm","[[compare]] 房租、[[negotiate]] 價格、[[calculate]] 一年總開銷……");
-say("me","norm","連 [[deposit]] 是 [[refundable]] 還是 [[non-refundable]]，我都標紅加粗。");
-say("kai","happy","哈哈哈，你也太 [[obsess]] 了吧！這欄「押金」英文你會拼嗎？");
+nar("為了找到 [[optimum]] 的方案，你 [[meticulously]] 做了一張 Excel。","To find the [[optimum]] deal, you [[meticulously]] built a spreadsheet.");
+say("me","norm","[[compare]] 房租、[[negotiate]] 價格、[[calculate]] 一年總開銷……","[[Compare|compare]] the rent, [[negotiate]] the price, [[calculate]] the total cost for a year…");
+say("me","norm","連 [[deposit]] 是 [[refundable]] 還是 [[non-refundable]]，我都標紅加粗。","I even marked in bold red whether each [[deposit]] is [[refundable]] or [[non-refundable]].");
+say("kai","happy","哈哈哈，你也太 [[obsess]] 了吧！這欄「押金」英文你會拼嗎？","Hahaha, you [[obsess]] over everything! Can you even spell the name of that column?");
 spell("kai","「押金」英文怎麼拼？","deposit");
-say("me","happy","我鄭重 [[declare]]：這叫 [[strategic]] 省錢，[[understand]]？");
+say("me","happy","我鄭重 [[declare]]：這叫 [[strategic]] 省錢，[[understand]]？","Let me [[declare]] this: it's called [[strategic]] saving. [[Understand|understand]]?");
 pick("kai","好啦好啦，你很 ___。","有策略的","strategic",["strategic","statistic","sympathetic"]);
 pick("kai","那押金「可以退」的話，英文是？","可退還的","refundable",["refundable","refillable","renewable"]);
 
 ch("第 1 天 · 03:00","機場驚魂","airport");
 cast("staff");
-nar("機票你 [[eventually]] 選了在吉隆坡 [[transit]] 的 [[budget]] 航班。");
-say("me","sad","[[departure]] 時間凌晨三點，有夠 [[ridiculous]]……");
-nar("到了 [[check-in]] 櫃台，小姐姐 [[glanced|glance]] 了你的 28 吋大箱子一眼。");
-say("staff","norm","Sir, your suitcase is [[overweight]].");
+nar("機票你 [[eventually]] 選了在吉隆坡 [[transit]] 的 [[budget]] 航班。","For the flight, you [[eventually]] picked a [[budget]] airline that [[transits|transit]] in Kuala Lumpur.");
+say("me","sad","[[departure]] 時間凌晨三點，有夠 [[ridiculous]]……","A [[departure]] time of 3 a.m.? That's [[ridiculous]]…");
+nar("到了 [[check-in]] 櫃台，小姐姐 [[glanced|glance]] 了你的 28 吋大箱子一眼。","At the [[check-in]] counter, the staff member [[glanced|glance]] at your huge 28-inch suitcase.");
+say("staff","norm","Sir, your suitcase is [[overweight]].","Sir, your suitcase is [[overweight]].");
 pick("staff","Your suitcase is ___.","超重的","overweight",["overweight","overtime","overseas"]);
-nar("她 [[gestured|gesture]] 指向隔壁櫃台，要你 [[fork]] out 180 美金。");
+nar("她 [[gestured|gesture]] 指向隔壁櫃台，要你 [[fork]] out 180 美金。","She [[gestured|gesture]] toward the next counter: you had to [[fork]] out 180 US dollars.");
 pay(-180,"行李超重費");
-say("me","sad","我 [[reluctant]] 地掏出 [[Visa|visa]] 卡，內心 [[howl]]……");
-say("me","shock","這錢 [[equivalent]] 我半年的 [[allowance]] 啊！");
+say("me","sad","我 [[reluctant]] 地掏出 [[Visa|visa]] 卡，內心 [[howl]]……","I [[reluctantly|reluctant]] pulled out my [[Visa|visa]] card while [[howling|howl]] inside…");
+say("me","shock","這錢 [[equivalent]] 我半年的 [[allowance]] 啊！","That's [[equivalent]] to half a year of my [[allowance]]!");
 pick("me","這筆錢 ___ to 我半年的零用錢。","相等的","equivalent",["equivalent","eventual","equipment"]);
 spell("staff","「轉機」英文怎麼拼？","transit");
 
 ch("第 1 天 · 深夜","鬧鬼青旅","hostel");
 cast("clerk");
-nar("落地後你 [[swift]] 衝出 [[immigration]]，終於 [[located|locate]] 到提前 [[reserved|reserve]] 的 [[hostel]]。");
-nar("前台阿姨 [[handed|hand]] 給你一把 [[ancient]] 的銅鑰匙。");
-say("clerk","norm","（[[mutter]]）[[Beware|beware]] 二樓……那裡會 [[haunt]]……");
+nar("落地後你 [[swift]] 衝出 [[immigration]]，終於 [[located|locate]] 到提前 [[reserved|reserve]] 的 [[hostel]]。","After landing, you made a [[swift]] exit through [[immigration]] and finally [[located|locate]] the [[hostel]] you had [[reserved|reserve]].");
+nar("前台阿姨 [[handed|hand]] 給你一把 [[ancient]] 的銅鑰匙。","The woman at the front desk [[handed|hand]] you an [[ancient]] brass key.");
+say("clerk","norm","（[[mutter]]）[[Beware|beware]] 二樓……那裡會 [[haunt]]……","(She [[mutters|mutter]]) [[Beware|beware]] of the second floor… it's [[haunted|haunt]]…");
 pick("me","阿姨剛剛在「低聲嘀咕」：she ___ed","低聲嘀咕","mutter",["mutter","matter","motor"]);
-say("me","shock","我 [[trembled|tremble]] 著 [[ascend]] 樓梯，一推開門——");
-nar("一股濃郁到不行的「[[fragrant]]」氣味撲面而來！");
-say("me","shock","原來上一位 [[tenant]] 把 [[durian]] 藏在衣櫃裡 [[fermented|ferment]] 了！");
+say("me","shock","我 [[trembled|tremble]] 著 [[ascend]] 樓梯，一推開門——","[[Trembling|tremble]], I [[ascended|ascend]] the stairs and pushed open the door—");
+nar("一股濃郁到不行的「[[fragrant]]」氣味撲面而來！","A very “[[fragrant]]” smell hit you right in the face!");
+say("me","shock","原來上一位 [[tenant]] 把 [[durian]] 藏在衣櫃裡 [[fermented|ferment]] 了！","The last [[tenant]] had hidden a [[durian]] in the wardrobe, and it had [[fermented|ferment]]!");
 pick("me","上一位「房客」：the last ___","房客","tenant",["tenant","tenor","talent"]);
-nar("你 [[gag]] 的聲音 [[echoed|echo]] 整條走廊，[[spectacular]] 得像一首 [[symphony]]。");
+nar("你 [[gag]] 的聲音 [[echoed|echo]] 整條走廊，[[spectacular]] 得像一首 [[symphony]]。","The sound of you [[gagging|gag]] [[echoed|echo]] down the hallway, as [[spectacular]] as a [[symphony]].");
 spell("clerk","衣櫃裡那顆「榴槤」怎麼拼？","durian");
 
 ch("第 2 天","看房：郊區地下室","basement");
 cast("raj");
-nar("第二天 [[dawn]]，你 [[scheduled|schedule]] 了 8 場 [[inspection]]。");
-nar("第一站：[[suburb]] 的 [[basement]]。[[landlord]] 是位 [[eloquent]] 的大哥 Raj。");
-say("raj","happy","My friend! [[facilities]] 齊全，超級 [[spacious]]！");
+nar("第二天 [[dawn]]，你 [[scheduled|schedule]] 了 8 場 [[inspection]]。","At [[dawn]] the next day, you [[scheduled|schedule]] eight [[inspections|inspection]].");
+nar("第一站：[[suburb]] 的 [[basement]]。[[landlord]] 是位 [[eloquent]] 的大哥 Raj。","First stop: a [[basement]] in the [[suburbs|suburb]]. The [[landlord]] was Raj, a very [[eloquent]] guy.");
+say("raj","happy","My friend! [[facilities]] 齊全，超級 [[spacious]]！","My friend! All the [[facilities]] you need, and super [[spacious]]!");
 pick("raj","This room is very ___!","寬敞的","spacious",["spacious","special","gracious"]);
-nar("他 [[claimed|claim]] 得天花亂墜。結果你要 [[squeeze]] 才進得了門。");
-say("me","norm","我 [[measured|measure]] 了一下 [[dimension]]……");
-say("me","sad","剛好能 [[accommodate]] 我家那盆 [[cactus]]。");
+nar("他 [[claimed|claim]] 得天花亂墜。結果你要 [[squeeze]] 才進得了門。","He [[claimed|claim]] it was perfect. But you had to [[squeeze]] just to get through the door.");
+say("me","norm","我 [[measured|measure]] 了一下 [[dimension]]……","I [[measured|measure]] the [[dimensions|dimension]]…");
+say("me","sad","剛好能 [[accommodate]] 我家那盆 [[cactus]]。","It could just about [[accommodate]] my [[cactus]].");
 spell("raj","你那盆「仙人掌」怎麼拼？","cactus");
-say("me","norm","我 [[polite]] 地 [[rejected|reject]]，內心卻在 [[roar]]：");
-say("me","shock","這 [[description]] 也太 [[misleading]] 了吧！");
+say("me","norm","我 [[polite]] 地 [[rejected|reject]]，內心卻在 [[roar]]：","I [[politely|polite]] [[rejected|reject]] it, but inside I wanted to [[roar]]:");
+say("me","shock","這 [[description]] 也太 [[misleading]] 了吧！","This [[description]] is so [[misleading]]!");
 pick("me","The ad is so ___!","誤導的","misleading",["misleading","mislaid","missing"]);
 
 ch("第 2 天 · 第 5 間","看房：夢幻頂樓","roof");
 cast("mike");
-nar("最 [[dramatic]] 的是第 5 間，廣告寫著「[[penthouse]]」。");
-say("me","happy","我已經開始 [[fantasy]]：在 [[balcony]] 上看 [[sunset]]……");
-say("mike","norm","Sorry, the [[elevator]] is broken today.");
+nar("最 [[dramatic]] 的是第 5 間，廣告寫著「[[penthouse]]」。","The most [[dramatic]] one was the fifth flat. The ad called it a “[[penthouse]].”");
+say("me","happy","我已經開始 [[fantasy]]：在 [[balcony]] 上看 [[sunset]]……","I was already living the [[fantasy]]: watching the [[sunset]] from the [[balcony]]…");
+say("mike","norm","Sorry, the [[elevator]] is broken today.","Sorry, the [[elevator]] is broken today.");
 pick("mike","The ___ is broken.","電梯","elevator",["elevator","escalator","elevation"]);
-nar("你 [[panted|pant]] 著爬了 18 層，一開門——");
-say("me","shock","[[leak]] 的 [[ceiling]] 正 [[dripping|drip]] 在我的 [[forehead]] 上！");
+nar("你 [[panted|pant]] 著爬了 18 層，一開門——","You [[panted|pant]] all the way up 18 floors, opened the door, and—");
+say("me","shock","[[leak]] 的 [[ceiling]] 正 [[dripping|drip]] 在我的 [[forehead]] 上！","The [[ceiling]] had a [[leak]], and water was [[dripping|drip]] onto my [[forehead]]!");
 pick("me","The ceiling has a ___!","漏水","leak",["leak","leek","league"]);
-nar("屋裡的 [[temperature]] 熱到可以 [[boil]] 開水。");
-say("me","shock","啊啊啊——！（[[scream]] 著 [[descend]] 樓梯）");
-say("me","sad","我 [[frustrated|frustrate]] 地 [[murmur]]：這種 [[defect]] 怎麼都不 [[disclose]]？");
-say("me","shock","我要 [[complain]] 到 [[ombudsman]] 那裡！");
-say("mike","sad","……（電話掛斷）");
+nar("屋裡的 [[temperature]] 熱到可以 [[boil]] 開水。","The [[temperature]] inside was hot enough to [[boil]] water.");
+say("me","shock","啊啊啊——！（[[scream]] 著 [[descend]] 樓梯）","Aaaah—! (I [[screamed|scream]] and [[descended|descend]] the stairs)");
+say("me","sad","我 [[frustrated|frustrate]] 地 [[murmur]]：這種 [[defect]] 怎麼都不 [[disclose]]？","[[Frustrated|frustrate]], I [[murmured|murmur]]: why didn't they [[disclose]] a [[defect]] like this?");
+say("me","shock","我要 [[complain]] 到 [[ombudsman]] 那裡！","I'm going to [[complain]] to the [[ombudsman]]!");
+say("mike","sad","……（電話掛斷）","…(He hung up.)");
 pick("me","房東必須 ___ 房子的缺陷。","揭露","disclose",["disclose","enclose","dispose"]);
 spell("mike","滴水的「天花板」怎麼拼？","ceiling");
 
 ch("第 3 天","好心學長","cafe");
 cast("kevin");
-nar("第三天你已經 [[exhausted|exhaust]]，卻 [[encountered|encounter]] 一位看起來很 [[generous]] 的 [[senior]]。");
-say("kevin","happy","學弟，我要 [[transfer]] 市中心的 [[studio]]，[[rent]] 比 [[market]] 價低 20%。");
-say("kevin","norm","唯一的 [[condition]]：[[immediately]] 用 [[cash]] 付 3 個月 [[deposit]]。");
+nar("第三天你已經 [[exhausted|exhaust]]，卻 [[encountered|encounter]] 一位看起來很 [[generous]] 的 [[senior]]。","By day three you were [[exhausted|exhaust]], but then you [[encountered|encounter]] a [[senior]] who seemed really [[generous]].");
+say("kevin","happy","學弟，我要 [[transfer]] 市中心的 [[studio]]，[[rent]] 比 [[market]] 價低 20%。","Hey, I'm [[transferring|transfer]] my downtown [[studio]]. The [[rent]] is 20% below the [[market]] price.");
+say("kevin","norm","唯一的 [[condition]]：[[immediately]] 用 [[cash]] 付 3 個月 [[deposit]]。","Just one [[condition]]: you pay three months' [[deposit]] in [[cash]], [[immediately]].");
 pick("kevin","You must pay ___, in cash.","立刻","immediately",["immediately","intimately","immensely"]);
-nar("你 [[hesitated|hesitate]] 三秒，[[glance]] 他學生證上的 [[photograph]]，跟本人 [[identical]]。");
+nar("你 [[hesitated|hesitate]] 三秒，[[glance]] 他學生證上的 [[photograph]]，跟本人 [[identical]]。","You [[hesitated|hesitate]] for three seconds and [[glanced|glance]] at the [[photograph]] on his student card. It was [[identical]] to his face.");
 choice("你要怎麼做？",[
-  {t:"相信學長，當場付 3000 現金",en:"trust",go:"paid"},
-  {t:"先要書面合約和收據，拿去學校住宿中心確認",en:"request",go:"safe"}
+  {t:"相信學長，當場付 3000 現金",e:"Trust him and pay $3,000 in cash on the spot",en:"trust",go:"paid"},
+  {t:"先要書面合約和收據，拿去學校住宿中心確認",e:"Ask for a written contract and a receipt, and check with the school housing office first",en:"request",go:"safe"}
 ]);
 label("paid");
-nar("你決定 [[trust]] 他。當場 [[counted|count]] 出 3000 美金，[[bundled|bundle]] 成一塊 [[brick]] 交給他。");
+nar("你決定 [[trust]] 他。當場 [[counted|count]] 出 3000 美金，[[bundled|bundle]] 成一塊 [[brick]] 交給他。","You decided to [[trust]] him. You [[counted|count]] out 3,000 dollars on the spot, [[bundled|bundle]] it into a [[brick]], and handed it over.");
 pay(-3000,"學長的押金");
-say("me","happy","我還 [[naive]] 地 [[requested|request]] 一張 [[receipt]]……");
-say("kevin","happy","（[[grin]]）[[verbal]] 協議最 [[authentic]] 啦！");
+say("me","happy","我還 [[naive]] 地 [[requested|request]] 一張 [[receipt]]……","I even [[naively|naive]] [[requested|request]] a [[receipt]]…");
+say("kevin","happy","（[[grin]]）[[verbal]] 協議最 [[authentic]] 啦！","(He [[grins|grin]]) A [[verbal]] agreement is the most [[authentic]] kind!");
 pick("me","我真是太 ___ 了。","天真的","naive",["naive","native","navy"]);
 go("dinner");
 label("safe");
-say("me","norm","學長，可以先給我書面合約跟 [[receipt]] 嗎？我想 [[request]] 學校幫忙確認。");
-say("kevin","shock","（[[grin]] 瞬間僵住）[[verbal]] 協議才最 [[authentic]] 啦……");
-nar("他看你完全沒有要 [[count]] 錢的意思，眼神開始飄。");
-say("me","norm","我才沒那麼 [[naive]]。把現金 [[bundle]] 成一塊 [[brick]] 交出去？不可能。");
+say("me","norm","學長，可以先給我書面合約跟 [[receipt]] 嗎？我想 [[request]] 學校幫忙確認。","Could you give me a written contract and a [[receipt]] first? I'd like to [[request]] that the school check it.");
+say("kevin","shock","（[[grin]] 瞬間僵住）[[verbal]] 協議才最 [[authentic]] 啦……","(His [[grin]] freezes) A [[verbal]] agreement is more [[authentic]], trust me…");
+nar("他看你完全沒有要 [[count]] 錢的意思，眼神開始飄。","Seeing you had no plan to [[count]] out any money, he started looking away.");
+say("me","norm","我才沒那麼 [[naive]]。把現金 [[bundle]] 成一塊 [[brick]] 交出去？不可能。","I'm not that [[naive]]. [[Bundle|bundle]] my cash into a [[brick]] and hand it over? No way.");
 pick("me","先給我一張 ___。","收據","receipt",["receipt","recipe","receive"]);
 go("dinner2");
 
 label("dinner");
 ch("第 3 天 · 晚上","慶祝與打臉","dinner");
-nar("晚上你 [[celebrate]] 撿到便宜，[[splash]] out 15 美金點了一塊 [[steak]]。");
+nar("晚上你 [[celebrate]] 撿到便宜，[[splash]] out 15 美金點了一塊 [[steak]]。","That night, you [[celebrated|celebrate]] your great deal and [[splashed|splash]] out 15 dollars on a [[steak]].");
 pay(-15,"慶祝牛排");
-nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「[[prosperous]] 人生開始！」");
+nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「[[prosperous]] 人生開始！」","You [[uploaded|upload]] a photo with the [[caption]]: “A [[prosperous]] life begins!”");
 phone(true);
-msg("你","新家到手！[[prosperous]] 人生開始！");
-msg("小雨學姊","等等，這不是 Kevin 嗎？");
-msg("小雨學姊","那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 跑路了！");
+msg("你","新家到手！[[prosperous]] 人生開始！","Got my new place! A [[prosperous]] life begins!");
+msg("小雨學姊","等等，這不是 Kevin 嗎？","Wait, isn't that Kevin?");
+msg("小雨學姊","那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 跑路了！","That flat is a [[scam]]! He [[graduated|graduate]] and ran off yesterday!");
 phone(false);
-say("me","shock","[[instant]] 被一則 [[comment]] 打臉。我當場 [[froze|freeze]]……");
-say("me","sad","[[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了。");
+say("me","shock","[[instant]] 被一則 [[comment]] 打臉。我當場 [[froze|freeze]]……","One [[comment]] proved me wrong in an [[instant]]. I [[froze|freeze]] right there…");
+say("me","sad","[[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了。","My [[sweat]] [[soaked|soak]] the [[napkin]].");
 pick("me","汗把餐巾紙都 ___ed 了。","浸濕","soak",["soak","sock","soap"]);
 spell("me","害你損失 3000 的「詐騙」怎麼拼？","scam");
 end("bad");
 
 label("dinner2");
 ch("第 3 天 · 晚上","慶祝（沒被）打臉","dinner");
-nar("晚上你 [[celebrate]] 自己守住荷包，[[splash]] out 15 美金點了一塊 [[steak]]。");
+nar("晚上你 [[celebrate]] 自己守住荷包，[[splash]] out 15 美金點了一塊 [[steak]]。","That night, you [[celebrated|celebrate]] keeping your money safe and [[splashed|splash]] out 15 dollars on a [[steak]].");
 pay(-15,"慶祝牛排");
-nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「省下 3000，[[prosperous]] 人生開始！」");
+nar("你 [[uploaded|upload]] 照片，[[caption]] 寫著：「省下 3000，[[prosperous]] 人生開始！」","You [[uploaded|upload]] a photo with the [[caption]]: “Saved $3,000. A [[prosperous]] life begins!”");
 phone(true);
-msg("你","差點租到超便宜套房，但我堅持要合約！");
-msg("小雨學姊","你說 Kevin？那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 回國了！");
-msg("小雨學姊","還好你沒付錢！！");
+msg("你","差點租到超便宜套房，但我堅持要合約！","Almost rented a super cheap studio, but I insisted on a contract!");
+msg("小雨學姊","你說 Kevin？那間房是 [[scam]]！他昨天就 [[graduated|graduate]] 回國了！","You mean Kevin? That flat is a [[scam]]! He [[graduated|graduate]] and flew home yesterday!");
+msg("小雨學姊","還好你沒付錢！！","Good thing you didn't pay!!");
 phone(false);
-say("me","shock","[[instant]] 跳出的 [[comment]] 讓我 [[froze|freeze]] 了三秒……");
-say("me","happy","冷 [[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了，但這次是嚇出來的。");
+say("me","shock","[[instant]] 跳出的 [[comment]] 讓我 [[froze|freeze]] 了三秒……","The [[comment]] popped up in an [[instant]], and I [[froze|freeze]] for three seconds…");
+say("me","happy","冷 [[sweat]] 把 [[napkin]] 都 [[soaked|soak]] 了，但這次是嚇出來的。","Cold [[sweat]] [[soaked|soak]] my [[napkin]], but this time it was from shock, not from losing money.");
 pick("me","冷汗把餐巾紙都 ___ed 了。","浸濕","soak",["soak","sock","soap"]);
 spell("me","你成功躲過的「詐騙」怎麼拼？","scam");
 end("good");
@@ -502,128 +510,128 @@ end("good");
  build:function(){
 // ==S2 script==
 ch("如今","出國胖 20 斤","home");
-nar("都說出國能瘦。能瘦的，說明你還是太 [[fastidious]]。");
-say("me","happy","像我，一塊 [[fermented bean curd]] 就能 [[devour]] 一大碗白飯。");
-say("me","sad","結果出國直接 [[swelled|swell]] 了 20 多斤……");
-say("me","happy","別人可能不是 [[picky]]，但我是真的不 [[selective]]！");
+nar("都說出國能瘦。能瘦的，說明你還是太 [[fastidious]]。","People say you lose weight when you study abroad. If you do, you're just too [[fastidious]].");
+say("me","happy","像我，一塊 [[fermented bean curd]] 就能 [[devour]] 一大碗白飯。","Me? One cube of [[fermented bean curd]] and I can [[devour]] a whole bowl of rice.");
+say("me","sad","結果出國直接 [[swelled|swell]] 了 20 多斤……","So after moving abroad, I [[swelled|swell]] up by more than 10 kilos…");
+say("me","happy","別人可能不是 [[picky]]，但我是真的不 [[selective]]！","Other people might not be [[picky]], but I'm truly not [[selective]] at all!");
 pick("me","我是真的不 ___！","有選擇性的；挑剔的","selective",["selective","selfish","sensitive"]);
 spell("me","一口氣「狼吞虎嚥」一碗飯，英文怎麼拼？","devour");
 
 ch("落地那天","海關驚魂","customs");
 cast("officer");
-nar("事情要從我落地 [[Kangaroo-land|kangaroo-land]] 那天說起。");
-nar("過 [[customs]] 時，海關大哥指著我行李箱裡 6 瓶王致和腐乳。");
-say("officer","shock","（眼神像看到 [[biological weapon]]）Sir, what is THIS?");
-say("officer","angry","Please fill in this [[declaration form]].");
+nar("事情要從我落地 [[Kangaroo-land|kangaroo-land]] 那天說起。","It all started the day I landed in [[Kangaroo-land|kangaroo-land]].");
+nar("過 [[customs]] 時，海關大哥指著我行李箱裡 6 瓶王致和腐乳。","At [[customs]], the officer pointed at the six jars of Wangzhihe fermented tofu in my suitcase.");
+say("officer","shock","（眼神像看到 [[biological weapon]]）Sir, what is THIS?","(Looking at it like a [[biological weapon]]) Sir, what is THIS?");
+say("officer","angry","Please fill in this [[declaration form]].","Please fill in this [[declaration form]].");
 pick("officer","Fill in this ___ form.","申報","declaration",["declaration","decoration","dedication"],"declaration form");
-say("me","happy","（大手一揮）Sir, this is 我的 [[soul sauce]]！");
-nar("那一刻，我 [[evidently]] 聽見身後一位 [[Caucasian chick|caucasian chick]] 發出 [[a scornful snort]]。");
-nar("空氣裡瞬間 [[pervaded|pervade]] 著 [[awkwardness]] 與 [[cumin aroma]]。");
+say("me","happy","（大手一揮）Sir, this is 我的 [[soul sauce]]！","(With a big wave) Sir, this is my [[soul sauce]]!");
+nar("那一刻，我 [[evidently]] 聽見身後一位 [[Caucasian chick|caucasian chick]] 發出 [[a scornful snort]]。","At that moment, I [[evidently]] heard a [[Caucasian chick|caucasian chick]] behind me let out [[a scornful snort]].");
+nar("空氣裡瞬間 [[pervaded|pervade]] 著 [[awkwardness]] 與 [[cumin aroma]]。","[[Awkwardness|awkwardness]] and a [[cumin aroma]] instantly [[pervaded|pervade]] the air.");
 pay(-10,"海關的白眼");
 pick("me","尷尬 ___s 在空氣中。","瀰漫","pervade",["pervade","persuade","prevail"]);
 
 ch("第 1 天","素食室友 Jessica","dorm");
 cast("jess");
-nar("我 [[scurried|scurry]] 到學生公寓。[[roommate]] 是個 [[vegan]] 的 [[ballet dancer]]，叫 Jessica。");
-say("jess","happy","Hi! Nice to meet you!");
-nar("她看我 [[extract]] 出一罐腐乳，整張臉 [[distorted|distort]] 成 [[abstract art]]。");
-say("jess","shock","What... is that smell?");
+nar("我 [[scurried|scurry]] 到學生公寓。[[roommate]] 是個 [[vegan]] 的 [[ballet dancer]]，叫 Jessica。","I [[scurried|scurry]] to the student apartment. My [[roommate]] was a [[vegan]] [[ballet dancer]] named Jessica.");
+say("jess","happy","Hi! Nice to meet you!","Hi! Nice to meet you!");
+nar("她看我 [[extract]] 出一罐腐乳，整張臉 [[distorted|distort]] 成 [[abstract art]]。","When she saw me [[extract]] a jar of fermented tofu, her face [[distorted|distort]] into [[abstract art]].");
+say("jess","shock","What... is that smell?","What... is that smell?");
 pick("me","她的臉 ___ 成了抽象畫。","扭曲","distort",["distort","disturb","distract"]);
-say("me","happy","我 [[obligingly]] 遞上一勺：「來，[[sample]] 一下東方 [[sorcery]]！」");
+say("me","happy","我 [[obligingly]] 遞上一勺：「來，[[sample]] 一下東方 [[sorcery]]！」","I [[obligingly]] held out a spoonful: “Here, [[sample]] some Eastern [[sorcery]]!”");
 pick("me","Here, ___ some Eastern magic!","品嚐","sample",["sample","simple","symbol"]);
-nar("Jessica [[hesitated|hesitate]] 了 0.1 秒，[[heroically]] 吞了下去——");
-nar("三秒後，她 [[pupil]] 地震，[[throat]] 裡發出 [[prehistoric]] 的 [[wail]]。");
-say("jess","shock","AAAAH——！（[[dashed|dash]] 到 [[sink]] 邊 [[gargle]] 自來水）");
+nar("Jessica [[hesitated|hesitate]] 了 0.1 秒，[[heroically]] 吞了下去——","Jessica [[hesitated|hesitate]] for 0.1 seconds, then [[heroically]] swallowed it—");
+nar("三秒後，她 [[pupil]] 地震，[[throat]] 裡發出 [[prehistoric]] 的 [[wail]]。","Three seconds later, her [[pupils|pupil]] were shaking and a [[prehistoric]] [[wail]] came out of her [[throat]].");
+say("jess","shock","AAAAH——！（[[dashed|dash]] 到 [[sink]] 邊 [[gargle]] 自來水）","AAAAH—! (She [[dashed|dash]] to the [[sink]] to [[gargle]] with tap water)");
 pay(-10,"室友的心理陰影");
 pick("jess","她衝到水槽邊 ___。","漱口","gargle",["gargle","giggle","gobble"]);
-say("me","sad","我 [[guilty]] 了三秒……");
-say("me","happy","然後立刻 [[backhand]] 把腐乳 [[smear]] 在 [[toast]] 上，[[crunch]] 一口——");
-say("me","happy","[[soul]] 瞬間 [[sublimate]]。");
+say("me","sad","我 [[guilty]] 了三秒……","I felt [[guilty]] for three seconds…");
+say("me","happy","然後立刻 [[backhand]] 把腐乳 [[smear]] 在 [[toast]] 上，[[crunch]] 一口——","Then, with a casual [[backhand]] swipe, I [[smeared|smear]] the tofu on some [[toast]] and [[crunched|crunch]] into it—");
+say("me","happy","[[soul]] 瞬間 [[sublimate]]。","My [[soul]] instantly [[sublimated|sublimate]].");
 spell("jess","把腐乳「塗抹」在吐司上，怎麼拼？","smear");
 
 ch("第 3 天","迎新會滑鐵盧","hall");
 cast("arjun");
-nar("從此，腐乳成了我 [[socialize]] 的 [[Waterloo|waterloo]]。");
-nar("學校 [[welcome party]] 上，我 [[held aloft|hold aloft]] 一盤 [[fermented-tofu fried rice]] 閃亮登場。");
-nar("眾人 [[sniffed|sniff]] 了一下，[[collectively]] 後退一步，[[as though]] 我 [[were holding|be holding]] [[radioactive]] [[waste]]。");
+nar("從此，腐乳成了我 [[socialize]] 的 [[Waterloo|waterloo]]。","From then on, fermented tofu became my [[Waterloo|waterloo]] whenever I tried to [[socialize]].");
+nar("學校 [[welcome party]] 上，我 [[held aloft|hold aloft]] 一盤 [[fermented-tofu fried rice]] 閃亮登場。","At the school [[welcome party]], I made a grand entrance and [[held aloft|hold aloft]] a plate of [[fermented-tofu fried rice]].");
+nar("眾人 [[sniffed|sniff]] 了一下，[[collectively]] 後退一步，[[as though]] 我 [[were holding|be holding]] [[radioactive]] [[waste]]。","Everyone [[sniffed|sniff]] the air and [[collectively]] stepped back, [[as though]] I [[were holding|be holding]] [[radioactive]] [[waste]].");
 pick("me","眾人 ___ 後退一步。","集體地","collectively",["collectively","correctly","constantly"]);
-say("arjun","happy","I'll try it!（一位印度 [[bro]] [[mustered courage|muster courage]] 嚐了一口）");
-nar("[[the next second|the next second]]，他 [[sprayed|spray]] 了出來——");
+say("arjun","happy","I'll try it!（一位印度 [[bro]] [[mustered courage|muster courage]] 嚐了一口）","I'll try it! (An Indian [[bro]] [[mustered courage|muster courage]] and took a bite)");
+nar("[[the next second|the next second]]，他 [[sprayed|spray]] 了出來——","[[The next second|the next second]], he [[sprayed|spray]] it all out—");
 cast("prof");
-nar("[[grains]] 在空中 [[traced|trace]] 出一道 [[perfect]] 的 [[parabola]]……");
-say("prof","shock","……");
-nar("……[[precisely]] 命中 [[professor]] 的 [[bald head]]。");
+nar("[[grains]] 在空中 [[traced|trace]] 出一道 [[perfect]] 的 [[parabola]]……","The [[grains]] [[traced|trace]] a [[perfect]] [[parabola]] through the air…");
+say("prof","shock","……","…");
+nar("……[[precisely]] 命中 [[professor]] 的 [[bald head]]。","…and landed [[precisely]] on the [[professor]]'s [[bald head]].");
 pick("me","米粒畫出一道完美的 ___。","拋物線","parabola",["parabola","paragraph","parachute"]);
-nar("全場 [[dead silence]]。[[my toes dig a trench]]，當場 [[extract a whole set]] 三室一廳。");
+nar("全場 [[dead silence]]。[[my toes dig a trench]]，當場 [[extract a whole set]] 三室一廳。","[[Dead silence|dead silence]]. I was so embarrassed that [[my toes dig a trench]], deep enough to [[extract a whole set]] of rooms.");
 pay(-30,"迎新會社死");
 spell("prof","被米粒命中的「禿頭」：___ head","bald","bald head");
 
 ch("第 2 週","腐乳變違禁品","board");
-nar("更 [[socially dead]] 的是，[[cafeteria]] 居然 [[surreptitiously]] 把我的腐乳 [[listed as|list as]]「[[contraband]]」，");
-nar("跟 [[durian]]、[[self-heating hotpot]] [[alongside]] 列在一起。");
-say("me","angry","我不服！我很 [[defiant]]！");
+nar("更 [[socially dead]] 的是，[[cafeteria]] 居然 [[surreptitiously]] 把我的腐乳 [[listed as|list as]]「[[contraband]]」，","Even more [[socially dead]]: the [[cafeteria]] [[surreptitiously]] [[listed my tofu as|list as]] “[[contraband]],”");
+nar("跟 [[durian]]、[[self-heating hotpot]] [[alongside]] 列在一起。","right [[alongside]] [[durian]] and [[self-heating hotpot]].");
+say("me","angry","我不服！我很 [[defiant]]！","I won't accept this! I'm [[defiant]]!");
 pick("me","公告把腐乳列為 ___！","違禁品","contraband",["contraband","contract","contrast"]);
-nar("我 [[overnight]] 寫了一份 [[petition]]，用 [[flowery wording]] [[argue]]：");
-say("me","happy","腐乳是「[[Oriental cheese|oriental cheese]]」，[[be rich in]] [[protein]] 與 [[nostalgia]]！");
+nar("我 [[overnight]] 寫了一份 [[petition]]，用 [[flowery wording]] [[argue]]：","[[Overnight|overnight]], I wrote a [[petition]] full of [[flowery wording]] to [[argue]]:");
+say("me","happy","腐乳是「[[Oriental cheese|oriental cheese]]」，[[be rich in]] [[protein]] 與 [[nostalgia]]！","Fermented tofu is “[[Oriental cheese|oriental cheese]],” and it [[is rich in|be rich in]] [[protein]] and [[nostalgia]]!");
 pick("me","腐乳富含 ___。","蛋白質","protein",["protein","proton","protest"]);
-nar("連署人數不夠。於是在 [[signature]] 欄裡，我 [[forged|forge]] 了 233 個 [[foreigners]] 的名字，包括英國女王和蜘蛛人。");
+nar("連署人數不夠。於是在 [[signature]] 欄裡，我 [[forged|forge]] 了 233 個 [[foreigners]] 的名字，包括英國女王和蜘蛛人。","I didn't have enough supporters. So in the [[signature]] column, I [[forged|forge]] the names of 233 [[foreigners]], including Queen Elizabeth II and Spider-Man.");
 spell("me","「偽造」簽名，英文怎麼拼？","forge");
 cast("dir");
-nar("第二天，[[student affairs]] 把我 [[summoned|summon]] 過去。");
-nar("[[livid]] 的 [[director]] [[slammed the table|slam the table]]：");
-say("dir","angry","同學，你 [[are suspected of|be suspected of]] [[falsifying documents]]！");
+nar("第二天，[[student affairs]] 把我 [[summoned|summon]] 過去。","The next day, [[student affairs]] [[summoned|summon]] me.");
+nar("[[livid]] 的 [[director]] [[slammed the table|slam the table]]：","The [[livid]] [[director]] [[slammed the table|slam the table]]:");
+say("dir","angry","同學，你 [[are suspected of|be suspected of]] [[falsifying documents]]！","Young man, you [[are suspected of|be suspected of]] [[falsifying documents]]!");
 pick("dir","You are suspected of ___ documents!","偽造","falsifying",["falsifying","fascinating","finalizing"],"falsifying documents");
 choice("主任盯著你，等你回答……",[
-  {t:"當場認慫，全部招了",en:"confess",go:"conf"},
-  {t:"嘴硬：女王真的有簽！",en:"argue",go:"stubborn"}
+  {t:"當場認慫，全部招了",e:"Chicken out and confess everything",en:"confess",go:"conf"},
+  {t:"嘴硬：女王真的有簽！",e:"Insist: the Queen really did sign it!",en:"argue",go:"stubborn"}
 ]);
 label("stubborn");
-say("me","norm","報告主任，伊莉莎白女王真的有簽……");
-say("dir","angry","（再拍一次桌）你再說一次？");
+say("me","norm","報告主任，伊莉莎白女王真的有簽……","Sir, Queen Elizabeth really did sign it…");
+say("dir","angry","（再拍一次桌）你再說一次？","(Slams the table again) Say that one more time?");
 pay(-10,"嘴硬被拍桌");
 label("conf");
-say("me","sad","我 [[instantly]] [[chickened out|chicken out]]。");
-say("me","sad","我 [[confessed|confess]]：一切都是 [[hunger]] 與 [[homesickness]] 的 [[fault]]……");
+say("me","sad","我 [[instantly]] [[chickened out|chicken out]]。","I [[instantly]] [[chickened out|chicken out]].");
+say("me","sad","我 [[confessed|confess]]：一切都是 [[hunger]] 與 [[homesickness]] 的 [[fault]]……","I [[confessed|confess]]: it was all the [[fault]] of [[hunger]] and [[homesickness]]…");
 pick("me","我 ___ed 了一切。","坦白","confess",["confess","confuse","conflict"]);
 
 ch("那天午夜","主任的祕密","night");
 cast("dir");
-nar("正當我 [[assumed|assume]] 自己要 [[be expelled]] 了，[[plot twist]]——");
-nar("主任 [[surreptitiously]] 塞給我一張 [[note]]：「[[midnight]] 來我辦公室，有 [[something nice]]。」");
+nar("正當我 [[assumed|assume]] 自己要 [[be expelled]] 了，[[plot twist]]——","Just as I [[assumed|assume]] I was about to [[be expelled]], [[plot twist]]—");
+nar("主任 [[surreptitiously]] 塞給我一張 [[note]]：「[[midnight]] 來我辦公室，有 [[something nice]]。」","The director [[surreptitiously]] slipped me a [[note]]: “Come to my office at [[midnight]]. I have [[something nice]].”");
 pick("me","主任 ___ 塞給我一張紙條。","偷偷地","surreptitiously",["surreptitiously","suspiciously","successfully"]);
-say("me","shock","我 [[trembled|tremble]] 著赴約，[[pushed the door|push the door]] 一看——");
-say("me","shock","[[holy moly]]！");
-nar("主任 [[sat upright|sit upright]]，[[in front of]] 他擺著 [[a pot]] [[steaming]] 的 [[fermented-tofu hotpot]]！");
-say("dir","happy","（[[lowered his voice|lower his voice]]）[[actually]]，我也 [[am into|be into]] 這口，只是 [[afraid of losing face]]……");
+say("me","shock","我 [[trembled|tremble]] 著赴約，[[pushed the door|push the door]] 一看——","[[Trembling|tremble]], I went, [[pushed the door|push the door]] open, and—");
+say("me","shock","[[holy moly]]！","[[Holy moly|holy moly]]!");
+nar("主任 [[sat upright|sit upright]]，[[in front of]] 他擺著 [[a pot]] [[steaming]] 的 [[fermented-tofu hotpot]]！","The director [[sat upright|sit upright]], and [[in front of]] him was [[a pot]] of [[steaming]] [[fermented-tofu hotpot]]!");
+say("dir","happy","（[[lowered his voice|lower his voice]]）[[actually]]，我也 [[am into|be into]] 這口，只是 [[afraid of losing face]]……","([[Lowering his voice|lower his voice]]) [[Actually|actually]], I'm [[into|be into]] this stuff too. I was just [[afraid of losing face]]…");
 pick("dir","Actually, I'm ___ this too.","很喜歡","into",["into","onto","unto"],"be into");
-nar("那一刻，我們 [[bridged|bridge]] 了 [[culture]] 與 [[class]] 的 [[chasm]]。");
-nar("在 [[moonlight]] 下 [[clinked bowls|clink bowls]]，[[stench]] 與 [[aroma]] 齊飛，[[autumn water]] [[same color as the sky]]。");
+nar("那一刻，我們 [[bridged|bridge]] 了 [[culture]] 與 [[class]] 的 [[chasm]]。","In that moment, we [[bridged|bridge]] the [[chasm]] of [[culture]] and [[class]].");
+nar("在 [[moonlight]] 下 [[clinked bowls|clink bowls]]，[[stench]] 與 [[aroma]] 齊飛，[[autumn water]] [[same color as the sky]]。","Under the [[moonlight]], we [[clinked bowls|clink bowls]]. [[Stench|stench]] and [[aroma]] rose together, like [[autumn water]] the [[same color as the sky]].");
 pay(30,"主任成了腐乳同好");
 pick("me","___ 與香氣齊飛。","惡臭","stench",["stench","stretch","stencil"]);
 spell("dir","文化與階級的「鴻溝」怎麼拼？","chasm");
 
 ch("一個月後","東方味蕾攤位","fest");
 cast("jess");
-nar("後來，主任 [[deployed|deploy]] 他的 [[connections]]，把腐乳 [[legalized|legalize]] 成「[[specialty seasoning]]」。");
-nar("還在 [[campus festival]] 上 [[launched|launch]] 了「[[Oriental taste buds|taste buds]]」[[stall]]。");
+nar("後來，主任 [[deployed|deploy]] 他的 [[connections]]，把腐乳 [[legalized|legalize]] 成「[[specialty seasoning]]」。","Later, the director [[deployed|deploy]] his [[connections]] and [[legalized|legalize]] fermented tofu as a “[[specialty seasoning]].”");
+nar("還在 [[campus festival]] 上 [[launched|launch]] 了「[[Oriental taste buds|taste buds]]」[[stall]]。","He even [[launched|launch]] an “Oriental [[taste buds]]” [[stall]] at the [[campus festival]].");
 pick("me","主任動用了他的 ___。","人脈","connections",["connections","collections","corrections"]);
-nar("Jessica 嚐了 [[improved version]] 的腐乳 [[pasta]]——");
-say("jess","sad","（[[was moved to|be moved to]] [[shed tears]]，[[choked up|choke up]]）This is 我 [[soul]] 的 [[turning point]]！");
-say("me","happy","我 [[on the spot]] [[conferred|confer]] 給她「腐乳天使」的 [[title]]！");
-say("jess","happy","（[[thrilled]] 得 [[right there]] [[did the splits|do the splits]]）");
+nar("Jessica 嚐了 [[improved version]] 的腐乳 [[pasta]]——","Jessica tried the [[improved version]]: fermented tofu [[pasta]]—");
+say("jess","sad","（[[was moved to|be moved to]] [[shed tears]]，[[choked up|choke up]]）This is 我 [[soul]] 的 [[turning point]]！","(She [[was moved to|be moved to]] [[shed tears]] and [[choked up|choke up]]) This is the [[turning point]] of my [[soul]]!");
+say("me","happy","我 [[on the spot]] [[conferred|confer]] 給她「腐乳天使」的 [[title]]！","[[On the spot|on the spot]], I [[conferred|confer]] on her the [[title]] of “Fermented-Tofu Angel”!");
+say("jess","happy","（[[thrilled]] 得 [[right there]] [[did the splits|do the splits]]）","(So [[thrilled]] that she [[did the splits|do the splits]] [[right there]])");
 pay(40,"腐乳天使誕生");
 pick("me","我當場 ___ 給她一個稱號。","授予","confer",["confer","conform","confirm"]);
 spell("jess","園遊會的「攤位」怎麼拼？","stall");
 
 ch("如今","腐乳代購之王","home");
-say("me","sad","如今，我的 [[weight]] 依舊 [[skyrocket]]……");
-say("me","happy","但 [[wallet]] 也 [[bulged|bulge]] 了！");
+say("me","sad","如今，我的 [[weight]] 依舊 [[skyrocket]]……","These days, my [[weight]] keeps [[skyrocketing|skyrocket]]…");
+say("me","happy","但 [[wallet]] 也 [[bulged|bulge]] 了！","But my [[wallet]] has [[bulged|bulge]] too!");
 pick("me","我的錢包也 ___ 了！","鼓起","bulge",["bulge","budget","bundle"]);
-nar("我 [[inaugurated|inaugurate]] 了腐乳代購 [[business]]，[[monthly sales]] 破千瓶，[[clients]] [[cover]] 五大洲。");
+nar("我 [[inaugurated|inaugurate]] 了腐乳代購 [[business]]，[[monthly sales]] 破千瓶，[[clients]] [[cover]] 五大洲。","I [[inaugurated|inaugurate]] a fermented-tofu shopping [[business]]. [[Monthly sales|monthly sales]] passed a thousand jars, and my [[clients]] [[cover]] five continents.");
 pay(20,"代購生意興隆");
-nar("每當 [[late at night]] 我 [[count cash]] 時，都會 [[be grateful]] 那塊 [[tiny]] 的腐乳。");
-say("me","happy","[[it was it]] 讓我 [[realize]]：");
-say("me","happy","[[being picky]] 是 [[skinny]] 的 [[privilege]]，而 [[non-selective]] 才是 [[chubby]] 的 [[destiny]]！");
+nar("每當 [[late at night]] 我 [[count cash]] 時，都會 [[be grateful]] 那塊 [[tiny]] 的腐乳。","Whenever I [[count cash]] [[late at night]], I [[am grateful|be grateful]] for that [[tiny]] piece of tofu.");
+say("me","happy","[[it was it]] 讓我 [[realize]]：","[[It was it|it was it]] that made me [[realize]]:");
+say("me","happy","[[being picky]] 是 [[skinny]] 的 [[privilege]]，而 [[non-selective]] 才是 [[chubby]] 的 [[destiny]]！","[[Being picky|being picky]] is the [[privilege]] of the [[skinny]], and being [[non-selective]] is the [[destiny]] of the [[chubby]]!");
 pick("me","挑食是瘦子的 ___。","特權","privilege",["privilege","prestige","pilgrimage"]);
 spell("me","胖子的「命運」怎麼拼？","destiny");
 end("good");
@@ -636,9 +644,9 @@ end("good");
 let P=[],L={};
 const ch=(code,title,bgk)=>P.push({t:"ch",code,title,bg:bgk});
 const cast=c=>P.push({t:"cast",c});
-const say=(who,mood,text)=>P.push({t:"say",who,mood,text});
-const nar=text=>P.push({t:"say",who:null,text});
-const msg=(from,text)=>P.push({t:"msg",from,text});
+const say=(who,mood,text,en)=>P.push({t:"say",who,mood,text,en});
+const nar=(text,en)=>P.push({t:"say",who:null,text,en});
+const msg=(from,text,en)=>P.push({t:"msg",from,text,en});
 const phone=on=>P.push({t:"phone",on});
 const pay=(d,why)=>P.push({t:"wallet",d,why});
 const pick=(who,q,hint,a,o,k)=>P.push({t:"pick",who,q,hint,a,o,k:k||a});
@@ -695,6 +703,20 @@ function drawStage(speaker,card){
 }
 function toast(t,cls){const d=document.createElement("div");d.className="toast "+cls;d.textContent=t;stage.appendChild(d);setTimeout(()=>d.remove(),2300)}
 
+const WHY_EN={"行李超重費":"Overweight bag fee","學長的押金":"Deposit to the senior","慶祝牛排":"Celebration steak","海關的白眼":"Side-eye at customs","室友的心理陰影":"Roommate traumatized","迎新會社死":"Party disaster","嘴硬被拍桌":"Talked back","主任成了腐乳同好":"The director loves tofu too","腐乳天使誕生":"A tofu angel is born","代購生意興隆":"Business is booming"};
+/* ================= Full English sentence ================= */
+let SHOWEN=true;try{if(localStorage.getItem("vocabrpg-showen")==="0")SHOWEN=false}catch(e){}
+const plain=s=>s.replace(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g,"$1");
+function engBlock(en){
+  const tog=`<button class="entog${SHOWEN?" on":""}" aria-pressed="${SHOWEN}">${t("fullEn")}</button>`;
+  if(!en)return "";
+  return tog+(SHOWEN?`<div class="eng"><button class="sp" aria-label="${t("readAll")}">${SPEAK}</button><p>${rt(en)}</p></div>`:"");
+}
+function bindEng(en){
+  const sp=box.querySelector(".sp");if(sp)sp.onclick=e=>{e.stopPropagation();speak(plain(en))};
+  const tg=box.querySelector(".entog");if(tg)tg.onclick=e=>{e.stopPropagation();SHOWEN=!SHOWEN;try{localStorage.setItem("vocabrpg-showen",SHOWEN?"1":"0")}catch(err){}run()};
+}
+
 /* ================= Engine ================= */
 let waiting=false;
 function next(){S.i++;save();run()}
@@ -708,16 +730,16 @@ function run(){
    case "phone":S.phone=n.on;if(!n.on)S.msgs=[];S.i++;return run();
    case "goto":S.i=L[n.l];return run();
    case "label":S.i++;return run();
-   case "wallet":S.wallet+=n.d;hud();S.i++;run();toast(ST.meter.toast(n.d)+"  "+n.why,n.d<0?"minus":"plus");return;
+   case "wallet":S.wallet+=n.d;hud();S.i++;run();toast(ST.meter.toast(n.d)+"  "+(LANG==="en"&&WHY_EN[n.why]||n.why),n.d<0?"minus":"plus");return;
    case "say":
      if(n.who)S.mood[n.who]=n.mood||"norm";
      drawStage(n.who);
-     box.innerHTML=(n.who?`<span class="who">${L2(CH[n.who].n)}</span>`:`<span class="who nar">${t("narr")}</span>`)+`<p class="line">${rt(n.text)}</p><span class="cont">TAP ▸</span>`;
-     hud();waiting=true;save();return;
+     box.innerHTML=(n.who?`<span class="who">${L2(CH[n.who].n)}</span>`:`<span class="who nar">${t("narr")}</span>`)+`<p class="line">${rt(n.text)}</p>`+engBlock(n.en)+`<span class="cont">TAP ▸</span>`;
+     bindEng(n.en);hud();waiting=true;save();return;
    case "msg":
      if(S.msgAt!==S.i){S.msgs.push({from:n.from,text:n.text});S.msgAt=S.i}drawStage(null);
-     box.innerHTML=`<span class="who nar">${t("group")}</span><p class="line">${t("msgSent")(esc(n.from))}</p><span class="cont">TAP ▸</span>`;
-     hud();waiting=true;save();return;
+     box.innerHTML=`<span class="who nar">${t("group")} · ${esc(n.from)}</span><p class="line">${rt(n.text)}</p>`+engBlock(n.en)+`<span class="cont">TAP ▸</span>`;
+     bindEng(n.en);hud();waiting=true;save();return;
    case "pick":return doPick(n);
    case "spell":return doSpell(n);
    case "choice":return doChoice(n);
@@ -778,7 +800,7 @@ function doChoice(n){
   S.mood.me="norm";drawStage("me");
   n.o.forEach(o=>{if(V[o.en])S.seen[o.en]=1});
   box.innerHTML=`<span class="who">${t("you")}</span><span class="qtag">DECISION</span><p class="line" style="min-height:0">${esc(n.q)}</p>
-   <div class="choices">${n.o.map((o,i)=>`<button class="choice" data-i="${i}"><b>${o.en}</b>　${esc(o.t)}</button>`).join("")}</div>`;
+   <div class="choices">${n.o.map((o,i)=>`<button class="choice" data-i="${i}"><b>${o.en}</b>　${esc(o.t)}${o.e&&SHOWEN?`<span class="ce">${esc(o.e)}</span>`:""}</button>`).join("")}</div>`;
   box.querySelectorAll(".choice").forEach(b=>b.onclick=e=>{e.stopPropagation();S.i=L[n.o[+b.dataset.i].go];save();run()});
 }
 function doEnd(n){
@@ -815,7 +837,7 @@ function openPop(k){
 document.addEventListener("click",e=>{const w=e.target.closest(".vw");if(w){e.stopPropagation();openPop(w.dataset.k)}},true);
 function advance(){if(popEl){closePop();return}if(waiting)next()}
 stage.addEventListener("click",()=>advance());
-box.addEventListener("click",e=>{if(e.target.closest(".vw,.opt,.tile,.choice,.small,.pop"))return;advance()});
+box.addEventListener("click",e=>{if(e.target.closest(".vw,.opt,.tile,.choice,.small,.pop,.sp,.entog"))return;advance()});
 document.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&waiting&&$("#ovTitle").hidden&&$("#ovDex").hidden&&$("#ovEnd").hidden){e.preventDefault();advance()}});
 
 /* ================= Dex ================= */
