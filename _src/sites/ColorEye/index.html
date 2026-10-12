@@ -38,6 +38,10 @@
   .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; }
   .home:hover { color: var(--sun); border-color: var(--sun); }
   .home svg { width: 16px; height: 16px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang button { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .lang button.on { background: var(--sun); color: #1a1400; }
 
   .game { display: grid; gap: 18px; margin-top: 10px; }
   .game { gap: 14px 32px; }
@@ -120,93 +124,159 @@
 <body>
 <div class="wrap">
   <div class="topbar">
-    <a class="home" href="https://www.dssass.com/" aria-label="回 dssass.com 首頁">
+    <a class="home" href="https://www.dssass.com/" data-i18n-aria="home">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
     </a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="zh" lang="zh-TW">中</button><button type="button" data-lang="en" lang="en">EN</button>
+    </div>
   </div>
 
   <div class="game">
     <div class="head">
-      <h1>色感<span class="y">挑戰</span></h1>
-      <p class="lead">每一關都有一格顏色不一樣，60 秒內能找到幾格？越後面格子越多、差異越小。</p>
+      <h1><span data-i18n="h1a">色感</span><span class="y" data-i18n="h1b">挑戰</span></h1>
+      <p class="lead" data-i18n="lead"></p>
     </div>
 
     <div class="side">
 
       <div class="card">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>玩法</h2>
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span data-i18n="howTitle"></span></h2>
         <ol>
-          <li>點一下顏色不一樣的那一格，就進到下一關。</li>
-          <li>點錯扣 3 秒；用「提示」會閃出答案，但扣 5 秒。</li>
-          <li>時間從你點下第一格開始算。切到別的分頁會自動暫停。</li>
+          <li data-i18n="how1"></li>
+          <li data-i18n="how2"></li>
+          <li data-i18n="how3"></li>
         </ol>
       </div>
 
       <div class="card">
-        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>稱號</h2>
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg><span data-i18n="ranksTitle"></span></h2>
         <ul class="ranks" id="ranks"></ul>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)">你的最佳紀錄：<span class="best" id="best">0</span> 關</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--muted)"><span data-i18n="bestPre"></span><span class="best" id="best">0</span><span data-i18n="bestPost"></span></p>
       </div>
     </div>
 
     <div class="play">
       <div class="hud">
-        <div class="stat"><div class="k">關卡</div><div class="v" id="lv">1</div></div>
-        <div class="stat time" id="timeBox"><div class="k">剩餘秒數</div><div class="v" id="time">60</div></div>
-        <div class="stat"><div class="k">最佳</div><div class="v" id="best2">0</div></div>
+        <div class="stat"><div class="k" data-i18n="level"></div><div class="v" id="lv">1</div></div>
+        <div class="stat time" id="timeBox"><div class="k" data-i18n="left"></div><div class="v" id="time">60</div></div>
+        <div class="stat"><div class="k" data-i18n="best"></div><div class="v" id="best2">0</div></div>
       </div>
       <div class="bar"><i id="bar"></i></div>
       <div class="board-wrap">
-        <div class="board" id="board" role="grid" aria-label="色塊，找出顏色不一樣的那一格"></div>
+        <div class="board" id="board" role="grid" data-i18n-aria="board"></div>
         <div class="overlay" id="over" hidden>
           <div class="ov-in">
-            <div class="label">時間到，你過了</div>
+            <div class="label" data-i18n="over"></div>
             <div class="score" id="oScore">0</div>
             <div class="title" id="oTitle"></div>
             <p id="oMsg"></p>
             <div class="btns">
-              <button class="btn primary" type="button" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>再玩一次</button>
-              <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>分享成績</button>
+              <button class="btn primary" type="button" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="again"></span></button>
+              <button class="btn" type="button" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="share"></span></button>
             </div>
           </div>
         </div>
       </div>
       <div class="tools">
-        <span class="diff">這關的色差：<b id="diff">—</b></span>
+        <span class="diff"><span data-i18n="diff"></span><b id="diff">—</b></span>
         <span class="btns">
-          <button class="btn" type="button" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>提示 −5 秒</button>
-          <button class="btn" type="button" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重來</button>
+          <button class="btn" type="button" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span data-i18n="hint"></span></button>
+          <button class="btn" type="button" id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="restart"></span></button>
         </span>
       </div>
     </div>
   </div>
 
   <footer>
-    <p>這是好玩的小遊戲，不是醫學上的色覺檢查；結果會受螢幕亮度、色彩設定和環境光影響。最佳紀錄只存在你的瀏覽器。</p>
+    <p data-i18n="foot"></p>
     <p>© dssass.com</p>
   </footer>
 </div>
-<div class="toast" id="toast">已複製</div>
+<div class="toast" id="toast"></div>
 
 <script>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var TOTAL = 60, PENALTY = 3, HINT = 5, KEY = "dssass-coloreye-best";
-  var RANKS = [[0, "還在暖身"], [10, "眼力不錯"], [18, "色感敏銳"], [26, "鷹眼"], [33, "人體色票"]];
+  var RANKS = [0, 10, 18, 26, 33];
+  var I18N = {
+    zh: {
+      title: "色感挑戰｜dssass.com", desc: "60 秒內找出顏色不一樣的那一格，越後面差異越小。你能過幾關？",
+      home: "回 dssass.com 首頁", h1a: "色感", h1b: "挑戰",
+      lead: "每一關都有一格顏色不一樣，60 秒內能找到幾格？越後面格子越多、差異越小。",
+      howTitle: "玩法", how1: "點一下顏色不一樣的那一格，就進到下一關。",
+      how2: "點錯扣 3 秒；用「提示」會閃出答案，但扣 5 秒。", how3: "時間從你點下第一格開始算。切到別的分頁會自動暫停。",
+      ranksTitle: "稱號", bestPre: "你的最佳紀錄：", bestPost: " 關",
+      level: "關卡", left: "剩餘秒數", best: "最佳", board: "色塊，找出顏色不一樣的那一格",
+      over: "時間到，你過了", again: "再玩一次", share: "分享成績", diff: "這關的色差：", hint: "提示 −5 秒", restart: "重來",
+      foot: "這是好玩的小遊戲，不是醫學上的色覺檢查；結果會受螢幕亮度、色彩設定和環境光影響。最佳紀錄只存在你的瀏覽器。",
+      ranks: ["還在暖身", "眼力不錯", "色感敏銳", "鷹眼", "人體色票"],
+      range: function (a, b) { return b == null ? a + " 關以上" : a + "–" + b + " 關"; },
+      tile: function (i) { return "第 " + i + " 格"; },
+      levels: function (n) { return n + " 關"; },
+      newBest: "新的最佳紀錄！", bestIs: function (b) { return "你的最佳紀錄是 " + b + " 關，再試一次？"; }, tryAgain: "再試一次，看能不能更進一步。",
+      shareTitle: "色感挑戰", shareText: function (n, r) { return "我在「色感挑戰」60 秒過了 " + n + " 關，稱號是「" + r + "」。你能贏我嗎？"; },
+      copied: "已複製成績，可以貼給朋友", copyFail: "無法自動複製"
+    },
+    en: {
+      title: "Color Eye Challenge | dssass.com", desc: "Find the one tile that's a different color. It gets harder every level. How far can you go in 60 seconds?",
+      home: "Back to dssass.com", h1a: "Color Eye ", h1b: "Challenge",
+      lead: "Every level has one tile in a slightly different shade. How many can you find in 60 seconds? The grid grows and the difference shrinks as you go.",
+      howTitle: "How to play", how1: "Tap the tile that looks different to move on to the next level.",
+      how2: "A wrong tap costs 3 seconds. Hint flashes the answer but costs 5 seconds.", how3: "The clock starts on your first tap and pauses if you switch tabs.",
+      ranksTitle: "Titles", bestPre: "Your best: ", bestPost: " levels",
+      level: "Level", left: "Seconds left", best: "Best", board: "Color tiles. Find the one that's different.",
+      over: "Time's up! You cleared", again: "Play again", share: "Share score", diff: "Color difference: ", hint: "Hint −5s", restart: "Restart",
+      foot: "Just a fun game, not a medical color-vision test. Results depend on your screen brightness, color settings and lighting. Your best score is stored only in this browser.",
+      ranks: ["Warming up", "Sharp eyes", "Color sense", "Hawk eye", "Human color chart"],
+      range: function (a, b) { return b == null ? a + "+ levels" : a + "–" + b + " levels"; },
+      tile: function (i) { return "Tile " + i; },
+      levels: function (n) { return n + (n === 1 ? " level" : " levels"); },
+      newBest: "New personal best!", bestIs: function (b) { return "Your best is " + b + " levels. Try again?"; }, tryAgain: "Give it another go and see if you can beat it.",
+      shareTitle: "Color Eye Challenge", shareText: function (n, r) { return "I cleared " + n + " levels in 60 seconds on Color Eye Challenge and earned \u201c" + r + "\u201d. Can you beat me?"; },
+      copied: "Score copied. Paste it to a friend!", copyFail: "Couldn't copy automatically"
+    }
+  };
+  var LKEY = "dssass-coloreye-lang", lang = "zh";
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  function T() { return I18N[lang]; }
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-aria")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    document.querySelectorAll("#board .tile").forEach(function (b) { b.setAttribute("aria-label", t.tile(+b.getAttribute("data-i") + 1)); });
+  }
+  function setLang(l) {
+    lang = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* ignore */ }
+    var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); try { history.replaceState(null, "", u); } catch (e) { /* file:// */ } }
+    applyLang(); renderRanks(S.state === "over" ? S.level - 1 : undefined); if (S.state === "over") fillOver();
+  }
   var S = { state: "ready", level: 1, left: TOTAL, odd: -1, last: 0, raf: 0, best: 0 };
   try { S.best = parseInt(localStorage.getItem(KEY), 10) || 0; } catch (e) { S.best = 0; }
 
   function gridSize(n) { return n <= 1 ? 2 : n <= 3 ? 3 : n <= 6 ? 4 : n <= 10 ? 5 : n <= 15 ? 6 : n <= 21 ? 7 : 8; }
-  function delta(n) { return Math.max(3, 24 - n * 0.9); }          // 亮度差（HSL L 的百分點）
-  function rankOf(s) { var t = RANKS[0][1]; RANKS.forEach(function (r) { if (s >= r[0]) t = r[1]; }); return t; }
+  function delta(n) { return Math.max(3, 24 - n * 0.9); }          // lightness gap (HSL L points)
+  function rankIdx(s) { var k = 0; RANKS.forEach(function (r, i) { if (s >= r) k = i; }); return k; }
+  function rankOf(s) { return T().ranks[rankIdx(s)]; }
 
   function renderRanks(score) {
-    var me = typeof score === "number" ? rankOf(score) : null;
+    var me = typeof score === "number" ? rankIdx(score) : -1, t = T();
     $("ranks").innerHTML = RANKS.map(function (r, i) {
       var nx = RANKS[i + 1];
-      var rg = nx ? r[0] + "–" + (nx[0] - 1) + " 關" : r[0] + " 關以上";
-      return '<li class="' + (r[1] === me ? "me" : "") + '"><span>' + r[1] + "</span><b>" + rg + "</b></li>";
+      var rg = t.range(r, nx == null ? null : nx - 1);
+      return '<li class="' + (i === me ? "me" : "") + '"><span>' + t.ranks[i] + "</span><b>" + rg + "</b></li>";
     }).join("");
     $("best").textContent = S.best; $("best2").textContent = S.best;
   }
@@ -223,7 +293,7 @@
     board.style.setProperty("--gap", (g >= 7 ? 5 : g >= 5 ? 6 : 8) + "px");
     board.style.setProperty("--r", (g >= 7 ? 7 : g >= 5 ? 9 : 14) + "px");
     var html = "";
-    for (var i = 0; i < n; i++) html += '<button class="tile" type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 格" style="background:' + (i === S.odd ? odd : base) + '"></button>';
+    for (var i = 0; i < n; i++) html += '<button class="tile" type="button" data-i="' + i + '" aria-label="' + T().tile(i + 1) + '" style="background:' + (i === S.odd ? odd : base) + '"></button>';
     board.innerHTML = html;
     $("lv").textContent = S.level;
     $("diff").textContent = (Math.round(d * 10) / 10) + "%";
@@ -250,13 +320,16 @@
     var score = S.level - 1, isBest = score > S.best;
     if (isBest) { S.best = score; try { localStorage.setItem(KEY, String(score)); } catch (e) { /* ignore */ } }
     var t = $("board").querySelector('[data-i="' + S.odd + '"]'); if (t) t.classList.add("found");
-    setTimeout(function () {
-      $("oScore").textContent = score + " 關";
-      $("oTitle").textContent = rankOf(score);
-      $("oMsg").textContent = isBest && score > 0 ? "新的最佳紀錄！" : (S.best > score ? "你的最佳紀錄是 " + S.best + " 關，再試一次？" : "再試一次，看能不能更進一步。");
-      $("over").hidden = false; $("again").focus();
-    }, 650);
+    S.isBest = isBest && score > 0;
+    setTimeout(function () { fillOver(); $("over").hidden = false; $("again").focus(); }, 650);
     renderRanks(score);
+  }
+
+  function fillOver() {
+    var score = S.level - 1, t = T();
+    $("oScore").textContent = t.levels(score);
+    $("oTitle").textContent = rankOf(score);
+    $("oMsg").textContent = S.isBest ? t.newBest : (S.best > score ? t.bestIs(S.best) : t.tryAgain);
   }
 
   function reset() {
@@ -296,17 +369,20 @@
   $("share").addEventListener("click", function () {
     var score = S.level - 1;
     var url = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/ColorEye/";
-    var text = "我在「色感挑戰」60 秒過了 " + score + " 關，稱號是「" + rankOf(score) + "」。你能贏我嗎？";
-    if (navigator.share) { navigator.share({ title: "色感挑戰", text: text, url: url }).catch(function () {}); return; }
+    url += "?lang=" + lang;
+    var t = T(), text = t.shareText(score, rankOf(score));
+    if (navigator.share) { navigator.share({ title: t.shareTitle, text: text, url: url }).catch(function () {}); return; }
     var full = text + " " + url;
     function fb() {
       var ta = document.createElement("textarea"); ta.value = full; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-      document.body.removeChild(ta); toast(ok ? "已複製成績，可以貼給朋友" : "無法自動複製");
+      document.body.removeChild(ta); toast(ok ? T().copied : T().copyFail);
     }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(full).then(function () { toast("已複製成績，可以貼給朋友"); }, fb); else fb();
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(full).then(function () { toast(T().copied); }, fb); else fb();
   });
 
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  applyLang();
   reset();
 })();
 </script>
