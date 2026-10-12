@@ -20,3 +20,12 @@
 - 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
 - 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
 - 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在「所有網站」列表。
+
+## 中英雙語（使用者 2026-10-12 決定）
+
+- 新的子網站一律做成「同一個 index.html 裡有中文和英文」，右上角放「中 / EN」切換按鈕（純文字或 SVG，不用國旗 emoji）。
+- 預設語言順序：網址參數 `?lang=zh` 或 `?lang=en` → localStorage 記住的選擇（包 try/catch）→ 瀏覽器語言（`navigator.language` 以 zh 開頭就用中文，其他用英文）。
+- 切換時要一起改：`<html lang>`（zh-TW / en）、`<title>`、meta description、所有介面文字、提示、Toast、分享文字、表格標題、頁尾出處說明。分享連結要帶上目前的 `lang`。
+- 英文要自然、像給外國朋友看的，不是逐字翻譯；只對台灣人有意義的內容（例如台幣、台灣專有名詞）在英文版加簡短說明。
+- 驗證時兩種語言都要截圖看過，並檢查英文模式下畫面上沒有殘留中文（切換按鈕的「中」除外）。
+- 首頁卡片（HOMEPAGE_SNIPPET.md）維持中文，因為首頁是中文。
