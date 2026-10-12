@@ -245,7 +245,7 @@
     try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
     if (q === "zh" || q === "en") lang = q;
     else if (saved === "zh" || saved === "en") lang = saved;
-    else lang = "en";   // 預設英文，中文用切換按鈕
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";   // 中文手機預設中文，其他預設英文
   })();
   function T() { return I18N[lang]; }
   function applyLang() {
