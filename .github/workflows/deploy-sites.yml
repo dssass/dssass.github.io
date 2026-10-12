@@ -7,10 +7,10 @@ name: Deploy daily sites
 # 共用 deploy.yml 已設定好的 secrets：FTP_HOST / FTP_PORT / FTP_USERNAME / FTP_PASSWORD
 on:
   pull_request:
-    paths: ['_src/sites/*/index.html']
+    paths: ['_src/sites/*/index.html', '_src/sites/*/og.png']
   push:
     branches: [main]
-    paths: ['_src/sites/*/index.html']
+    paths: ['_src/sites/*/index.html', '_src/sites/*/og.png']
   workflow_dispatch:
     inputs:
       slug:
@@ -62,7 +62,7 @@ jobs:
               fi ;;
           esac
           if [ "$EVENT" != workflow_dispatch ]; then
-            list=$(printf '%s\n' "$files" | sed -n 's#^_src/sites/\([^/]*\)/index\.html$#\1#p' | sort -u)
+            list=$(printf '%s\n' "$files" | sed -n 's#^_src/sites/\([^/]*\)/\(index\.html\|og\.png\)$#\1#p' | sort -u)
           fi
           ok=""
           for s in $list; do
@@ -128,12 +128,24 @@ jobs:
               echo "$s：主機上已經是最新版本，不需要上傳。"; continue
             fi
             known=no
+            # 只差在 BOM、換行格式（CRLF）、行尾空白或空行的，視為同一個版本（FileZilla、記事本等工具常會改到這些）
+            clean() { sed '1s/^\xEF\xBB\xBF//' | tr -d '\r' | sed 's/[[:space:]]*$//' | grep -v '^$' || true; }
+            norm() { clean | sha256sum | cut -d' ' -f1; }
+            live_norm=$(norm < "$live")
             for c in $(git log --format=%H -- "$local_file"); do
-              if [ "$(git show "$c:$local_file" | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
+              v=$(git show "$c:$local_file")
+              if [ "$(printf '%s\n' "$v" | sha256sum | cut -d' ' -f1)" = "$live_sum" ]; then
                 known=yes; echo "$s：主機版本對應 commit $c"; break
+              fi
+              if [ "$(printf '%s\n' "$v" | norm)" = "$live_norm" ]; then
+                known=yes; echo "$s：主機版本和 commit $c 只差在 BOM／換行格式／空白，內容相同"; break
               fi
             done
             if [ "$known" = no ] && [ "$FORCE" != "true" ]; then
+              echo "---- 主機版本和這次要上傳的版本差在哪（忽略 BOM、換行格式、行尾空白和空行，前 200 行）----"
+              clean < "$local_file" > /tmp/git.clean; clean < "$live" > /tmp/live.clean
+              diff -u /tmp/git.clean /tmp/live.clean | head -200 || true
+              echo "---- 差異結束 ----"
               echo "::error::主機上的 $s/index.html 不是 git 裡的任何版本（可能用 FileZilla 直接改過，或是同名的舊資料夾）。為了不蓋掉它，已停止部署。請先把主機版本推回 _src/sites/$s/，或手動執行時勾選 force。"
               exit 1
             fi
@@ -144,10 +156,11 @@ jobs:
           echo "upload=$upload" >> "$GITHUB_OUTPUT"
 
       - name: 上傳新版本
-        if: steps.drift.outputs.upload != '' && github.event_name != 'pull_request' && inputs.dry_run != true
+        if: steps.slugs.outputs.list != '' && github.event_name != 'pull_request' && inputs.dry_run != true
         env:
           SSHPASS: ${{ secrets.FTP_PASSWORD }}
           LIST: ${{ steps.drift.outputs.upload }}
+          ALL: ${{ steps.slugs.outputs.list }}
         run: |
           : > put.batch
           for s in $LIST; do
@@ -161,15 +174,29 @@ jobs:
               "rename ${r}.uploading ${r}" \
               "-rm ${r}.old" >> put.batch
           done
+          # 分享預覽圖（og.png）：有就一起上傳，同樣先傳暫存檔再改名
+          for s in $ALL; do
+            [ -f "_src/sites/$s/og.png" ] || continue
+            o="${REMOTE_ROOT}/$s/og.png"
+            printf '%s\n' \
+              "-mkdir ${REMOTE_ROOT}/$s" \
+              "put _src/sites/$s/og.png ${o}.uploading" \
+              "-rm ${o}.old" \
+              "-rename ${o} ${o}.old" \
+              "rename ${o}.uploading ${o}" \
+              "-rm ${o}.old" >> put.batch
+          done
+          if [ ! -s put.batch ]; then echo "沒有要上傳的檔案。"; exit 0; fi
           cat put.batch
           sshpass -e sftp -oBatchMode=no -oStrictHostKeyChecking=accept-new \
             -P "${{ secrets.FTP_PORT }}" -b put.batch \
             "${{ secrets.FTP_USERNAME }}@${{ secrets.FTP_HOST }}"
 
       - name: 確認網站正常
-        if: steps.drift.outputs.upload != '' && github.event_name != 'pull_request' && inputs.dry_run != true
+        if: steps.slugs.outputs.list != '' && github.event_name != 'pull_request' && inputs.dry_run != true
         env:
           LIST: ${{ steps.drift.outputs.upload }}
+          ALL: ${{ steps.slugs.outputs.list }}
         run: |
           sleep 5
           for s in $LIST; do
@@ -180,4 +207,10 @@ jobs:
             title=$(sed -n 's#.*<title>\(.*\)</title>.*#\1#p' "_src/sites/$s/index.html" | head -1)
             grep -qF "$title" page.html
             echo "✅ ${url} 已更新"
+          done
+          for s in $ALL; do
+            [ -f "_src/sites/$s/og.png" ] || continue
+            code=$(curl -sL -o /dev/null -w '%{http_code} %{content_type}' "${PUBLIC_ROOT}/$s/og.png?v=${GITHUB_SHA}")
+            echo "$s/og.png：${code}"
+            case "$code" in "200 image/png"*) echo "✅ 預覽圖已上線" ;; *) echo "::error::$s/og.png 沒有正常回傳圖片"; exit 1 ;; esac
           done
