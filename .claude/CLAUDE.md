@@ -30,3 +30,9 @@
 - 英文要自然、像給外國朋友看的，不是逐字翻譯；只對台灣人有意義的內容（例如台幣、台灣專有名詞）在英文版加簡短說明。
 - 驗證時兩種語言都要截圖看過：用 en-US 瀏覽器打開要是英文，且畫面上沒有殘留中文（切換按鈕的「中」除外）；用 zh-TW 瀏覽器打開、`?lang=zh` 或按「中」要是完整中文；切換後重新整理要記得選擇。
 - 首頁卡片（HOMEPAGE_SNIPPET.md）維持中文，因為首頁是中文。
+
+## 分享預覽圖（使用者 2026-10-12 發現 LINE／FB 分享時預覽是空白）
+
+- 每個子網站都要有 `_src/sites/<Slug>/og.png`（1200×630 PNG，跟網站同一套配色，大字標題＋一個代表功能的圖形＋ dssass.com），`deploy-sites.yml` 會跟 `index.html` 一起上傳。
+- `<head>` 要有：`og:type`、`og:site_name`、`og:title`、`og:description`、`og:url`（`https://www.dssass.com/<Slug>/`）、`og:image`（`https://www.dssass.com/<Slug>/og.png`，一定要絕對網址）、`og:image:width`、`og:image:height`、`twitter:card`=`summary_large_image`。
+- 可以用 playwright 開一個 1200×630 的 HTML 卡片截圖產生 og.png，做完要親自看過圖（字不能被切到、斷行要好看）。
