@@ -132,8 +132,10 @@ jobs:
           code=$(curl -sL -o page.html -w '%{http_code}' "${PUBLIC_URL}?v=${GITHUB_SHA}")
           echo "HTTP ${code}"
           test "$code" = 200
-          # 每個 git 裡有的連結都要出現在線上的首頁
-          for href in $(grep -o 'href="https://www.dssass.com/[A-Za-z0-9_-]*"' "$LOCAL_FILE" | sort -u); do
-            grep -qF "$href" page.html || { echo "::error::線上首頁找不到 $href"; exit 1; }
-          done
+          # 首頁的網站列表由「網站資料」區塊（SITES）產生：每個 slug 都要出現在線上的首頁
+          slugs=$(grep -o "slug: '[^']*'" "$LOCAL_FILE" | sort -u)
+          test -n "$slugs" || { echo "::error::$LOCAL_FILE 裡找不到任何 slug: '...'（網站資料區塊壞了？）"; exit 1; }
+          while IFS= read -r s; do
+            grep -qF "$s" page.html || { echo "::error::線上首頁找不到 $s"; exit 1; }
+          done <<< "$slugs"
           echo "✅ ${PUBLIC_URL} 已更新"

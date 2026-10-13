@@ -21,9 +21,16 @@
 - 使用者 2026-10-12 決定：每日子網站「檢查通過就自動上線」。每日 routine 自己做品質檢查（node --check、playwright 手機／桌機截圖、實際操作主要功能）和 PR 上的部署試跑，全部通過就由 Claude 自己合併，不用等使用者按 Merge；沒通過就不合併並回報原因。
 - Travel 的原始檔是 `_src/travel/Travel.html`，由 `deploy-travel.yml` 部署。
 - 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
-- 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
-- 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在「所有網站」列表。
-- 星球 `data-r` 以 `_src/home/index.html` 實際最大的值 +0.07 為準，ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
+- 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
+
+## 首頁是資料驅動的（使用者 2026-10-13 決定改成這樣）
+
+- 首頁的星系、網站卡片、分類按鈕、跑馬燈全部由 `_src/home/index.html` 裡的「網站資料」區塊（`window.CATEGORIES`、`window.SITES`）產生。**加網站只在 `SITES` 最後加一筆物件**，不要再貼 `.planet`／`.tile` HTML、`.t-xxx` CSS 或 SVG ellipse，也沒有 `data-r` 要算了。欄位說明寫在資料區塊開頭的註解。
+- 資料不能拆成獨立的 `.js` 檔：`deploy-home.yml` 只上傳 `index.html` 這一個檔案。
+- 舊的 `HOMEPAGE_SNIPPET.md` 是 HTML 片段格式，加進首頁時把它換成一筆資料：`slug`、`title`、`tag`、`desc`（照片段的卡片文字）、`c`（片段裡的 `--c1`、`--c2`）、`cat`（選一個現有分類；都不合適才在 `CATEGORIES` 加新的）、`added`（加進首頁那天，14 天內會顯示 NEW）。新寫的 `HOMEPAGE_SNIPPET.md` 直接寫成這樣一筆資料。
+- 軌道規則（程式自動處理）：一個分類一條軌道，同軌多顆星球平均分布；內圈最多 3 顆、每往外一圈多 1 顆，放不下的自動進外圍小行星帶。所以首頁不再有星球數量上限，也不用請使用者選一顆換下來。
+- 分類的順序就是軌道由內到外的順序；`size: 'big' | 'wide'` 只留給想放大的精選卡片，一般網站不要填。
+- 改完首頁要用 playwright 開桌機和手機寬度截圖，確認星球數、卡片數和 `SITES` 筆數對得上，且 console 沒有錯誤。
 - 每日 routine「dssass 每日新增兩個子網站」每天 09:47（台北）做 2 個網站、各開一個 PR；同一天已經做過的數量要扣掉，使用者另外要求做的網站（例如 VocabRPG）不算。兩個網站方向要不同（工具／指南／資料視覺化／小遊戲輪流），配色、視覺風格要跟首頁和其他子網站明顯不同。
 - 這個 routine 綁在固定的工作階段（session_01P4D5yr1Ln4F66S5pZqRps5）上跑，因為每次開新工作階段的排程沒有 repo 推送權限。舊的「dssass 每日新子網站」routine 已停用，不要再打開，不然一天會跑兩次。
 
