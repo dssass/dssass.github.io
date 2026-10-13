@@ -2,7 +2,7 @@
 
 使用者：dssass。回報一律用繁體中文，手機好讀、標題清楚。
 
-- 使用者大多用手機看回報，也不熟 git 術語：PR、merge、branch 要用白話解釋（例如「合併＝上線」「PR＝待審的版本」），重點放最前面。
+- 寫進這份 CLAUDE.md 的內容：凡是描述使用者的偏好或決定，只寫使用者明確說過的；技術經驗可以照寫（使用者 2026-10-13 指定）。
 - 做完網站要附手機截圖；網站上線後我這邊的沙盒連不到 dssass.com，要請使用者自己用手機打開確認，不要說成「我已經看過線上版」。
 
 ## 做網站的時候：不要用 emoji
@@ -23,10 +23,9 @@
 - 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
 - 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
 - 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在「所有網站」列表。
-- 星球 `data-r` 一律照 `_src/home/index.html` 實際用的值往外加 0.07（目前 0.19～0.54，下一個 0.61），ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
+- 星球 `data-r` 以 `_src/home/index.html` 實際最大的值 +0.07 為準，ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
 - 每日 routine「dssass 每日新增兩個子網站」每天 09:47（台北）做 2 個網站、各開一個 PR；同一天已經做過的數量要扣掉，使用者另外要求做的網站（例如 VocabRPG）不算。兩個網站方向要不同（工具／指南／資料視覺化／小遊戲輪流），配色、視覺風格要跟首頁和其他子網站明顯不同。
 - 這個 routine 綁在固定的工作階段（session_01P4D5yr1Ln4F66S5pZqRps5）上跑，因為每次開新工作階段的排程沒有 repo 推送權限。舊的「dssass 每日新子網站」routine 已停用，不要再打開，不然一天會跑兩次。
-- 既有網站的語言：只有 ColorEye 改成雙語（使用者 2026-10-12 指定「ColorEye 改就好了」）；Timezone、Compound、TipUSA 維持中文，沒有要求不要改成雙語。
 
 ## 中英雙語（使用者 2026-10-12 決定）
 
@@ -46,7 +45,6 @@
 
 ## 部署與主機（踩過的坑）
 
-- 使用者有時會用 FileZilla 等工具直接改主機上的檔案。例如 Timezone 的線上版是使用者自己大改過的「Timezone Studio」（有作息設定、智慧找時間、換算、建立會議、收藏，也有 emoji），repo 裡的 `_src/sites/Timezone/index.html` 就是那個版本，不要用舊版蓋掉，也不要順手刪它的 emoji。
 - 部署被擋下「主機上的 <Slug>/index.html 不是 git 裡的任何版本」時，代表主機上有人改過：先手動執行 `snapshot-sites.yml`（輸入 Slug），它會把主機版本推到 `snapshot-site/<Slug>` 分支；把那個檔案原封不動 commit 進工作分支（讓它進 git 紀錄），再在上面改。不要用 force 硬蓋。
 - 部署的比對會忽略 BOM、CRLF、行尾空白和空行（Windows 記事本／FileZilla 常改到這些）；擋下時紀錄裡會印出清理後的差異，可以用 `get_job_logs` 讀。
 - `deploy-sites.yml` 只會上傳每個子網站的 `index.html` 和 `og.png`，其他檔案（圖片、JS、CSS）不會上傳，所以網站要維持單一檔案；要加新的檔案類型得先改 workflow。
