@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Life in Weeks | dssass.com</title>
+<meta name="description" content="Enter your birthday and see your whole life as a grid of weeks: how many you have lived, where you are now, and the moments that mattered.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Your Life in Weeks | dssass.com">
+<meta property="og:description" content="Enter your birthday and see your whole life as a grid of weeks: how many you have lived, where you are now, and the moments that mattered.">
+<meta property="og:url" content="https://www.dssass.com/LifeWeeks/">
+<meta property="og:image" content="https://www.dssass.com/LifeWeeks/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141414">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141414;
+    --bg2: #1c1c1c;
+    --line: #2f2f2f;
+    --bone: #ece6da;
+    --text: #ece6da;
+    --muted: #9a9488;
+    --future: #2b2b2b;
+    --coral: #ff6b5b;
+    --gold: #2ec4b6;
+    --serif: "Fraunces", "Noto Serif TC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif; line-height: 1.55; min-height: 100vh; overflow-x: hidden; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Inter", system-ui, sans-serif; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .home:hover { color: var(--coral); border-color: var(--coral); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang button { border: 0; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .lang button.on { background: var(--bone); color: var(--bg); }
+
+  .eyebrow { font-family: var(--serif); font-style: italic; color: var(--coral); font-size: 16px; }
+  h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(32px, 7.5vw, 58px); line-height: 1.05; margin: 2px 0 8px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); margin: 0; max-width: 600px; font-size: 15px; }
+
+  .layout { display: grid; gap: 18px; margin-top: 20px; }
+  @media (min-width: 920px) { .layout { grid-template-columns: 330px 1fr; align-items: start; } .side { position: sticky; top: 14px; } }
+  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .card h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+  html[lang="zh-TW"] .card h2 { letter-spacing: .04em; }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .label b { font-family: var(--serif); font-size: 18px; }
+  input[type=date], input[type=text] { width: 100%; background: #111; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: inherit; font-size: 16px; color-scheme: dark; }
+  input:focus { outline: 2px solid var(--coral); outline-offset: 1px; }
+  input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margin: 0; }
+  .hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font-family: var(--serif); font-weight: 800; font-size: 28px; line-height: 1.15; }
+  .stat .v.coral { color: var(--coral); }
+  .stat .s { font-size: 12px; color: var(--muted); }
+
+  .gridcard { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px 12px; }
+  .grid-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .canvas-box { position: relative; touch-action: pan-y; }
+  canvas { display: block; width: 100%; }
+  .axis { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; padding-left: 26px; margin-bottom: 4px; }
+  .tip { position: absolute; pointer-events: none; background: var(--bone); color: var(--bg); font-size: 12px; line-height: 1.45; border-radius: 8px; padding: 6px 9px; opacity: 0; transition: opacity .1s; white-space: nowrap; z-index: 3; }
+  .tip.show { opacity: 1; }
+  .tip b { font-weight: 700; }
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 6px 0 2px; }
+
+  .events { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+  .events li { display: flex; align-items: center; gap: 8px; font-size: 14px; background: #111; border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; }
+  .events li i { width: 10px; height: 10px; border-radius: 2px; background: var(--gold); flex: none; }
+  .events li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .events li small { color: var(--muted); font-size: 12px; }
+  .del { border: 0; background: none; color: var(--muted); width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; flex: none; }
+  .del:hover { color: var(--coral); }
+  .del svg { width: 14px; height: 14px; }
+  .addev { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .addev .btn { grid-column: span 2; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: transparent; border-radius: 10px; padding: 9px 12px; font-size: 14px; font-weight: 700; }
+  .btn:hover { border-color: var(--coral); color: var(--coral); }
+  .btn.primary { background: var(--coral); border-color: var(--coral); color: #1a0f0d; }
+  .btn.primary:hover { color: #1a0f0d; filter: brightness(1.06); }
+  .btn svg { width: 16px; height: 16px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .quote { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--bone); margin: 14px 2px 0; }
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--bone); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  footer { color: var(--muted); font-size: 12px; padding-top: 26px; }
+  footer ul { padding-left: 18px; margin: 6px 0 10px; }
+  @media (max-width: 520px) { .stat .v { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" data-i18n-aria="home" aria-label="Back to dssass.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
+    </a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow" data-i18n="eyebrow">Life in Weeks</div>
+    <h1 data-i18n="h1">Your life, one square a week</h1>
+    <p class="lead" data-i18n="lead">Each row is one year of your life, each square one week. Enter your birthday to see how many you have lived and where you are right now.</p>
+  </header>
+
+  <div class="layout">
+    <div class="side">
+      <section class="card">
+        <h2 data-i18n="you">You</h2>
+        <div class="field">
+          <label class="label" for="birth"><span data-i18n="birth">Your birthday</span></label>
+          <input type="date" id="birth" min="1920-01-01">
+          <p class="hint" data-i18n="private">Stays on this device. Nothing is uploaded.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="span"><span data-i18n="span">Years on the grid</span><b id="spanOut">80</b></label>
+          <input type="range" id="span" min="60" max="100" step="1" value="80">
+          <p class="hint" data-i18n="spanHint">Just a round number to draw the grid, not a prediction.</p>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <h2 data-i18n="moments">Moments that mattered</h2>
+        <form class="addev" id="evForm">
+          <input type="date" id="evDate" required data-i18n-aria="evDate">
+          <input type="text" id="evText" maxlength="40" required data-i18n-ph="evPh" placeholder="e.g. Moved abroad">
+          <button class="btn primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add">Add</span></button>
+        </form>
+        <ul class="events" id="events"></ul>
+      </section>
+    </div>
+
+    <div>
+      <div class="stats" id="stats"></div>
+      <section class="gridcard">
+        <div class="grid-head">
+          <div class="legend">
+            <span><i style="background:var(--bone)"></i><span data-i18n="lgLived">Lived</span></span>
+            <span><i style="background:var(--coral)"></i><span data-i18n="lgNow">This week</span></span>
+            <span><i style="background:var(--gold)"></i><span data-i18n="lgMoment">Moment</span></span>
+            <span><i style="background:var(--future);outline:1px solid #3a3a3a"></i><span data-i18n="lgAhead">Ahead</span></span>
+          </div>
+        </div>
+        <div class="axis"><span data-i18n="axisL">Week 1</span><span data-i18n="axisR">Week 52</span></div>
+        <div class="canvas-box" id="box">
+          <canvas id="cv" role="img" data-i18n-aria="gridAria"></canvas>
+          <div class="tip" id="tip"></div>
+        </div>
+        <p class="empty" id="empty" data-i18n="emptyMsg">Pick your birthday to fill in the weeks you have lived.</p>
+      </section>
+      <p class="quote" id="quote"></p>
+      <div class="actions">
+        <button class="btn primary" type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="share">Share my weeks</span></button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p data-i18n="foot">Each row is one year starting on your birthday, split into 52 weeks (the last few days of each year fold into week 52). Your birthday and moments are stored only in this browser; the share text contains numbers only, never your birthday.</p>
+    <strong data-i18n="inspired">Inspired by</strong>
+    <ul><li><a href="https://waitbutwhy.com/2014/05/life-weeks.html" target="_blank" rel="noopener">Wait But Why: Your Life in Weeks</a></li></ul>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var DAY = 86400000;
+  var I18N = {
+    en: {
+      title: "Your Life in Weeks | dssass.com", desc: "Enter your birthday and see your whole life as a grid of weeks: how many you have lived, where you are now, and the moments that mattered.",
+      home: "Back to dssass.com", eyebrow: "Life in Weeks", h1: "Your life, one square a week",
+      lead: "Each row is one year of your life, each square one week. Enter your birthday to see how many you have lived and where you are right now.",
+      you: "You", birth: "Your birthday", private: "Stays on this device. Nothing is uploaded.",
+      span: "Years on the grid", spanHint: "Just a round number to draw the grid, not a prediction.",
+      moments: "Moments that mattered", evDate: "Date of the moment", evPh: "e.g. Moved abroad", add: "Add",
+      lgLived: "Lived", lgNow: "This week", lgMoment: "Moment", lgAhead: "Ahead", axisL: "Week 1", axisR: "Week 52",
+      gridAria: "Grid of weeks in your life", emptyMsg: "Pick your birthday to fill in the weeks you have lived.", share: "Share my weeks",
+      foot: "Each row is one year starting on your birthday, split into 52 weeks (the last few days of each year fold into week 52). Your birthday and moments are stored only in this browser; the share text contains numbers only, never your birthday.",
+      inspired: "Inspired by",
+      sLived: "Weeks lived", sLeft: "Weeks ahead on the grid", sPct: "Of the grid", sBday: "Next birthday",
+      sAge: function (y) { return "Age " + y; }, sDays: function (d) { return fmt(d) + " days lived"; }, sOf: function (n) { return "of " + fmt(n); },
+      inDays: function (d) { return d === 0 ? "Today!" : "In " + d + (d === 1 ? " day" : " days"); },
+      quote: function (w) { return "You have about " + fmt(w) + " Mondays left on this grid. Make a few of them count."; },
+      tipAge: function (a, w) { return "Age " + a + ", week " + w; }, tipNow: "You are here",
+      shareText: function (w, p, y) { return "I've lived " + fmt(w) + " weeks, " + p + "% of a " + y + "-year grid. See your life in weeks:"; },
+      shareNo: "Add your birthday first", copied: "Copied. Paste it anywhere!", copyFail: "Couldn't copy automatically", remove: "Remove", dash: "—"
+    },
+    zh: {
+      title: "人生週數｜dssass.com", desc: "輸入生日，把一輩子畫成一格一格的週：看看已經過了幾週、現在在哪裡，還有那些重要的時刻。",
+      home: "回 dssass.com 首頁", eyebrow: "Life in Weeks", h1: "一格一週，看見你的人生",
+      lead: "每一列是人生的一年，每一格是一週。輸入生日，看看你已經過了幾週、現在走到哪裡。",
+      you: "你", birth: "你的生日", private: "只存在這台裝置，不會上傳。",
+      span: "格子畫幾年", spanHint: "只是畫格子用的整數，不是預測。",
+      moments: "重要的時刻", evDate: "時刻的日期", evPh: "例如：出國留學", add: "加入",
+      lgLived: "已經過了", lgNow: "這一週", lgMoment: "重要時刻", lgAhead: "還沒到", axisL: "第 1 週", axisR: "第 52 週",
+      gridAria: "人生的週數格子", emptyMsg: "選好生日，就會填上你已經走過的每一週。", share: "分享我的週數",
+      foot: "每一列從你的生日開始算一年，分成 52 週（每年最後一兩天併進第 52 週）。生日和重要時刻只存在這個瀏覽器；分享文字只有數字，不會包含你的生日。",
+      inspired: "靈感來源",
+      sLived: "已經過了幾週", sLeft: "格子上還剩", sPct: "占整張格子", sBday: "下次生日",
+      sAge: function (y) { return y + " 歲"; }, sDays: function (d) { return "已經過了 " + fmt(d) + " 天"; }, sOf: function (n) { return "共 " + fmt(n) + " 週"; },
+      inDays: function (d) { return d === 0 ? "就是今天！" : "還有 " + d + " 天"; },
+      quote: function (w) { return "這張格子上，你大約還有 " + fmt(w) + " 個星期一。挑幾個好好過。"; },
+      tipAge: function (a, w) { return a + " 歲・第 " + w + " 週"; }, tipNow: "你在這裡",
+      shareText: function (w, p, y) { return "我已經走過 " + fmt(w) + " 週，是 " + y + " 年格子的 " + p + "%。來看看你的人生週數："; },
+      shareNo: "先輸入生日", copied: "已複製，貼給朋友吧", copyFail: "無法自動複製", remove: "刪除", dash: "—"
+    }
+  };
+  function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+
+  var KEY = "dssass-lifeweeks-v1", LKEY = "dssass-lifeweeks-lang";
+  var S = { birth: "", span: 80, events: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var x in S) if (x in o) S[x] = o[x]; } } catch (e) { /* ignore */ }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+  var q = new URLSearchParams(location.search), lang = "en";
+  (function () {
+    var lq = q.get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (lq === "zh" || lq === "en") lang = lq;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  function T() { return I18N[lang]; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  // ---- date math (local calendar dates) ----
+  function parse(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function bdayInYear(b, age) { var d = new Date(b.getFullYear() + age, b.getMonth(), b.getDate()); if (d.getMonth() !== b.getMonth()) d = new Date(b.getFullYear() + age, b.getMonth() + 1, 0); return d; }
+  function ageAt(b, d) { var a = d.getFullYear() - b.getFullYear(); if (bdayInYear(b, a) > d) a--; return a; }
+  function cellOf(b, d) { var a = ageAt(b, d); var w = Math.floor(Math.round((d - bdayInYear(b, a)) / DAY) / 7); return { row: a, col: Math.min(51, w) }; }
+  function days(a, b) { return Math.round((b - a) / DAY); }
+
+  function model() {
+    var b = parse(S.birth), t = today();
+    if (!b || b > t) return null;
+    var now = cellOf(b, t);
+    var lived = now.row * 52 + now.col;
+    var total = S.span * 52;
+    var nb = bdayInYear(b, now.row + 1);
+    return { b: b, now: now, lived: lived, total: total, left: Math.max(0, total - lived - 1), daysLived: days(b, t), age: now.row, toBday: days(t, nb), pct: Math.min(100, Math.round(lived / total * 1000) / 10) };
+  }
+
+  // ---- render ----
+  var geo = null;
+  function draw() {
+    var cv = $("cv"), box = $("box"), m = model();
+    var W = box.clientWidth, labelW = 26, cols = 52, rows = S.span;
+    var gap = W < 500 ? 1 : 2;
+    var cell = Math.max(3, Math.floor((W - labelW - gap * (cols - 1)) / cols));
+    var gridW = cols * cell + (cols - 1) * gap, H = rows * cell + (rows - 1) * gap + Math.floor(rows / 10) * (gap * 2);
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round((labelW + gridW) * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = (labelW + gridW) + "px"; cv.style.height = H + "px";
+    var c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, labelW + gridW, H);
+    var evCells = {};
+    if (m) S.events.forEach(function (ev) { var d = parse(ev.d); if (d && d >= m.b) { var k = cellOf(m.b, d); evCells[k.row + ":" + k.col] = (evCells[k.row + ":" + k.col] || []).concat(ev.t); } });
+    var y0 = function (r) { return r * (cell + gap) + Math.floor(r / 10) * gap * 2; };
+    c.font = "500 10px Inter, sans-serif"; c.fillStyle = "#9a9488"; c.textAlign = "right"; c.textBaseline = "top";
+    for (var r = 0; r < rows; r++) {
+      if (r % 10 === 0) { c.fillStyle = "#9a9488"; c.fillText(String(r), labelW - 6, y0(r) - 1); }
+      for (var k = 0; k < cols; k++) {
+        var x = labelW + k * (cell + gap), y = y0(r), idx = r * 52 + k;
+        if (m && idx < m.lived) c.fillStyle = "#ece6da";
+        else if (m && idx === m.lived) c.fillStyle = "#ff6b5b";
+        else c.fillStyle = "#2b2b2b";
+        c.fillRect(x, y, cell, cell);
+        if (evCells[r + ":" + k]) { c.fillStyle = "#2ec4b6"; c.fillRect(x - 1, y - 1, cell + 2, cell + 2); }
+      }
+    }
+    geo = { labelW: labelW, cell: cell, gap: gap, rows: rows, y0: y0, evCells: evCells, m: m, W: labelW + gridW };
+    $("empty").hidden = !!m;
+  }
+
+  function renderStats() {
+    var m = model(), t = T(), d = t.dash;
+    var tiles = [
+      [t.sLived, m ? fmt(m.lived) : d, m ? t.sDays(m.daysLived) : "", true],
+      [t.sLeft, m ? fmt(m.left) : d, t.sOf(S.span * 52), false],
+      [t.sPct, m ? m.pct + "%" : d, m ? t.sAge(m.age) : "", false],
+      [t.sBday, m ? t.inDays(m.toBday) : d, "", false]
+    ];
+    $("stats").innerHTML = tiles.map(function (x) { return '<div class="stat"><div class="k">' + x[0] + '</div><div class="v' + (x[3] ? " coral" : "") + '">' + x[1] + '</div><div class="s">' + x[2] + "</div></div>"; }).join("");
+    $("quote").textContent = m ? t.quote(m.left) : "";
+    $("spanOut").textContent = S.span;
+  }
+  var XICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function renderEvents() {
+    var list = S.events.slice().sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+    $("events").innerHTML = list.map(function (ev) { return '<li><i></i><span>' + esc(ev.t) + '</span><small>' + ev.d + '</small><button class="del" type="button" data-id="' + ev.id + '" aria-label="' + T().remove + '">' + XICON + "</button></li>"; }).join("");
+  }
+  function renderAll() { renderStats(); renderEvents(); draw(); save(); }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-aria")]); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t[el.getAttribute("data-i18n-ph")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    renderAll();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang"); try { localStorage.setItem(LKEY, lang); } catch (e) { /* ignore */ }
+      var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); try { history.replaceState(null, "", u); } catch (e) { /* file:// */ } }
+      applyLang();
+    });
+  });
+
+  // ---- inputs ----
+  var tISO = (function () { var d = today(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+  $("birth").max = tISO; $("evDate").max = tISO;
+  $("birth").value = S.birth; $("span").value = S.span;
+  $("birth").addEventListener("change", function () { S.birth = this.value; renderAll(); });
+  $("span").addEventListener("input", function () { S.span = +this.value; renderAll(); });
+  $("evForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = $("evDate").value, t = $("evText").value.trim(); if (!parse(d) || !t) return;
+    S.events.push({ id: Date.now().toString(36), d: d, t: t.slice(0, 40) }); $("evText").value = ""; renderAll();
+  });
+  $("events").addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (!b) return; var id = b.getAttribute("data-id"); S.events = S.events.filter(function (x) { return x.id !== id; }); renderAll(); });
+
+  // ---- tooltip ----
+  function showTip(clientX, clientY) {
+    if (!geo) return;
+    var rect = $("cv").getBoundingClientRect(), x = clientX - rect.left, y = clientY - rect.top;
+    var col = Math.floor((x - geo.labelW) / (geo.cell + geo.gap)); if (col < 0 || col > 51) return hideTip();
+    var row = -1; for (var r = 0; r < geo.rows; r++) { var top = geo.y0(r); if (y >= top && y < top + geo.cell + geo.gap) { row = r; break; } }
+    if (row < 0) return hideTip();
+    var t = T(), lines = ["<b>" + t.tipAge(row, col + 1) + "</b>"], m = geo.m;
+    if (m && row * 52 + col === m.lived) lines.push(t.tipNow);
+    (geo.evCells[row + ":" + col] || []).forEach(function (s) { lines.push(esc(s)); });
+    var tip = $("tip"); tip.innerHTML = lines.join("<br>"); tip.classList.add("show");
+    var bx = $("box").clientWidth, left = x + 12; if (left + tip.offsetWidth > bx) left = x - tip.offsetWidth - 12;
+    tip.style.left = Math.max(0, left) + "px"; tip.style.top = Math.max(0, y - tip.offsetHeight - 8) + "px";
+  }
+  function hideTip() { $("tip").classList.remove("show"); }
+  $("box").addEventListener("pointermove", function (e) { showTip(e.clientX, e.clientY); });
+  $("box").addEventListener("pointerdown", function (e) { showTip(e.clientX, e.clientY); });
+  $("box").addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+  var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(draw, 120); });
+
+  // ---- share ----
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1700); }
+  $("shareBtn").addEventListener("click", function () {
+    var m = model(), t = T(); if (!m) { toast(t.shareNo); $("birth").focus(); return; }
+    var url = (/^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/LifeWeeks/") + "?lang=" + lang;
+    var text = t.shareText(m.lived, m.pct, S.span);
+    if (navigator.share) { navigator.share({ title: t.title, text: text, url: url }).catch(function () {}); return; }
+    var full = text + " " + url;
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = full; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? t.copied : t.copyFail);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(full).then(function () { toast(t.copied); }, fb); else fb();
+  });
+
+  applyLang();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
