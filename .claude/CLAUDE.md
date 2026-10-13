@@ -23,7 +23,7 @@
 - 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
 - 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
 - 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在「所有網站」列表。
-- 星球 `data-r` 一律照 `_src/home/index.html` 實際用的值最大的值再加 0.07 為準，ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
+- 星球 `data-r` 以 `_src/home/index.html` 實際最大的值 +0.07 為準，ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
 - 每日 routine「dssass 每日新增兩個子網站」每天 09:47（台北）做 2 個網站、各開一個 PR；同一天已經做過的數量要扣掉，使用者另外要求做的網站（例如 VocabRPG）不算。兩個網站方向要不同（工具／指南／資料視覺化／小遊戲輪流），配色、視覺風格要跟首頁和其他子網站明顯不同。
 - 這個 routine 綁在固定的工作階段（session_01P4D5yr1Ln4F66S5pZqRps5）上跑，因為每次開新工作階段的排程沒有 repo 推送權限。舊的「dssass 每日新子網站」routine 已停用，不要再打開，不然一天會跑兩次。
 
