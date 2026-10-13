@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packing List Generator | dssass.com</title>
+<meta name="description" content="Tell it how long, where and what kind of trip. Get a ready-to-tick packing list with the right number of socks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Packing List Generator | dssass.com">
+<meta property="og:description" content="Tell it how long, where and what kind of trip. Get a ready-to-tick packing list with the right number of socks.">
+<meta property="og:url" content="https://www.dssass.com/PackList/">
+<meta property="og:image" content="https://www.dssass.com/PackList/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9dfc7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e9dfc7;
+    --paper: #fbf7ec;
+    --ink: #22261a;
+    --ink2: #555b45;
+    --muted: #888c78;
+    --line: #d8cdb0;
+    --olive: #556b2f;
+    --olive2: #6f8a3c;
+    --tag: #c8553d;
+    --disp: "Archivo", "Noto Sans TC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); line-height: 1.55; min-height: 100vh; overflow-x: hidden;
+    font-family: "Archivo", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background:
+      repeating-linear-gradient(45deg, rgba(85,107,47,.035) 0 2px, transparent 2px 9px),
+      var(--bg);
+  }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Archivo", system-ui, sans-serif; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink2); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .home:hover { color: var(--olive); border-color: var(--olive); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang button { border: 0; background: transparent; color: var(--ink2); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .lang button.on { background: var(--olive); color: #fff; }
+
+  header.hero { padding: 6px 0 4px; display: flex; gap: 14px; align-items: center; }
+  .tagicon { flex: none; width: 58px; height: 58px; }
+  .eyebrow { font-family: var(--disp); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--tag); font-weight: 700; }
+  h1 { font-family: var(--disp); font-size: clamp(28px, 6.6vw, 46px); line-height: 1.1; margin: 2px 0 6px; font-weight: 900; letter-spacing: -.01em; }
+  .lead { color: var(--ink2); margin: 0; max-width: 620px; font-size: 15px; }
+
+  .layout { display: grid; gap: 16px; margin-top: 18px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 360px 1fr; align-items: start; } .setup { position: sticky; top: 14px; } }
+
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 12px 26px -20px rgba(34,38,26,.5); }
+  .card h2 { font-family: var(--disp); font-size: 16px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tag); }
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .label { font-size: 13px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; display: block; }
+  .step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .step button { width: 42px; height: 42px; border: 0; background: none; font-size: 22px; font-weight: 700; color: var(--olive); }
+  .step output { min-width: 64px; text-align: center; font-family: var(--disp); font-weight: 900; font-size: 22px; }
+  .step small { font-size: 12px; color: var(--muted); margin-left: 2px; font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 500; }
+  .chip svg { width: 16px; height: 16px; color: var(--olive); }
+  .chip.on { background: var(--olive); border-color: var(--olive); color: #fff; }
+  .chip.on svg { color: #fff; }
+  .toggles { display: grid; gap: 8px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; cursor: pointer; padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+  .toggle input { width: 40px; height: 22px; appearance: none; -webkit-appearance: none; background: var(--line); border-radius: 999px; position: relative; cursor: pointer; transition: background .15s; flex: none; margin: 0; }
+  .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .toggle input:checked { background: var(--olive); }
+  .toggle input:checked::after { transform: translateX(18px); }
+
+  .progress { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .progress .bar { flex: 1; height: 12px; background: #fff; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .progress .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--olive), var(--olive2)); width: 0; transition: width .25s; }
+  .progress b { font-family: var(--disp); font-size: 15px; white-space: nowrap; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+  .btn:hover { border-color: var(--olive); color: var(--olive); }
+  .btn.primary { background: var(--olive); border-color: var(--olive); color: #fff; }
+  .btn.primary:hover { color: #fff; filter: brightness(1.08); }
+  .btn svg { width: 15px; height: 15px; }
+
+  .groups { display: grid; gap: 12px; }
+  @media (min-width: 640px) { .groups { grid-template-columns: 1fr 1fr; } }
+  .group { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 8px; position: relative; overflow: hidden; }
+  .group::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, var(--olive)); }
+  .group h3 { font-family: var(--disp); font-size: 15px; margin: 0 0 6px 4px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .group h3 span { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .item { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px dashed var(--line); cursor: pointer; user-select: none; }
+  .item:first-of-type { border-top: 0; }
+  .box { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--olive); display: grid; place-items: center; background: #fff; transition: background .12s; }
+  .box svg { width: 14px; height: 14px; color: #fff; opacity: 0; }
+  .item.done .box { background: var(--olive); }
+  .item.done .box svg { opacity: 1; }
+  .item .name { flex: 1; font-size: 15px; min-width: 0; }
+  .item.done .name { color: var(--muted); text-decoration: line-through; }
+  .qty { font-family: var(--disp); font-weight: 700; font-size: 13px; background: #f1ead6; border-radius: 6px; padding: 1px 7px; color: var(--ink2); }
+  .del { border: 0; background: none; color: var(--muted); width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; }
+  .del:hover { color: var(--tag); background: #f6e6df; }
+  .del svg { width: 14px; height: 14px; }
+  .addrow { display: flex; gap: 8px; margin-top: 12px; }
+  .addrow input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; font: inherit; font-size: 15px; background: #fff; }
+  .addrow input:focus { outline: 2px solid var(--olive2); outline-offset: 1px; }
+
+  .rules { margin-top: 14px; background: #fff7e8; border: 1px solid #ecd6a6; border-radius: 14px; padding: 12px 14px; }
+  .rules h3 { margin: 0 0 6px; font-family: var(--disp); font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .rules h3 svg { width: 18px; height: 18px; color: var(--tag); }
+  .rules ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink2); }
+  .rules li { margin: 3px 0; }
+
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  footer { color: var(--ink2); font-size: 12px; padding-top: 26px; }
+  footer ul { padding-left: 18px; margin: 6px 0 10px; }
+  @media (max-width: 520px) { .card { padding: 14px 12px; } .tagicon { width: 46px; height: 46px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/" data-i18n-aria="home" aria-label="Back to dssass.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com
+    </a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="tagicon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 14h30l14 14v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#c8553d"/><circle cx="44" cy="25" r="4" fill="#e9dfc7"/><path d="M44 21c6-10 14-8 14-3" fill="none" stroke="#22261a" stroke-width="2.5" stroke-linecap="round"/><rect x="13" y="32" width="26" height="4" rx="2" fill="#fbf7ec"/><rect x="13" y="40" width="18" height="4" rx="2" fill="#fbf7ec" opacity=".7"/></svg>
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Packing List</div>
+      <h1 data-i18n="h1">What to pack?</h1>
+      <p class="lead" data-i18n="lead">Tell it how long, the weather and what kind of trip. You get a tick-off list with sensible quantities.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="card setup" aria-labelledby="setupTitle">
+      <h2 id="setupTitle"><span class="dot"></span><span data-i18n="setup">Your trip</span></h2>
+      <div class="field">
+        <span class="label" data-i18n="days">How many days?</span>
+        <span class="step"><button type="button" id="dMinus" aria-label="−">−</button><output id="daysOut">5</output><button type="button" id="dPlus" aria-label="+">+</button></span>
+      </div>
+      <div class="field">
+        <span class="label" data-i18n="weather">Weather</span>
+        <div class="chips" id="weather"></div>
+      </div>
+      <div class="field">
+        <span class="label" data-i18n="kind">Kind of trip (pick any)</span>
+        <div class="chips" id="kinds"></div>
+      </div>
+      <div class="field toggles">
+        <label class="toggle"><span data-i18n="fly">Flying</span><input type="checkbox" id="tFly"></label>
+        <label class="toggle"><span data-i18n="intl">Going abroad</span><input type="checkbox" id="tIntl"></label>
+        <label class="toggle"><span data-i18n="laundry">Can do laundry</span><input type="checkbox" id="tLaundry"></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="listTitle">
+      <h2 id="listTitle" class="sr" style="position:absolute;left:-9999px" data-i18n="list">Packing list</h2>
+      <div class="progress"><div class="bar"><i id="bar"></i></div><b id="count">0 / 0</b></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span data-i18n="copy">Copy list</span></button>
+        <button class="btn" type="button" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-i18n="share">Copy link</span></button>
+        <button class="btn" type="button" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="reset">Untick all</span></button>
+      </div>
+      <div class="groups" id="groups"></div>
+      <form class="addrow" id="addForm">
+        <input id="addInput" maxlength="60" data-i18n-ph="addPh" placeholder="Add your own item">
+        <button class="btn primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="add">Add</span></button>
+      </form>
+      <div class="rules" id="rules">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg><span data-i18n="rulesTitle">Before you fly</span></h3>
+        <ul>
+          <li data-i18n="rule1">Liquids in carry-on (US TSA rule): each container 100 ml / 3.4 oz or less, all in one clear quart-size (about 1 L) zip bag. Many other countries use a similar limit.</li>
+          <li data-i18n="rule2">Power banks and spare lithium batteries go in your carry-on, never in checked bags. Under 100 Wh is usually fine; airlines can be stricter, so check yours.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i18n="foot">Quantities are rough suggestions. Your list and ticks are saved only in this browser.</p>
+    <strong data-i18n="srcTitle">Sources</strong>
+    <ul>
+      <li><a href="https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule" target="_blank" rel="noopener">TSA: Liquids, Aerosols and Gels Rule</a></li>
+      <li><a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" target="_blank" rel="noopener">FAA PackSafe: Lithium Batteries</a></li>
+    </ul>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var I18N = {
+    en: {
+      title: "Packing List Generator | dssass.com", desc: "Tell it how long, where and what kind of trip. Get a ready-to-tick packing list with the right number of socks.",
+      home: "Back to dssass.com", eyebrow: "Packing List", h1: "What to pack?",
+      lead: "Tell it how long, the weather and what kind of trip. You get a tick-off list with sensible quantities.",
+      setup: "Your trip", days: "How many days?", weather: "Weather", kind: "Kind of trip (pick any)",
+      fly: "Flying", intl: "Going abroad", laundry: "Can do laundry", list: "Packing list",
+      copy: "Copy list", share: "Copy link", reset: "Untick all", addPh: "Add your own item", add: "Add",
+      rulesTitle: "Before you fly",
+      rule1: "Liquids in carry-on (US TSA rule): each container 100 ml / 3.4 oz or less, all in one clear quart-size (about 1 L) zip bag. Many other countries use a similar limit.",
+      rule2: "Power banks and spare lithium batteries go in your carry-on, never in checked bags. Under 100 Wh is usually fine; airlines can be stricter, so check yours.",
+      foot: "Quantities are rough suggestions. Your list and ticks are saved only in this browser.", srcTitle: "Sources",
+      packed: function (a, b) { return a + " / " + b + " packed"; }, dayUnit: function (n) { return n === 1 ? "day" : "days"; },
+      copied: "List copied", linkCopied: "Link copied", copyFail: "Couldn't copy automatically", mine: "My items", remove: "Remove",
+      listHead: function (n) { return "Packing list (" + n + " days)"; }
+    },
+    zh: {
+      title: "打包清單產生器｜dssass.com", desc: "輸入天數、天氣和旅行類型，馬上得到一份可以打勾的打包清單，連襪子要帶幾雙都幫你算好。",
+      home: "回 dssass.com 首頁", eyebrow: "Packing List", h1: "出門要帶什麼？",
+      lead: "選好天數、天氣和旅行類型，就會產生一份可以打勾的清單，數量也幫你抓好。",
+      setup: "這趟旅行", days: "去幾天？", weather: "天氣", kind: "旅行類型（可複選）",
+      fly: "要搭飛機", intl: "出國", laundry: "可以洗衣服", list: "打包清單",
+      copy: "複製清單", share: "複製連結", reset: "全部取消打勾", addPh: "加上你自己的東西", add: "加入",
+      rulesTitle: "搭飛機前注意",
+      rule1: "隨身行李的液體（美國 TSA 規定）：每瓶 100 ml（3.4 oz）以內，全部放進一個約 1 公升的透明夾鏈袋。很多國家也是類似的規定。",
+      rule2: "行動電源和備用鋰電池只能放隨身行李，不能託運。100 Wh 以下通常沒問題，但各家航空可能更嚴格，出發前查一下你的航空公司。",
+      foot: "數量只是大概的建議。你的清單和打勾紀錄只存在這個瀏覽器。", srcTitle: "資料來源",
+      packed: function (a, b) { return "已打包 " + a + " / " + b; }, dayUnit: function () { return "天"; },
+      copied: "已複製清單", linkCopied: "已複製連結", copyFail: "無法自動複製", mine: "我自己加的", remove: "刪除",
+      listHead: function (n) { return "打包清單（" + n + " 天）"; }
+    }
+  };
+  var ICON = {
+    hot: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    mild: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
+    cold: '<path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6M9 3l3 3 3-3M9 21l3-3 3 3"/>',
+    rain: '<path d="M7 14h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 7a3.5 3.5 0 0 0 1 7zM8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    city: '<path d="M3 21h18M5 21V8l6-4v17M11 21V10h8v11M8 11h.01M8 15h.01M15 14h.01M15 17h.01"/>',
+    beach: '<path d="M3 21h18M12 21c0-6 1-11 6-14M18 7c-3-3-9-2-11 1 3 0 7 0 11-1zM18 7c2 3 2 7 0 9"/>',
+    work: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    hike: '<path d="M3 20l6-11 4 6 3-4 5 9z"/>',
+    snow: '<path d="M4 18l16-6M8 16l-2-5M14 14l-2-5M12 21l-1 1M2 20h20"/>'
+  };
+  var WEATHER = [["hot", "Hot", "炎熱"], ["mild", "Mild", "溫和"], ["cold", "Cold", "寒冷"], ["rain", "Rainy", "會下雨"]];
+  var KINDS = [["city", "City", "城市觀光"], ["beach", "Beach", "海邊"], ["work", "Business", "出差"], ["hike", "Hiking", "登山健行"], ["snow", "Snow", "滑雪玩雪"]];
+  var CATS = {
+    docs: ["Documents & money", "證件和錢", "#c8553d"], clothes: ["Clothes", "衣服", "#556b2f"], toilet: ["Toiletries", "盥洗用品", "#3f7f8c"],
+    tech: ["Electronics", "電子產品", "#6c5a8e"], health: ["Health", "健康", "#b4553a"], extra: ["For this trip", "這趟特別需要", "#a57d1f"], flight: ["On the plane", "飛機上", "#4a6fa5"]
+  };
+  // [id, cat, en, zh, qty(fn|null), condition(fn|null)]
+  var ITEMS = [
+    ["passport", "docs", "Passport", "護照", null, function (s) { return s.intl; }],
+    ["visa", "docs", "Visa / entry documents", "簽證、入境文件", null, function (s) { return s.intl; }],
+    ["id", "docs", "ID card", "身分證", null, function (s) { return !s.intl; }],
+    ["tickets", "docs", "Tickets & bookings", "機票、車票、訂房資料", null, null],
+    ["cards", "docs", "Cards & some cash", "信用卡和一點現金", null, null],
+    ["insurance", "docs", "Travel insurance details", "旅平險資料", null, function (s) { return s.intl; }],
+    ["underwear", "clothes", "Underwear", "內衣褲", function (s) { return s.cap + 1; }, null],
+    ["socks", "clothes", "Socks", "襪子", function (s) { return s.cap + 1 + (s.k.hike || s.k.snow ? 1 : 0); }, null],
+    ["tops", "clothes", "T-shirts / tops", "上衣", function (s) { return Math.max(2, Math.ceil(s.cap * 0.8)); }, null],
+    ["bottoms", "clothes", "Pants / shorts", "褲子", function (s) { return Math.max(1, Math.ceil(s.cap / 3)); }, null],
+    ["sleep", "clothes", "Sleepwear", "睡衣", function (s) { return s.cap > 7 ? 2 : 1; }, null],
+    ["shoes", "clothes", "Comfy walking shoes", "好走的鞋", null, null],
+    ["jacket", "clothes", "Light jacket", "薄外套", null, function (s) { return s.w === "mild" || s.w === "rain" || s.fly; }],
+    ["coat", "clothes", "Warm coat", "保暖外套", null, function (s) { return s.w === "cold" || s.k.snow; }],
+    ["thermals", "clothes", "Thermal base layers", "發熱衣", function (s) { return Math.max(1, Math.ceil(s.cap / 3)); }, function (s) { return s.w === "cold" || s.k.snow; }],
+    ["gloves", "clothes", "Gloves, hat & scarf", "手套、帽子、圍巾", null, function (s) { return s.w === "cold" || s.k.snow; }],
+    ["formal", "clothes", "Work outfit", "正式服裝", function (s) { return Math.max(1, Math.ceil(s.n / 2)); }, function (s) { return s.k.work; }],
+    ["dressshoes", "clothes", "Dress shoes", "皮鞋", null, function (s) { return s.k.work; }],
+    ["toothbrush", "toilet", "Toothbrush & toothpaste", "牙刷、牙膏", null, null],
+    ["skincare", "toilet", "Skincare & deodorant", "保養品、止汗劑", null, null],
+    ["shampoo", "toilet", "Travel-size shampoo & body wash", "旅行用洗髮精、沐浴乳", null, null],
+    ["razor", "toilet", "Razor / hair ties", "刮鬍刀／髮圈", null, null],
+    ["sunscreen", "toilet", "Sunscreen", "防曬乳", null, function (s) { return s.w === "hot" || s.k.beach || s.k.hike || s.k.snow; }],
+    ["phone", "tech", "Phone & charger", "手機和充電器", null, null],
+    ["powerbank", "tech", "Power bank", "行動電源", null, null],
+    ["adapter", "tech", "Plug adapter", "轉接頭", null, function (s) { return s.intl; }],
+    ["laptop", "tech", "Laptop & charger", "筆電和充電器", null, function (s) { return s.k.work; }],
+    ["earbuds", "tech", "Earbuds", "耳機", null, null],
+    ["meds", "health", "Personal medicine", "個人常備藥", null, null],
+    ["firstaid", "health", "Plasters & pain relief", "OK 繃、止痛藥", null, null],
+    ["mask", "health", "Face masks & hand sanitizer", "口罩、乾洗手", null, null],
+    ["umbrella", "extra", "Compact umbrella", "折疊傘", null, function (s) { return s.w === "rain" || s.w === "mild"; }],
+    ["raincoat", "extra", "Rain jacket", "雨衣", null, function (s) { return s.w === "rain" && (s.k.hike || s.k.city); }],
+    ["sunglasses", "extra", "Sunglasses & hat", "太陽眼鏡、帽子", null, function (s) { return s.w === "hot" || s.k.beach || s.k.snow; }],
+    ["swim", "extra", "Swimsuit", "泳衣", null, function (s) { return s.k.beach || s.w === "hot"; }],
+    ["flipflops", "extra", "Flip-flops", "拖鞋", null, function (s) { return s.k.beach; }],
+    ["daybag", "extra", "Small day bag", "隨身小包", null, function (s) { return s.k.city || s.k.beach; }],
+    ["bottle", "extra", "Water bottle", "水壺", null, function (s) { return s.k.hike || s.k.city; }],
+    ["boots", "extra", "Hiking shoes", "登山鞋", null, function (s) { return s.k.hike; }],
+    ["headlamp", "extra", "Headlamp", "頭燈", null, function (s) { return s.k.hike; }],
+    ["snacks", "extra", "Trail snacks", "行動糧", null, function (s) { return s.k.hike; }],
+    ["goggles", "extra", "Goggles & ski socks", "雪鏡、滑雪襪", null, function (s) { return s.k.snow; }],
+    ["lipbalm", "extra", "Lip balm & hand cream", "護唇膏、護手霜", null, function (s) { return s.w === "cold" || s.k.snow; }],
+    ["cards2", "extra", "Business cards", "名片", null, function (s) { return s.k.work; }],
+    ["laundrybag", "extra", "Laundry bag", "髒衣袋", null, function (s) { return s.n >= 3; }],
+    ["liquidbag", "flight", "Clear zip bag for liquids", "放液體的透明夾鏈袋", null, function (s) { return s.fly; }],
+    ["pillow", "flight", "Neck pillow", "頸枕", null, function (s) { return s.fly && s.intl; }],
+    ["pen", "flight", "Pen (for arrival forms)", "筆（填入境表）", null, function (s) { return s.fly && s.intl; }],
+    ["layer", "flight", "Warm layer for the cabin", "機艙用的保暖衣物", null, function (s) { return s.fly && s.w !== "cold"; }]
+  ];
+
+  var KEY = "dssass-packlist-v1", LKEY = "dssass-packlist-lang";
+  var S = { n: 5, w: "mild", k: { city: true }, fly: true, intl: true, laundry: false, done: {}, custom: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var x in S) if (x in o) S[x] = o[x]; } } catch (e) { /* ignore */ }
+  var q = new URLSearchParams(location.search);
+  if (q.has("d")) {
+    S.n = Math.min(30, Math.max(1, parseInt(q.get("d"), 10) || 5));
+    var wq = q.get("w"); if (WEATHER.some(function (w) { return w[0] === wq; })) S.w = wq;
+    S.k = {}; (q.get("k") || "").split(",").forEach(function (k) { if (KINDS.some(function (x) { return x[0] === k; })) S.k[k] = true; });
+    S.fly = q.get("f") === "1"; S.intl = q.get("i") === "1"; S.laundry = q.get("l") === "1";
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+  var lang = "en";
+  (function () {
+    var lq = q.get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (lq === "zh" || lq === "en") lang = lq;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  function T() { return I18N[lang]; }
+  function L(en, zh) { return lang === "zh" ? zh : en; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function svg(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; }
+
+  function ctx() { return { n: S.n, cap: S.laundry ? Math.min(S.n, 5) : S.n, w: S.w, k: S.k, fly: S.fly, intl: S.intl }; }
+  function list() {
+    var c = ctx(), out = [];
+    ITEMS.forEach(function (it) {
+      if (it[5] && !it[5](c)) return;
+      out.push({ id: it[0], cat: it[1], name: L(it[2], it[3]), qty: it[4] ? it[4](c) : null });
+    });
+    S.custom.forEach(function (cu, i) { out.push({ id: "c" + i, cat: "mine", name: cu, qty: null, custom: i }); });
+    return out;
+  }
+
+  function renderSetup() {
+    $("daysOut").innerHTML = S.n + "<small>" + T().dayUnit(S.n) + "</small>";
+    $("weather").innerHTML = WEATHER.map(function (w) { return '<button type="button" class="chip' + (S.w === w[0] ? " on" : "") + '" data-w="' + w[0] + '" aria-pressed="' + (S.w === w[0]) + '">' + svg(ICON[w[0]]) + L(w[1], w[2]) + "</button>"; }).join("");
+    $("kinds").innerHTML = KINDS.map(function (k) { var on = !!S.k[k[0]]; return '<button type="button" class="chip' + (on ? " on" : "") + '" data-k="' + k[0] + '" aria-pressed="' + on + '">' + svg(ICON[k[0]]) + L(k[1], k[2]) + "</button>"; }).join("");
+    $("tFly").checked = S.fly; $("tIntl").checked = S.intl; $("tLaundry").checked = S.laundry;
+    $("rules").hidden = !S.fly;
+  }
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  var XICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function renderList() {
+    var items = list(), groups = {}, order = Object.keys(CATS).concat(["mine"]);
+    items.forEach(function (it) { (groups[it.cat] = groups[it.cat] || []).push(it); });
+    var done = 0;
+    $("groups").innerHTML = order.filter(function (c) { return groups[c]; }).map(function (c) {
+      var g = groups[c], meta = CATS[c] || [T().mine, T().mine, "#888c78"], d = g.filter(function (it) { return S.done[it.id]; }).length;
+      done += d;
+      return '<div class="group" style="--c:' + meta[2] + '"><h3>' + L(meta[0], meta[1]) + "<span>" + d + "/" + g.length + "</span></h3>" + g.map(function (it) {
+        var on = !!S.done[it.id];
+        return '<div class="item' + (on ? " done" : "") + '" role="checkbox" tabindex="0" aria-checked="' + on + '" data-id="' + it.id + '"><span class="box">' + CHECK + '</span><span class="name">' + esc(it.name) + "</span>" +
+          (it.qty ? '<span class="qty">×' + it.qty + "</span>" : "") +
+          (it.custom != null ? '<button type="button" class="del" data-del="' + it.custom + '" aria-label="' + T().remove + '">' + XICON + "</button>" : "") + "</div>";
+      }).join("") + "</div>";
+    }).join("");
+    $("count").textContent = T().packed(done, items.length);
+    $("bar").style.width = (items.length ? done / items.length * 100 : 0) + "%";
+  }
+  function renderAll() { renderSetup(); renderList(); save(); }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-aria")]); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t[el.getAttribute("data-i18n-ph")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    renderAll();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang"); try { localStorage.setItem(LKEY, lang); } catch (e) { /* ignore */ }
+      var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); try { history.replaceState(null, "", u); } catch (e) { /* file:// */ } }
+      applyLang();
+    });
+  });
+
+  $("dMinus").addEventListener("click", function () { S.n = Math.max(1, S.n - 1); renderAll(); });
+  $("dPlus").addEventListener("click", function () { S.n = Math.min(30, S.n + 1); renderAll(); });
+  $("weather").addEventListener("click", function (e) { var b = e.target.closest("[data-w]"); if (b) { S.w = b.getAttribute("data-w"); renderAll(); } });
+  $("kinds").addEventListener("click", function (e) { var b = e.target.closest("[data-k]"); if (b) { var k = b.getAttribute("data-k"); if (S.k[k]) delete S.k[k]; else S.k[k] = true; renderAll(); } });
+  [["tFly", "fly"], ["tIntl", "intl"], ["tLaundry", "laundry"]].forEach(function (p) { $(p[0]).addEventListener("change", function () { S[p[1]] = this.checked; renderAll(); }); });
+  function toggleItem(el) { var id = el.getAttribute("data-id"); if (S.done[id]) delete S.done[id]; else S.done[id] = true; renderList(); save(); }
+  $("groups").addEventListener("click", function (e) {
+    var del = e.target.closest("[data-del]");
+    if (del) {
+      var i = +del.getAttribute("data-del"); S.custom.splice(i, 1);
+      var nd = {}; Object.keys(S.done).forEach(function (k) { if (k.charAt(0) !== "c") nd[k] = true; else { var j = +k.slice(1); if (j < i) nd[k] = true; else if (j > i) nd["c" + (j - 1)] = true; } }); S.done = nd;
+      renderList(); save(); return;
+    }
+    var it = e.target.closest(".item"); if (it) toggleItem(it);
+  });
+  $("groups").addEventListener("keydown", function (e) { if (e.key !== " " && e.key !== "Enter") return; var it = e.target.closest(".item"); if (it) { e.preventDefault(); toggleItem(it); } });
+  $("addForm").addEventListener("submit", function (e) {
+    e.preventDefault(); var v = $("addInput").value.trim(); if (!v) return;
+    S.custom.push(v.slice(0, 60)); $("addInput").value = ""; renderList(); save();
+  });
+  $("resetBtn").addEventListener("click", function () { S.done = {}; renderList(); save(); });
+
+  var tt;
+  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1600); }
+  function copy(text, msg) {
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? msg : T().copyFail);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(msg); }, fb); else fb();
+  }
+  $("copyBtn").addEventListener("click", function () {
+    var items = list(), lines = [T().listHead(S.n)], cur = null;
+    items.forEach(function (it) {
+      if (it.cat !== cur) { cur = it.cat; var m = CATS[cur]; lines.push("", "[" + (m ? L(m[0], m[1]) : T().mine) + "]"); }
+      lines.push((S.done[it.id] ? "[x] " : "[ ] ") + it.name + (it.qty ? " ×" + it.qty : ""));
+    });
+    copy(lines.join("\n"), T().copied);
+  });
+  $("shareBtn").addEventListener("click", function () {
+    var base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/PackList/";
+    copy(base + "?d=" + S.n + "&w=" + S.w + "&k=" + Object.keys(S.k).join(",") + "&f=" + (S.fly ? 1 : 0) + "&i=" + (S.intl ? 1 : 0) + "&l=" + (S.laundry ? 1 : 0) + "&lang=" + lang, T().linkCopied);
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
