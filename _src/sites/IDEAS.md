@@ -7,6 +7,7 @@
 | 2026-10-12 | TipUSA | 美國小費怎麼給 | 各種情境的小費行情＋帳單計算機與分帳 | [dssass/dssass.github.io#9](https://github.com/dssass/dssass.github.io/pull/9) | 已上線 |
 | 2026-10-12 | ColorEye | 色感挑戰 | 60 秒內找出顏色不一樣的那一格的小遊戲 | [dssass/dssass.github.io#10](https://github.com/dssass/dssass.github.io/pull/10) | 已上線 |
 | 2026-10-13 | VocabRPG | 留學單字冒險 | 使用者的留學單字講義（Story 1、2）改編成文字冒險，點字查義、答題拼字（使用者要求，非每日 routine） | [dssass/dssass.github.io#18](https://github.com/dssass/dssass.github.io/pull/18) | 已上線 |
+| 2026-10-13 | PackList | 打包清單產生器 | 選天數、天氣和旅行類型，自動產生可打勾的打包清單（中英雙語） | [dssass/dssass.github.io#20](https://github.com/dssass/dssass.github.io/pull/20) | 待審 |
 
 ## 已用星球軌道 data-r
 
@@ -18,8 +19,8 @@
 
 ## 想過但還沒做的點子
 
-- 出國打包清單產生器（2026-10-11）
 - 各國插頭與電壓速查（2026-10-11）
 - 美國 50 州地圖問答小遊戲（2026-10-11）
 - 一週便當菜單＋採買清單產生器（2026-10-12）
 - 台灣國道服務區速查（2026-10-12）
+- 睡眠週期計算機（幾點睡、幾點起）（2026-10-13）
