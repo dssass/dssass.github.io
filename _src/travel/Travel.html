@@ -618,10 +618,66 @@ a { color: inherit; }
 .pack li.done span { color: var(--muted); text-decoration: line-through; }
 .pack .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; }
 
+/* ---------- 分帳 ---------- */
+.sp-card { padding: 14px; border: var(--bw) solid var(--ink); border-radius: 20px; background: var(--card); }
+.sp-card .qadd { margin-top: 10px; }
+.sp-people { display: flex; flex-wrap: wrap; gap: 8px; }
+.sp-chip { display: inline-flex; align-items: center; gap: 2px; height: 38px; padding: 0 4px 0 14px; border: 2px solid var(--ink); border-radius: 999px; background: #e2f4f1; font-weight: 800; }
+.sp-chip button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 1.1rem; }
+.sp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sp-f { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sp-f.wide { grid-column: 1 / -1; }
+.sp-f > span, .sp-f legend { font-size: .8rem; font-weight: 800; color: var(--ink-2); padding: 0; }
+.sp-f input, .sp-f select, .sp-base select {
+  height: 46px; min-width: 0; padding: 0 12px;
+  border: 2px solid var(--ink); border-radius: 14px; background: var(--card); outline: 0;
+}
+.sp-f input:focus, .sp-f select:focus, .sp-base select:focus, .sp-rate input:focus { box-shadow: 0 0 0 4px rgba(108,207,199,.45); }
+.sp-form .btn { grid-column: 1 / -1; }
+.sp-link { margin-left: 10px; padding: 2px 4px; border: 0; background: none; color: var(--teal-ink); font-size: .8rem; font-weight: 900; text-decoration: underline; }
+.sp-checks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.sp-checks label { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 2px solid var(--dash); border-radius: 12px; font-weight: 800; cursor: pointer; }
+.sp-checks label:has(input:checked) { border-color: var(--ink); background: #e2f4f1; }
+.sp-checks input { width: 18px; height: 18px; margin: 0; accent-color: var(--teal-ink); }
+.sp-hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sp-hd .sec { margin-bottom: 10px; }
+.sp-hd > .btn { margin-top: 14px; }
+#view-split .page { max-width: 760px; }
+.sp-base { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: .84rem; font-weight: 800; color: var(--ink-2); }
+.sp-base select { height: 38px; font-weight: 900; }
+.sp-n { color: var(--muted); font-size: .9rem; }
+.sp-rates { margin: 0 0 12px; padding: 12px 14px; border: var(--bw) dashed var(--dash); border-radius: 18px; background: #f6efdf; font-size: .86rem; color: var(--ink-2); }
+.sp-rates p { margin: 0 0 8px; line-height: 1.6; }
+.sp-rate { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-weight: 800; color: var(--ink); }
+.sp-rate input { width: 110px; height: 40px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); outline: 0; }
+.sp-rate.miss input { border-color: #b4473f; }
+.sp-res { padding: 14px; border: var(--bw) solid var(--ink); border-radius: 20px; background: var(--card); }
+.sp-res h4 { margin: 0 0 8px; font-size: .9rem; }
+.sp-pay { margin: 0 0 12px; padding: 0; list-style: none; }
+.sp-pay li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 6px; border-radius: 14px; background: #e2f4f1; font-weight: 800; }
+.sp-pay li b { margin-left: auto; color: var(--teal-ink); white-space: nowrap; }
+.sp-pay svg { flex: 0 0 auto; width: 18px; height: 18px; color: var(--teal-ink); }
+.sp-bal { width: 100%; border-collapse: collapse; font-size: .86rem; margin-bottom: 12px; }
+.sp-bal th, .sp-bal td { padding: 7px 4px; border-bottom: 2px solid var(--soft); text-align: right; white-space: nowrap; }
+.sp-bal th:first-child, .sp-bal td:first-child { text-align: left; white-space: normal; }
+.sp-bal th { font-size: .76rem; color: var(--muted); }
+.sp-bal .pos { color: var(--teal-ink); font-weight: 900; }
+.sp-bal .neg { color: #b4473f; font-weight: 900; }
+.sp-even { margin: 0 0 12px; font-weight: 800; color: var(--teal-ink); }
+.sp-even.sp-warn { color: #b4473f; }
+.sp-list li { align-items: flex-start; }
+.sp-it { flex: 1; min-width: 0; }
+.sp-it b { display: block; font-size: .95rem; overflow-wrap: anywhere; }
+.sp-it small { display: block; margin-top: 2px; font-size: .78rem; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.sp-amt { text-align: right; white-space: nowrap; font-weight: 900; }
+.sp-amt small { display: block; font-size: .74rem; font-weight: 700; color: var(--muted); }
+.sp-amt small.miss { color: #b4473f; }
+.sp-list .x { width: 36px; height: 36px; flex: 0 0 auto; margin: -6px -8px 0 0; }
+
 /* ---------- Bottom nav ---------- */
 .bnav {
   flex: 0 0 auto;
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
   margin: 6px 12px calc(6px + env(safe-area-inset-bottom));
   padding: 5px;
   border-radius: 28px;
@@ -1285,6 +1341,54 @@ a { color: inherit; }
         </form>
       </div>
     </section>
+
+    <!-- 分帳 -->
+    <section class="view" id="view-split">
+      <div class="page">
+        <div class="page-hd">
+          <div>
+            <p class="kicker">SPLIT THE BILL</p>
+            <h2>旅費分帳</h2>
+            <p>不同幣別的花費都記在這裡，自動算出誰該付給誰、付多少。</p>
+          </div>
+        </div>
+
+        <h3 class="sec">旅伴</h3>
+        <div class="sp-card">
+          <div class="sp-people" id="spPeople"></div>
+          <form class="qadd" id="spPersonAdd">
+            <input name="n" placeholder="新增旅伴名字" autocomplete="off" maxlength="16" required aria-label="新增旅伴名字">
+            <button class="btn teal" type="submit">加入</button>
+          </form>
+        </div>
+
+        <h3 class="sec">記一筆</h3>
+        <form class="sp-card sp-form" id="spForm">
+          <label class="sp-f wide"><span>項目</span><input name="t" placeholder="例如：晚餐、計程車、門票" autocomplete="off" maxlength="40"></label>
+          <label class="sp-f"><span>金額</span><input name="amt" inputmode="decimal" autocomplete="off" placeholder="0" required></label>
+          <label class="sp-f"><span>幣別</span><select name="cur" id="spCur"></select></label>
+          <label class="sp-f wide"><span>誰付的</span><select name="payer" id="spPayer"></select></label>
+          <fieldset class="sp-f wide sp-among">
+            <legend>分給誰<button type="button" class="sp-link" id="spAllBtn">全選</button></legend>
+            <div class="sp-checks" id="spAmong"></div>
+          </fieldset>
+          <button class="btn teal block" type="submit">記下這筆</button>
+        </form>
+
+        <div class="sp-hd">
+          <h3 class="sec">結算</h3>
+          <label class="sp-base">換算成 <select id="spBase" aria-label="結算用的幣別"></select></label>
+        </div>
+        <div id="spRates"></div>
+        <div id="spResult"></div>
+
+        <div class="sp-hd">
+          <h3 class="sec">帳目 <span class="sp-n num" id="spCount"></span></h3>
+          <button class="btn sm danger" type="button" id="spClear" hidden>全部清空</button>
+        </div>
+        <ul class="pack sp-list" id="spList"></ul>
+      </div>
+    </section>
   </main>
 
   <nav class="bnav" aria-label="主要功能">
@@ -1299,6 +1403,10 @@ a { color: inherit; }
     <button type="button" data-view="prep">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="7" width="17" height="13" rx="2.5"/><path d="M9 7V5.2A1.7 1.7 0 0 1 10.7 3.5h2.6A1.7 1.7 0 0 1 15 5.2V7M3.5 12.5h17"/></svg>
       準備
+    </button>
+    <button type="button" data-view="split">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-1.2-.8-1.2.8-2.4-1.6L6 20.5z"/><path d="M9.5 8.5h5M9.5 12h5M9.5 15.5h3"/></svg>
+      分帳
     </button>
   </nav>
 </div>
@@ -5479,6 +5587,246 @@ $('#packAdd').addEventListener('submit', e => {
 });
 
 // =====================================================
+//  旅費分帳（多幣別）
+//  每筆帳記原本的幣別；結算時用使用者自己填的匯率換成同一種幣別，
+//  也可以選「各幣別分開算」完全不用匯率。資料只存在這個瀏覽器。
+// =====================================================
+const SPLIT_KEY = 'global_split_v1';
+// 沒有小數的幣別（顯示和四捨五入用）
+const SP_NODEC = new Set(['TWD', 'JPY', 'KRW', 'VND', 'IDR', 'HUF', 'ISK', 'CLP', 'COP', 'UZS', 'IRR', 'KHR', 'RWF', 'PYG', 'UGX', 'LAK', 'MMK']);
+const SP_EXTRA = { TWD: '新台幣', USD: '美元', EUR: '歐元', JPY: '日圓', CNY: '人民幣', HKD: '港幣', KRW: '韓元', GBP: '英鎊' };
+// 幣別清單：常用的 + COUNTRIES 裡出現過的（例如「日圓 JPY」→ JPY／日圓）
+const SP_CURS = (() => {
+  const m = new Map(Object.entries(SP_EXTRA));
+  Object.values(COUNTRIES).forEach(c => {
+    const code = (String(c.cur || '').match(/\b[A-Z]{3}\b/) || [])[0];
+    if (code && !m.has(code)) m.set(code, String(c.cur).split(/\s/)[0]);
+  });
+  return m;
+})();
+const spCurName = c => SP_CURS.get(c) || c;
+const spDec = c => SP_NODEC.has(c) ? 0 : 2;
+const spRound = (n, c) => { const f = Math.pow(10, spDec(c)); return Math.round(n * f) / f; };
+function spFmt(n, c) {
+  const d = spDec(c);
+  return c + ' ' + Number(n).toLocaleString('zh-TW', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+const spNum = v => { const n = parseFloat(String(v || '').replace(/[,\s，]/g, '').replace('。', '.')); return isFinite(n) ? n : NaN; };
+
+let split = { base: 'TWD', mode: 'base', people: [], rates: {}, items: [], seq: 1, last: '' };
+try {
+  const v = JSON.parse(localStorage.getItem(SPLIT_KEY));
+  if (v && Array.isArray(v.people) && Array.isArray(v.items)) split = Object.assign(split, v);
+} catch (e) {}
+// 讀進來的資料可能被改壞，過濾一下
+split.people = (Array.isArray(split.people) ? split.people : []).filter(p => p && isFinite(p.id) && p.n).map(p => ({ id: +p.id, n: String(p.n).slice(0, 16) }));
+split.items = (Array.isArray(split.items) ? split.items : []).filter(x => x && isFinite(x.id) && x.amt > 0 && /^[A-Z]{3}$/.test(x.cur) && Array.isArray(x.among));
+if (!/^[A-Z]{3}$/.test(split.base)) split.base = 'TWD';
+if (!split.rates || typeof split.rates !== 'object') split.rates = {};
+if (!split.people.length) split.people = [{ id: 1, n: '我' }];
+split.seq = Math.max(split.seq | 0, ...split.people.map(p => p.id + 1), ...split.items.map(x => x.id + 1));
+const saveSplit = () => { try { localStorage.setItem(SPLIT_KEY, JSON.stringify(split)); } catch (e) {} };
+const spPerson = id => split.people.find(p => p.id === id);
+const spName = id => (spPerson(id) || { n: '?' }).n;
+
+// 換算：1 單位 cur = 多少 base；沒填匯率回傳 NaN
+function spRate(cur) {
+  if (cur === split.base) return 1;
+  const r = Number(split.rates[cur]);
+  return r > 0 ? r : NaN;
+}
+
+// 算誰該付誰：先算每人餘額（付出 − 應分攤），再讓欠最多的付給被欠最多的，轉帳次數最少
+function spSettle(items, cur, conv) {
+  const bal = new Map(split.people.map(p => [p.id, { paid: 0, share: 0 }]));
+  items.forEach(x => {
+    const amt = conv(x);
+    const among = x.among.filter(id => bal.has(id));
+    if (!isFinite(amt) || !among.length || !bal.has(x.payer)) return;
+    bal.get(x.payer).paid += amt;
+    among.forEach(id => { bal.get(id).share += amt / among.length; });
+  });
+  const eps = Math.pow(10, -spDec(cur)) / 2;
+  const rows = [...bal].map(([id, b]) => ({ id, paid: b.paid, share: b.share, net: b.paid - b.share }));
+  const cred = rows.filter(r => r.net > eps).map(r => ({ id: r.id, v: r.net })).sort((a, b) => b.v - a.v);
+  const debt = rows.filter(r => r.net < -eps).map(r => ({ id: r.id, v: -r.net })).sort((a, b) => b.v - a.v);
+  const pays = [];
+  let i = 0, j = 0;
+  while (i < debt.length && j < cred.length) {
+    const v = Math.min(debt[i].v, cred[j].v);
+    if (spRound(v, cur) > 0) pays.push({ from: debt[i].id, to: cred[j].id, v: spRound(v, cur) });
+    debt[i].v -= v; cred[j].v -= v;
+    if (debt[i].v <= eps) i++;
+    if (cred[j].v <= eps) j++;
+  }
+  return { rows, pays };
+}
+
+const SP_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+
+function spResultHTML(title, cur, res) {
+  const hasAny = res.rows.some(r => r.paid > 0);
+  if (!hasAny) return '';
+  const pays = res.pays.length
+    ? `<ul class="sp-pay">${res.pays.map(p => `<li>${esc(spName(p.from))} ${SP_ARROW} ${esc(spName(p.to))}<b class="num">${spFmt(p.v, cur)}</b></li>`).join('')}</ul>`
+    : '<p class="sp-even">大家剛好打平，不用互相轉帳。</p>';
+  const bal = `<table class="sp-bal"><thead><tr><th>旅伴</th><th>付出</th><th>應分攤</th><th>差額</th></tr></thead><tbody>${
+    res.rows.map(r => {
+      const n = spRound(r.net, cur);
+      return `<tr><td>${esc(spName(r.id))}</td><td class="num">${spFmt(spRound(r.paid, cur), cur)}</td><td class="num">${spFmt(spRound(r.share, cur), cur)}</td><td class="num ${n > 0 ? 'pos' : n < 0 ? 'neg' : ''}">${n > 0 ? '+' : ''}${spFmt(n, cur)}</td></tr>`;
+    }).join('')}</tbody></table>`;
+  return `<h4>${esc(title)}</h4>${pays}${bal}`;
+}
+
+// 目前結算的純文字版（複製給旅伴用）
+let spText = '';
+
+function renderSplit() {
+  const ppl = split.people;
+  // 旅伴
+  $('#spPeople').innerHTML = ppl.map(p => `<span class="sp-chip">${esc(p.n)}<button type="button" data-spdel="${p.id}" aria-label="移除 ${esc(p.n)}">×</button></span>`).join('');
+
+  // 幣別選單：行程國家的幣別排前面
+  const tripCurs = state.cc.map(cc => COUNTRIES[cc] && (String(COUNTRIES[cc].cur).match(/\b[A-Z]{3}\b/) || [])[0]).filter(Boolean);
+  const used = split.items.map(x => x.cur);
+  const top = [...new Set([...tripCurs, split.base, ...used, 'TWD'])];
+  const rest = [...SP_CURS.keys()].filter(c => !top.includes(c)).sort();
+  const opt = (c, sel) => `<option value="${c}"${c === sel ? ' selected' : ''}>${c} ${esc(spCurName(c))}</option>`;
+  const curSel = SP_CURS.has(split.last) || top.includes(split.last) ? split.last : (tripCurs[0] || split.base);
+  $('#spCur').innerHTML = top.map(c => opt(c, curSel)).join('') + '<option disabled>──────</option>' + rest.map(c => opt(c, curSel)).join('');
+  $('#spBase').innerHTML = '<option value="__each">不換算（各幣別分開算）</option>' + [...top, ...rest].map(c => opt(c, split.mode === 'each' ? '' : split.base)).join('');
+  if (split.mode === 'each') $('#spBase').value = '__each';
+
+  // 誰付的、分給誰（保留目前勾選）
+  const payer = $('#spPayer').value;
+  $('#spPayer').innerHTML = ppl.map(p => `<option value="${p.id}">${esc(p.n)}</option>`).join('');
+  if (spPerson(+payer)) $('#spPayer').value = payer;
+  const prev = new Set($$('#spAmong input').filter(i => !i.checked).map(i => +i.value));
+  $('#spAmong').innerHTML = ppl.map(p => `<label><input type="checkbox" value="${p.id}" ${prev.has(p.id) ? '' : 'checked'}>${esc(p.n)}</label>`).join('');
+
+  // 匯率
+  const curs = [...new Set(used)];
+  const needRate = split.mode === 'base' ? curs.filter(c => c !== split.base) : [];
+  $('#spRates').innerHTML = needRate.length ? `<div class="sp-rates">
+      <p>請填匯率（可以搜尋「1 ${needRate[0]} to ${split.base}」）。刷卡實際扣多少，以信用卡帳單為準。</p>
+      ${needRate.map(c => `<label class="sp-rate${spRate(c) > 0 ? '' : ' miss'}">1 ${c} = <input class="num" inputmode="decimal" autocomplete="off" data-sprate="${c}" value="${split.rates[c] > 0 ? split.rates[c] : ''}" placeholder="匯率" aria-label="1 ${c} 等於多少 ${split.base}"> ${split.base}</label>`).join('')}
+    </div>` : '';
+
+  // 結算
+  let html = '', lines = [];
+  if (split.items.length) {
+    const groups = split.mode === 'each'
+      ? curs.map(c => ({ cur: c, title: `${c} ${spCurName(c)}`, items: split.items.filter(x => x.cur === c), conv: x => x.amt }))
+      : [{ cur: split.base, title: `全部換算成 ${split.base}`, items: split.items, conv: x => x.amt * spRate(x.cur) }];
+    groups.forEach(g => {
+      const res = spSettle(g.items, g.cur, g.conv);
+      html += spResultHTML(g.title, g.cur, res);
+      lines.push(`【${g.title}】`);
+      if (res.pays.length) res.pays.forEach(p => lines.push(`${spName(p.from)} → ${spName(p.to)}：${spFmt(p.v, g.cur)}`));
+      else lines.push('大家剛好打平');
+    });
+    const miss = split.mode === 'base' ? needRate.filter(c => !(spRate(c) > 0)) : [];
+    if (miss.length) html = `<p class="sp-even sp-warn">還沒填 ${miss.join('、')} 的匯率，這些幣別的帳先不算進去。</p>` + html;
+    if (ppl.length < 2) html = '<p class="sp-even">先在上面加入至少一位旅伴，才算得出誰該付誰。</p>' + html;
+    html += '<button class="btn sm block" type="button" id="spCopy">複製結算結果</button>';
+  }
+  spText = lines.length ? '旅費分帳結算\n' + lines.join('\n') : '';
+  $('#spResult').innerHTML = split.items.length
+    ? `<div class="sp-res">${html}</div>`
+    : '<div class="empty"><strong>還沒有帳</strong>在上面「記一筆」，這裡會算出誰該付給誰。</div>';
+
+  // 帳目（新的在上面）
+  $('#spCount').textContent = split.items.length ? split.items.length + ' 筆' : '';
+  $('#spClear').hidden = !split.items.length;
+  $('#spList').hidden = !split.items.length;
+  $('#spList').innerHTML = split.items.slice().reverse().map(x => {
+    const r = spRate(x.cur);
+    const conv = split.mode === 'base' && x.cur !== split.base
+      ? (r > 0 ? `<small>≈ ${spFmt(spRound(x.amt * r, split.base), split.base)}</small>` : '<small class="miss">缺匯率</small>')
+      : '';
+    const all = x.among.length === ppl.length && ppl.every(p => x.among.includes(p.id));
+    return `<li>
+      <div class="sp-it"><b>${esc(x.t || '未命名')}</b><small>${esc(spName(x.payer))} 先付 · 分給 ${all ? '全部 ' + x.among.length + ' 人' : x.among.map(id => esc(spName(id))).join('、')}</small></div>
+      <div class="sp-amt num">${spFmt(x.amt, x.cur)}${conv}</div>
+      <button class="x" type="button" data-spx="${x.id}" aria-label="刪除 ${esc(x.t || '這筆帳')}">×</button>
+    </li>`;
+  }).join('');
+}
+
+$('#spPersonAdd').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = e.target.elements.n.value.trim().slice(0, 16);
+  if (!n) return;
+  if (split.people.some(p => p.n === n)) { toast('已經有叫「' + n + '」的旅伴了'); return; }
+  if (split.people.length >= 20) { toast('最多 20 位旅伴'); return; }
+  split.people.push({ id: split.seq++, n });
+  e.target.reset();
+  saveSplit(); renderSplit();
+});
+$('#spPeople').addEventListener('click', e => {
+  const b = e.target.closest('[data-spdel]');
+  if (!b) return;
+  const id = +b.dataset.spdel;
+  if (split.people.length <= 1) { toast('至少要留一位旅伴'); return; }
+  if (split.items.some(x => x.payer === id || x.among.includes(id))) { toast(spName(id) + ' 還有帳，先把相關的帳刪掉'); return; }
+  split.people = split.people.filter(p => p.id !== id);
+  saveSplit(); renderSplit();
+});
+$('#spAllBtn').addEventListener('click', () => {
+  const boxes = $$('#spAmong input');
+  const on = !boxes.every(i => i.checked);
+  boxes.forEach(i => { i.checked = on; });
+});
+$('#spForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  const amt = spNum(f.amt.value);
+  const cur = f.cur.value;
+  const among = $$('#spAmong input').filter(i => i.checked).map(i => +i.value);
+  if (!(amt > 0) || amt > 1e10) { toast('請輸入正確的金額'); f.amt.focus(); return; }
+  if (!among.length) { toast('至少要勾一個人分攤'); return; }
+  split.items.push({ id: split.seq++, t: f.t.value.trim().slice(0, 40), amt: spRound(amt, cur), cur, payer: +f.payer.value, among, at: Date.now() });
+  split.last = cur;
+  f.t.value = ''; f.amt.value = '';
+  saveSplit(); renderSplit();
+  toast('已記下：' + spFmt(spRound(amt, cur), cur));
+});
+$('#spBase').addEventListener('change', e => {
+  if (e.target.value === '__each') split.mode = 'each';
+  else { split.mode = 'base'; split.base = e.target.value; }
+  saveSplit(); renderSplit();
+});
+// 匯率：打字時只存不重畫（不然游標會跳掉），離開輸入框再更新結算
+$('#spRates').addEventListener('input', e => {
+  const c = e.target.dataset.sprate;
+  if (!c) return;
+  const r = spNum(e.target.value);
+  if (r > 0) split.rates[c] = r; else delete split.rates[c];
+  saveSplit();
+});
+$('#spRates').addEventListener('change', e => { if (e.target.dataset.sprate) renderSplit(); });
+$('#spList').addEventListener('click', e => {
+  const b = e.target.closest('[data-spx]');
+  if (!b) return;
+  const id = +b.dataset.spx;
+  const idx = split.items.findIndex(x => x.id === id);
+  if (idx < 0) return;
+  const [gone] = split.items.splice(idx, 1);
+  saveSplit(); renderSplit();
+  toast('已刪除「' + (gone.t || '這筆帳') + '」', false, { label: '復原', fn: () => { split.items.splice(idx, 0, gone); saveSplit(); renderSplit(); } });
+});
+$('#spClear').addEventListener('click', () => {
+  if (!confirm('確定要清空全部 ' + split.items.length + ' 筆帳嗎？旅伴和匯率會保留。')) return;
+  split.items = [];
+  saveSplit(); renderSplit();
+});
+$('#spResult').addEventListener('click', async e => {
+  if (!e.target.closest('#spCopy') || !spText) return;
+  try { await navigator.clipboard.writeText(spText); toast('已複製，可以貼到群組給旅伴'); }
+  catch (err) { prompt('複製這段結算結果：', spText); }
+});
+
+// =====================================================
 //  分頁、分享、toast
 // =====================================================
 function showView(v) {
@@ -5490,6 +5838,7 @@ function showView(v) {
     else b.removeAttribute('aria-current');
   });
   if (v === 'plan') { setTimeout(layoutSheet, 30); setTimeout(maybeShowCoach, 300); }
+  if (v === 'split') renderSplit();          // 行程國家可能改過，幣別選單跟著更新
 }
 $$('.bnav button').forEach(b => b.addEventListener('click', () => {
   const was = ui.view;
@@ -6128,6 +6477,7 @@ ui.overview = !state.days.length;
 ui.cat = state.cc.length ? 'mine' : 'star';
 if (state.days.some(d => d.stops.length)) sh.name = 'min';      // 已經有行程：先看地圖，面板往上拉就是行程
 renderPack();
+renderSplit();
 layoutSheet();
 render();
 if (loaded === 'shared') toast('已載入朋友分享的行程 🎉');
