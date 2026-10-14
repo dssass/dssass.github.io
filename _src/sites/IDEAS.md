@@ -10,7 +10,7 @@
 | 2026-10-13 | PackList | 打包清單產生器 | 選天數、天氣和旅行類型，自動產生可打勾的打包清單（中英雙語） | [dssass/dssass.github.io#20](https://github.com/dssass/dssass.github.io/pull/20) | 已上線 |
 | 2026-10-13 | LifeWeeks | 人生週數 | 輸入生日，把人生畫成一格一週的格子，可標記重要時刻（中英雙語） | [dssass/dssass.github.io#21](https://github.com/dssass/dssass.github.io/pull/21) | 已上線 |
 | 2026-10-14 | Plugs | 出國插頭電壓速查 | 選住的國家和要去的國家，看要不要轉接頭、電壓會不會燒壞電器、當地插座長相（中英雙語） | [dssass/dssass.github.io#26](https://github.com/dssass/dssass.github.io/pull/26) | 已上線 |
-| 2026-10-14 | StateQuiz | 美國 50 州地圖挑戰 | 題目出州名，在空白地圖上點出位置，答對顯示首府；快速 10 題／全部 50 州／自由探索（中英雙語） | [dssass/dssass.github.io#27](https://github.com/dssass/dssass.github.io/pull/27) | 待上線 |
+| 2026-10-14 | StateQuiz | 美國 50 州地圖挑戰 | 題目出州名，在空白地圖上點出位置，答對顯示首府；快速 10 題／全部 50 州／自由探索（中英雙語） | [dssass/dssass.github.io#27](https://github.com/dssass/dssass.github.io/pull/27) | 已上線 |
 
 ## 已用星球軌道 data-r
 
