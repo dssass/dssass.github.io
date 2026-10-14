@@ -11,7 +11,7 @@
 | 2026-10-13 | LifeWeeks | 人生週數 | 輸入生日，把人生畫成一格一週的格子，可標記重要時刻（中英雙語） | [dssass/dssass.github.io#21](https://github.com/dssass/dssass.github.io/pull/21) | 已上線 |
 | 2026-10-14 | Plugs | 出國插頭電壓速查 | 選住的國家和要去的國家，看要不要轉接頭、電壓會不會燒壞電器、當地插座長相（中英雙語） | [dssass/dssass.github.io#26](https://github.com/dssass/dssass.github.io/pull/26) | 已上線 |
 | 2026-10-14 | StateQuiz | 美國 50 州地圖挑戰 | 題目出州名，在空白地圖上點出位置，答對顯示首府；快速 10 題／全部 50 州／自由探索（中英雙語） | [dssass/dssass.github.io#27](https://github.com/dssass/dssass.github.io/pull/27) | 已上線 |
-| 2026-10-14 | Bento | 一週便當計畫 | 一週台式便當菜單（可換菜、排除食材）＋自動加總、可拆兩次採買的清單（使用者要求，非每日 routine） | PR_LINK | 已上線 |
+| 2026-10-14 | Bento | 一週便當計畫 | 一週台式便當菜單（可換菜、排除食材）＋自動加總、可拆兩次採買的清單（使用者要求，非每日 routine） | [dssass/dssass.github.io#31](https://github.com/dssass/dssass.github.io/pull/31) | 已上線 |
 
 ## 已用星球軌道 data-r
 
