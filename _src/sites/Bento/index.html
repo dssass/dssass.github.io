@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento Week Planner | dssass.com</title>
+<meta name="description" content="Plan a week of Taiwanese-style lunchboxes in a minute. Swap any dish, pick how many boxes a day, and get a shopping list that adds itself up.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Bento Week Planner | dssass.com">
+<meta property="og:description" content="Plan a week of Taiwanese-style lunchboxes in a minute. Swap any dish, pick how many boxes a day, and get a shopping list that adds itself up.">
+<meta property="og:url" content="https://www.dssass.com/Bento/">
+<meta property="og:image" content="https://www.dssass.com/Bento/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d0f0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Karla:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1d0f0c;
+    --bg2: #2a1511;
+    --lacquer: #7a1f16;
+    --lacquer2: #9b2a1c;
+    --rim: #3a1610;
+    --cream: #f6ead3;
+    --paper: #fbf4e6;
+    --ink: #2b1a14;
+    --ink2: #6b5244;
+    --muted: #b39a86;
+    --line: #e2d2b6;
+    --red: #d9472b;
+    --gold: #d4a64a;
+    --gold2: #f0cf84;
+    --disp: "Fraunces", "Noto Serif TC", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--cream); line-height: 1.55; min-height: 100vh; overflow-x: hidden;
+    font-family: "Karla", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(212,166,74,.13), transparent 60%),
+      radial-gradient(900px 420px at -10% 20%, rgba(155,42,28,.28), transparent 60%),
+      var(--bg);
+  }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Karla", system-ui, sans-serif; }
+  html[lang="zh-TW"] { --disp: "Noto Serif TC", "Fraunces", serif; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 40px; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--cream); border: 1px solid rgba(246,234,211,.25); border-radius: 999px; padding: 6px 12px 6px 8px; }
+  .home:hover { border-color: var(--gold); color: var(--gold2); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 1px solid rgba(246,234,211,.25); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang button { border: 0; background: transparent; color: var(--cream); font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
+  .lang button.on { background: var(--gold); color: var(--bg); }
+
+  header.hero { display: flex; gap: 16px; align-items: flex-start; padding: 4px 0 18px; }
+  .hero-ico { margin-top: 4px; }
+  @media (max-width: 520px) { header.hero { flex-direction: column; gap: 8px; } .hero-ico { width: 52px; height: 52px; margin-top: 0; } }
+  .hero-ico { flex: none; width: 66px; height: 66px; }
+  .eyebrow { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  html[lang="zh-TW"] .eyebrow { letter-spacing: .1em; }
+  h1 { font-family: var(--disp); font-size: clamp(30px, 7vw, 50px); line-height: 1.06; margin: 2px 0 8px; font-weight: 800; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--gold2); }
+  .lead { margin: 0; max-width: 640px; color: #e2cfb3; font-size: 15.5px; }
+
+  .layout { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 920px) {
+    .layout { grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "ctrl list" "week list" "tips tips"; align-items: start; }
+    .ctrl { grid-area: ctrl; } .week { grid-area: week; } .list { grid-area: list; position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow: auto; } .tips { grid-area: tips; }
+  }
+
+  /* controls */
+  .ctrl { background: rgba(246,234,211,.06); border: 1px solid rgba(246,234,211,.14); border-radius: 18px; padding: 14px; display: grid; gap: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .lbl { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+  html[lang="zh-TW"] .lbl { letter-spacing: .04em; }
+  .stepper { display: inline-flex; align-items: center; border: 1px solid rgba(246,234,211,.25); border-radius: 12px; overflow: hidden; }
+  .stepper button { width: 40px; height: 40px; border: 0; background: transparent; font-size: 20px; font-weight: 700; }
+  .stepper button:hover { background: rgba(246,234,211,.08); }
+  .stepper button:disabled { opacity: .3; cursor: default; }
+  .stepper output { min-width: 74px; text-align: center; font-weight: 700; font-size: 15px; }
+  .seg { display: inline-flex; border: 1px solid rgba(246,234,211,.25); border-radius: 12px; padding: 3px; gap: 3px; }
+  .seg button { border: 0; background: transparent; border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 14px; }
+  .seg button.on { background: var(--cream); color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(246,234,211,.28); background: transparent; border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 500; }
+  .chip svg { width: 14px; height: 14px; display: none; }
+  .chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  .chip[aria-pressed="true"] svg { display: block; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 7px; border-radius: 12px; padding: 10px 14px; font-weight: 700; font-size: 14px; border: 1px solid rgba(246,234,211,.28); background: transparent; }
+  .btn svg { width: 17px; height: 17px; flex: none; }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+  .btn.primary:hover { background: var(--gold2); }
+  .btn:not(.primary):hover { border-color: var(--gold); }
+
+  /* week */
+  .week { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .week { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .day-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 7px; }
+  .day-h h2 { font-family: var(--disp); font-size: 22px; margin: 0; font-weight: 800; }
+  .prep { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .prep b { color: var(--gold); font-weight: 700; }
+  .box {
+    background: linear-gradient(160deg, var(--lacquer2), var(--lacquer) 55%, #5d170f);
+    border-radius: 16px; padding: 8px; box-shadow: 0 1px 0 rgba(255,255,255,.12) inset, 0 10px 24px rgba(0,0,0,.35);
+    display: grid; gap: 6px; grid-template-columns: .6fr 1fr 1fr; grid-template-rows: minmax(92px, auto) minmax(92px, auto);
+    grid-template-areas: "rice main main" "rice s1 s2";
+  }
+  .cell { position: relative; border-radius: 10px; padding: 9px 9px 9px 10px; color: var(--ink); background: var(--paper); display: flex; flex-direction: column; justify-content: flex-start; min-width: 0; box-shadow: 0 2px 0 rgba(0,0,0,.18) inset; }
+  .cell.rice { grid-area: rice; background: #fffdf7; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .umeboshi { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ff7a62, #c8281a 60%, #8f1a10); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .rice .nm { margin-top: 0; font-size: 13px; font-weight: 700; color: var(--ink2); }
+  .cell.main { grid-area: main; }
+  .cell.s1 { grid-area: s1; } .cell.s2 { grid-area: s2; }
+  .kind { min-height: 28px; padding-right: 34px; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink2); opacity: .8; }
+  html[lang="zh-TW"] .kind { letter-spacing: .05em; }
+  .nm { font-weight: 700; font-size: 14.5px; line-height: 1.25; margin-top: 0; overflow-wrap: break-word; hyphens: auto; }
+  html[lang="zh-TW"] .nm { font-size: 15.5px; }
+  .main .nm { font-family: var(--disp); font-size: 19px; font-weight: 800; }
+  html[lang="zh-TW"] .main .nm { font-size: 20px; }
+  .swap { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 9px; border: 0; background: rgba(43,26,20,.08); display: grid; place-items: center; color: var(--ink); }
+  .swap:hover { background: rgba(43,26,20,.18); }
+  .swap svg { width: 16px; height: 16px; }
+  .swap.spin svg { animation: spin .45s ease; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .flag { margin-top: auto; padding-top: 6px; display: flex; gap: 4px; flex-wrap: wrap; }
+  .flag span { font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; background: rgba(43,26,20,.1); color: var(--ink2); }
+  .cell.pop { animation: pop .35s ease; }
+  @keyframes pop { 0% { transform: scale(.94); opacity: .4; } 100% { transform: none; opacity: 1; } }
+
+  details.how { margin-top: 8px; border-radius: 12px; border: 1px solid rgba(246,234,211,.14); background: rgba(246,234,211,.04); }
+  details.how summary { list-style: none; cursor: pointer; padding: 9px 12px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: #e9d7bb; }
+  details.how summary::-webkit-details-marker { display: none; }
+  details.how summary svg { width: 14px; height: 14px; transition: transform .2s; }
+  details.how[open] summary svg { transform: rotate(90deg); }
+  .how ol { margin: 0; padding: 0 12px 12px 30px; font-size: 14px; color: #ead9be; }
+  .how li { margin: 0 0 8px; }
+  .how li b { color: var(--gold2); }
+  .how .note { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  /* shopping list */
+  .list { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 16px 16px 18px; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .list h2 { font-family: var(--disp); font-size: 24px; margin: 0 0 2px; font-weight: 800; }
+  .list .sub { margin: 0 0 12px; font-size: 13.5px; color: var(--ink2); }
+  .tabs { display: flex; gap: 4px; background: #efe3cc; padding: 3px; border-radius: 12px; margin-bottom: 12px; }
+  .tabs button { flex: 1; border: 0; background: transparent; border-radius: 9px; padding: 8px 4px; font-weight: 700; font-size: 13px; color: var(--ink2); line-height: 1.2; }
+  .tabs button small { display: block; font-weight: 500; font-size: 11px; opacity: .85; }
+  .tabs button.on { background: var(--lacquer); color: #fff; }
+  .aisle { margin: 0 0 12px; }
+  .aisle h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--lacquer); margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+  html[lang="zh-TW"] .aisle h3 { letter-spacing: .05em; font-size: 13px; }
+  .aisle h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .item { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-bottom: 1px dashed var(--line); cursor: pointer; user-select: none; }
+  .item:last-child { border-bottom: 0; }
+  .item input { position: absolute; opacity: 0; pointer-events: none; }
+  .tick { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 2px solid #c9b391; display: grid; place-items: center; background: #fff; }
+  .tick svg { width: 14px; height: 14px; opacity: 0; color: #fff; }
+  .item input:checked + .tick { background: var(--red); border-color: var(--red); }
+  .item input:checked + .tick svg { opacity: 1; }
+  .item input:focus-visible + .tick { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .iname { flex: 1; min-width: 0; font-size: 15px; }
+  .iname small { display: block; font-size: 12px; color: var(--ink2); }
+  .qty { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .item.done .iname, .item.done .qty { color: #b6a38c; text-decoration: line-through; }
+  .pantry { margin-top: 8px; padding-top: 10px; border-top: 2px solid var(--line); }
+  .pantry h3 { font-size: 13px; margin: 0 0 6px; color: var(--ink2); }
+  .pantry p { margin: 0; font-size: 14px; color: var(--ink2); line-height: 1.7; }
+  .list .btns { margin-top: 14px; }
+  .list .btn { border-color: #d8c6a6; color: var(--ink); background: #fff; }
+  .list .btn.primary { background: var(--lacquer); border-color: var(--lacquer); color: #fff; }
+  .list .btn.primary:hover { background: var(--lacquer2); }
+  .count { font-size: 12.5px; color: var(--ink2); margin: 0 0 10px; }
+
+  /* tips */
+  .tips h2 { font-family: var(--disp); font-size: 26px; margin: 10px 0 12px; font-weight: 800; }
+  .tipgrid { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .tipgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 920px) { .tipgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tip { border: 1px solid rgba(246,234,211,.14); border-radius: 16px; padding: 14px; background: rgba(246,234,211,.04); }
+  .tip svg { width: 30px; height: 30px; color: var(--gold); }
+  .tip h3 { font-size: 16px; margin: 6px 0 4px; }
+  .tip p { margin: 0; font-size: 14px; color: #dcc8aa; }
+
+  footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(246,234,211,.12); font-size: 13px; color: var(--muted); }
+  footer a { color: var(--gold2); }
+
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: var(--cream); color: var(--ink); font-weight: 700; padding: 10px 16px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.4); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; z-index: 50; max-width: calc(100% - 32px); text-align: center; font-size: 14px; }
+  .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+  @media (max-width: 380px) {
+    .box { grid-template-columns: .5fr 1fr 1fr; }
+    .nm { font-size: 13.5px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .topbar, .ctrl, .swap, .tips, footer, .list .btns, .tabs, .toast { display: none !important; }
+    .layout { display: block; }
+    .lead, .eyebrow { color: #444; }
+    .box { background: #fff; border: 2px solid #000; box-shadow: none; }
+    .cell { box-shadow: none; border: 1px solid #999; }
+    details.how { border: 0; } details.how > *:not(summary) { display: block; }
+    .how ol, details.how summary { color: #000; }
+    .how li b { color: #000; }
+    .week { grid-template-columns: repeat(2, 1fr); }
+    .list { box-shadow: none; position: static; max-height: none; margin-top: 16px; break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-t="home">dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <svg class="hero-ico" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="12" width="56" height="44" rx="9" fill="#9b2a1c"/>
+      <rect x="4" y="12" width="56" height="44" rx="9" fill="none" stroke="#d4a64a" stroke-width="1.5" opacity=".6"/>
+      <rect x="9" y="17" width="17" height="34" rx="4" fill="#fffdf7"/>
+      <circle cx="17.5" cy="34" r="3.6" fill="#d9472b"/>
+      <rect x="29" y="17" width="26" height="15" rx="4" fill="#e9b97a"/>
+      <rect x="29" y="35" width="12" height="16" rx="4" fill="#8fbf6f"/>
+      <rect x="43" y="35" width="12" height="16" rx="4" fill="#f2c14e"/>
+      <path d="M10 8h44" stroke="#d4a64a" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="eyebrow" data-t="eyebrow">Meal prep &middot; shopping list</div>
+      <h1 data-t-html="title">Bento <em>Week</em> Planner</h1>
+      <p class="lead" data-t="lead">A week of Taiwanese-style lunchboxes in a minute. Choose how many boxes a day, swap any dish you are not in the mood for, and the shopping list adds itself up.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="ctrl" aria-label="Settings">
+      <div class="row">
+        <div>
+          <span class="lbl" data-t="boxesLbl">Boxes per day</span>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="Fewer">&minus;</button>
+            <output id="boxesOut" aria-live="polite">1</output>
+            <button type="button" id="plus" aria-label="More">+</button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl" data-t="daysLbl">Days</span>
+          <div class="seg" id="daysSeg">
+            <button type="button" data-days="5" data-t="d5">Mon&ndash;Fri</button>
+            <button type="button" data-days="7" data-t="d7">All 7</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="lbl" data-t="skipLbl">Leave out</span>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg><span data-t="shuffle">New week</span></button>
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-t="share">Copy link</span></button>
+        <button type="button" class="btn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="9" rx="2"/><path d="M6 14h12v8H6z"/></svg><span data-t="print">Print</span></button>
+      </div>
+    </section>
+
+    <section class="week" id="week" aria-live="polite"></section>
+
+    <aside class="list" id="list" aria-labelledby="listTitle">
+      <h2 id="listTitle" data-t="listTitle">Shopping list</h2>
+      <p class="sub" id="listSub"></p>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <p class="count" id="count"></p>
+      <div id="items"></div>
+      <div class="pantry">
+        <h3 data-t="pantryTitle">Seasonings to check in the cupboard</h3>
+        <p id="pantry"></p>
+      </div>
+      <div class="btns">
+        <button type="button" class="btn primary" id="copyList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-t="copyList">Copy list</span></button>
+        <button type="button" class="btn" id="clearTicks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-t="clearTicks">Clear ticks</span></button>
+      </div>
+    </aside>
+
+    <section class="tips" aria-labelledby="tipsTitle">
+      <h2 id="tipsTitle" data-t="tipsTitle">Four habits that make bento week work</h2>
+      <div class="tipgrid">
+        <div class="tip">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="M11 19l3 3 6-6"/></svg>
+          <h3 data-t="t1h">Cook twice, not once</h3>
+          <p data-t="t1p">Cooked food keeps about 3 to 4 days in the fridge. Cook Sunday for Monday to Wednesday and Wednesday night for the rest. The list above can split into those two trips.</p>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 28c-6 0-10-5-10-11 0-5 4-9 10-12 6 3 10 7 10 12 0 6-4 11-10 11z"/><path d="M16 9v19M16 16l-4-3M16 21l5-4"/></svg>
+          <h3 data-t="t2h">Skip leafy greens</h3>
+          <p data-t="t2p">Spinach and bok choy turn yellow and limp in an office steamer. Cabbage, broccoli, beans, mushrooms, squash and root vegetables come out fine, so that is what the menu uses.</p>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 3M12 3h8"/></svg>
+          <h3 data-t="t3h">Into the fridge within 2 hours</h3>
+          <p data-t="t3p">Spread hot food out so it cools fast, lid the boxes and refrigerate within two hours of cooking. Freeze anything you will not eat in time.</p>
+        </div>
+        <div class="tip">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20c3-1 5-4 10-4s7 3 10 4"/><path d="M5 24h22"/><path d="M12 12c0-2 2-2 2-4M18 12c0-2 2-2 2-4"/></svg>
+          <h3 data-t="t4h">Cook meat a touch under</h3>
+          <p data-t="t4p">Quick-fried beef and shrimp keep cooking when you reheat them. Take them off the heat a little early and they stay tender on day three.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-t="foot1">Quantities are home-cooking estimates per box (about 90 g uncooked rice, 120&ndash;160 g meat) and are rounded up to amounts you can actually buy. Leftovers will happen with cabbage and garlic.</p>
+    <p><span data-t="foot2">Storage times follow the U.S. food-safety guidance for cooked leftovers:</span> <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts" target="_blank" rel="noopener">FoodSafety.gov</a>. <span data-t="foot3">Made by</span> <a href="https://www.dssass.com/">dssass.com</a>.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- data ---------- */
+  // aisles
+  var AISLES = ["meat", "produce", "eggtofu", "dry", "staple"];
+  var AN = {
+    meat: ["Meat & seafood", "肉品海鮮"], produce: ["Vegetables & fruit", "蔬菜水果"],
+    eggtofu: ["Eggs & tofu", "蛋・豆製品"], dry: ["Dry & frozen", "乾貨・冷凍"], staple: ["Staples", "主食"]
+  };
+  // ingredients: a=aisle, u='g' or 'n'; ue=[singular, plural] English unit (blank = bare number), uz=Chinese unit
+  var I = {
+    chicken_thigh: { a: "meat", en: "Chicken thigh, boneless", zh: "去骨雞腿肉", u: "g" },
+    drumstick: { a: "meat", en: "Chicken drumsticks", zh: "棒棒腿", u: "n", ue: ["", ""], uz: "隻" },
+    beef_slice: { a: "meat", en: "Beef, thinly sliced", zh: "牛肉片", u: "g" },
+    pork_slice: { a: "meat", en: "Pork, thinly sliced", zh: "豬肉片", u: "g" },
+    pork_loin: { a: "meat", en: "Pork loin", zh: "豬里肌", u: "g" },
+    ground_pork: { a: "meat", en: "Ground pork", zh: "豬絞肉", u: "g" },
+    mackerel: { a: "meat", en: "Mackerel", zh: "鯖魚", u: "n", ue: ["fillet", "fillets"], uz: "片" },
+    shrimp: { a: "meat", en: "Shrimp, peeled", zh: "蝦仁", u: "g" },
+    garlic: { a: "produce", en: "Garlic", zh: "大蒜", u: "n", ue: ["head", "heads"], uz: "顆" },
+    ginger: { a: "produce", en: "Ginger", zh: "薑", u: "g", step: 10 },
+    green_onion: { a: "produce", en: "Green onions", zh: "青蔥", u: "n", ue: ["stalk", "stalks"], uz: "支" },
+    basil: { a: "produce", en: "Thai basil", zh: "九層塔", u: "n", ue: ["bunch", "bunches"], uz: "把" },
+    onion: { a: "produce", en: "Onions", zh: "洋蔥", u: "n", ue: ["", ""], uz: "顆" },
+    tomato: { a: "produce", en: "Tomatoes", zh: "牛番茄", u: "n", ue: ["", ""], uz: "顆" },
+    cucumber: { a: "produce", en: "Small cucumbers", zh: "小黃瓜", u: "n", ue: ["", ""], uz: "條" },
+    cabbage: { a: "produce", en: "Cabbage", zh: "高麗菜", u: "n", ue: ["head", "heads"], uz: "顆" },
+    broccoli: { a: "produce", en: "Broccoli", zh: "青花菜", u: "n", ue: ["head", "heads"], uz: "顆" },
+    carrot: { a: "produce", en: "Carrots", zh: "紅蘿蔔", u: "n", ue: ["", ""], uz: "條" },
+    potato: { a: "produce", en: "Potatoes", zh: "馬鈴薯", u: "n", ue: ["", ""], uz: "顆" },
+    green_beans: { a: "produce", en: "Green beans", zh: "四季豆", u: "g" },
+    king_oyster: { a: "produce", en: "King oyster mushrooms", zh: "杏鮑菇", u: "n", ue: ["", ""], uz: "根" },
+    bell_pepper: { a: "produce", en: "Bell peppers", zh: "甜椒", u: "n", ue: ["", ""], uz: "顆" },
+    kabocha: { a: "produce", en: "Kabocha squash", zh: "南瓜", u: "g" },
+    lemon: { a: "produce", en: "Lemons", zh: "檸檬", u: "n", ue: ["", ""], uz: "顆" },
+    chili: { a: "produce", en: "Red chilies", zh: "辣椒", u: "n", ue: ["", ""], uz: "根" },
+    egg: { a: "eggtofu", en: "Eggs", zh: "雞蛋", u: "n", ue: ["", ""], uz: "顆" },
+    firm_tofu: { a: "eggtofu", en: "Firm tofu", zh: "板豆腐", u: "n", ue: ["block", "blocks"], uz: "盒" },
+    dried_tofu: { a: "eggtofu", en: "Pressed tofu (dougan)", zh: "豆干", u: "n", ue: ["piece", "pieces"], uz: "片" },
+    dried_radish: { a: "dry", en: "Preserved radish", zh: "菜脯", u: "g" },
+    kelp: { a: "dry", en: "Kelp knots", zh: "海帶結", u: "g" },
+    corn: { a: "dry", en: "Frozen corn", zh: "冷凍玉米粒", u: "g" },
+    edamame: { a: "dry", en: "Frozen edamame", zh: "冷凍毛豆", u: "g" },
+    curry_roux: { a: "dry", en: "Curry roux", zh: "咖哩塊", u: "g" },
+    rice: { a: "staple", en: "Rice, uncooked", zh: "白米", u: "g" }
+  };
+  var SEA = {
+    soy: ["soy sauce", "醬油"], rice_wine: ["rice wine", "米酒"], sesame_oil: ["sesame oil", "麻油／香油"],
+    oil: ["cooking oil", "食用油"], salt: ["salt", "鹽"], sugar: ["sugar", "糖"], pepper: ["black pepper", "黑胡椒"],
+    white_pepper: ["white pepper", "白胡椒粉"], oyster: ["oyster sauce", "蠔油"], doubanjiang: ["chili bean paste (doubanjiang)", "豆瓣醬"],
+    star_anise: ["star anise", "八角"], mirin: ["mirin", "味醂"], vinegar: ["rice vinegar", "白醋"],
+    cornstarch: ["potato or corn starch", "太白粉"], fish_sauce: ["fish sauce", "魚露"]
+  };
+  var SEA_ORDER = ["soy", "salt", "sugar", "oil", "rice_wine", "sesame_oil", "oyster", "mirin", "vinegar", "pepper", "white_pepper", "cornstarch", "doubanjiang", "fish_sauce", "star_anise"];
+
+  // dishes: t = m (main) / s (side); g = tag for filters; c = compartment colour; i = ingredients per box; s = seasonings; h = how-to; n = note key
+  var D = {
+    m1: { t: "m", g: "chicken", c: "#e3a160", en: "Three-cup chicken", zh: "三杯雞", i: { chicken_thigh: 150, garlic: .3, ginger: 10, basil: .25 }, s: ["soy", "sesame_oil", "rice_wine", "sugar"],
+      h: ["Sizzle sliced ginger and whole garlic in sesame oil, brown the chicken, add equal splashes of soy sauce and rice wine with a pinch of sugar and reduce until glossy. Stir in the basil off the heat.", "麻油爆香薑片和蒜頭，下雞肉煎到上色，加等量醬油、米酒和一點糖收到濃稠發亮，熄火拌入九層塔。"] },
+    m2: { t: "m", g: "beef", c: "#c98b6b", en: "Scallion beef", zh: "蔥爆牛肉", i: { beef_slice: 120, green_onion: 1.5, garlic: .2 }, s: ["soy", "oyster", "cornstarch", "oil"], n: "under",
+      h: ["Marinate the beef with soy sauce and a little starch for 10 minutes. Flash-fry over high heat until just pink, add scallion pieces and oyster sauce, toss for 30 seconds.", "牛肉片用醬油和少許太白粉醃 10 分鐘，大火快炒到還帶點粉紅，下蔥段和蠔油拌炒 30 秒。"] },
+    m3: { t: "m", g: "chicken", c: "#c58c5a", en: "Soy-braised drumsticks", zh: "滷雞腿", i: { drumstick: 1, green_onion: .5, ginger: 5 }, s: ["soy", "rice_wine", "sugar", "star_anise"], n: "ahead",
+      h: ["Simmer the drumsticks in soy sauce, rice wine, water, sugar, ginger, scallion and star anise for 30 minutes, then let them soak in the pot as it cools.", "雞腿加醬油、米酒、水、糖、薑、蔥和八角小火滷 30 分鐘，熄火泡在鍋裡放涼更入味。"] },
+    m4: { t: "m", g: "pork", c: "#dba57a", en: "Ginger pork", zh: "薑汁燒肉", i: { pork_slice: 120, onion: .25, ginger: 10 }, s: ["soy", "mirin", "rice_wine", "oil"],
+      h: ["Mix grated ginger with soy sauce, mirin and a splash of rice wine. Soften sliced onion, add the pork, pour in the sauce and cook until it clings.", "薑泥加醬油、味醂和一點米酒調成醬汁。先把洋蔥炒軟，下肉片，倒入醬汁炒到收汁掛在肉上。"] },
+    m5: { t: "m", g: "seafood", c: "#a9bcc8", en: "Salt-grilled mackerel", zh: "鹽烤鯖魚", i: { mackerel: 1, lemon: .25 }, s: ["salt"], n: "smell",
+      h: ["Pat the fillet dry, salt it lightly and air-fry or bake at 200 °C skin side up for 12 to 15 minutes. Pack a lemon wedge to squeeze at lunch.", "魚片擦乾薄抹鹽，用氣炸鍋或烤箱 200°C 魚皮朝上烤 12 到 15 分鐘，附一塊檸檬吃之前擠。"] },
+    m6: { t: "m", g: "pork", c: "#e58a6e", en: "Mapo tofu", zh: "麻婆豆腐", i: { firm_tofu: .5, ground_pork: 50, green_onion: .5, garlic: .2 }, s: ["doubanjiang", "soy", "cornstarch", "oil"], n: "sauce",
+      h: ["Fry the pork with garlic and chili bean paste, add water and cubed tofu and simmer 5 minutes. Thicken with a starch slurry and finish with chopped scallions.", "絞肉加蒜末、豆瓣醬炒香，加水和豆腐丁煮 5 分鐘，用太白粉水勾芡，撒蔥花。"] },
+    m7: { t: "m", g: "chicken", c: "#d79a5f", en: "Teriyaki chicken", zh: "照燒雞腿排", i: { chicken_thigh: 160 }, s: ["soy", "mirin", "sugar"],
+      h: ["Pan-fry the thigh skin side down until crisp, flip, add soy sauce, mirin and sugar in a 2:2:1 ratio and spoon it over until glazed. Slice before packing.", "雞腿排皮朝下煎到酥脆，翻面加醬油、味醂、糖（2:2:1），邊淋醬汁邊煮到上色，切塊再裝盒。"] },
+    m8: { t: "m", g: "seafood", c: "#f0a58f", en: "Garlic shrimp", zh: "蒜香蝦仁", i: { shrimp: 120, garlic: .4, green_onion: .5 }, s: ["salt", "rice_wine", "white_pepper", "oil"], n: "under",
+      h: ["Toss the shrimp with salt, rice wine and white pepper. Fry plenty of minced garlic in oil, add the shrimp and pull them off the heat the moment they turn pink.", "蝦仁用鹽、米酒、白胡椒抓醃。多放一點蒜末爆香，下蝦仁，一變色就起鍋。"] },
+    m9: { t: "m", g: "veg", c: "#e9cf86", en: "Soy-glazed tofu", zh: "醬燒豆腐", i: { firm_tofu: .5, green_onion: .5 }, s: ["soy", "sugar", "oil"],
+      h: ["Slice the tofu, pan-fry until golden on both sides, add soy sauce, a little sugar and a splash of water and reduce to a glaze. Top with scallions.", "豆腐切片煎到兩面金黃，加醬油、少許糖和一點水煮到收汁，撒蔥花。"] },
+    m10: { t: "m", g: "pork", c: "#c49a7c", en: "Black-pepper pork strips", zh: "黑胡椒豬柳", i: { pork_loin: 130, onion: .25, bell_pepper: .25 }, s: ["pepper", "soy", "oyster", "cornstarch", "oil"],
+      h: ["Cut the pork into strips and coat with soy sauce and starch. Stir-fry with onion and bell pepper, then season with plenty of cracked black pepper and oyster sauce.", "豬里肌切條，用醬油和太白粉抓醃。和洋蔥、甜椒一起炒，加大量粗黑胡椒和蠔油調味。"] },
+    m11: { t: "m", g: "chicken", c: "#e8b75a", en: "Chicken curry", zh: "日式咖哩雞", i: { chicken_thigh: 120, potato: .5, carrot: .3, onion: .25, curry_roux: 20 }, s: ["oil"], n: "sauce",
+      h: ["Brown the chicken and onion, add potato, carrot and water and simmer 15 minutes. Turn off the heat, melt in the curry roux and stir until thick.", "雞肉和洋蔥炒香，加馬鈴薯、紅蘿蔔和水煮 15 分鐘，關火放咖哩塊攪到化開變濃稠。"] },
+    m12: { t: "m", g: "pork", c: "#d98b70", en: "Thai basil pork", zh: "打拋豬", i: { ground_pork: 120, tomato: .5, basil: .25, garlic: .3, chili: .3 }, s: ["fish_sauce", "soy", "sugar", "oil"],
+      h: ["Fry garlic and chili, add the pork and break it up, then diced tomato, fish sauce, soy sauce and a pinch of sugar. Toss in the basil at the very end.", "蒜末辣椒爆香，下絞肉炒散，加番茄丁、魚露、醬油和少許糖，最後拌入九層塔。"] },
+
+    s1: { t: "s", g: "egg", c: "#f2a07b", en: "Tomato & egg", zh: "番茄炒蛋", i: { egg: 1, tomato: .75, green_onion: .3 }, s: ["salt", "sugar", "oil"],
+      h: ["Scramble the eggs until just set and set aside. Cook tomato wedges until soft, season with a pinch of sugar and salt, then fold the eggs back in.", "蛋先炒到半熟盛起。番茄炒軟，加一點糖和鹽，再把蛋倒回去拌勻。"] },
+    s2: { t: "s", g: "veg", c: "#b9d89a", en: "Garlic cabbage", zh: "蒜炒高麗菜", i: { cabbage: .15, garlic: .2, carrot: .1 }, s: ["salt", "oil"],
+      h: ["Tear the cabbage into pieces and stir-fry with sliced garlic and a few carrot slices over high heat. Salt to taste and keep it a little crisp.", "高麗菜手撕成片，和蒜片、幾片紅蘿蔔大火快炒，加鹽調味，保留一點脆度。"] },
+    s3: { t: "s", g: "veg", c: "#a8d4a6", en: "Smashed cucumber", zh: "涼拌小黃瓜", i: { cucumber: .5, garlic: .2, chili: .2 }, s: ["salt", "vinegar", "sugar", "sesame_oil"], n: "cold",
+      h: ["Smash the cucumber, salt it for 10 minutes and pour off the water, then toss with garlic, chili, vinegar, sugar and sesame oil.", "小黃瓜拍碎，加鹽醃 10 分鐘倒掉出水，再拌蒜末、辣椒、醋、糖和香油。"] },
+    s4: { t: "s", g: "egg", c: "#efc56a", en: "Preserved-radish omelette", zh: "菜脯蛋", i: { egg: 1, dried_radish: 15, green_onion: .3 }, s: ["oil"],
+      h: ["Rinse and chop the radish, dry-fry it until fragrant, mix into beaten eggs with scallions and pan-fry into a thick golden omelette.", "菜脯洗過切碎，乾鍋炒香，和蔥花一起拌進蛋液，煎成厚厚一片金黃的蛋餅。"] },
+    s5: { t: "s", g: "egg", c: "#f5b06a", en: "Carrot & egg", zh: "紅蘿蔔炒蛋", i: { carrot: .4, egg: 1 }, s: ["salt", "oil"],
+      h: ["Julienne the carrot and cook it in oil until soft and the oil turns orange, then pour in beaten egg and stir until set.", "紅蘿蔔切絲，用油炒到變軟、油變成橘色，倒入蛋液炒到凝固。"] },
+    s6: { t: "s", g: "veg", c: "#9cc58a", en: "Dry-fried green beans", zh: "乾煸四季豆", i: { green_beans: 80, garlic: .2, chili: .2 }, s: ["soy", "oil"],
+      h: ["Fry the beans in a little oil until blistered and wrinkled, add garlic and chili and finish with a splash of soy sauce.", "四季豆用少量油煸到表皮起皺，加蒜末和辣椒，淋一點醬油。"] },
+    s7: { t: "s", g: "veg", c: "#93c48b", en: "Garlic broccoli", zh: "清炒青花菜", i: { broccoli: .25, garlic: .2 }, s: ["salt", "oil"], n: "green",
+      h: ["Blanch the florets for 1 minute, then stir-fry with sliced garlic and salt.", "花椰菜先燙 1 分鐘，再和蒜片、鹽快炒。"] },
+    s8: { t: "s", g: "veg", c: "#b9a08b", en: "Braised kelp & tofu", zh: "滷海帶豆干", i: { dried_tofu: 2, kelp: 40 }, s: ["soy", "sugar", "star_anise"], n: "ahead",
+      h: ["Simmer kelp knots and pressed tofu in soy sauce, sugar, water and star anise for 20 minutes.", "海帶結和豆干加醬油、糖、水和八角滷 20 分鐘。"] },
+    s9: { t: "s", g: "veg", c: "#cdb8a4", en: "King oyster mushrooms", zh: "蠔油杏鮑菇", i: { king_oyster: 1, garlic: .2, green_onion: .3 }, s: ["oyster", "pepper", "oil"],
+      h: ["Slice the mushrooms and pan-fry until browned, then add garlic, oyster sauce and black pepper and toss until coated.", "杏鮑菇切片煎到上色，加蒜末、蠔油和黑胡椒拌炒均勻。"] },
+    s10: { t: "s", g: "veg", c: "#f3d27a", en: "Corn & bell pepper", zh: "甜椒炒玉米", i: { corn: 60, bell_pepper: .25 }, s: ["salt", "pepper", "oil"],
+      h: ["Stir-fry diced bell pepper with the corn kernels, season with salt and black pepper and cook until hot through.", "甜椒切丁和玉米粒一起炒，加鹽和黑胡椒炒到熱透。"] },
+    s11: { t: "s", g: "veg", c: "#f0b46c", en: "Steamed kabocha", zh: "蒸南瓜", i: { kabocha: 100 }, s: ["salt"],
+      h: ["Cut the squash into chunks with the skin on and steam for 12 minutes. It is sweet on its own; a pinch of salt is plenty.", "南瓜連皮切塊蒸 12 分鐘，本身就甜，撒一點鹽就好。"] },
+    s12: { t: "s", g: "veg", c: "#b4d68c", en: "Salted edamame", zh: "鹽水毛豆", i: { edamame: 80 }, s: ["salt", "star_anise"],
+      h: ["Boil frozen edamame for 5 minutes with salt and a star anise, drain and let cool. Good cold or warm.", "冷凍毛豆加鹽和一顆八角煮 5 分鐘，瀝乾放涼，冷熱都好吃。"] },
+    s13: { t: "s", g: "veg", c: "#ead49e", en: "Hot & sour potato shreds", zh: "酸辣馬鈴薯絲", i: { potato: .5, chili: .2 }, s: ["vinegar", "salt", "oil"],
+      h: ["Cut the potato into thin shreds and rinse off the starch. Stir-fry with chili over high heat for 2 minutes, add vinegar and salt and keep them crunchy.", "馬鈴薯切細絲泡水洗掉澱粉，和辣椒大火炒 2 分鐘，加醋和鹽，保持爽脆。"] }
+  };
+  var MAINS = Object.keys(D).filter(function (k) { return D[k].t === "m"; });
+  var SIDES = Object.keys(D).filter(function (k) { return D[k].t === "s"; });
+  var RICE_G = 90;
+  var SKIPS = ["beef", "pork", "chicken", "seafood", "egg"];
+
+  /* ---------- i18n ---------- */
+  var I18N = {
+    en: {
+      title: "Bento Week Planner | dssass.com",
+      desc: "Plan a week of Taiwanese-style lunchboxes in a minute. Swap any dish, pick how many boxes a day, and get a shopping list that adds itself up.",
+      home: "dssass.com", eyebrow: "Meal prep · shopping list", titleHtml: "Bento <em>Week</em> Planner",
+      lead: "A week of Taiwanese-style lunchboxes in a minute. Choose how many boxes a day, swap any dish you are not in the mood for, and the shopping list adds itself up.",
+      boxesLbl: "Boxes per day", daysLbl: "Days", d5: "Mon–Fri", d7: "All 7", skipLbl: "Leave out",
+      skip: { beef: "Beef", pork: "Pork", chicken: "Chicken", seafood: "Seafood", egg: "Egg sides" },
+      shuffle: "New week", share: "Copy link", print: "Print",
+      box: function (n) { return n + (n === 1 ? " box" : " boxes"); },
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      cookedSun: "Cook on <b>Sun</b>", cookedWed: "Cook on <b>Wed</b> night",
+      rice: "Rice", main: "Main", side: "Side", swap: "Swap this dish",
+      how: "How to cook", noteTag: { under: "Cook a bit under", ahead: "Better next day", smell: "Strong smell", sauce: "Saucy", cold: "Eat cold", green: "Stays green" },
+      notes: {
+        under: "Take it off the heat a little early; reheating finishes the job and keeps it tender.",
+        ahead: "Tastes even better after a night in the fridge, so it is a good one for the first cooking day.",
+        smell: "Smells strong when reheated in a shared office steamer. Maybe save it for a day you eat alone.",
+        sauce: "Saucy, so use a box with a tight lid.",
+        cold: "Eaten cold. If you steam your lunch, pack it in a separate small container.",
+        green: "Unlike leafy greens, broccoli stays green after reheating."
+      },
+      riceHow: function (g) { return "Cook " + g + " g of rice (uncooked) per box. Let it cool a little before closing the lid."; },
+      listTitle: "Shopping list",
+      listSub: function (d, b) { return d + " days × " + b + (b === 1 ? " box" : " boxes") + ", rounded up to buyable amounts."; },
+      tabAll: "Whole week", tab1: "Trip 1", tab2: "Trip 2",
+      tab1s: function (a, b) { return a + "–" + b + " (shop Sat/Sun)"; }, tab2s: function (a, b) { return a + "–" + b + " (shop Wed)"; },
+      count: function (left, all) { return left === 0 ? "All " + all + " items ticked. Time to cook." : left + " of " + all + " items left to buy"; },
+      pantryTitle: "Seasonings to check in the cupboard",
+      copyList: "Copy list", clearTicks: "Clear ticks",
+      listCopied: "Shopping list copied", linkCopied: "Link copied. Anyone who opens it sees this exact menu.",
+      cleared: "Ticks cleared", shuffled: "Fresh menu ready", repeat: "Not enough dishes left with those filters, so some repeat.",
+      textHead: function (d, b) { return "Bento week shopping list (" + d + " days × " + b + (b === 1 ? " box" : " boxes") + ")"; },
+      textMenu: "Menu", textSea: "Check the cupboard",
+      tipsTitle: "Four habits that make bento week work",
+      t1h: "Cook twice, not once", t1p: "Cooked food keeps about 3 to 4 days in the fridge. Cook Sunday for Monday to Wednesday and Wednesday night for the rest. The list above can split into those two trips.",
+      t2h: "Skip leafy greens", t2p: "Spinach and bok choy turn yellow and limp in an office steamer. Cabbage, broccoli, beans, mushrooms, squash and root vegetables come out fine, so that is what the menu uses.",
+      t3h: "Into the fridge within 2 hours", t3p: "Spread hot food out so it cools fast, lid the boxes and refrigerate within two hours of cooking. Freeze anything you will not eat in time.",
+      t4h: "Cook meat a touch under", t4p: "Quick-fried beef and shrimp keep cooking when you reheat them. Take them off the heat a little early and they stay tender on day three.",
+      foot1: "Quantities are home-cooking estimates per box (about 90 g uncooked rice, 120–160 g meat) and are rounded up to amounts you can actually buy. Expect some leftover cabbage and garlic.",
+      foot2: "Storage times follow U.S. food-safety guidance for cooked leftovers:", foot3: "Made by",
+      fewer: "Fewer boxes", more: "More boxes", settings: "Settings"
+    },
+    zh: {
+      title: "一週便當計畫 | dssass.com",
+      desc: "一分鐘排好一週便當：每天幾個、不想吃的菜一鍵換掉，採買清單自動加總，還能拆成兩次採買。",
+      home: "dssass.com", eyebrow: "備餐 · 採買清單", titleHtml: "一週<em>便當</em>計畫",
+      lead: "一分鐘排好一週的台式便當。選好每天要帶幾個，不想吃的菜點一下換掉，採買清單自動幫你加總。",
+      boxesLbl: "每天幾個便當", daysLbl: "天數", d5: "週一到週五", d7: "整週 7 天", skipLbl: "不要出現",
+      skip: { beef: "牛肉", pork: "豬肉", chicken: "雞肉", seafood: "海鮮", egg: "蛋類配菜" },
+      shuffle: "重新排一週", share: "複製連結", print: "列印",
+      box: function (n) { return n + " 個"; },
+      days: ["週一", "週二", "週三", "週四", "週五", "週六", "週日"],
+      cookedSun: "<b>週日</b>煮", cookedWed: "<b>週三晚上</b>煮",
+      rice: "白飯", main: "主菜", side: "配菜", swap: "換一道菜",
+      how: "怎麼煮", noteTag: { under: "別煮太熟", ahead: "隔天更好吃", smell: "味道較重", sauce: "湯汁多", cold: "冷食", green: "不會變黃" },
+      notes: {
+        under: "稍微提早起鍋，加熱時會再熟，口感比較嫩。",
+        ahead: "冰一晚更入味，很適合第一次備餐就做。",
+        smell: "放公司蒸飯箱加熱味道比較重，可以挑自己吃飯的日子帶。",
+        sauce: "湯汁多，用有密封蓋的便當盒。",
+        cold: "冷著吃。便當要蒸的話，另外用小盒子裝。",
+        green: "不像葉菜蒸過會變黃，青花菜加熱後還是綠的。"
+      },
+      riceHow: function (g) { return "每個便當煮 " + g + " 公克生米（約一碗飯），稍微放涼再蓋上蓋子。"; },
+      listTitle: "採買清單",
+      listSub: function (d, b) { return d + " 天 × 每天 " + b + " 個，已經進位成買得到的份量。"; },
+      tabAll: "整週", tab1: "第一次採買", tab2: "第二次採買",
+      tab1s: function (a, b) { return a + "到" + b + "（週末買）"; }, tab2s: function (a, b) { return a + "到" + b + "（週三買）"; },
+      count: function (left, all) { return left === 0 ? "全部 " + all + " 項都買齊了，可以開煮。" : "還有 " + left + " 項沒買（共 " + all + " 項）"; },
+      pantryTitle: "看一下家裡的調味料夠不夠",
+      copyList: "複製清單", clearTicks: "清除打勾",
+      listCopied: "已複製採買清單", linkCopied: "已複製連結，打開的人會看到一模一樣的菜單",
+      cleared: "已清除打勾", shuffled: "新菜單排好了", repeat: "照這些條件可選的菜不夠，有幾道會重複。",
+      textHead: function (d, b) { return "一週便當採買清單（" + d + " 天 × 每天 " + b + " 個）"; },
+      textMenu: "菜單", textSea: "確認調味料",
+      tipsTitle: "讓便當週撐得下去的四個習慣",
+      t1h: "一週煮兩次", t1p: "煮好的菜冷藏大約可放 3 到 4 天。週日煮週一到週三，週三晚上再煮剩下幾天。上面的清單可以直接拆成這兩次採買。",
+      t2h: "不要帶葉菜", t2p: "菠菜、青江菜進蒸飯箱會變黃變軟。高麗菜、青花菜、豆類、菇類、瓜類和根莖類蒸過都還好，所以菜單只用這些。",
+      t3h: "兩小時內進冰箱", t3p: "剛煮好的菜攤開散熱，裝盒蓋好，煮完兩小時內放進冰箱。來不及吃的就冷凍。",
+      t4h: "肉別煮太熟", t4p: "快炒的牛肉和蝦仁加熱時會繼續變熟，稍微提早起鍋，第三天吃還是嫩的。",
+      foot1: "份量是每個便當的家常估計值（生米約 90 公克、肉 120 到 160 公克），並進位成實際買得到的量，高麗菜和大蒜會有剩是正常的。",
+      foot2: "保存天數參考美國食品安全指引中熟食剩菜的建議：", foot3: "製作：",
+      fewer: "少一個", more: "多一個", settings: "設定"
+    }
+  };
+
+  /* ---------- state ---------- */
+  var KEY = "dssass-bento-v1", LKEY = "dssass-bento-lang";
+  var S = { b: 1, d: 5, skip: {}, menu: [], tab: "all", ck: {} };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var x in S) if (x in o) S[x] = o[x]; } } catch (e) { /* ignore */ }
+
+  var q = new URLSearchParams(location.search);
+  var lang = "en";
+  (function () {
+    var lq = q.get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (lq === "zh" || lq === "en") lang = lq;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  function T() { return I18N[lang]; }
+  function nm(k) { return lang === "zh" ? D[k].zh : D[k].en; }
+
+  // shared link: ?b=2&d=5&m=m1-s1-s4.m3-s2-s7
+  (function () {
+    var m = q.get("m");
+    if (!m) return;
+    var days = m.split(".").map(function (x) { return x.split("-"); }).filter(function (a) {
+      return a.length === 3 && D[a[0]] && D[a[0]].t === "m" && D[a[1]] && D[a[1]].t === "s" && D[a[2]] && D[a[2]].t === "s";
+    });
+    if (days.length === 5 || days.length === 7) {
+      S.menu = days; S.d = days.length; S.ck = {};
+      var b = parseInt(q.get("b"), 10); if (b >= 1 && b <= 6) S.b = b;
+      S.tab = "all";
+    }
+  })();
+
+  /* ---------- menu logic ---------- */
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function allowed(k) { return !S.skip[D[k].g]; }
+  function pool(type) { return (type === "m" ? MAINS : SIDES).filter(allowed); }
+  var repeated = false;
+
+  function pickMain(used) {
+    var p = shuffle(pool("m"));
+    if (!p.length) p = shuffle(MAINS.filter(function (k) { return D[k].g === "veg"; }));
+    for (var i = 0; i < p.length; i++) if (used.indexOf(p[i]) < 0) return p[i];
+    repeated = true; return p[0];
+  }
+  function pickSide(used, sameDay) {
+    var p = shuffle(pool("s"));
+    var eggToday = sameDay.some(function (k) { return k && D[k].g === "egg"; });
+    function ok(k, strict) {
+      if (sameDay.indexOf(k) >= 0) return false;
+      if (eggToday && D[k].g === "egg") return false;
+      return !strict || used.indexOf(k) < 0;
+    }
+    for (var i = 0; i < p.length; i++) if (ok(p[i], true)) return p[i];
+    repeated = true;
+    for (i = 0; i < p.length; i++) if (ok(p[i], false)) return p[i];
+    return p[0];
+  }
+  function usedList(exceptDay, exceptSlot) {
+    var u = [];
+    S.menu.forEach(function (day, di) { day.forEach(function (k, si) { if (!(di === exceptDay && si === exceptSlot)) u.push(k); }); });
+    return u;
+  }
+  function generate() {
+    repeated = false; S.menu = [];
+    for (var d = 0; d < S.d; d++) {
+      var used = usedList(-1, -1);
+      var m = pickMain(used);
+      var s1 = pickSide(used, []);
+      var s2 = pickSide(used.concat([s1]), [s1]);
+      S.menu.push([m, s1, s2]);
+    }
+    S.ck = {};
+  }
+  function swapOne(di, si) {
+    var day = S.menu[di], cur = day[si];
+    var used = usedList(di, si).concat([cur]);
+    if (si === 0) {
+      var p = shuffle(pool("m")).filter(function (k) { return k !== cur; });
+      var fresh = p.filter(function (k) { return used.indexOf(k) < 0; });
+      day[0] = (fresh[0] || p[0] || cur);
+    } else {
+      var other = day[si === 1 ? 2 : 1];
+      var ps = shuffle(pool("s")).filter(function (k) { return k !== cur && k !== other && !(D[other].g === "egg" && D[k].g === "egg"); });
+      var fr = ps.filter(function (k) { return used.indexOf(k) < 0; });
+      day[si] = (fr[0] || ps[0] || cur);
+    }
+  }
+  function enforceFilters() {
+    repeated = false;
+    for (var di = 0; di < S.menu.length; di++) {
+      for (var si = 0; si < 3; si++) {
+        if (!allowed(S.menu[di][si])) {
+          var used = usedList(di, si);
+          if (si === 0) S.menu[di][0] = pickMain(used);
+          else { var other = S.menu[di][si === 1 ? 2 : 1]; S.menu[di][si] = pickSide(used, [other]); }
+        }
+      }
+    }
+  }
+  function resizeDays(n) {
+    if (S.menu.length > n) S.menu = S.menu.slice(0, n);
+    while (S.menu.length < n) {
+      var used = usedList(-1, -1);
+      var m = pickMain(used), s1 = pickSide(used, []), s2 = pickSide(used.concat([s1]), [s1]);
+      S.menu.push([m, s1, s2]);
+    }
+  }
+
+  /* ---------- shopping list ---------- */
+  function dayRange(tab) {
+    if (tab === "t1") return [0, 3];
+    if (tab === "t2") return [3, S.d];
+    return [0, S.d];
+  }
+  function tally(tab) {
+    var r = dayRange(tab), tot = {}, sea = {};
+    for (var d = r[0]; d < r[1]; d++) {
+      (S.menu[d] || []).forEach(function (k) {
+        var dish = D[k];
+        for (var ing in dish.i) tot[ing] = (tot[ing] || 0) + dish.i[ing] * S.b;
+        dish.s.forEach(function (s) { sea[s] = 1; });
+      });
+      tot.rice = (tot.rice || 0) + RICE_G * S.b;
+    }
+    return { tot: tot, sea: sea, days: r[1] - r[0] };
+  }
+  function roundQty(ing, v) {
+    var info = I[ing];
+    if (info.u === "g") {
+      var step = info.step || (v < 100 ? 10 : 50);
+      return Math.ceil(v / step - 1e-9) * step;
+    }
+    return Math.max(1, Math.ceil(v - 1e-9));
+  }
+  function fmtQty(ing, n) {
+    var info = I[ing];
+    if (info.u === "g") {
+      if (n >= 1000) return (Math.round(n / 10) / 100) + " kg";
+      return n + " g";
+    }
+    if (lang === "zh") return n + " " + info.uz;
+    var u = info.ue[n === 1 ? 0 : 1];
+    return u ? n + " " + u : String(n);
+  }
+
+  /* ---------- rendering ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var SWAP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>';
+  var TICK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  var openHow = {};
+  function cellHtml(k, di, si) {
+    var t = T(), dish = D[k], cls = si === 0 ? "main" : "s" + si;
+    var flag = dish.n ? '<div class="flag"><span>' + esc(t.noteTag[dish.n]) + "</span></div>" : "";
+    return '<div class="cell ' + cls + '" style="background:color-mix(in srgb,' + dish.c + ' 34%, #fbf4e6)" data-cell="' + di + "-" + si + '">' +
+      '<span class="kind">' + (si === 0 ? t.main : t.side) + "</span>" +
+      '<span class="nm">' + esc(nm(k)) + "</span>" + flag +
+      '<button type="button" class="swap" data-swap="' + di + "-" + si + '" aria-label="' + esc(t.swap + ": " + nm(k)) + '" title="' + esc(t.swap) + '">' + SWAP_SVG + "</button></div>";
+  }
+  function renderWeek(popCell) {
+    var t = T(), html = "";
+    S.menu.forEach(function (day, di) {
+      var prep = di < 3 ? t.cookedSun : t.cookedWed;
+      var steps = day.map(function (k) {
+        var d = D[k], note = d.n ? '<span class="note">' + esc(t.notes[d.n]) + "</span>" : "";
+        return "<li><b>" + esc(nm(k)) + "</b> " + esc(lang === "zh" ? d.h[1] : d.h[0]) + note + "</li>";
+      }).join("") + "<li><b>" + esc(t.rice) + "</b> " + esc(t.riceHow(RICE_G)) + "</li>";
+      html += '<article class="day"><div class="day-h"><h2>' + esc(t.days[di]) + '</h2><span class="prep">' + prep + "</span></div>" +
+        '<div class="box"><div class="cell rice"><span class="umeboshi" aria-hidden="true"></span><span class="nm">' + esc(t.rice) + "</span></div>" +
+        cellHtml(day[0], di, 0) + cellHtml(day[1], di, 1) + cellHtml(day[2], di, 2) + "</div>" +
+        '<details class="how" data-how="' + di + '"' + (openHow[di] ? " open" : "") + "><summary>" + CHEV_SVG + esc(t.how) + "</summary><ol>" + steps + "</ol></details></article>";
+    });
+    $("week").innerHTML = html;
+    if (popCell) {
+      var el = document.querySelector('[data-cell="' + popCell + '"]');
+      if (el) { el.classList.add("pop"); var b = el.querySelector(".swap"); if (b) { b.classList.add("spin"); b.focus({ preventScroll: true }); } }
+    }
+  }
+  function renderTabs() {
+    var t = T(), days = t.days, html;
+    if (S.tab !== "all" && S.d < 4) S.tab = "all";
+    html = '<button type="button" role="tab" data-tab="all">' + esc(t.tabAll) + "<small>" + esc(days[0] + (lang === "zh" ? "到" : "–") + days[S.d - 1]) + "</small></button>" +
+      '<button type="button" role="tab" data-tab="t1">' + esc(t.tab1) + "<small>" + esc(t.tab1s(days[0], days[2])) + "</small></button>" +
+      '<button type="button" role="tab" data-tab="t2">' + esc(t.tab2) + "<small>" + esc(t.tab2s(days[3], days[S.d - 1])) + "</small></button>";
+    $("tabs").innerHTML = html;
+    Array.prototype.forEach.call($("tabs").children, function (b) {
+      var on = b.getAttribute("data-tab") === S.tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on);
+    });
+  }
+  function listData(tab) {
+    var r = tally(tab), groups = {};
+    Object.keys(r.tot).forEach(function (ing) {
+      var a = I[ing].a; (groups[a] = groups[a] || []).push({ k: ing, n: roundQty(ing, r.tot[ing]) });
+    });
+    AISLES.forEach(function (a) { if (groups[a]) groups[a].sort(function (x, y) { return Object.keys(I).indexOf(x.k) - Object.keys(I).indexOf(y.k); }); });
+    var sea = SEA_ORDER.filter(function (s) { return r.sea[s]; });
+    return { groups: groups, sea: sea, days: r.days };
+  }
+  function renderList() {
+    var t = T(), L = listData(S.tab), html = "", all = 0, left = 0;
+    $("listSub").textContent = t.listSub(L.days, S.b);
+    AISLES.forEach(function (a) {
+      if (!L.groups[a]) return;
+      html += '<div class="aisle"><h3>' + esc(AN[a][lang === "zh" ? 1 : 0]) + "</h3>";
+      L.groups[a].forEach(function (it) {
+        var key = S.tab + ":" + it.k, on = !!S.ck[key], info = I[it.k];
+        all++; if (!on) left++;
+        html += '<label class="item' + (on ? " done" : "") + '"><input type="checkbox" data-ck="' + key + '"' + (on ? " checked" : "") + '><span class="tick">' + TICK_SVG + '</span><span class="iname">' + esc(lang === "zh" ? info.zh : info.en) + '</span><span class="qty">' + esc(fmtQty(it.k, it.n)) + "</span></label>";
+      });
+      html += "</div>";
+    });
+    $("items").innerHTML = html;
+    $("count").textContent = t.count(left, all);
+    $("pantry").textContent = L.sea.map(function (s) { return SEA[s][lang === "zh" ? 1 : 0]; }).join(lang === "zh" ? "、" : ", ");
+  }
+  function renderCtrl() {
+    var t = T();
+    $("boxesOut").textContent = t.box(S.b);
+    $("minus").disabled = S.b <= 1; $("plus").disabled = S.b >= 6;
+    $("minus").setAttribute("aria-label", t.fewer); $("plus").setAttribute("aria-label", t.more);
+    Array.prototype.forEach.call(document.querySelectorAll("#daysSeg button"), function (b) {
+      var on = +b.getAttribute("data-days") === S.d; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    });
+    $("chips").innerHTML = SKIPS.map(function (g) {
+      return '<button type="button" class="chip" data-skip="' + g + '" aria-pressed="' + (!!S.skip[g]) + '">' + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' + esc(t.skip[g]) + "</button>";
+    }).join("");
+  }
+  function renderAll(popCell) { renderCtrl(); renderWeek(popCell); renderTabs(); renderList(); save(); }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (typeof t[k] === "string") el.textContent = t[k]; });
+    document.querySelector("[data-t-html]").innerHTML = t.titleHtml;
+    document.querySelector(".ctrl").setAttribute("aria-label", t.settings);
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    renderAll();
+  }
+
+  /* ---------- toast / copy ---------- */
+  var tt;
+  function toast(msg) { var el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("show"); }, 2600); }
+  function copy(text, msg) {
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) { /* ignore */ } document.body.removeChild(ta); toast(msg);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+    else fallback();
+  }
+  function listText() {
+    var t = T(), L = listData(S.tab), out = [t.textHead(L.days, S.b)];
+    if (S.tab !== "all") out[0] += " – " + (S.tab === "t1" ? t.tab1 : t.tab2);
+    AISLES.forEach(function (a) {
+      if (!L.groups[a]) return;
+      out.push("", "[" + AN[a][lang === "zh" ? 1 : 0] + "]");
+      L.groups[a].forEach(function (it) { out.push("- " + (lang === "zh" ? I[it.k].zh : I[it.k].en) + "  " + fmtQty(it.k, it.n)); });
+    });
+    out.push("", t.textSea + ": " + L.sea.map(function (s) { return SEA[s][lang === "zh" ? 1 : 0]; }).join(lang === "zh" ? "、" : ", "));
+    var r = dayRange(S.tab);
+    out.push("", t.textMenu + ":");
+    for (var d = r[0]; d < r[1]; d++) out.push(t.days[d] + ": " + S.menu[d].map(nm).join(" / "));
+    return out.join("\n");
+  }
+
+  /* ---------- events ---------- */
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      lang = b.getAttribute("data-lang"); try { localStorage.setItem(LKEY, lang); } catch (e) { /* ignore */ }
+      var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", lang); try { history.replaceState(null, "", u); } catch (e) { /* file:// */ } }
+      applyLang();
+    });
+  });
+  $("minus").addEventListener("click", function () { if (S.b > 1) { S.b--; renderAll(); } });
+  $("plus").addEventListener("click", function () { if (S.b < 6) { S.b++; renderAll(); } });
+  $("daysSeg").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var n = +b.getAttribute("data-days"); if (n === S.d) return;
+    repeated = false; S.d = n; resizeDays(n); renderAll(); if (repeated) toast(T().repeat);
+  });
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-skip]"); if (!b) return;
+    var g = b.getAttribute("data-skip");
+    if (S.skip[g]) delete S.skip[g]; else S.skip[g] = 1;
+    enforceFilters(); renderAll();
+    if (repeated) toast(T().repeat);
+    var nb = document.querySelector('[data-skip="' + g + '"]'); if (nb) nb.focus({ preventScroll: true });
+  });
+  $("shuffle").addEventListener("click", function () { openHow = {}; generate(); renderAll(); toast(repeated ? T().repeat : T().shuffled); });
+  $("week").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-swap]"); if (!b) return;
+    var p = b.getAttribute("data-swap").split("-");
+    swapOne(+p[0], +p[1]); renderAll(b.getAttribute("data-swap"));
+  });
+  $("week").addEventListener("toggle", function (e) {
+    var d = e.target; if (d.matches && d.matches("details.how")) openHow[d.getAttribute("data-how")] = d.open;
+  }, true);
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]"); if (!b) return;
+    S.tab = b.getAttribute("data-tab"); renderTabs(); renderList(); save();
+  });
+  $("items").addEventListener("change", function (e) {
+    var k = e.target.getAttribute("data-ck"); if (!k) return;
+    if (e.target.checked) S.ck[k] = 1; else delete S.ck[k];
+    e.target.closest(".item").classList.toggle("done", e.target.checked);
+    renderList(); save();
+  });
+  $("copyList").addEventListener("click", function () { copy(listText(), T().listCopied); });
+  $("clearTicks").addEventListener("click", function () { S.ck = {}; renderList(); save(); toast(T().cleared); });
+  $("share").addEventListener("click", function () {
+    var base = location.origin && location.origin !== "null" ? location.origin + location.pathname : "https://www.dssass.com/Bento/";
+    var m = S.menu.map(function (d) { return d.join("-"); }).join(".");
+    copy(base + "?b=" + S.b + "&m=" + m + "&lang=" + lang, T().linkCopied);
+  });
+  $("print").addEventListener("click", function () {
+    var ds = document.querySelectorAll("details.how"), was = [];
+    ds.forEach(function (d, i) { was[i] = d.open; d.open = true; });
+    window.print();
+    ds.forEach(function (d, i) { d.open = was[i]; });
+  });
+
+  /* ---------- start ---------- */
+  var valid = S.menu.length === S.d && S.menu.every(function (d) { return d && d.length === 3 && d.every(function (k) { return D[k]; }); });
+  if (!valid) generate();
+  applyLang();
+})();
+</script>
+</body>
+</html>
