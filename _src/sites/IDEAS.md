@@ -9,7 +9,7 @@
 | 2026-10-13 | VocabRPG | 留學單字冒險 | 使用者的留學單字講義（Story 1、2）改編成文字冒險，點字查義、答題拼字（使用者要求，非每日 routine） | [dssass/dssass.github.io#18](https://github.com/dssass/dssass.github.io/pull/18) | 已上線 |
 | 2026-10-13 | PackList | 打包清單產生器 | 選天數、天氣和旅行類型，自動產生可打勾的打包清單（中英雙語） | [dssass/dssass.github.io#20](https://github.com/dssass/dssass.github.io/pull/20) | 已上線 |
 | 2026-10-13 | LifeWeeks | 人生週數 | 輸入生日，把人生畫成一格一週的格子，可標記重要時刻（中英雙語） | [dssass/dssass.github.io#21](https://github.com/dssass/dssass.github.io/pull/21) | 已上線 |
-| 2026-10-14 | Plugs | 出國插頭電壓速查 | 選住的國家和要去的國家，看要不要轉接頭、電壓會不會燒壞電器、當地插座長相（中英雙語） | （PR 開好後補上） | 待上線 |
+| 2026-10-14 | Plugs | 出國插頭電壓速查 | 選住的國家和要去的國家，看要不要轉接頭、電壓會不會燒壞電器、當地插座長相（中英雙語） | [dssass/dssass.github.io#26](https://github.com/dssass/dssass.github.io/pull/26) | 待上線 |
 
 ## 已用星球軌道 data-r
 
