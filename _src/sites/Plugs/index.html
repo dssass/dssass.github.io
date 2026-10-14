@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plug &amp; Voltage Checker | dssass.com</title>
+<meta name="description" content="Pick where you live and where you're going. See instantly if you need a plug adapter, whether your devices can take the voltage, and what the sockets look like.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Plug &amp; Voltage Checker | dssass.com">
+<meta property="og:description" content="Do I need an adapter? Will my hair dryer survive? Pick two countries and find out in one tap.">
+<meta property="og:url" content="https://www.dssass.com/Plugs/">
+<meta property="og:image" content="https://www.dssass.com/Plugs/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd23f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1e8;
+    --paper: #fffdf6;
+    --ink: #161616;
+    --muted: #5d5a52;
+    --line: #d9d3c2;
+    --volt: #ffd23f;
+    --volt-deep: #e8b400;
+    --ok: #1f8a4c;
+    --warn: #d9480f;
+    --font: "Archivo", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.55; min-height: 100vh; overflow-x: hidden; }
+  a { color: inherit; }
+  button, select, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .hazard { height: 10px; background: repeating-linear-gradient(-45deg, var(--ink) 0 12px, var(--volt) 12px 24px); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 0 4px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; border: 2px solid var(--ink); border-radius: 8px; padding: 5px 11px 5px 8px; background: var(--paper); }
+  .home:hover { background: var(--volt); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; background: var(--paper); }
+  .lang button { border: 0; background: transparent; font-weight: 700; font-size: 13px; padding: 5px 12px; }
+  .lang button.on { background: var(--ink); color: var(--volt); }
+
+  .layout { display: grid; gap: 16px; margin-top: 8px; }
+  .head { order: 0; } .tool { order: 1; } .side { order: 2; }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 1fr 1.25fr; gap: 20px 32px; align-items: start; }
+    .head { grid-column: 1; grid-row: 1; padding-top: 18px; }
+    .side { grid-column: 1; grid-row: 2; }
+    .tool { grid-column: 2; grid-row: 1 / span 2; }
+  }
+  h1 { font-weight: 900; font-size: clamp(30px, 7vw, 54px); line-height: 1.02; margin: 4px 0 8px; letter-spacing: -.02em; }
+  h1 mark { background: var(--volt); color: var(--ink); padding: 0 .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .lead { color: var(--muted); margin: 0; font-size: 15px; }
+
+  .card { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 5px 5px 0 var(--ink); }
+  .pick { padding: 14px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; }
+  .pick label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+  .pick select { width: 100%; appearance: none; -webkit-appearance: none; border: 2px solid var(--ink); border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23161616' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center / 10px; padding: 10px 28px 10px 10px; font-weight: 700; font-size: 15px; min-width: 0; }
+  .swap { width: 42px; height: 44px; border: 2px solid var(--ink); border-radius: 10px; background: var(--volt); display: grid; place-items: center; }
+  .swap svg { width: 20px; height: 20px; }
+  .swap:active { transform: translateY(1px); }
+
+  .verdicts { display: grid; gap: 10px; padding: 0 14px 14px; }
+  .v { border: 2px solid var(--ink); border-radius: 12px; padding: 12px 12px 12px 56px; position: relative; background: #fff; }
+  .v .ic { position: absolute; left: 10px; top: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--ink); }
+  .v .ic svg { width: 18px; height: 18px; }
+  .v.ok .ic { background: #c9f0d6; color: var(--ok); }
+  .v.mid .ic { background: var(--volt); color: var(--ink); }
+  .v.bad .ic { background: #ffd2c0; color: var(--warn); }
+  .v h3 { margin: 0; font-size: 17px; font-weight: 900; line-height: 1.3; }
+  .v p { margin: 4px 0 0; font-size: 14px; color: #2e2c27; }
+  .v .tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+  .sockets { padding: 0 14px 14px; }
+  .sockets h4, .side h2 { margin: 0 0 8px; font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+  .sock-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sock { width: 92px; text-align: center; font-size: 12px; font-weight: 700; }
+  .sock svg { width: 92px; height: 92px; display: block; }
+  .sock .fit { display: block; font-size: 11px; font-weight: 700; margin-top: 2px; }
+  .sock .fit.y { color: var(--ok); } .sock .fit.n { color: var(--warn); }
+  .actions { display: flex; gap: 8px; padding: 0 14px 14px; flex-wrap: wrap; }
+  .btn { border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--volt); font-weight: 900; padding: 10px 16px; display: inline-flex; align-items: center; gap: 8px; }
+  .btn svg { width: 16px; height: 16px; }
+  .btn.alt { background: var(--paper); color: var(--ink); }
+
+  .side { display: grid; gap: 16px; }
+  .label-card { padding: 14px; }
+  .label-card p { margin: 0 0 10px; font-size: 14px; color: #2e2c27; }
+  .label-svg { width: 100%; max-width: 360px; display: block; }
+  .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .rules li { display: grid; grid-template-columns: 12px 1fr; gap: 8px; }
+  .rules li::before { content: ""; width: 10px; height: 10px; margin-top: 6px; background: var(--volt); border: 2px solid var(--ink); border-radius: 2px; }
+
+  .all { margin-top: 26px; }
+  .all-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .all-head h2 { margin: 0; font-size: 22px; font-weight: 900; }
+  .search { border: 2px solid var(--ink); border-radius: 10px; padding: 8px 12px; background: #fff; width: 100%; max-width: 280px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .row { background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; }
+  .row:hover { background: #fff6cf; }
+  .row .nm { font-weight: 900; font-size: 15px; }
+  .row .vv { font-weight: 900; font-size: 15px; text-align: right; }
+  .row .vv.hi { color: var(--warn); }
+  .row .tp { display: flex; gap: 4px; flex-wrap: wrap; }
+  .row .tp span { font-size: 11px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 5px; padding: 0 5px; background: #fff; }
+  .row .hz { font-size: 12px; color: var(--muted); text-align: right; }
+  .empty { color: var(--muted); font-size: 14px; }
+
+  footer { margin-top: 28px; padding-top: 14px; border-top: 2px dashed var(--line); font-size: 13px; color: var(--muted); }
+  footer a { color: var(--ink); }
+  .toast { position: fixed; left: 50%; top: 16px; transform: translate(-50%, -80px); visibility: hidden; background: var(--ink); color: var(--volt); padding: 8px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; transition: transform .25s, visibility .25s; z-index: 10; }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
+  @media (max-width: 420px) {
+    .pick { grid-template-columns: 1fr; }
+    .swap { justify-self: center; width: 44px; height: 36px; transform: rotate(90deg); }
+    .swap:active { transform: rotate(90deg) translateX(1px); }
+  }
+</style>
+</head>
+<body>
+<div class="hazard" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="home">dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <header class="head">
+      <h1 id="h1"><span data-i18n="h1a">Do I need a</span> <mark data-i18n="h1b">plug adapter?</mark></h1>
+      <p class="lead" data-i18n="lead">Pick where you live and where you're going. You'll see whether your plugs fit, whether your devices can take the voltage, and what the sockets look like.</p>
+    </header>
+
+    <section class="tool card" aria-live="polite">
+      <div class="pick">
+        <div><label for="from" data-i18n="from">I live in</label><select id="from"></select></div>
+        <button class="swap" id="swap" type="button" data-i18n-aria="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></button>
+        <div><label for="to" data-i18n="to">Traveling to</label><select id="to"></select></div>
+      </div>
+      <div class="verdicts" id="verdicts"></div>
+      <div class="sockets">
+        <h4 id="sockTitle"></h4>
+        <div class="sock-row" id="sockRow"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i18n="share">Share this check</span></button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card label-card">
+        <h2 data-i18n="labelTitle">Read the label first</h2>
+        <p data-i18n="labelText">Look for the INPUT line on your charger or device. If it says 100–240V, it works almost anywhere with just a plug adapter.</p>
+        <svg class="label-svg" viewBox="0 0 360 150" role="img" aria-labelledby="lblDesc">
+          <title id="lblDesc">INPUT: 100-240V ~ 50/60Hz</title>
+          <rect x="4" y="4" width="352" height="142" rx="14" fill="#e9e6de" stroke="#161616" stroke-width="3"/>
+          <text x="24" y="38" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#5d5a52">MODEL A1234  ·  OUTPUT 5V 3A</text>
+          <rect x="16" y="54" width="328" height="44" rx="8" fill="#ffd23f" stroke="#161616" stroke-width="3"/>
+          <text x="28" y="83" font-family="Archivo, sans-serif" font-weight="900" font-size="20" textLength="304" lengthAdjust="spacingAndGlyphs" fill="#161616">INPUT: 100–240V ~ 50/60Hz</text>
+          <text x="24" y="126" font-family="Archivo, sans-serif" font-weight="700" font-size="13" fill="#5d5a52">CHECK THIS LINE BEFORE YOU PLUG IN</text>
+        </svg>
+      </div>
+      <div class="card label-card">
+        <h2 data-i18n="rulesTitle">Quick rules</h2>
+        <ul class="rules">
+          <li data-i18n="r1">An adapter only changes the plug shape. It does not change the voltage.</li>
+          <li data-i18n="r2">Phone, laptop and camera chargers are almost always 100–240V. Adapter only.</li>
+          <li data-i18n="r3">Hair dryers, straighteners, kettles and rice cookers are often single-voltage. Plugging a 110V one into 230V can wreck it in seconds.</li>
+          <li data-i18n="r4">A converter changes voltage, but cheap ones can't handle high-wattage heaters. A dual-voltage travel model is safer.</li>
+          <li data-i18n="r5">Hotels often have universal sockets, but you can't count on it.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="all">
+    <div class="all-head">
+      <h2 data-i18n="allTitle">All countries</h2>
+      <input class="search" id="q" type="search" autocomplete="off" data-i18n-ph="search" placeholder="Search a country">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden data-i18n="empty">No country matches that search.</p>
+  </section>
+
+  <footer>
+    <p data-i18n="foot1">Data based on the IEC World Plugs reference, cross-checked with travel guides. Sockets can differ from building to building, so treat this as a quick guide, not an electrical standard.</p>
+    <p><span data-i18n="src">Sources:</span> <a href="https://www.iec.ch/world-plugs" target="_blank" rel="noopener">IEC World Plugs</a> · <a href="https://www.rei.com/learn/expert-advice/world-electricity-guide.html" target="_blank" rel="noopener">REI World Electricity Guide</a> · <a href="https://travelplugmap.com/country-guides/" target="_blank" rel="noopener">Travel Plug Map</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+
+  // code: [en, zh, plug types, volts, hz]
+  var C = {
+    TW: ["Taiwan", "台灣", "AB", [110], [60]],
+    JP: ["Japan", "日本", "AB", [100], [50, 60]],
+    KR: ["South Korea", "韓國", "CF", [220], [60]],
+    CN: ["China (mainland)", "中國大陸", "ACI", [220], [50]],
+    HK: ["Hong Kong", "香港", "G", [220], [50]],
+    MO: ["Macau", "澳門", "DGM", [220], [50]],
+    SG: ["Singapore", "新加坡", "G", [230], [50]],
+    MY: ["Malaysia", "馬來西亞", "G", [240], [50]],
+    TH: ["Thailand", "泰國", "ABCO", [230], [50]],
+    VN: ["Vietnam", "越南", "ACF", [220], [50]],
+    PH: ["Philippines", "菲律賓", "ABC", [220], [60]],
+    ID: ["Indonesia", "印尼", "CF", [230], [50]],
+    KH: ["Cambodia", "柬埔寨", "ACG", [230], [50]],
+    IN: ["India", "印度", "CDM", [230], [50]],
+    NP: ["Nepal", "尼泊爾", "CDM", [230], [50]],
+    LK: ["Sri Lanka", "斯里蘭卡", "DG", [230], [50]],
+    MV: ["Maldives", "馬爾地夫", "CDGJKL", [230], [50]],
+    AE: ["United Arab Emirates", "阿拉伯聯合大公國", "CDG", [230], [50]],
+    IL: ["Israel", "以色列", "CHM", [230], [50]],
+    TR: ["Turkey", "土耳其", "CF", [230], [50]],
+    EG: ["Egypt", "埃及", "CF", [220], [50]],
+    MA: ["Morocco", "摩洛哥", "CE", [220], [50]],
+    ZA: ["South Africa", "南非", "CDMN", [230], [50]],
+    AU: ["Australia", "澳洲", "I", [230], [50]],
+    NZ: ["New Zealand", "紐西蘭", "I", [230], [50]],
+    US: ["United States", "美國", "AB", [120], [60]],
+    CA: ["Canada", "加拿大", "AB", [120], [60]],
+    MX: ["Mexico", "墨西哥", "AB", [127], [60]],
+    BR: ["Brazil", "巴西", "CN", [127, 220], [60]],
+    AR: ["Argentina", "阿根廷", "CI", [220], [50]],
+    CL: ["Chile", "智利", "CL", [220], [50]],
+    PE: ["Peru", "秘魯", "AC", [220], [60]],
+    GB: ["United Kingdom", "英國", "G", [230], [50]],
+    IE: ["Ireland", "愛爾蘭", "G", [230], [50]],
+    FR: ["France", "法國", "CE", [230], [50]],
+    BE: ["Belgium", "比利時", "CE", [230], [50]],
+    DE: ["Germany", "德國", "CF", [230], [50]],
+    NL: ["Netherlands", "荷蘭", "CF", [230], [50]],
+    AT: ["Austria", "奧地利", "CF", [230], [50]],
+    CH: ["Switzerland", "瑞士", "CJ", [230], [50]],
+    IT: ["Italy", "義大利", "CFL", [230], [50]],
+    ES: ["Spain", "西班牙", "CF", [230], [50]],
+    PT: ["Portugal", "葡萄牙", "CF", [230], [50]],
+    GR: ["Greece", "希臘", "CF", [230], [50]],
+    CZ: ["Czechia", "捷克", "CE", [230], [50]],
+    PL: ["Poland", "波蘭", "CE", [230], [50]],
+    HU: ["Hungary", "匈牙利", "CF", [230], [50]],
+    DK: ["Denmark", "丹麥", "CEFK", [230], [50]],
+    SE: ["Sweden", "瑞典", "CF", [230], [50]],
+    NO: ["Norway", "挪威", "CF", [230], [50]],
+    FI: ["Finland", "芬蘭", "CF", [230], [50]],
+    IS: ["Iceland", "冰島", "CF", [230], [50]]
+  };
+  // plug -> sockets it physically goes into
+  var FITS = { A: "ABO", B: "B", C: "CEFHJKLNO", D: "D", E: "EF", F: "FE", G: "G", H: "H", I: "I", J: "J", K: "K", L: "L", M: "M", N: "N", O: "O" };
+  function fits(p, sockets) { return sockets.split("").some(function (s) { return FITS[p].indexOf(s) >= 0; }); }
+
+  var I18N = {
+    en: {
+      title: "Plug & Voltage Checker | dssass.com",
+      desc: "Pick where you live and where you're going. See instantly if you need a plug adapter, whether your devices can take the voltage, and what the sockets look like.",
+      home: "dssass.com", h1a: "Do I need a", h1b: "plug adapter?",
+      lead: "Pick where you live and where you're going. You'll see whether your plugs fit, whether your devices can take the voltage, and what the sockets look like.",
+      from: "I live in", to: "Traveling to", swap: "Swap countries", share: "Share this check",
+      labelTitle: "Read the label first",
+      labelText: "Look for the INPUT line on your charger or device. If it says 100–240V, it works almost anywhere with just a plug adapter.",
+      rulesTitle: "Quick rules",
+      r1: "An adapter only changes the plug shape. It does not change the voltage.",
+      r2: "Phone, laptop and camera chargers are almost always 100–240V. Adapter only.",
+      r3: "Hair dryers, straighteners, kettles and rice cookers are often single-voltage. Plugging a 110V one into 230V can wreck it in seconds.",
+      r4: "A converter changes voltage, but cheap ones can't handle high-wattage heaters. A dual-voltage travel model is safer.",
+      r5: "Hotels often have universal sockets, but you can't count on it.",
+      allTitle: "All countries", search: "Search a country", empty: "No country matches that search.",
+      foot1: "Data based on the IEC World Plugs reference, cross-checked with travel guides. Sockets can differ from building to building, so treat this as a quick guide, not an electrical standard.",
+      src: "Sources:",
+      tagPlug: "Plug", tagVolt: "Voltage", tagHz: "Frequency",
+      type: function (t) { return "Type " + t; },
+      same: "Same country. Nothing to pack.",
+      plugOk: "No adapter needed",
+      plugOkTxt: function (to, t) { return "Plugs from home fit the sockets in " + to + " (" + t + ")."; },
+      plugMid: "Some plugs fit",
+      plugMidTxt: function (ok, no, need) { return ok + " plugs fit. " + no + " plugs need an adapter: get one for " + need + "."; },
+      plugBad: "You need an adapter",
+      plugBadTxt: function (to, need) { return "Your plugs won't go into sockets in " + to + ". Bring an adapter for " + need + "."; },
+      voltOk: "Voltage is fine",
+      voltOkTxt: function (a, b) { return a + " at home, " + b + " there. Your devices will work as usual."; },
+      voltNear: "Voltage is close enough",
+      voltNearTxt: function (a, b) { return a + " at home, " + b + " there. Most devices run fine; heaters and dryers may feel a little weaker."; },
+      voltUp: "Careful: higher voltage there",
+      voltUpTxt: function (a, b) { return a + " at home, " + b + " there. Chargers marked 100–240V are fine. Anything marked only " + a + " (hair dryers, curling irons, rice cookers) needs a converter or will be damaged."; },
+      voltDown: "Lower voltage there",
+      voltDownTxt: function (a, b) { return a + " at home, " + b + " there. Chargers marked 100–240V are fine. Devices made only for " + a + " will run weak or not at all without a step-up converter."; },
+      voltMix: "Voltage depends on the city",
+      voltMixTxt: function (b) { return "Sockets there can be " + b + ". Check the outlet label or ask your hotel before plugging in anything that isn't 100–240V."; },
+      hzOk: "Same frequency",
+      hzOkTxt: function (h) { return h + " in both places."; },
+      hzDiff: "Frequency differs",
+      hzDiffTxt: function (a, b) { return a + " at home, " + b + " there. Chargers don't care. Some motors, analog clocks and older timers may run a bit fast or slow."; },
+      hzJp: "Japan is split: about 50Hz in the east (Tokyo) and 60Hz in the west (Osaka). ",
+      sockTitle: function (to) { return "Sockets in " + to; },
+      fitsY: "your plug fits", fitsN: "needs adapter",
+      shareTitle: "Plug & Voltage Checker",
+      shareText: function (a, b, p, v) { return "Going from " + a + " to " + b + "? " + p + ". " + v + "."; },
+      copied: "Link copied. Send it to your travel buddy!", copyFail: "Couldn't copy automatically",
+      list: function (arr) { return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " or " + arr[arr.length - 1]; }
+    },
+    zh: {
+      title: "出國插頭電壓速查 | dssass.com",
+      desc: "選好你住的國家和要去的國家，馬上知道要不要轉接頭、電器能不能直接插、當地插座長什麼樣子。",
+      home: "dssass.com", h1a: "出國要帶", h1b: "轉接頭嗎？",
+      lead: "選好你住的國家和要去的地方，馬上知道插頭插不插得進去、電器吃不吃得了當地電壓，還有插座長什麼樣子。",
+      from: "我住在", to: "要去", swap: "交換兩個國家", share: "分享這個結果",
+      labelTitle: "先看電器上的標示",
+      labelText: "找充電器或電器上的 INPUT 那一行。寫著 100–240V 的，到哪裡都只要轉接頭就能用。",
+      rulesTitle: "快速重點",
+      r1: "轉接頭只改插頭形狀，不會改電壓。",
+      r2: "手機、筆電、相機的充電器幾乎都是 100–240V，帶轉接頭就好。",
+      r3: "吹風機、離子夾、快煮壺、電鍋常常只支援單一電壓，110V 的插到 230V 幾秒就可能燒壞。",
+      r4: "變壓器可以改電壓，但便宜的撐不住高瓦數的加熱電器，買雙電壓的旅行款比較安全。",
+      r5: "飯店常有萬用插座，但不保證每間都有。",
+      allTitle: "所有國家", search: "搜尋國家", empty: "找不到符合的國家。",
+      foot1: "資料以 IEC World Plugs 為準，並對照旅遊指南。實際插座可能因建築物而不同，請當作快速參考，不是電工規範。",
+      src: "資料來源：",
+      tagPlug: "插頭", tagVolt: "電壓", tagHz: "頻率",
+      type: function (t) { return t + " 型"; },
+      same: "同一個國家，什麼都不用帶。",
+      plugOk: "不用轉接頭",
+      plugOkTxt: function (to, t) { return "家裡的插頭可以直接插進" + to + "的插座（" + t + "）。"; },
+      plugMid: "有些插頭可以直接插",
+      plugMidTxt: function (ok, no, need) { return ok + " 插頭可以直接插；" + no + " 插頭要轉接頭，請準備 " + need + "。"; },
+      plugBad: "需要轉接頭",
+      plugBadTxt: function (to, need) { return "你的插頭插不進" + to + "的插座，請準備 " + need + " 的轉接頭。"; },
+      voltOk: "電壓沒問題",
+      voltOkTxt: function (a, b) { return "家裡 " + a + "，當地 " + b + "，電器照常使用。"; },
+      voltNear: "電壓差不多",
+      voltNearTxt: function (a, b) { return "家裡 " + a + "，當地 " + b + "。大部分電器都能用，吹風機、加熱電器可能稍微弱一點。"; },
+      voltUp: "注意：當地電壓比較高",
+      voltUpTxt: function (a, b) { return "家裡 " + a + "，當地 " + b + "。標示 100–240V 的充電器沒問題；只標 " + a + " 的電器（吹風機、電捲棒、電鍋）要用變壓器，不然會燒壞。"; },
+      voltDown: "當地電壓比較低",
+      voltDownTxt: function (a, b) { return "家裡 " + a + "，當地 " + b + "。標示 100–240V 的充電器沒問題；只支援 " + a + " 的電器沒有升壓器會很弱或不能用。"; },
+      voltMix: "電壓要看城市",
+      voltMixTxt: function (b) { return "當地插座可能是 " + b + "。不是 100–240V 的電器，插之前先看插座標示或問飯店。"; },
+      hzOk: "頻率相同",
+      hzOkTxt: function (h) { return "兩地都是 " + h + "。"; },
+      hzDiff: "頻率不同",
+      hzDiffTxt: function (a, b) { return "家裡 " + a + "，當地 " + b + "。充電器不受影響；有馬達的電器、指針時鐘或舊型定時器可能會快一點或慢一點。"; },
+      hzJp: "日本東西不同：東部（東京）約 50Hz、西部（大阪）約 60Hz。",
+      sockTitle: function (to) { return to + "的插座"; },
+      fitsY: "可以直接插", fitsN: "要轉接頭",
+      shareTitle: "出國插頭電壓速查",
+      shareText: function (a, b, p, v) { return "從" + a + "去" + b + "：" + p + "，" + v + "。"; },
+      copied: "已複製連結，傳給一起出國的朋友吧！", copyFail: "沒辦法自動複製",
+      list: function (arr) { return arr.join("、"); }
+    }
+  };
+
+  var LKEY = "dssass-plugs-lang", lang = "en";
+  var params = new URLSearchParams(location.search);
+  (function () {
+    var q = params.get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  function T() { return I18N[lang]; }
+  function nm(code) { return C[code][lang === "zh" ? 1 : 0]; }
+
+  var from = C[(params.get("from") || "").toUpperCase()] ? params.get("from").toUpperCase() : (lang === "zh" ? "TW" : "US");
+  var to = C[(params.get("to") || "").toUpperCase()] ? params.get("to").toUpperCase() : (lang === "zh" ? "JP" : "TW");
+
+  // ---- socket drawings (viewBox 0 0 100 100) ----
+  var HOLE = "#161616", PIN = "#9a958a";
+  function slot(x, y, w, h, rot) { return '<rect x="' + (x - w / 2) + '" y="' + (y - h / 2) + '" width="' + w + '" height="' + h + '" rx="1.5" fill="' + HOLE + '"' + (rot ? ' transform="rotate(' + rot + " " + x + " " + y + ')"' : "") + "/>"; }
+  function hole(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + HOLE + '"/>'; }
+  function pin(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + PIN + '" stroke="#161616" stroke-width="2"/>'; }
+  function well() { return '<circle cx="50" cy="50" r="33" fill="#ece8dc" stroke="#161616" stroke-width="2"/>'; }
+  var SOCK = {
+    A: slot(37, 50, 6, 22) + slot(63, 50, 6, 22),
+    B: slot(37, 40, 6, 20) + slot(63, 40, 6, 20) + '<path d="M44 74a6 6 0 0 1 12 0v6h-12z" fill="' + HOLE + '"/>',
+    C: well() + hole(36, 50, 5.5) + hole(64, 50, 5.5),
+    D: hole(50, 32, 8) + hole(36, 62, 6) + hole(64, 62, 6),
+    E: well() + hole(36, 52, 5.5) + hole(64, 52, 5.5) + pin(50, 30, 5),
+    F: well() + hole(36, 50, 5.5) + hole(64, 50, 5.5) + '<rect x="45" y="15" width="10" height="7" rx="1.5" fill="' + PIN + '" stroke="#161616" stroke-width="2"/><rect x="45" y="78" width="10" height="7" rx="1.5" fill="' + PIN + '" stroke="#161616" stroke-width="2"/>',
+    G: slot(50, 30, 8, 18) + slot(32, 64, 16, 8) + slot(68, 64, 16, 8),
+    H: slot(34, 40, 5, 16, 30) + slot(66, 40, 5, 16, -30) + slot(50, 70, 5, 16),
+    I: slot(36, 40, 5, 18, 30) + slot(64, 40, 5, 18, -30) + slot(50, 68, 5, 16),
+    J: hole(34, 44, 5) + hole(66, 44, 5) + hole(46, 64, 5),
+    K: well() + hole(36, 44, 5.5) + hole(64, 44, 5.5) + '<path d="M44 62h12v8a6 6 0 0 1-12 0z" fill="' + PIN + '" stroke="#161616" stroke-width="2"/>',
+    L: hole(28, 50, 5.5) + hole(50, 50, 5.5) + hole(72, 50, 5.5),
+    M: hole(50, 30, 9) + hole(34, 64, 7) + hole(66, 64, 7),
+    N: well() + hole(38, 44, 5) + hole(62, 44, 5) + hole(50, 62, 5),
+    O: hole(36, 40, 5.5) + hole(64, 40, 5.5) + hole(50, 66, 5.5)
+  };
+  function sockSvg(t) {
+    return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#161616" stroke-width="3"/>' + SOCK[t] + "</svg>";
+  }
+
+  var ICON = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+    mid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 6v7M12 18h.01"/></svg>',
+    bad: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'
+  };
+  function verdict(kind, tag, h, p) {
+    return '<div class="v ' + kind + '"><span class="ic">' + ICON[kind] + '</span><span class="tag">' + tag + "</span><h3>" + h + "</h3><p>" + p + "</p></div>";
+  }
+  function vText(vs) { return vs.map(function (v) { return v + "V"; }).join(" / "); }
+  function hzText(hs) { return hs.join("/") + "Hz"; }
+  function hi(v) { return v > 160; }
+
+  function evaluate(a, b) {
+    var t = T(), A = C[a], B = C[b], res = { html: "", plugShort: "", voltShort: "" };
+    if (a === b) { res.html = verdict("ok", t.tagPlug, t.same, ""); res.plugShort = t.same; res.voltShort = ""; return res; }
+    var homePlugs = A[2].split(""), dest = B[2];
+    var ok = homePlugs.filter(function (p) { return fits(p, dest); });
+    var no = homePlugs.filter(function (p) { return !fits(p, dest); });
+    var destTypes = t.list(dest.split("").map(t.type));
+    var html = "";
+    if (!no.length) { html += verdict("ok", t.tagPlug, t.plugOk, t.plugOkTxt(nm(b), destTypes)); res.plugShort = t.plugOk; }
+    else if (ok.length) { html += verdict("mid", t.tagPlug, t.plugMid, t.plugMidTxt(t.list(ok.map(t.type)), t.list(no.map(t.type)), destTypes)); res.plugShort = t.plugMid; }
+    else { html += verdict("bad", t.tagPlug, t.plugBad, t.plugBadTxt(nm(b), destTypes)); res.plugShort = t.plugBad; }
+
+    var va = A[3], vb = B[3], sa = vText(va), sb = vText(vb);
+    if (vb.length > 1) { html += verdict("mid", t.tagVolt, t.voltMix, t.voltMixTxt(sb)); res.voltShort = t.voltMix; }
+    else if (va.length > 1) {
+      // home has two voltages: compare to the destination as "close" at best
+      html += verdict("mid", t.tagVolt, t.voltNear, t.voltNearTxt(sa, sb)); res.voltShort = t.voltNear;
+    } else if (hi(va[0]) === hi(vb[0])) {
+      var near = Math.abs(va[0] - vb[0]) >= 15;
+      html += verdict("ok", t.tagVolt, near ? t.voltNear : t.voltOk, (near ? t.voltNearTxt : t.voltOkTxt)(sa, sb)); res.voltShort = near ? t.voltNear : t.voltOk;
+    } else if (!hi(va[0])) { html += verdict("bad", t.tagVolt, t.voltUp, t.voltUpTxt(sa, sb)); res.voltShort = t.voltUp; }
+    else { html += verdict("bad", t.tagVolt, t.voltDown, t.voltDownTxt(sa, sb)); res.voltShort = t.voltDown; }
+
+    var ha = A[4], hb = B[4], jp = (a === "JP" || b === "JP") ? t.hzJp : "";
+    var sameHz = ha.join() === hb.join();
+    if (sameHz) html += verdict("ok", t.tagHz, t.hzOk, jp + t.hzOkTxt(hzText(hb)));
+    else html += verdict("mid", t.tagHz, t.hzDiff, jp + t.hzDiffTxt(hzText(ha), hzText(hb)));
+    res.html = html;
+    return res;
+  }
+
+  function fillSelects() {
+    var codes = Object.keys(C).sort(function (x, y) { return nm(x).localeCompare(nm(y), lang === "zh" ? "zh-Hant-TW" : "en"); });
+    ["from", "to"].forEach(function (id) {
+      var sel = $(id), cur = id === "from" ? from : to;
+      sel.innerHTML = codes.map(function (c) { return '<option value="' + c + '"' + (c === cur ? " selected" : "") + ">" + nm(c) + "</option>"; }).join("");
+    });
+  }
+
+  function render() {
+    var t = T(), r = evaluate(from, to);
+    $("verdicts").innerHTML = r.html;
+    $("sockTitle").textContent = t.sockTitle(nm(to));
+    var home = C[from][2].split("");
+    $("sockRow").innerHTML = C[to][2].split("").map(function (s) {
+      var f = home.some(function (p) { return FITS[p].indexOf(s) >= 0; });
+      return '<div class="sock">' + sockSvg(s) + t.type(s) + '<span class="fit ' + (f ? "y" : "n") + '">' + (f ? t.fitsY : t.fitsN) + "</span></div>";
+    }).join("");
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("from", from); u.searchParams.set("to", to);
+      if (u.searchParams.has("lang")) u.searchParams.set("lang", lang);
+      history.replaceState(null, "", u);
+    } catch (e) { /* file:// */ }
+    renderGrid();
+  }
+
+  function renderGrid() {
+    var t = T(), q = ($("q").value || "").trim().toLowerCase();
+    var codes = Object.keys(C).sort(function (x, y) { return nm(x).localeCompare(nm(y), lang === "zh" ? "zh-Hant-TW" : "en"); });
+    var shown = codes.filter(function (c) { return !q || C[c][0].toLowerCase().indexOf(q) >= 0 || C[c][1].indexOf(q) >= 0 || c.toLowerCase() === q; });
+    $("grid").innerHTML = shown.map(function (c) {
+      var d = C[c];
+      return '<button type="button" class="row" data-c="' + c + '"><span class="nm">' + nm(c) + '</span><span class="vv' + (d[3].some(hi) ? " hi" : "") + '">' + vText(d[3]) + '</span><span class="tp">' + d[2].split("").map(function (s) { return "<span>" + s + "</span>"; }).join("") + '</span><span class="hz">' + hzText(d[4]) + "</span></button>";
+    }).join("");
+    $("empty").hidden = shown.length > 0;
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-aria")]); });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t[el.getAttribute("data-i18n-ph")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    fillSelects();
+    render();
+  }
+  function setLang(l) {
+    lang = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  $("from").addEventListener("change", function () { from = this.value; render(); });
+  $("to").addEventListener("change", function () { to = this.value; render(); });
+  $("swap").addEventListener("click", function () { var x = from; from = to; to = x; fillSelects(); render(); });
+  $("q").addEventListener("input", renderGrid);
+  $("grid").addEventListener("click", function (e) {
+    var b = e.target.closest(".row"); if (!b) return;
+    to = b.getAttribute("data-c"); fillSelects(); render();
+    var tool = document.querySelector(".tool"); if (tool.scrollIntoView) tool.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  var tt;
+  function toast(m) { var el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("show"); }, 1800); }
+  $("share").addEventListener("click", function () {
+    var t = T(), r = evaluate(from, to);
+    var base = /^https?:/.test(location.protocol) ? location.origin + location.pathname : "https://www.dssass.com/Plugs/";
+    var url = base + "?from=" + from + "&to=" + to + "&lang=" + lang;
+    var text = t.shareText(nm(from), nm(to), r.plugShort, r.voltShort);
+    if (navigator.share) { navigator.share({ title: t.shareTitle, text: text, url: url }).catch(function () {}); return; }
+    var full = text + " " + url;
+    function fb() {
+      var ta = document.createElement("textarea"); ta.value = full; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta); toast(ok ? T().copied : T().copyFail);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(full).then(function () { toast(T().copied); }, fb); else fb();
+  });
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  applyLang();
+})();
+</script>
+</body>
+</html>

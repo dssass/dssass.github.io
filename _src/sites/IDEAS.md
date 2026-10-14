@@ -9,6 +9,7 @@
 | 2026-10-13 | VocabRPG | 留學單字冒險 | 使用者的留學單字講義（Story 1、2）改編成文字冒險，點字查義、答題拼字（使用者要求，非每日 routine） | [dssass/dssass.github.io#18](https://github.com/dssass/dssass.github.io/pull/18) | 已上線 |
 | 2026-10-13 | PackList | 打包清單產生器 | 選天數、天氣和旅行類型，自動產生可打勾的打包清單（中英雙語） | [dssass/dssass.github.io#20](https://github.com/dssass/dssass.github.io/pull/20) | 已上線 |
 | 2026-10-13 | LifeWeeks | 人生週數 | 輸入生日，把人生畫成一格一週的格子，可標記重要時刻（中英雙語） | [dssass/dssass.github.io#21](https://github.com/dssass/dssass.github.io/pull/21) | 已上線 |
+| 2026-10-14 | Plugs | 出國插頭電壓速查 | 選住的國家和要去的國家，看要不要轉接頭、電壓會不會燒壞電器、當地插座長相（中英雙語） | （PR 開好後補上） | 待上線 |
 
 ## 已用星球軌道 data-r
 
@@ -16,12 +17,15 @@
 
 - 台南美食 0.19、世界旅遊 0.26、Stock 0.33、Kings Island 0.40、Work and Travel 0.47、Timezone 0.54
 - Compound：不放首頁（見 `_src/home/NOT_ON_HOMEPAGE.md`）
-- 下一個空位：0.61（第 7 顆）
+- 下一個空位：0.61（第 7 顆；PackList、LifeWeeks、Plugs 的片段都寫 0.61，只能選一個）
 
 ## 想過但還沒做的點子
 
-- 各國插頭與電壓速查（2026-10-11）
 - 美國 50 州地圖問答小遊戲（2026-10-11）
 - 一週便當菜單＋採買清單產生器（2026-10-12）
 - 台灣國道服務區速查（2026-10-12）
 - 睡眠週期計算機（幾點睡、幾點起）（2026-10-13）
+- 反應速度測驗小遊戲（2026-10-14）
+- 台灣夜市小吃中英對照圖鑑（2026-10-14）
+- 旅行分帳計算機（多幣別）（2026-10-14）
+- 各國緊急電話速查（2026-10-14）
