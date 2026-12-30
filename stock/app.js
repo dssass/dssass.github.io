@@ -1,17 +1,17 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=6.26';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=6.26';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=6.26';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=6.26';
-import {summarize,randomBaseline} from './validation.mjs?v=6.26';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=6.26';
-import {renderSMC,closeSignalModal,paOverlays} from './smc.mjs?v=6.26';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=6.26';
-import {renderFlow} from './flow.mjs?v=6.26';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=6.26';
-import {computeStructure,computePlan} from './chanx.mjs?v=6.26';
-import {chanOverlays} from './chandraw.mjs?v=6.26';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=6.27';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=6.27';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=6.27';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=6.27';
+import {summarize,randomBaseline} from './validation.mjs?v=6.27';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=6.27';
+import {renderSMC,closeSignalModal,paOverlays} from './smc.mjs?v=6.27';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=6.27';
+import {renderFlow} from './flow.mjs?v=6.27';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=6.27';
+import {computeStructure,computePlan} from './chanx.mjs?v=6.27';
+import {chanOverlays} from './chandraw.mjs?v=6.27';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -87,7 +87,7 @@ async function fetchValuation(t){
  catch(e){return {error:'證交所估值資料讀取失敗：'+e.message};}
 }
 async function fetchIntraday(t,interval,force=false){
- const symbol=t.toUpperCase(),minutes={'15m':15,'1h':60,'4h':240}[interval]||60;
+ const symbol=t.toUpperCase(),minutes={'5m':5,'15m':15,'1h':60,'4h':240}[interval]||60;
  if(mode()==='demo')return {rows:demoIntraday(symbol,minutes),source:'示範數據（非真實行情）',tz:'UTC'};
  if(state.csv.has(symbol))throw Error('此代碼使用匯入的 CSV（日線），沒有日內資料');
  const key=`${interval}_${symbol}`,hit=state.intra.get(key);
@@ -325,7 +325,7 @@ async function renderOverview(rows,symbol){
      <div class="tv-quote-meta">${escapeHTML(last.date)} · ${TF_NAME[useTf]}收盤</div>
     </section>
     ${chanHTML}${nwHTML}${planHTML}
-    <div class="tv-actions">${btn('export','匯出 CSV',true)}</div>
+    <div class="tv-actions"><select id="csvTf" class="small-btn" aria-label="匯出的 K 棒週期"><option value="1d">日線</option><option value="4h">4 小時</option><option value="1h">1 小時</option><option value="15m">15 分</option><option value="5m">5 分</option></select>${btn('export','匯出 CSV',true)}</div>
    </aside>
   </div>
  </div>`;
@@ -518,7 +518,22 @@ async function loadCSV(file){
  const ticker=getTicker();state.csv.set(ticker,data);$('dataMode').value='live';addNotice(`已匯入 ${ticker}：${data.length} 筆價格。此股票優先使用 CSV。`);await run();
 }
 function parseCSVRow(s){let out=[],val='',inQ=false;for(let i=0;i<s.length;i++){let ch=s[i];if(ch==='"'){if(inQ&&s[i+1]==='"'){val+='"';i++;}else inQ=!inQ;}else if(ch===','&&!inQ){out.push(val.trim());val='';}else val+=ch;}out.push(val.trim());return out;}
-function downloadCSV(){const t=getTicker(),r=state.csv.get(t)||state.source.get(t)?.rows;if(!r){addNotice('沒有可匯出的資料','error');return;}const data='Date,Open,High,Low,Close,Volume\n'+r.map(v=>`${v.date},${v.open??''},${v.high??''},${v.low??''},${v.close},${v.volume??''}`).join('\n');const blob=new Blob([data],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`alpha_sim_${t.replace(/[^A-Z0-9._-]/g,'_')}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),300);}
+const CSV_TF_NAME={'1d':'日線','4h':'4小時','1h':'1小時','15m':'15分','5m':'5分'};
+function saveCSV(t,tf,header,lines){const blob=new Blob(['\uFEFF'+header+'\n'+lines.join('\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`alpha_sim_${t.replace(/[^A-Z0-9._-]/g,'_')}_${tf}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),300);}
+async function downloadCSV(){
+ const t=getTicker(),tf=document.getElementById('csvTf')?.value||'1d';
+ try{
+  if(tf==='1d'){
+   const r=state.csv.get(t)||state.source.get(t)?.rows;if(!r){addNotice('沒有可匯出的資料','error');return;}
+   saveCSV(t,tf,'Date,Open,High,Low,Close,Volume',r.map(v=>`${v.date},${v.open??''},${v.high??''},${v.low??''},${v.close},${v.volume??''}`));
+   addNotice(`已匯出 ${t} 日線，共 ${r.length} 筆。`);return;
+  }
+  addNotice(`正在讀取 ${t} ${CSV_TF_NAME[tf]} 資料…`);
+  const {rows,tz}=await fetchIntraday(t,tf);
+  saveCSV(t,tf,`Datetime${tz?` (${tz})`:''},Open,High,Low,Close,Volume,UnixTime`,rows.map(v=>`${v.date},${v.open??''},${v.high??''},${v.low??''},${v.close},${v.volume??''},${v.time??''}`));
+  addNotice(`已匯出 ${t} ${CSV_TF_NAME[tf]}，共 ${rows.length} 筆（${rows[0]?.date||''} 到 ${rows.at(-1)?.date||''}）。免費來源的日內資料有期間上限：5 分、15 分約近 60 天，1 小時約近 6 個月，4 小時約近 2 年。`);
+ }catch(e){addNotice(`${CSV_TF_NAME[tf]}匯出失敗：${e.message}`,'error');}
+}
 function saveInputs(ids){for(const [id,key] of Object.entries(ids)){const el=$(id);if(!el)continue;state[key]=el.type==='number'&&el.value!==''?Number(el.value):el.value;}}
 function setPage(name){
  if(name==='backtest'||name==='validate')name='overview'; // 策略回測／策略驗證暫時下架
