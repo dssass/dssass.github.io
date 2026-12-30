@@ -1416,7 +1416,7 @@ body, .picker, .modal, .tipbox, .splash {
         <div class="info-grid">
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f6b8cb" data-ico="passport"></i>護照與簽證</h3>
-            <p>確認護照效期超過 6 個月。美國需 ESTA，歐洲申根區即將實施 ETIAS，前往其他大洲前請務必至外交部查詢簽證規定。</p>
+            <p>確認護照效期超過 6 個月。美國要先申請 ESTA，英國 ETA，加拿大 eTA，澳洲 ETA，紐西蘭 NZeTA。歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。規定會變，出發前請到外交部領事局再查一次。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f8d67f" data-ico="plug"></i>萬用轉接頭</h3>
@@ -1671,7 +1671,7 @@ const COUNTRIES = {
   IN: { name: '印度', en: 'India', flag: '🇮🇳', region: 'asia', plugs: ['C', 'D', 'M'], volt: '230V', cur: '印度盧比 INR', tz: 'Asia/Kolkata', sos: '112', drive: '左' },
   AE: { name: '阿聯酋', en: 'UAE', flag: '🇦🇪', region: 'asia', plugs: ['G'], plugNote: '部分為 C / D', volt: '230V', cur: '迪拉姆 AED', tz: 'Asia/Dubai', sos: '999 警察 · 998 救護', drive: '右' },
 
-  GB: { name: '英國', en: 'United Kingdom', flag: '🇬🇧', region: 'europe', plugs: ['G'], volt: '230V', cur: '英鎊 GBP', tz: 'Europe/London', sos: '999 / 112', drive: '左' },
+  GB: { name: '英國', en: 'United Kingdom', flag: '🇬🇧', region: 'europe', plugs: ['G'], volt: '230V', cur: '英鎊 GBP', tz: 'Europe/London', sos: '999 / 112', entry: '持台灣護照免簽，要先線上申請 ETA', drive: '左' },
   FR: { name: '法國', en: 'France', flag: '🇫🇷', region: 'europe', plugs: ['C', 'E'], volt: '230V', cur: '歐元 EUR', tz: 'Europe/Paris', sos: '112', drive: '右' },
   DE: { name: '德國', en: 'Germany', flag: '🇩🇪', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '歐元 EUR', tz: 'Europe/Berlin', sos: '112', drive: '右' },
   CH: { name: '瑞士', en: 'Switzerland', flag: '🇨🇭', region: 'europe', plugs: ['J'], plugNote: '歐規雙圓孔 C 型也插得進', volt: '230V', cur: '瑞士法郎 CHF', tz: 'Europe/Zurich', sos: '112 · 117 警察 · 144 救護', drive: '右' },
@@ -1684,22 +1684,22 @@ const COUNTRIES = {
   TR: { name: '土耳其', en: 'Türkiye', flag: '🇹🇷', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '土耳其里拉 TRY', tz: 'Europe/Istanbul', sos: '112', drive: '右' },
   IS: { name: '冰島', en: 'Iceland', flag: '🇮🇸', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '冰島克朗 ISK', tz: 'Atlantic/Reykjavik', sos: '112', drive: '右' },
 
-  US: { name: '美國', en: 'United States', flag: '🇺🇸', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD', tz: 'America/New_York', tzNote: '以美東計；美西再慢 3 小時', sos: '911', drive: '右' },
-  CA: { name: '加拿大', en: 'Canada', flag: '🇨🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '加幣 CAD', tz: 'America/Edmonton', tzNote: '以班夫所在的亞伯達省計；各省不同', sos: '911', drive: '右' },
+  US: { name: '美國', en: 'United States', flag: '🇺🇸', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD', tz: 'America/New_York', tzNote: '以美東計；美西再慢 3 小時', sos: '911', entry: '持台灣護照免簽，要先線上申請 ESTA', drive: '右' },
+  CA: { name: '加拿大', en: 'Canada', flag: '🇨🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '加幣 CAD', tz: 'America/Edmonton', tzNote: '以班夫所在的亞伯達省計；各省不同', sos: '911', entry: '持台灣護照免簽，搭飛機要先線上申請 eTA', drive: '右' },
   MX: { name: '墨西哥', en: 'Mexico', flag: '🇲🇽', region: 'americas', plugs: ['A', 'B'], volt: '127V', cur: '墨西哥披索 MXN', tz: 'America/Merida', tzNote: '以奇琴伊察所在的猶加敦州計；各州不同', sos: '911', drive: '右' },
   PE: { name: '秘魯', en: 'Peru', flag: '🇵🇪', region: 'americas', plugs: ['A', 'C'], volt: '220V', cur: '索爾 PEN', tz: 'America/Lima', sos: '105 警察 · 106 救護', drive: '右' },
-  BO: { name: '玻利維亞', en: 'Bolivia', flag: '🇧🇴', region: 'americas', plugs: ['A', 'C'], volt: '230V', cur: '玻利維亞諾 BOB', tz: 'America/La_Paz', sos: '110 警察', drive: '右' },
+  BO: { name: '玻利維亞', en: 'Bolivia', flag: '🇧🇴', region: 'americas', plugs: ['A', 'C'], volt: '230V', cur: '玻利維亞諾 BOB', tz: 'America/La_Paz', sos: '110 警察 · 118 救護', drive: '右' },
   BR: { name: '巴西', en: 'Brazil', flag: '🇧🇷', region: 'americas', plugs: ['N', 'C'], volt: '127V / 220V（依城市）', cur: '巴西雷亞爾 BRL', tz: 'America/Sao_Paulo', tzNote: '以里約／聖保羅計', sos: '190 警察 · 192 救護', drive: '右' },
   AR: { name: '阿根廷', en: 'Argentina', flag: '🇦🇷', region: 'americas', plugs: ['I', 'C'], volt: '220V', cur: '阿根廷披索 ARS', tz: 'America/Argentina/Buenos_Aires', sos: '911 警察 · 107 救護', drive: '右' },
 
   EG: { name: '埃及', en: 'Egypt', flag: '🇪🇬', region: 'africa', plugs: ['C', 'F'], volt: '220V', cur: '埃及鎊 EGP', tz: 'Africa/Cairo', sos: '122 警察 · 123 救護', drive: '右' },
-  TZ: { name: '坦尚尼亞', en: 'Tanzania', flag: '🇹🇿', region: 'africa', plugs: ['D', 'G'], volt: '230V', cur: '坦尚尼亞先令 TZS', tz: 'Africa/Dar_es_Salaam', drive: '左' },
+  TZ: { name: '坦尚尼亞', en: 'Tanzania', flag: '🇹🇿', region: 'africa', plugs: ['D', 'G'], volt: '230V', cur: '坦尚尼亞先令 TZS', tz: 'Africa/Dar_es_Salaam', sos: '112', drive: '左' },
   ZA: { name: '南非', en: 'South Africa', flag: '🇿🇦', region: 'africa', plugs: ['M', 'N', 'C'], volt: '230V', cur: '南非蘭特 ZAR', tz: 'Africa/Johannesburg', sos: '10111 警察 · 10177 救護', drive: '左' },
-  ZM: { name: '尚比亞', en: 'Zambia', flag: '🇿🇲', region: 'africa', plugs: ['C', 'D', 'G'], volt: '230V', cur: '尚比亞克瓦查 ZMW', tz: 'Africa/Lusaka', drive: '左' },
-  ZW: { name: '辛巴威', en: 'Zimbabwe', flag: '🇿🇼', region: 'africa', plugs: ['D', 'G'], volt: '220V', cur: 'ZiG（美元普遍通用）', tz: 'Africa/Harare', drive: '左' },
+  ZM: { name: '尚比亞', en: 'Zambia', flag: '🇿🇲', region: 'africa', plugs: ['C', 'D', 'G'], volt: '230V', cur: '尚比亞克瓦查 ZMW', tz: 'Africa/Lusaka', sos: '991 警察 · 992 救護', drive: '左' },
+  ZW: { name: '辛巴威', en: 'Zimbabwe', flag: '🇿🇼', region: 'africa', plugs: ['D', 'G'], volt: '220V', cur: 'ZiG（美元普遍通用）', tz: 'Africa/Harare', sos: '112', drive: '左' },
 
-  AU: { name: '澳洲', en: 'Australia', flag: '🇦🇺', region: 'oceania', plugs: ['I'], volt: '230V', cur: '澳幣 AUD', tz: 'Australia/Sydney', tzNote: '以雪梨計；各州不同', sos: '000', drive: '左' },
-  NZ: { name: '紐西蘭', en: 'New Zealand', flag: '🇳🇿', region: 'oceania', plugs: ['I'], volt: '230V', cur: '紐幣 NZD', tz: 'Pacific/Auckland', sos: '111', drive: '左' }
+  AU: { name: '澳洲', en: 'Australia', flag: '🇦🇺', region: 'oceania', plugs: ['I'], volt: '230V', cur: '澳幣 AUD', tz: 'Australia/Sydney', tzNote: '以雪梨計；各州不同', sos: '000', entry: '持台灣護照要先用 AustralianETA App 申請 ETA', drive: '左' },
+  NZ: { name: '紐西蘭', en: 'New Zealand', flag: '🇳🇿', region: 'oceania', plugs: ['I'], volt: '230V', cur: '紐幣 NZD', tz: 'Pacific/Auckland', sos: '111', entry: '持台灣護照免簽，要先線上申請 NZeTA', drive: '左' }
 };
 const REGIONS = [['asia', '🌏 亞洲'], ['europe', '🏰 歐洲'], ['americas', '🗽 美洲'], ['africa', '🦁 非洲'], ['oceania', '🦘 大洋洲']];
 const VISA_URL = 'https://www.boca.gov.tw/cp-37-220-9f130-1.html';
@@ -1741,23 +1741,23 @@ const COUNTRY_EXTRA = {
   PL: { name: '波蘭', en: 'Poland', flag: '🇵🇱', region: 'europe', plugs: ['C', 'E'], volt: '230V', cur: '茲羅提 PLN', tz: 'Europe/Warsaw', sos: '112', drive: '右' },
 
   CR: { name: '哥斯大黎加', en: 'Costa Rica', flag: '🇨🇷', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '科朗 CRC', tz: 'America/Costa_Rica', sos: '911', drive: '右' },
-  GT: { name: '瓜地馬拉', en: 'Guatemala', flag: '🇬🇹', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '格查爾 GTQ', tz: 'America/Guatemala', drive: '右' },
+  GT: { name: '瓜地馬拉', en: 'Guatemala', flag: '🇬🇹', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '格查爾 GTQ', tz: 'America/Guatemala', sos: '110 警察 · 122 救護', drive: '右' },
   PA: { name: '巴拿馬', en: 'Panama', flag: '🇵🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD（巴波亞）', tz: 'America/Panama', sos: '911', drive: '右' },
   CL: { name: '智利', en: 'Chile', flag: '🇨🇱', region: 'americas', plugs: ['C', 'L'], volt: '220V', cur: '智利披索 CLP', tz: 'America/Santiago', tzNote: '以聖地亞哥計；復活節島再慢 2 小時', sos: '133 警察 · 131 救護', drive: '右' },
   CO: { name: '哥倫比亞', en: 'Colombia', flag: '🇨🇴', region: 'americas', plugs: ['A', 'B'], volt: '110V', cur: '哥倫比亞披索 COP', tz: 'America/Bogota', sos: '123', drive: '右' },
-  CU: { name: '古巴', en: 'Cuba', flag: '🇨🇺', region: 'americas', plugs: ['A', 'B', 'C', 'L'], volt: '110V / 220V', cur: '古巴披索 CUP', tz: 'America/Havana', drive: '右' },
+  CU: { name: '古巴', en: 'Cuba', flag: '🇨🇺', region: 'americas', plugs: ['A', 'B', 'C', 'L'], volt: '110V / 220V', cur: '古巴披索 CUP', tz: 'America/Havana', sos: '106 警察 · 104 救護', drive: '右' },
 
-  FJ: { name: '斐濟', en: 'Fiji', flag: '🇫🇯', region: 'oceania', plugs: ['I'], volt: '240V', cur: '斐濟幣 FJD', tz: 'Pacific/Fiji', drive: '左' },
-  WS: { name: '薩摩亞', en: 'Samoa', flag: '🇼🇸', region: 'oceania', plugs: ['I'], volt: '230V', cur: '塔拉 WST', tz: 'Pacific/Apia', drive: '左' },
-  PF: { name: '法屬玻里尼西亞', en: 'French Polynesia', flag: '🇵🇫', region: 'oceania', plugs: ['C', 'E'], volt: '220V', cur: '太平洋法郎 XPF', tz: 'Pacific/Tahiti', drive: '右' },
+  FJ: { name: '斐濟', en: 'Fiji', flag: '🇫🇯', region: 'oceania', plugs: ['I'], volt: '240V', cur: '斐濟幣 FJD', tz: 'Pacific/Fiji', sos: '917 警察 · 911 救護', drive: '左' },
+  WS: { name: '薩摩亞', en: 'Samoa', flag: '🇼🇸', region: 'oceania', plugs: ['I'], volt: '230V', cur: '塔拉 WST', tz: 'Pacific/Apia', sos: '911', drive: '左' },
+  PF: { name: '法屬玻里尼西亞', en: 'French Polynesia', flag: '🇵🇫', region: 'oceania', plugs: ['C', 'E'], volt: '220V', cur: '太平洋法郎 XPF', tz: 'Pacific/Tahiti', sos: '17 警察 · 15 救護', drive: '右' },
 
   MA: { name: '摩洛哥', en: 'Morocco', flag: '🇲🇦', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '迪拉姆 MAD', tz: 'Africa/Casablanca', sos: '19 警察 · 15 救護', drive: '右' },
-  NA: { name: '納米比亞', en: 'Namibia', flag: '🇳🇦', region: 'africa', plugs: ['D', 'M'], volt: '220V', cur: '納米比亞元 NAD', tz: 'Africa/Windhoek', drive: '左' },
+  NA: { name: '納米比亞', en: 'Namibia', flag: '🇳🇦', region: 'africa', plugs: ['D', 'M'], volt: '220V', cur: '納米比亞元 NAD', tz: 'Africa/Windhoek', sos: '10111 / 112', drive: '左' },
   KE: { name: '肯亞', en: 'Kenya', flag: '🇰🇪', region: 'africa', plugs: ['G'], volt: '240V', cur: '肯亞先令 KES', tz: 'Africa/Nairobi', sos: '999 / 112', drive: '左' },
-  UG: { name: '烏干達', en: 'Uganda', flag: '🇺🇬', region: 'africa', plugs: ['G'], volt: '240V', cur: '烏干達先令 UGX', tz: 'Africa/Kampala', drive: '左' },
+  UG: { name: '烏干達', en: 'Uganda', flag: '🇺🇬', region: 'africa', plugs: ['G'], volt: '240V', cur: '烏干達先令 UGX', tz: 'Africa/Kampala', sos: '999', drive: '左' },
   RW: { name: '盧安達', en: 'Rwanda', flag: '🇷🇼', region: 'africa', plugs: ['C', 'J'], volt: '230V', cur: '盧安達法郎 RWF', tz: 'Africa/Kigali', sos: '112', drive: '右' },
-  BW: { name: '波札那', en: 'Botswana', flag: '🇧🇼', region: 'africa', plugs: ['D', 'G', 'M'], volt: '230V', cur: '普拉 BWP', tz: 'Africa/Gaborone', drive: '左' },
-  MG: { name: '馬達加斯加', en: 'Madagascar', flag: '🇲🇬', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '阿里亞里 MGA', tz: 'Indian/Antananarivo', drive: '右' },
+  BW: { name: '波札那', en: 'Botswana', flag: '🇧🇼', region: 'africa', plugs: ['D', 'G', 'M'], volt: '230V', cur: '普拉 BWP', tz: 'Africa/Gaborone', sos: '999 警察 · 997 救護', drive: '左' },
+  MG: { name: '馬達加斯加', en: 'Madagascar', flag: '🇲🇬', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '阿里亞里 MGA', tz: 'Indian/Antananarivo', sos: '117（市話打 17）', drive: '右' },
   MU: { name: '模里西斯', en: 'Mauritius', flag: '🇲🇺', region: 'africa', plugs: ['C', 'G'], volt: '230V', cur: '模里西斯盧比 MUR', tz: 'Indian/Mauritius', sos: '999', drive: '左' },
   SC: { name: '塞席爾', en: 'Seychelles', flag: '🇸🇨', region: 'africa', plugs: ['G'], volt: '240V', cur: '塞席爾盧比 SCR', tz: 'Indian/Mahe', sos: '999', drive: '左' }
 };
@@ -6597,7 +6597,8 @@ function renderCountryInfo() {
       [ICO.clock + '時差', tzDiff(x.tz) + (x.tzNote ? `<br><small>${esc(x.tzNote)}</small>` : '')],
       [ICO.coin + '貨幣', esc(x.cur)],
       [ICO.car + '行車', `靠${x.drive}行駛`],
-      x.sos ? [ICO.phone + '緊急', esc(x.sos)] : null
+      x.sos ? [ICO.phone + '緊急', esc(x.sos)] : null,
+      x.entry ? [ICO.passport + '入境', esc(x.entry)] : null
     ].filter(Boolean);
     return `<div class="icard ccard">
       <h3><span class="flag">${x.flag}</span>${esc(x.name)} <small>${esc(x.en)}</small></h3>
