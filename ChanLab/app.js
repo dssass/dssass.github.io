@@ -1,0 +1,152 @@
+{
+const $ = id => document.getElementById(id);
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('chanlab-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('chanlab-' + k, JSON.stringify(v)); } catch {} } };
+
+/* ---------- 課程目錄 ---------- */
+const X = TEXT[LANG], U = X.ui;
+const UNITS = X.units;
+const LIST = UNITS.flatMap(u => u[2]);
+const done = new Set(store.get('done', []));
+$('units').innerHTML = UNITS.map(u => `<section class="unit"><div><h3>${u[0]}</h3><p>${u[1]}</p></div><ol>${u[2].map(c => `<li><a href="#${c[0]}" data-id="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></a></li>`).join('')}</ol></section>`).join('');
+$('toc').innerHTML = UNITS.map(u => `<b>${u[0]}</b>` + u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')).join('');
+const paintDone = () => {
+  document.querySelectorAll('[data-id]').forEach(a => { a.classList.toggle('done', done.has(a.dataset.id)); a.dataset.done = U.done; });
+  const next = LIST.find(c => !done.has(c[0]));
+  if (done.size && next) { $('start').href = '#' + next[0]; $('start').textContent = U.go + next[1]; }
+};
+
+/* ---------- 每章一題 ---------- */
+// [題目, 選項, 正確答案索引, 解釋]
+const ASK = X.ask;
+function quiz(box, q, after) {
+  const [t, opts, ok, why] = q;
+  box.innerHTML = '';
+  opts.forEach((o, i) => { const b = document.createElement('button'); b.textContent = o; b.onclick = () => {
+    [...box.children].forEach((c, j) => { c.disabled = true; if (j === ok) c.classList.add('ok'); else if (j === i) c.classList.add('no'); });
+    after(i === ok, (i === ok ? U.right : U.wrong) + why);
+  }; box.append(b); });
+}
+LIST.forEach(([id], n) => {
+  const sec = $(id);
+  if (ASK[id]) {
+    const d = document.createElement('div'); d.className = 'ask';
+    d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
+    quiz(d.querySelector('.opts'), ASK[id], (_, t) => d.querySelector('.why').textContent = t);
+    sec.append(d);
+  }
+  if (id !== 'practice') { const p = LIST[n - 1], x = LIST[n + 1], nav = document.createElement('div'); nav.className = 'pn';
+    nav.innerHTML = (p ? `<a class="btn alt" href="#${p[0]}">${U.prev}${p[1]}</a>` : '') + (x ? `<a class="btn" href="#${x[0]}" data-from="${id}">${U.next}${x[1]}</a>` : `<a class="btn" href="#home">${U.back}</a>`);
+    sec.append(nav); }
+});
+document.addEventListener('click', e => { const a = e.target.closest('[data-from]'); if (a) { done.add(a.dataset.from); store.set('done', [...done]); paintDone(); } });
+
+/* ---------- 圖 ---------- */
+const redraw = new Map();
+const ro = new ResizeObserver(es => es.forEach(e => redraw.get(e.target)?.()));
+const watch = (svg, fn) => { let w = 0; redraw.set(svg, () => { if (svg.clientWidth && svg.clientWidth !== w) { w = svg.clientWidth; fn(); } }); ro.observe(svg.parentElement); redraw.set(svg.parentElement, redraw.get(svg)); };
+document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
+  const wave = fig.dataset.w, S = wave ? FIG[wave] : CAN[fig.dataset.c], cap = fig.querySelector('figcaption'), html = cap.innerHTML;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', U.chart + cap.textContent);
+  fig.prepend(svg); cap.innerHTML = `<span>${html}</span>`;
+  // 小標題和說明分行
+  const split = h => h.replace(/^<b>(.*?)<\/b>/, '<b>$1</b><br>');
+  const base = split(html), turned = fig.dataset.flip ? split(fig.dataset.flip) : mirror(base); let flip = false; cap.firstChild.innerHTML = base;
+  const draw = () => (wave ? drawWave : drawCandles)(svg, S, { flip });
+  if ('flip' in fig.dataset) { const b = document.createElement('button'); b.className = 'flip'; b.textContent = U.flip; b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); draw(); }; cap.append(b); }
+  watch(svg, draw);
+});
+
+/* ---------- 首頁走勢 ---------- */
+const TELL = [4,8,9,11,15,18].map((n, i) => [n, X.tell[i]]);
+let step = TELL.length - 1;
+const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = TELL[step][1]; $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
+$('heroNext').onclick = () => { step = (step + 1) % TELL.length; hero(); };
+$('heroBack').onclick = () => { step = Math.max(0, step - 1); hero(); };
+watch($('heroSvg'), hero);
+
+/* ---------- 背馳滑桿 ---------- */
+const bc = () => { const L = +$('bcR').value, low = 250 - L;
+  drawWave($('bcSvg'), { p: [300,200,250,low,low + 22], hot: [[0,1],[2,3]], line: [{ v: 200, a: 1, b: 4, t: '前低', m: 1 }], seg: [{ i: 0, j: 1, t: '100' }, { i: 2, j: 3, t: String(L) }], mark: [] });
+  $('bcSay').textContent = U.bc[low >= 200 ? 0 : L < 80 ? 1 : L <= 105 ? 2 : 3]; };
+$('bcR').oninput = bc; watch($('bcSvg'), bc);
+
+/* ---------- 計算器 ---------- */
+const num = v => Number.isFinite(v) ? v.toLocaleString('en-US', { maximumFractionDigits: 4 }) : '—';
+const fields = (box, defs, key, fn) => { const s = store.get(key, {});
+  $(box).innerHTML = defs.map(d => `<div><label for="${d[0]}">${d[1]}</label><input id="${d[0]}" type="number" inputmode="decimal" step="any" value="${d[2]}"></div>`).join('');
+  defs.forEach(d => { if (s[d[0]] != null) $(d[0]).value = s[d[0]]; });
+  $(box).oninput = () => { store.set(key, Object.fromEntries(defs.map(d => [d[0], $(d[0]).value]))); fn(); }; fn(); };
+const val = id => parseFloat($(id).value), out = (id, a) => $(id).innerHTML = a.map(r => `<div>${r[0]}<b>${r[1]}</b></div>`).join('');
+fields('calcIn', [['g1',200],['d1',140],['g2',210],['d2',140],['g3',210],['d3',150],['pb',206]].map((d, i) => [d[0], U.zs[i], d[1]]), 'zs', () => {
+  const g = ['g1','g2','g3'].map(val), d = ['d1','d2','d3'].map(val), pb = val('pb'), ok = [...g, ...d].every(Number.isFinite);
+  const zg = Math.min(...g), zd = Math.max(...d), say = t => $('calcSay').textContent = t;
+  out('calcOut', ok ? [['ZG', num(zg)],['ZD', num(zd)],[U.mid, num((zg + zd) / 2)],['GG', num(Math.max(...g))],['DD', num(Math.min(...d))]] : []);
+  if (!ok) return say(U.zsay[0]);
+  if (g.some((h, i) => h <= d[i])) return say(U.zsay[1]);
+  if (zg <= zd) return say(U.zsay[2]);
+  if (!Number.isFinite(pb)) return say(U.zsay[3]);
+  say(U.zpb(num(pb), num(zg), num(zd), pb > zg ? 1 : pb >= zd ? 0 : -1));
+});
+fields('rrIn', [['en',100],['sl',97],['tp',109]].map((d, i) => [d[0], U.rr[i], d[1]]), 'rr', () => {
+  const e = val('en'), s = val('sl'), t = val('tp'), say = x => $('rrSay').textContent = x; out('rrOut', []);
+  if (![e, s, t].every(Number.isFinite)) return say(U.rsay[0]);
+  if (e === s || (e > s) !== (t > e) || t === e) return say(U.rsay[1]);
+  const r = Math.abs(e - s), w = Math.abs(t - e), k = w / r;
+  out('rrOut', [[U.rout[0], t > e ? U.rout[1] : U.rout[2]],[U.rout[3], num(r)],[U.rout[4], num(w)],[U.rout[5], k.toFixed(2)]]);
+  say(k < 1 ? U.rsay[2] : U.rwin(k.toFixed(2), Math.round(100 / (1 + k))));
+});
+
+/* ---------- 練習場 ---------- */
+const PR = [
+  { p: [95,64,74,62.5,72,56,69,60,76], cut: 7, box: [{a:1,b:4,hi:72,lo:64}], line: [{v:72,a:1,b:8,t:'72'},{v:64,a:1,b:8,t:'64'},{v:56,a:5,b:8,t:'56',m:1}], ok: 0 },
+  { p: [40,80,62,78,64,98,84,112], cut: 6, box: [{a:1,b:4,hi:78,lo:64}], line: [{v:78,a:1,b:7,t:'ZG 78'}], ok: 1 },
+  { p: [40,80,62,78,64,92,72,84,66,77,67], cut: 6, box: [{a:1,b:4,hi:78,lo:64}], line: [{v:78,a:1,b:10,t:'ZG 78'}], ok: 1 },
+  { p: [100,78,88,56,66,44], cut: 3, hot: [[0,1],[2,3]], ok: 1 },
+  { p: [110,72,90,74,88,58,68,61,87], cut: 7.36, box: [{a:1,b:7,hi:88,lo:74}], line: [{v:88,a:1,b:8,t:'ZG 88'},{v:74,a:1,b:8,t:'ZD 74'},{v:68,a:6,b:8,t:'68',m:1}], end: [7,70.4], ok: 1 },
+  { p: [90,40,70,48,76,56,75,65.5,73,57,74], cut: 7, box: [{a:4,b:10,hi:75,lo:56}], line: [{v:65.5,a:4,b:10,t:'中軸',m:1}], mark: [{i:1,t:'一買'},{i:3,t:'二買'}], ok: 1 },
+  { p: [90,40,70,48,76,56,75,55,80], cut: 7, box: [{a:4,b:7,hi:75,lo:56}], line: [{v:75,a:4,b:8,t:'75'},{v:56,a:4,b:8,t:'56'}], mark: [{i:1,t:'一買'},{i:3,t:'二買'}], ok: 1 },
+  { p: [100,74,84,46,66,58,70,38], cut: 6, hot: [[0,1],[2,3]], line: [{v:46,a:3,b:7,t:'前低 46',m:1}], ok: 0 },
+];
+PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
+let pi = 0; const ans = {};
+const prac = () => { const s = PR[pi], a = ans[pi];
+  if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
+  else drawWave($('pSvg'), s, { upto: a == null ? s.cut : s.p.length - 1 }); };
+const showP = () => { const s = PR[pi], a = ans[pi];
+  $('pInfo').textContent = s.info; $('pQ').textContent = U.q(pi + 1, s.q[0]); $('pWhy').textContent = a ? a[1] : '';
+  quiz($('pOpts'), s.q, (ok, t) => { const picked = [...$('pOpts').children].findIndex(b => b.classList.contains('no')); ans[pi] = [ok, t, picked < 0 ? s.q[2] : picked]; $('pWhy').textContent = t; score(); prac(); });
+  if (a) [...$('pOpts').children].forEach((c, j) => { c.disabled = true; if (j === s.q[2]) c.classList.add('ok'); else if (j === a[2]) c.classList.add('no'); });
+  $('pPrev').disabled = pi === 0; $('pNext').textContent = pi === PR.length - 1 ? U.again : U.nextq; score(); prac(); };
+const score = () => { const v = Object.values(ans); $('pScore').textContent = U.score(PR.length, v.length, v.filter(x => x[0]).length); };
+$('pPrev').onclick = () => { pi--; showP(); };
+$('pNext').onclick = () => { if (pi === PR.length - 1) { pi = 0; Object.keys(ans).forEach(k => delete ans[k]); } else pi++; showP(); };
+showP(); watch($('pSvg'), prac);
+
+/* ---------- 術語 ---------- */
+const GL = X.gl;
+const gl = () => { const q = $('q').value.trim().toLowerCase(), r = GL.filter(g => (g[0] + g[2]).toLowerCase().includes(q)); $('gl').innerHTML = r.map(g => `<tr><td><a href="#${g[1]}">${g[0]}</a></td><td data-l="${U.mean}">${g[2]}</td></tr>`).join(''); $('none').hidden = r.length > 0; };
+$('q').oninput = gl; gl();
+document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySelectorAll('th')].map(x => x.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = h[i])); });
+
+/* ---------- 切換章節 ---------- */
+const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
+$('menu').onclick = () => { if ($('shell').hidden) { $('shell').hidden = false; $('homeview').hidden = true; } menu(!$('toc').classList.contains('open')); if (!$('toc').classList.contains('open')) route(false); };
+$('toc').onclick = e => { if (e.target.closest('a')) menu(false); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); route(false); } });
+function route(move = true) {
+  const id = location.hash.slice(1), hit = LIST.find(c => c[0] === id);
+  $('homeview').hidden = !!hit; $('shell').hidden = !hit;
+  document.querySelectorAll('.ch').forEach(s => s.classList.toggle('on', !!hit && s.id === id));
+  document.querySelectorAll('#toc a').forEach(a => a.dataset.id === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (move) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); if (hit) { const h = $(id).querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+}
+addEventListener('hashchange', () => { menu(false); route(); });
+/* ---------- 語言 ---------- */
+document.title = X.title; document.querySelector('meta[name=description]').content = X.desc;
+document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => {
+  if (b.dataset.lang === LANG) return;
+  store.set('lang', b.dataset.lang);
+  const u = new URL(location); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u); location.reload(); }; });
+paintDone(); route();
+}
