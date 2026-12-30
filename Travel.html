@@ -35,7 +35,7 @@
   --card: #ffffff;
   --ink: #1d1a16;
   --ink-2: #4d473f;
-  --muted: #8b8478;
+  --muted: #6e675b;   /* 在米色底上對比 4.5 以上，戶外看手機也清楚 */
   --soft: #f3ecdc;
   --dash: #bdb4a4;
   --teal: #6ccfc7;
@@ -350,7 +350,7 @@ a { color: inherit; }
   flex: 0 0 26px; height: 48px; padding: 0;
   display: grid; place-items: center;
   border: 0; background: transparent;
-  color: #a39b8c; cursor: grab; touch-action: pan-y;   /* 手指快速捲動經過這裡時照常捲，按住 0.2 秒才開始拖 */
+  color: #857d6f; cursor: grab; touch-action: pan-y;   /* 手指快速捲動經過這裡時照常捲，按住 0.2 秒才開始拖 */
   transition: transform .15s ease, color .15s ease;
 }
 .handle svg { width: 14px; height: 22px; }
@@ -610,7 +610,7 @@ a { color: inherit; }
   background: var(--card);
   font-size: .84rem; font-weight: 900;
 }
-.chip span { margin-left: 4px; opacity: .5; font-family: "Outfit", sans-serif; }
+.chip span { margin-left: 4px; opacity: .72; font-family: "Outfit", sans-serif; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .rcount { margin: 6px 0 10px; font-size: .8rem; font-weight: 800; color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
@@ -676,7 +676,15 @@ a { color: inherit; }
 .pack input:checked { background: var(--teal); }
 .pack input:checked::after { content: "✓"; font-size: .85rem; font-weight: 900; }
 .pack li.done span { color: var(--muted); text-decoration: line-through; }
-.pack .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; }
+.pack .x { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 1.25rem; }
+.pack .x:hover { background: var(--soft); color: var(--ink); }
+
+/* 小按鈕：看起來一樣大，手指可以按的範圍放大到約 44px */
+.ico, .pill.nav { position: relative; }
+.ico::after, .more::after, .pill.nav::after, .dtab-delete::after { content: ""; position: absolute; inset: -6px; }
+.pill.nav::after { inset: -8px -2px; }
+.dtab-delete::after { inset: -8px -4px -8px -2px; }
+#tripMeta { padding: 10px 14px; margin: -10px 0; }
 
 /* ---------- Bottom nav ---------- */
 .bnav {
@@ -1183,7 +1191,7 @@ a { color: inherit; }
 .facts dd { margin: 0; color: var(--ink-2); }
 .facts small { font-size: .74rem; color: var(--muted); font-weight: 700; }
 .facts em { font-style: normal; font-size: .78rem; font-weight: 800; color: var(--teal-ink); }
-.facts em.warn, .notice em.warn { color: #9a6a12; }
+.facts em.warn, .notice em.warn { color: #86590a; }
 .plug {
   display: inline-grid; place-items: center;
   min-width: 26px; height: 26px; padding: 0 6px; margin: 0 4px 2px 0;
