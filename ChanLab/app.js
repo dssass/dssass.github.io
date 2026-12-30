@@ -6,12 +6,46 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('chanla
 const X = TEXT[LANG], U = X.ui;
 const UNITS = X.units;
 const LIST = UNITS.flatMap(u => u[2]);
+const CORE = LIST.filter(c => !['practice', 'terms', 'limits'].includes(c[0])); // 練習場、術語表和限制不算章數
 const done = new Set(store.get('done', []));
-$('units').innerHTML = UNITS.map(u => `<section class="unit"><div><h3>${u[0]}</h3><p>${u[1]}</p></div><ol>${u[2].map(c => `<li><a href="#${c[0]}" data-id="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></a></li>`).join('')}</ol></section>`).join('');
+// 小縮圖：直接用該章第一張圖的資料畫，沒有圖的章節用簡單線條
+const GLYPH = {
+  system: '<path d="M14 30h68"/><circle cx="14" cy="30" r="6"/><circle cx="37" cy="30" r="6"/><circle cx="60" cy="30" r="6"/><circle class="hl" cx="82" cy="30" r="7"/>',
+  same: '<circle cx="38" cy="24" r="14"/><circle cx="58" cy="24" r="14"/><circle cx="48" cy="38" r="14"/>',
+  frames: '<rect x="12" y="8" width="72" height="44"/><rect x="24" y="16" width="48" height="28"/><rect class="hl" x="36" y="24" width="24" height="12"/>',
+  trade: '<path d="M10 12h76M10 50h76" stroke-dasharray="5 4"/><path d="m16 34 16 8 14-14 12 6 24-22"/><circle class="hl" cx="32" cy="42" r="4.5"/>',
+  conflict: '<path d="M12 12h26l14 18M12 30h40M12 48h26l14-18M52 30h30m-9-8 9 8-9 8"/>',
+  guard: '<path d="m10 12 18 14 12-8 16 22"/><path class="hot" d="M8 44h80"/>',
+  journal: '<rect x="26" y="6" width="44" height="48"/><path d="M34 18h28M34 28h28M34 38h16"/>',
+  practice: '<path d="m10 46 16-26 14 16 14-22"/><path d="m54 14 14 18 18-20" stroke-dasharray="3 5"/><circle class="hl" cx="54" cy="14" r="4.5"/>',
+  terms: '<path d="M12 14h18M40 14h44M12 30h18M40 30h34M12 46h18M40 46h40"/>',
+  limits: '<circle cx="48" cy="30" r="21"/><path d="M48 18v15M48 40v2"/>',
+};
+const thumb = id => {
+  const f = $(id).querySelector('.fig[data-w],.fig[data-c]'), n = v => v.toFixed(1); let g = GLYPH[id];
+  if (!g && f) {
+    const w = f.dataset.w, S = w ? FIG[w] : CAN[f.dataset.c], ks = (S.k || []).filter(Boolean);
+    const all = w ? S.p : ks.flatMap(k => [k[1], k[2]]), lo = Math.min(...all), hi = Math.max(...all), len = w ? S.p.length - 1 : S.k.length;
+    const x = i => 8 + i * 80 / len, y = v => 7 + (hi - v) / (hi - lo) * 46;
+    const [box] = w ? S.box || [] : [];
+    g = w ? (box ? `<rect class="zone" x="${n(x(box.a))}" y="${n(y(box.hi))}" width="${n(x(box.b) - x(box.a))}" height="${n(y(box.lo) - y(box.hi))}"/>` : '')
+        + `<polyline points="${S.p.map((v, i) => n(x(i)) + ',' + n(y(v))).join(' ')}"/>`
+        + (S.hot || []).map(([a, b]) => `<path class="hot" d="M${n(x(a))} ${n(y(S.p[a]))}L${n(x(b))} ${n(y(S.p[b]))}"/>`).join('')
+      : S.k.map((k, i) => { if (!k) return ''; const c = x(i + .5), b = Math.min(9, 46 / len), t = y(Math.max(k[0], k[3]));
+        return `<g class="${k[3] >= k[0] ? 'u' : 'd'}"><path d="M${n(c)} ${n(y(k[1]))}V${n(y(k[2]))}"/><rect x="${n(c - b / 2)}" y="${n(t)}" width="${n(b)}" height="${n(Math.max(2, y(Math.min(k[0], k[3])) - t))}"/></g>`; }).join('');
+  }
+  return `<svg class="th" viewBox="0 0 96 60" aria-hidden="true">${g || ''}</svg>`;
+};
+const nextUp = LIST.find(c => !done.has(c[0]));
+const small = matchMedia('(max-width:640px)').matches;
+// 手機只展開讀到的那一組，其餘收起來
+$('units').innerHTML = UNITS.map(u => `<details class="unit"${!small || (nextUp && u[2].includes(nextUp)) ? ' open' : ''}><summary><h3>${u[0]}</h3><p>${u[1]}</p><span class="cnt"></span></summary><ol>${u[2].map(c => `<li><a href="#${c[0]}" data-id="${c[0]}">${thumb(c[0])}<span><b>${c[1]}</b><small>${c[2]}</small></span></a></li>`).join('')}</ol></details>`).join('');
 $('toc').innerHTML = UNITS.map(u => `<b>${u[0]}</b>` + u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')).join('');
 const paintDone = () => {
   document.querySelectorAll('[data-id]').forEach(a => { a.classList.toggle('done', done.has(a.dataset.id)); a.dataset.done = U.done; });
   const next = LIST.find(c => !done.has(c[0]));
+  document.querySelectorAll('.unit').forEach((d, i) => { const ids = UNITS[i][2].filter(c => CORE.includes(c)); d.querySelector('.cnt').textContent = ids.filter(c => done.has(c[0])).length + ' / ' + ids.length; });
+  document.querySelectorAll('#units a').forEach(a => a.classList.toggle('next', !!next && a.dataset.id === next[0]));
   if (done.size && next) { $('start').href = '#' + next[0]; $('start').textContent = U.go + next[1]; }
 };
 
@@ -26,9 +60,17 @@ function quiz(box, q, after) {
     after(i === ok, (i === ok ? U.right : U.wrong) + why);
   }; box.append(b); });
 }
+// 四步進度列：① 方向 → ② 進場 → ③ 算價格 → ④ 出場，名稱沿用 X.at
+const STEP = {};
+Object.entries(X.at).forEach(([id, t]) => { const n = t.match(/[①②③④]/)[0]; STEP[n] ??= [id, t.split(/[：:]/).pop().trim()]; });
+const rail = now => `<ol class="rail">${Object.keys(STEP).sort().map(n => `<li><a href="#${STEP[n][0]}"${n === now ? ' aria-current="step"' : ''}><i>${n}</i>${STEP[n][1]}</a></li>`).join('')}</ol>`;
+// 這兩章先看圖，再讀定義
+['move', 'zhongshu'].forEach(id => $(id).querySelector('.lead').after($(id).querySelector('.fig')));
 LIST.forEach(([id], n) => {
-  const sec = $(id);
-  if (X.at[id]) sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="at"><a href="#system">${X.at[id]}</a></p>`);
+  const sec = $(id), k = CORE.findIndex(c => c[0] === id) + 1, unit = UNITS.find(u => u[2].some(c => c[0] === id));
+  sec.insertAdjacentHTML('afterbegin', `<div class="crumb"><span>${unit[0]}</span>${k ? `<span>${k} / ${CORE.length}</span><i style="--p:${k / CORE.length}"></i>` : ''}</div>`);
+  if (X.at[id]) sec.querySelector('h2').insertAdjacentHTML('afterend', rail(X.at[id].match(/[①②③④]/)[0]));
+  if (id === 'system') sec.querySelector('.lead').insertAdjacentHTML('afterend', rail());
   if (ASK[id]) {
     const d = document.createElement('div'); d.className = 'ask';
     d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
@@ -36,7 +78,8 @@ LIST.forEach(([id], n) => {
     sec.append(d);
   }
   if (id !== 'practice') { const p = LIST[n - 1], x = LIST[n + 1], nav = document.createElement('div'); nav.className = 'pn';
-    nav.innerHTML = (p ? `<a class="btn alt" href="#${p[0]}">${U.prev}${p[1]}</a>` : '') + (x ? `<a class="btn" href="#${x[0]}" data-from="${id}">${U.next}${x[1]}</a>` : `<a class="btn" href="#home">${U.back}</a>`);
+    const two = (t, name) => `<small>${t.replace(/[：:]\s*$/, '')}</small><b>${name}</b>`;
+    nav.innerHTML = (p ? `<a class="btn alt" href="#${p[0]}">${two(U.prev, p[1])}</a>` : '') + (x ? `<a class="btn" href="#${x[0]}" data-from="${id}">${two(U.next, x[1])}</a>` : `<a class="btn" href="#home">${U.back}</a>`);
     sec.append(nav); }
 });
 document.addEventListener('click', e => { const a = e.target.closest('[data-from]'); if (a) { done.add(a.dataset.from); store.set('done', [...done]); paintDone(); } });
@@ -122,10 +165,11 @@ agree();
 
 /* ---------- 進場檢查表 ---------- */
 let ck = { r: 0, v: [], ...store.get('flow', {}) };
-const check = () => { const C = U.ck, n = C.steps.length;
+const check = () => { const C = U.ck, n = C.steps.length, at = C.steps.findIndex((_, i) => !ck.v[i]);
   $('ckR').innerHTML = C.routes.map((r, i) => `<button aria-pressed="${ck.r === i}" data-r="${i}">${r}</button>`).join('');
-  $('ckL').innerHTML = C.steps.map((s, i) => `<label><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
-  const at = C.steps.findIndex((_, i) => !ck.v[i]), skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
+  const yes = C.steps.filter((_, i) => ck.v[i]).length;
+  $('ckL').innerHTML = `<div class="crumb"><span>${yes} / ${n}</span><i style="--p:${yes / n}"></i></div>` + C.steps.map((s, i) => `<label${i === at ? ' class="now"' : ''}><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
+  const skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
   $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('flow', ck); };
 $('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[1] = ck.v[2] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
 $('ckL').onchange = e => { const i = +e.target.dataset.i; ck.v[i] = e.target.checked; check(); $('ckL').querySelectorAll('input')[i].focus(); };
