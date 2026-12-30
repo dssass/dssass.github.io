@@ -58,6 +58,13 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
   watch(svg, draw);
 });
 
+document.querySelectorAll('.fig[data-r]').forEach(fig => {
+  const S = REAL[fig.dataset.r], cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent);
+  cap.innerHTML = `<span><b>${U.real(S.s, S.tf, S.date)}</b><br>${cap.innerHTML}</span>`; fig.prepend(svg);
+  watch(svg, () => drawReal(svg, S));
+});
+
 /* ---------- 首頁走勢 ---------- */
 const TELL = [4,5,6,8,9,9,9].map((n, i) => [n, X.tell[i]]);
 let step = TELL.length - 1;
@@ -150,11 +157,13 @@ const PR = [
   { p: [60,150,110,172,130,196,150,120], cut: 6, ok: 1 },
   { p: [92,110,100,109.5,101,109.6,103], cut: 5, line: [{v:110,a:1,b:6,t:'110',m:1},{v:104.9,a:4,b:6,t:'104.9',m:1},{v:99.9,a:4,b:6,t:'99.9',m:1}], ok: 1 },
   { p: [300,215,262,220,258,180,208,196,266], cut: 7, box: [{a:1,b:4,hi:258,lo:220}], line: [{v:258,a:4,b:8,t:'258'},{v:220,a:4,b:8,t:'220'},{v:196,a:7,b:8,t:'196',m:1}], end: [7,224], ok: 2 },
+  { r: 'q1', ok: 1 }, { r: 'q2', ok: 1 }, { r: 'q3', ok: 1 }, { r: 'q4', ok: 1 }, { r: 'q5', ok: 0 }, { r: 'q6', ok: 1 },
 ];
 PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
 let pi = 0; const ans = {};
 const prac = () => { const s = PR[pi], a = ans[pi];
-  if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
+  if (s.r) drawReal($('pSvg'), REAL[s.r], a == null ? { upto: REAL[s.r].cut } : {});
+  else if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
   else drawWave($('pSvg'), s, { upto: a == null ? s.cut : s.p.length - 1 }); };
 const showP = () => { const s = PR[pi], a = ans[pi];
   $('pInfo').textContent = s.info; $('pQ').textContent = U.q(pi + 1, s.q[0]); $('pWhy').textContent = a ? a[1] : '';
