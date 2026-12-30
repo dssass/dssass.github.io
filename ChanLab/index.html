@@ -54,106 +54,56 @@ var LANG = (function () {
 <nav class="toc" id="toc" aria-label="Contents"></nav>
 <main>
 
-<section class="ch" id="system"><h2>One routine, four steps</h2>
-<p class="lead">Trade only when two views agree on direction. Enter when any one of three views completes its signal. Before you enter, work out what being wrong will cost.</p>
-<p>The routine joins three ways of reading a chart. Each has its own job:</p>
-<ul><li><b>Structure</b> comes from Chan theory. It reads <a href="#zhongshu">pivot zones</a> and buy and sell points. It sets direction and can give entries.</li><li><b>SMC</b> (smart money concepts) reads <a href="#liquidity">stop pools</a>, sweeps and gaps. It sets direction and can give entries.</li><li><b>Patterns</b> reads <a href="#pattern">three pushes and W bottoms</a>. It only gives entries.</li></ul>
-<table class="stack"><thead><tr><th>Step</th><th>The question</th><th>If not</th></tr></thead><tbody>
-<tr><td>① Direction</td><td>Do Structure and SMC <a href="#agree">lean the same way</a>?</td><td>No new trades. Only the <a href="#hound">Hound</a> is left to watch</td></tr>
-<tr><td>② Entry</td><td>Has one of the three views completed its entry?</td><td>Keep waiting. You do not need a second one</td></tr>
-<tr><td>③ Price</td><td>After fees, does it <a href="#netr">pay more than it risks</a>?</td><td>Place an order at a better price, or let it go</td></tr>
-<tr><td>④ Exit</td><td>Are the stop, target and <a href="#trade">size</a> written down?</td><td>Write them first, then order</td></tr>
-</tbody></table>
+<section class="ch" id="system"><h2>Four steps, in order</h2>
+<figure class="fig" data-p="flow"><figcaption>Move on only when the answer is yes.</figcaption></figure>
 <div class="tool" id="ck"><h3>Entry checklist</h3><p>Look at your own chart, go in order and tick what has passed. It tells you where to stop for now.</p>
 <div class="seg" id="ckR" role="group" aria-label="Kind of entry"></div><div class="cks" id="ckL"></div><p class="say" id="ckSay" aria-live="polite"></p><button class="btn alt2" id="ckX">Clear all</button></div>
-<div class="note"><p><b>These rules have not been backtested, and nothing here shows they make money.</b> Their value is that they stay the same every time, so you can look back and see which one needs changing. Practise on old charts and small amounts first.</p></div>
 </section>
 
 <section class="ch" id="same"><h2>One event, three names</h2>
-<p class="lead">Many terms describe the same thing. Understand what is happening underneath and you need not memorise three systems.</p>
-<table class="stack"><thead><tr><th>What the market is doing</th><th>Structure</th><th>SMC</th><th>Patterns</th></tr></thead><tbody>
-<tr><td>A standoff</td><td>Pivot zone, range</td><td>Stops pile up on both sides</td><td>Highs and lows crowd together and a pattern forms</td></tr>
-<tr><td>The pushing side tires</td><td>Divergence</td><td>The old low is swept and reclaimed</td><td>Three pushes that narrow, or a W whose second low holds</td></tr>
-<tr><td>The other side takes over</td><td>A close above the last bounce high</td><td>A close through the turn line</td><td>A close through the neckline or upper edge</td></tr>
-<tr><td>The first retest</td><td>Buy 2 or Buy 3</td><td>Return to a gap</td><td>A retest is not required</td></tr>
-<tr><td>A fake, then the real move</td><td>Hound setup</td><td>One side is swept, then the other is reached</td><td>False breakout</td></tr>
-</tbody></table>
-<h3>Why two views must agree on direction</h3>
-<p>Structure can tell whether price has left a zone, but it is slow. SMC compares just two large candles, so it reacts fast and flips often. Waiting for both means fewer and later trades, in exchange for less second-guessing.</p>
-<h3>Do not count one thing twice</h3>
-<p>All three views look at <b>the same price move</b>. A single large candle may leave a gap, cross the turn line and break a neckline at once. That feels like three reasons, but it is one. So even when all three fire together, take one trade and do not add.</p>
-<div class="note"><p><b>Similar is not identical.</b> A pivot zone needs three legs. And a swept low does not always come with divergence.</p></div>
+<figure class="fig" data-p="names"><figcaption>Different names, often for the very same move.</figcaption></figure>
+</section>
+
+<section class="ch" id="frames"><h2>Five charts, one job each</h2>
+<figure class="fig" data-p="frames"><figcaption>Pick Set A or Set B, and keep it for the whole trade.</figcaption></figure>
 </section>
 
 <section class="ch" id="kline"><h2>Merging candles</h2>
-<p class="lead">Before looking for turns, merge the candles you cannot rank as higher or lower.</p>
-<p>Every candle has a high and a low. When one candle’s whole range sits inside its neighbour’s, that is called <b>containment</b>. Neither one is clearly higher, so the two become one.</p>
-<h3>How to merge</h3>
-<p>Look at where price was heading just before the pair:</p>
-<div class="eq">Heading up: keep the higher high and the higher low<br>Heading down: keep the lower high and the lower low</div>
-<p>To find the direction, compare the pair with the candle before it. A higher high means up. A lower high means down.</p>
-<figure class="fig" data-c="incl"><figcaption>K3 sits inside K2. K1 to K2 was heading up, so the merged blue candle keeps the high at 22 and the low at 16.</figcaption></figure>
-<p>Compare the merged candle with the next one and keep merging until nothing is contained. Only highs and lows matter here. Ignore opens and closes.</p>
+<figure class="fig" data-c="incl"><figcaption>K3 sits inside K2, so merge them. In a rise, keep the higher high and the higher low.</figcaption></figure>
 </section>
 
-<section class="ch" id="candle"><h2>Strong and weak candles</h2>
-<div class="note"><p><b>A side note.</b> The four steps do not use this part, but it helps you see what a single candle is telling you.</p></div>
-<p class="lead">Each candle is a small contest. See who won, then by how much.</p>
-<figure class="fig" data-c="body" data-flip="On the left, a large body and short wicks: sellers clearly won. On the right, a small body and long wicks: nobody has won yet."><figcaption>On the left, a large body and short wicks: buyers clearly won. On the right, a small body and long wicks: nobody has won yet.</figcaption></figure>
-<ul><li><b>Trend candle</b>: large body, short wicks. One side clearly won.</li><li><b>Undecided candle</b>: small body, long wicks. A standoff.</li></ul>
-<p>There is no fixed size. Compare each candle with its recent neighbours.</p>
-<h3>Overlap means no progress</h3>
-<figure class="fig" data-c="lap" data-flip="The first four candles overlap, so price went nowhere. The fifth closes below the range, and only then has one side won."><figcaption>The first four candles overlap, so price went nowhere. The fifth closes above the range, and only then has one side won.</figcaption></figure>
-<p>Do nothing inside the overlap. Wait for a close outside and follow it. A cluster on the 5-minute chart may be one small candle with long wicks on the 30-minute. It is the same idea as <a href="#level">levels</a>.</p>
-<h3>Wicks are failed attempts</h3>
-<p>A long lower wick means price tried to fall and could not stay there. Two failures in a row at the same place deserve attention. But long lower wicks are also common on the way down, so one wick alone cannot set your direction or give you an entry.</p>
+<section class="ch" id="fractal"><h2>Fractals: three candles, one turn</h2>
+<div class="figs">
+<figure class="fig" data-c="fx"><figcaption>A third close past the midline of the first candle makes a stronger turn.</figcaption></figure>
+<figure class="fig" data-r="fractal"><figcaption>The middle candle is the highest and both sides are lower: a top fractal.</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="fractal"><h2>Fractals</h2>
-<p class="lead">Three candles are enough to show the smallest possible turn.</p>
-<p>After merging, look at any three candles in a row:</p>
-<ul><li><b>Top fractal</b>: the middle candle has the highest high and the highest low.</li><li><b>Bottom fractal</b>: the middle candle has the lowest high and the lowest low.</li></ul>
-<h3>Strong and weak fractals</h3>
-<p>Watch how far the third candle travels. A useful line is the <b>midline</b> of the first candle, halfway between its high and low. In a top fractal, a third candle that closes below the midline is strong. One that closes above it is weak.</p>
-<figure class="fig" data-c="fx" data-flip="The dashed line is the midline of K1. On the left, the third candle closes above it. On the right, it does not."><figcaption>The dashed line is the midline of K1. On the left, the third candle closes below it. On the right, it does not.</figcaption></figure>
-<p>A weak fractal is often just a pause, and price then carries on in the same direction.</p>
-<h3>Three ways to judge a fractal</h3>
-<ol><li>How strong the fractal itself is.</li><li>Whether the move into it was losing strength on a smaller chart (see <a href="#beichi">Divergence</a>).</li><li>Whether it sits near important support or resistance on a larger chart.</li></ol>
-</section>
-
-<section class="ch" id="move"><h2>Legs</h2>
-<p class="lead">Connect bottoms to tops and messy candles turn into a clean zigzag.</p>
-<p>From a bottom fractal to the next top fractal is an <b>up leg</b>. From a top fractal to the next bottom fractal is a <b>down leg</b>. A leg needs three things:</p>
-<ul><li>Tops and bottoms alternate, and they never share a candle.</li><li>At least one free candle, belonging to neither fractal, sits between them.</li><li>An up leg ends higher than it began. A down leg ends lower.</li></ul>
-<figure class="fig" data-c="move" data-flip="The smallest valid leg: five candles from the highest one to the lowest one."><figcaption>The smallest valid leg: five candles from the lowest one to the highest one.</figcaption></figure>
-<p>If two top fractals appear in a row, keep the higher one. If two bottom fractals appear in a row, keep the lower one.</p>
-<div class="note"><p>Some people use looser rules. Pick one set and stick with it. If you draw legs differently each time, comparing their strength later means nothing.</p></div>
+<section class="ch" id="move"><h2>One leg up or down</h2>
+<div class="figs">
+<figure class="fig" data-c="move"><figcaption>Join the low of a bottom fractal to the high of a top fractal, with at least one free candle between them.</figcaption></figure>
+<figure class="fig" data-r="leg"><figcaption>Same thing on a real chart: from the lowest point to the highest, one leg up.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="segment"><h2>Segments</h2>
-<p class="lead">Three or more legs, with the first three overlapping, make a segment.</p>
-<p>A segment is one layer larger than a leg and points the same way as its first leg. An up segment contains pullbacks. As long as the structure holds, they are just part of the trip.</p>
-<h3>When does a segment end?</h3>
-<p>Take an up segment. Pull out every down leg inside it and treat each one as a candle: its start is the high and its end is the low. When that row of “candles” forms a top fractal, the up segment is over.</p>
-<figure class="fig" data-w="seg" data-flip="Blue marks the four up legs. The third has a lower high and a lower low than its neighbours, which makes a bottom fractal, so the segment ended at the lowest point."><figcaption>Blue marks the four down legs. The third has a higher high and a higher low than its neighbours, which makes a top fractal, so the segment ended at the peak.</figcaption></figure>
-<div class="note"><p>If there is a gap between the first two legs of that fractal, you also need a fractal in the opposite direction to confirm. For now, just know that this case exists.</p></div>
-<p>In practice, many traders treat one leg on a larger chart as a segment on the smaller one. A down segment on the 1-hour chart is often a single down leg on the 4-hour chart. You will use this idea almost everywhere below.</p>
+<figure class="fig" data-w="seg"><figcaption>The blue drops line up as a top fractal, so this upward segment is over.</figcaption></figure>
+</section>
+
+<section class="ch" id="swing"><h2>Turning points: one rule</h2>
+<div class="figs">
+<figure class="fig" data-c="swing"><figcaption>A low counts once price closes above the high of the lowest candle.</figcaption></figure>
+<figure class="fig" data-r="swing"><figcaption>Here it took three candles to close above the dashed line.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="zhongshu"><h2>Pivot zones</h2>
-<p class="lead">The price range that three legs in a row all pass through is a pivot zone (zhongshu). Everything else is judged against it.</p>
-<div class="eq">Upper edge ZG = the lowest of the three highs<br>Lower edge ZD = the highest of the three lows<br>The zone is valid only if ZG is above ZD</div>
-<figure class="fig" data-w="zs"><figcaption>The overlap of ①②③ is the pivot zone. GG and DD are the furthest points price reached, and the midline is halfway between ZG and ZD.</figcaption></figure>
-<figure class="fig" data-r="zs"><figcaption>All three legs passed through 96,750 to 97,600, so that is the zone. Price went back and forth for about seven hours, then left upward.</figcaption></figure>
-<p>Two legs are not enough. Always wait for the third. A sliver of overlap does not count either. The routine asks for at least 15% of the average size of the three legs. When price leaves without much force it is often pulled back in, so picture the zone as a magnet.</p>
-<h3>Up zones and down zones</h3>
-<p>Look at how price came in. If it rose into the range, call it an <b>up zone</b>. If it fell into the range, call it a <b>down zone</b>. This decides whether you look for buys or sells first inside it.</p>
-<p>When the three legs barely overlap, the zone is very thin. The other side put up little resistance and was quickly pushed back. These are easy to miss when drawing.</p>
-<h3>What happens next</h3>
-<div class="trio">
-<figure class="fig" data-w="ext"><figcaption><b>Extension</b>Price keeps returning and the zone grows longer. Past nine legs, treat it as a zone one level up.</figcaption></figure>
-<figure class="fig" data-w="born"><figcaption><b>New zone</b>Price leaves and builds a separate zone further away, with no overlap.</figcaption></figure>
-<figure class="fig" data-w="merge"><figcaption><b>Expansion</b>The outer ranges of two zones touch (between the dotted lines), so they merge into a larger one.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="zs"><figcaption>The prices that all three legs passed through form the zone.</figcaption></figure>
+<figure class="fig" data-r="zs"><figcaption>Price went back and forth for about seven hours before leaving upward.</figcaption></figure>
+<figure class="fig" data-w="ext"><figcaption>Extension: price keeps coming back and the zone gets longer.</figcaption></figure>
+<figure class="fig" data-w="born"><figcaption>New zone: price moves away and builds another one.</figcaption></figure>
+<figure class="fig" data-w="merge"><figcaption>Expansion: the ranges of two zones touch, so they merge into a bigger one.</figcaption></figure>
 </div>
 <div class="tool" id="calc"><h3>Pivot zone calculator</h3>
 <p>Enter the highs and lows of three legs, then the low of the pullback after price leaves, to see if it could be a <a href="#points">Buy 3</a>. The starting numbers are examples.</p>
@@ -161,532 +111,200 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="trend"><h2>Range or trend</h2>
-<p class="lead">Count the pivot zones and you know which one you are in.</p>
-<div class="pair">
-<figure class="fig" data-w="range"><figcaption><b>Range</b>One pivot zone, with price moving back and forth in the same area.</figcaption></figure>
-<figure class="fig" data-w="trend" data-flip="&lt;b&gt;Trend&lt;/b&gt;Two or more zones on the same level, stepping down with no overlap."><figcaption><b>Trend</b>Two or more zones on the same level, stepping up with no overlap.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="range"><figcaption>One zone is a range.</figcaption></figure>
+<figure class="fig" data-w="trend"><figcaption>Two zones, one above the other with no overlap, make a trend.</figcaption></figure>
+<figure class="fig" data-r="trend"><figcaption>A real uptrend: zone A finishes, then a higher zone B forms.</figcaption></figure>
 </div>
-<figure class="fig" data-r="trend"><figcaption>Two zones, one above the other, with no overlap. That is an uptrend.</figcaption></figure>
-<p>A trend can be written as <b>a + A + b + B + c</b>. A and B are the zones. Leg a enters the first zone, b joins the two, and c leaves the last one. When you measure strength later, you compare b with c.</p>
-<h3>Every move ends</h3>
-<p>Any move eventually completes, and then turns into one of the other two types. After a decline ends, the next move can be a range or an advance.</p>
-<p>So “the decline is over” does not mean “a rally starts now”. Preparing for both beats guessing one.</p>
 </section>
 
-<section class="ch" id="level"><h2>Levels and zooming in</h2>
-<p class="lead">When something is unclear, look at it on a smaller chart.</p>
-<p>For now, think of a level as the timeframe you are looking at. Common pairs are daily with 4-hour, 4-hour with 1-hour, and 30-minute with 15-minute. Strictly speaking, levels are built up from structure and only roughly match timeframes.</p>
-<div class="pair">
-<figure class="fig" data-w="big" data-flip="&lt;b&gt;4-hour chart&lt;/b&gt;The blue bounce looks like one straight line."><figcaption><b>4-hour chart</b>The blue pullback looks like one straight line.</figcaption></figure>
-<figure class="fig" data-w="zoom" data-flip="&lt;b&gt;1-hour chart&lt;/b&gt;Zoomed in, the same bounce has three legs, so you can compare the two rises."><figcaption><b>1-hour chart</b>Zoomed in, the same pullback has three legs, so you can compare the two drops.</figcaption></figure>
-</div>
-<div class="pair">
+<section class="ch" id="level"><h2>Zoom in when it is unclear</h2>
+<div class="figs">
 <figure class="fig" data-r="big"><figcaption>On the 4-hour chart this pullback is just one short leg.</figcaption></figure>
-<figure class="fig" data-r="zoom"><figcaption>The same pullback on the 1-hour chart. Inside it are a drop, a bounce and another drop, and the second drop is shorter.</figcaption></figure>
+<figure class="fig" data-r="zoom"><figcaption>On the 1-hour chart it holds two drops, and the second is shorter.</figcaption></figure>
 </div>
-<h3>Nesting</h3>
-<p>Zooming in layer by layer is called <b>nesting</b>. When a large chart reaches an important area, drop one level and check whether the move is losing strength. If not, the larger move probably has further to go. If so, drop another level, until you find the turn.</p>
-<h3>Alignment</h3>
-<p>When different levels give a signal in the same direction at the same place, they are <b>aligned</b>. That raises your confidence. It is not a guarantee.</p>
-<div class="note"><p>Before saying “this is a Buy 1”, say which level you mean. A pullback in a 4-hour advance is not a new 4-hour Buy 1. On the 1-hour chart, though, it may be a complete decline with its own 1-hour Buy 1.</p></div>
-</section>
-
-<section class="ch" id="bias"><h2>Direction from the big chart</h2>
-<p class="lead">Compare two closed candles on a large timeframe to see which way to lean.</p>
-<p>Treat the previous candle’s high and low as a range. Then see how the candle that just closed dealt with it. This is known as candle range theory, or CRT.</p>
-<div class="trio">
-<figure class="fig" data-c="crtS" data-flip="&lt;b&gt;Swept low&lt;/b&gt;The wick passes the old low but the close is back above it. Lean up. The target is this candle’s high."><figcaption><b>Swept high</b>The wick passes the old high but the close is back below it. Lean down. The target is this candle’s low.</figcaption></figure>
-<figure class="fig" data-c="crtR" data-flip="&lt;b&gt;Close below the old low&lt;/b&gt;Price really left. Lean down. The target is this candle’s low."><figcaption><b>Close above the old high</b>Price really left. Lean up. The target is this candle’s high.</figcaption></figure>
-<figure class="fig" data-c="crtI"><figcaption><b>Inside</b>Neither the high nor the low was passed. No direction, so take no side.</figcaption></figure>
-</div>
-<div class="pair">
-<figure class="fig" data-r="crtS"><figcaption>Swept and came back. The daily candle passed the old high but closed below it. The reference target was reached the next day.</figcaption></figure>
-<figure class="fig" data-r="crtR"><figcaption>Closed above the old high. The next day price passed this candle’s high, then slowed down.</figcaption></figure>
-</div>
-<div class="tool" id="bs"><h3>Direction calculator</h3><p>Enter two closed weekly or daily candles. The starting numbers are examples.</p><div class="in" id="bsIn"></div><div class="res" id="bsOut" aria-live="polite"></div><p class="say" id="bsSay" aria-live="polite"></p></div>
-<h3>How it fits the routine</h3>
-<p>In the four steps, this is the direction for <b>SMC</b>. Compare the last closed candle on the <a href="#frames">background layer</a> with the one before it. Judge again every time a candle closes.</p>
-<ul><li>Both sides swept, with a close back inside: neutral.</li><li>A close exactly at the old high or old low: also neutral.</li><li>The targets on these charts are for reference only. Note when they are reached. For trade targets, use the <a href="#netr">key prices on the structure layer</a>.</li></ul>
-<h3>Trapped inside one big candle</h3>
-<figure class="fig" data-c="inside" data-flip="The later candles sit inside the first one’s range. Wait until the high of the range is swept and price comes back, then look for a move the other way."><figcaption>The later candles sit inside the first one’s range. Wait until the low of the range is swept and price comes back, then look for a move the other way.</figcaption></figure>
-<p>Inside the range, price can go anywhere. If the structure is not clear, do nothing.</p>
-<div class="note"><p><b>Direction is not an entry.</b> It only tells you whether to look for buys or sells, and <a href="#agree">Structure has to agree</a> too.</p></div>
-</section>
-
-<section class="ch" id="liquidity"><h2>Stop pools and sweeps</h2>
-<p class="lead">Many people put their stops in the same place, and price often goes there first.</p>
-<figure class="fig" data-w="pool"><figcaption>Above matching highs sit the stops of people who are short. Below matching lows sit the stops of people who are long.</figcaption></figure>
-<p>The pool above is often labelled BSL (buy-side liquidity), the one below SSL (sell-side liquidity). They tell you two things: where a <b>false break</b> may happen, and where price may be drawn next.</p>
-<h3>Sweep or real break?</h3>
-<figure class="fig" data-c="wick" data-flip="On the left, price drops past the old low but closes back above it. That is a sweep. On the right, it closes below. That is a break."><figcaption>On the left, price shoots past the old high but closes back below it. That is a sweep. On the right, it closes above. That is a break.</figcaption></figure>
-<figure class="fig" data-r="sweep"><figcaption>The wick passed the old high and took the stops above it, but the candle closed back below. A big drop followed.</figcaption></figure>
-<p>The only difference is the close. After a sweep, think reversal. After a break, think continuation. Until the candle closes, do not decide.</p>
-<h3>A sweep plus fading strength</h3>
-<p>Sweeps are common and many lead nowhere. They say more together with <a href="#beichi">divergence</a>: price makes a new low, takes the stops, comes back, and the drop was weaker than the last one. In the routine, <a href="#smc-entry">SMC entries</a> begin with a sweep. Divergence is recorded, not required.</p>
-<h3>First the fake, then the move</h3>
-<p>A common rhythm has three parts. Price goes sideways while stops build on both sides. It lunges the wrong way and takes one side. Then it makes the real move toward the other. When you see a break out of a zone, ask which part this is.</p>
-<div class="note"><p><b>Do not enter just in front of a stop pool.</b> Buy right above a row of lows and you are likely to be swept out first. Wait for the sweep and the return, and you get a better place.</p></div>
-</section>
-
-<section class="ch" id="place"><h2>Location: pricey or cheap</h2>
-<div class="note"><p><b>A side note.</b> The four steps use only “Gaps” from this part. The rest is one more way to look at a chart.</p></div>
-<p class="lead">You can be right about direction and still lose from a poor location. Start with which half price is in.</p>
-<figure class="fig" data-w="prem"><figcaption>Measure from the low of the move to the high and draw a line halfway. The upper half is pricey, so look for sells. The lower half is cheap, so look for buys.</figcaption></figure>
-<p>Some traders insist that a reversal buy sits in the cheap half. The four steps do not use that rule. They check <a href="#netr">net R</a> to see if the target is far enough. It is still a useful reminder: when you buy where it is pricey, there is usually less room left above.</p>
-<div class="note"><p><b>Say which move you measured.</b> The same price can be pricey on the 1-hour chart and cheap on the daily. If you measured on a small chart, keep the target on that chart too.</p></div>
-<h3>Gaps</h3>
-<figure class="fig" data-c="gap" data-flip="Candle 2 fell so fast that the low of candle 1 and the high of candle 3 never met, leaving a gap. Price comes back to touch it, then keeps falling."><figcaption>Candle 2 rose so fast that the high of candle 1 and the low of candle 3 never met, leaving a gap. Price comes back to touch it, then keeps rising.</figcaption></figure>
-<p>This is called a fair value gap, or FVG. A gap left by a rise often becomes support, and one left by a fall often becomes resistance. If price closes all the way through, the role flips. That is an inversion gap, or IFVG.</p>
-<h3>Places worth waiting for</h3>
-<ul><li>The upper and lower edges of a pivot zone.</li><li>A gap on the next chart up.</li><li>The start or end of a leg, above all one whose break changed the structure.</li><li>The last opposite candle before a big move began.</li></ul>
-<p>When two or three of these meet in one area, pay attention. Arriving there only means you start watching. It is not an entry. Near the <a href="#zhongshu">midline</a>, close to neither edge, do nothing.</p>
 </section>
 
 <section class="ch" id="beichi"><h2>Divergence: running out of push</h2>
-<p class="lead">Price makes a new low, but this drop is weaker than the last one. That is divergence.</p>
-<p>It tells you a move may be close to finished. The same goes for rallies: a new high, made with less push.</p>
-<div class="note"><p><b>In the four steps, divergence is recorded and never blocks a trade.</b> It helps you see where a move stands. But it often repeats, so it is not a condition for entering.</p></div>
 <div class="tool"><h3>Drag to see when it counts</h3>
 <svg id="bcSvg" role="img" aria-label="Two drops compared by length. The slider below changes the second one"></svg>
 <label for="bcR">Length of the second drop (the first is 100)</label>
-<input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p><p class="hint">The cut-off of 80 is only for this demo. There is no fixed number on a real chart. The difference should be obvious.</p></div>
-<h3>Three checks, in this order</h3>
-<ol class="steps">
-<li><b>Length.</b> Compare the two moves directly. A new low made by a clearly shorter drop means less strength. If there is a pivot zone in between, compare the leg going in with the leg coming out.</li>
-<li><b>MACD.</b> Price makes a new low, but the MACD lines do not, or the histogram area is clearly smaller.</li>
-<li><b>Volume.</b> Price keeps going while volume stays flat or shrinks.</li></ol>
-<p>If the two lengths look about equal, compare the <b>slope</b>. A flatter second move is weaker. A steeper one is not.</p>
-<figure class="fig" data-w="macd" data-flip="The bars sketch a MACD histogram. Leg c goes higher, yet its area is much smaller than b."><figcaption>The bars sketch a MACD histogram. Leg c goes lower, yet its area is much smaller than b.</figcaption></figure>
-<div class="note"><p><b>The order matters.</b> If length shows no weakness and only MACD does, it is often a false signal. If you have to argue your way to a divergence, skip it.</p></div>
-<h3>Seeing it in the candles</h3>
-<figure class="fig" data-w="push2" data-flip="Price pushes toward the same low twice and fails both times. Sellers are tiring."><figcaption>Price pushes toward the same high twice and fails both times. Buyers are tiring.</figcaption></figure>
-<figure class="fig" data-r="bei"><figcaption>Price made a new low, but this drop was shorter and the MACD bars below it are much smaller. Then price rose.</figcaption></figure>
-<p>You can often sense weakness in the candles before the legs are complete. In a rally, watch for these:</p>
-<ul><li>Pullbacks come more often and go deeper.</li><li>Rising candles shrink and falling candles multiply.</li><li>Two pushes at the same place both fail.</li></ul>
-<p>These are reasons to be careful or take some profit. They are not yet a reason to go the other way. To reverse, you still need <a href="#agree">both views to agree</a>.</p>
-<h3>When there is no divergence</h3>
-<p>If the second move is as strong as the first, or longer, expect that it may continue. Falling a lot is not the same as being done falling.</p>
+<input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p></div>
+<div class="figs">
+<figure class="fig" data-w="macd"><figcaption>Price makes a new low, but the MACD bars are much smaller.</figcaption></figure>
+<figure class="fig" data-r="bei"><figcaption>Real divergence: the second drop was shorter, and then price rose.</figcaption></figure>
+<figure class="fig" data-w="push2"><figcaption>Two failed pushes at the same high also show fading strength.</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="ending"><h2>How moves end</h2>
-<p class="lead">There are four ways, and some turns carry more weight than others.</p>
-<p>These examples show a rally ending. Use the flip button to see a decline. Blue marks the two moves being compared.</p>
-<div class="pair">
-<figure class="fig" data-w="e1" data-flip="&lt;b&gt;Trend divergence&lt;/b&gt;Weakness after two or more zones stepping down. Take this one most seriously."><figcaption><b>Trend divergence</b>Weakness after two or more zones stepping up. Take this one most seriously.</figcaption></figure>
-<figure class="fig" data-w="e2" data-flip="&lt;b&gt;Zone divergence&lt;/b&gt;One zone only. The leg out is clearly shorter than the leg in."><figcaption><b>Zone divergence</b>One zone only. The leg out is clearly shorter than the leg in.</figcaption></figure>
-<figure class="fig" data-w="e3" data-flip="&lt;b&gt;Leg divergence&lt;/b&gt;No zone yet, just two moves to compare. Common, and often only a rest."><figcaption><b>Leg divergence</b>No zone yet, just two moves to compare. Common, and often only a rest.</figcaption></figure>
-<figure class="fig" data-w="e4" data-flip="&lt;b&gt;Small-to-big turn&lt;/b&gt;The second drop is stronger, yet price reverses anyway. No divergence shows on this level."><figcaption><b>Small-to-big turn</b>The second push is stronger, yet price reverses anyway. No divergence shows on this level.</figcaption></figure>
+<section class="ch" id="ending"><h2>How a move ends</h2>
+<div class="figs">
+<figure class="fig" data-w="e1"><figcaption>Trend divergence: after two zones, the last leg gets shorter.</figcaption></figure>
+<figure class="fig" data-w="e2"><figcaption>Zone divergence: the leg out is shorter than the leg in.</figcaption></figure>
+<figure class="fig" data-w="e3"><figcaption>Leg divergence: no zone, just two legs to compare.</figcaption></figure>
+<figure class="fig" data-w="e4"><figcaption>Small-to-big turn: the second leg is longer, yet price reverses.</figcaption></figure>
 </div>
-<h3>Two kinds of small-to-big turn</h3>
-<ol><li>A smaller level diverges and sets off a turn on the larger one. Nesting can find this.</li><li>Not even the smallest level diverges, and the larger one turns anyway. Strength gives you no warning.</li></ol>
-<p>They tend to appear in two situations: after a very fast move, and when price reaches an important structure on a larger chart. Stay alert there, but do not bet against the move just because the setting looks right. It is safer to wait until the smaller structure really turns, or until a Buy 2 or Sell 2 appears.</p>
 </section>
 
 <section class="ch" id="again"><h2>Two traps after divergence</h2>
-<p class="lead">Divergence says one side is tiring. It does not say the other side has taken over.</p>
-<h3>Trap one: it diverges, then runs again</h3>
-<figure class="fig" data-w="again" data-flip="The second leg down is shorter, so it did diverge. But buyers never stepped in, and sellers pushed again after a rest."><figcaption>The second leg up is shorter, so it did diverge. But sellers never stepped in, and buyers pushed again after a rest.</figcaption></figure>
-<figure class="fig" data-r="again"><figcaption>The second drop was shorter, so it looked like divergence. Price bounced a little and then fell a long way. Buying early here would have lost money.</figcaption></figure>
-<p>Two extra checks reduce mistakes:</p>
-<ul><li><b>Several levels diverge together.</b> After a 4-hour divergence, check the 1-hour and 30-minute charts too.</li><li><b>The smaller structure really turns.</b> At the end of a rally, look for a Sell 1, then a Sell 2, or even a Sell 3 on a smaller chart.</li></ul>
-<h3>Trap two: will the bounce fail and break the low?</h3>
-<p>This is a rule of thumb from trading experience, not part of the theory. It is about bounces after a decline. First look back: did the decline itself diverge?</p>
-<div class="pair">
-<figure class="fig" data-w="r1"><figcaption><b>The decline did not diverge</b>Selling still has strength. Once the bounce weakens, be ready for a new low.</figcaption></figure>
-<figure class="fig" data-w="r2"><figcaption><b>The decline had diverged</b>Selling was already fading. A dip after the bounce may well hold above the low.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="again"><figcaption>It diverged, bounced a little, then fell hard. Do not rush in.</figcaption></figure>
+<figure class="fig" data-w="r1"><figcaption>If the drop had not diverged, watch for a new low after the bounce.</figcaption></figure>
+<figure class="fig" data-w="r2"><figcaption>If it had diverged, the next dip may hold above the low.</figcaption></figure>
 </div>
-<div class="note"><p>Extreme volume sometimes appears near highs and lows, but ordinary high volume can also mean the trend is continuing. Do not call a turn on volume alone.</p></div>
 </section>
 
-<section class="ch" id="shift"><h2>The turn line: first confirmation</h2>
-<p class="lead">A sweep only says a turn is possible. A close through the turn line says the other side has stepped in.</p>
-<figure class="fig" data-c="cisd" data-flip="The last run of rising candles into the peak begins at “Start”. Its open is the turn line, and only a close below it counts."><figcaption>The last run of falling candles into the low begins at “Start”. Its open is the turn line, and only a close above it counts.</figcaption></figure>
-<figure class="fig" data-r="cisd"><figcaption>Price dipped below the old low and came back. Then it closed just past the turn line, which is the first confirmation. It came back to test the area later, so it was not a straight line up.</figcaption></figure>
-<h3>How to draw it</h3>
-<ol class="steps"><li>Find the low that just formed.</li><li>Look back for the last unbroken run of falling candles that made it. If a rising candle interrupts, start again after that one.</li><li>Take the open of the first candle in the run and draw a horizontal line.</li><li>Wait for a candle to <b>close</b> above it. A wick does not count.</li></ol>
-<p>It is also called CISD, for change in state of delivery. For shorts, find the run of rising candles into the peak and wait for a close below.</p>
-<h3>How it works with Buy 2</h3>
-<table class="stack"><thead><tr><th>Confirmation</th><th>When it appears</th><th>Character</th></tr></thead><tbody>
-<tr><td>Turn line</td><td>Earliest, just off the low</td><td>Good price, more false signals</td></tr>
-<tr><td>Break of the last bounce high</td><td>A little later</td><td>Highs stop falling and structure starts to change</td></tr>
-<tr><td>Buy 2</td><td>Latest, once the pullback holds</td><td>More reliable, perhaps a worse price</td></tr>
-</tbody></table>
-<p>These are stages of one turn. In the routine, <a href="#smc-entry">SMC entries</a> use the turn line and <a href="#chan-entry">Structure entries</a> use Buy 2.</p>
-<div class="note"><p><b>A turn line in the wrong place does not count.</b> If no stops were swept first, skip it. Such signals appear at random in the middle of a range.</p></div>
+<section class="ch" id="points"><h2>Buy 1, Buy 2, Buy 3</h2>
+<div class="figs">
+<figure class="fig" data-w="bs" data-flip="Three sells in one move: Sell 1, Sell 2, the zone, Sell 3."><figcaption>This is the chart to remember: Buy 1, Buy 2, the zone, Buy 3.</figcaption></figure>
+<figure class="fig" data-r="bs"><figcaption>Buy 1, Buy 2 and Buy 3 on a real chart.</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="points"><h2>Three buys, three sells</h2>
-<p class="lead">Buy 1 catches the turn, Buy 2 confirms the low held, Buy 3 confirms price has left the zone.</p>
-<figure class="fig" data-w="bs" data-flip="Three sells in one move. Buys are the mirror image. Use the flip button to switch back."><figcaption>Three buys in one move. Sells are the mirror image. Use the flip button to see them.</figcaption></figure>
-<figure class="fig" data-r="bs"><figcaption>Buy 1 is the lowest point, Buy 2 did not break it, and Buy 3 held above the zone. These were marked afterwards. It is never this clear at the time.</figcaption></figure>
-<table class="stack"><thead><tr><th>Signal</th><th>Where</th><th>Job done when</th><th>Upside and catch</th></tr></thead><tbody>
-<tr><td>Buy 1</td><td>The lowest point, after the decline loses strength</td><td>Price breaks above the start of the last drop, so highs stop falling</td><td>The best price, but the hardest to time. Easy to buy halfway down</td></tr>
-<tr><td>Buy 2</td><td>The first pullback after Buy 1, holding above it</td><td>Price breaks the previous high and continues</td><td>Buy 1 gives a clear defence, but the old high may cap the move</td></tr>
-<tr><td>Buy 3</td><td>After price leaves a zone upward, a pullback that stays above ZG</td><td>Price moves on, away from the zone</td><td>A chance to join a trend, but at a higher price, and it can fail</td></tr>
-</tbody></table>
-<h3>Where each one is wrong</h3>
-<ul><li>Buy 1: price breaks its low. The decline was not weakening after all.</li><li>Buy 2: the same line. If the Buy 1 low breaks, it is gone.</li><li>Buy 3: price falls back below ZG. It never really left the zone.</li></ul>
-<div class="note"><p><b>If you are new, start with Buy 2 and Buy 3.</b> Buy 1 has to be judged while price is still falling, which takes a lot of screen time. In a steep drop with no divergence, you cannot even say where Buy 1 is.</p></div>
-<div class="note"><p><b>A small-to-big turn can also create a Buy 1.</b> With no divergence to point at, it is hard to spot live. Waiting for Buy 2 is safer.</p></div>
-</section>
-
-<section class="ch" id="like2"><h2>Quasi Buy 2 and Sell 2</h2>
-<p class="lead">Buy 2 has passed and Buy 3 has not arrived. This is how to find a spot in between.</p>
-<p>The Chinese name (lei er mai) means “similar to Buy 2”. All three conditions must hold:</p>
-<ol><li>It comes <b>after</b> Buy 2.</li><li>Three overlapping legs have already formed an up zone.</li><li>A bottom fractal appears inside that zone.</li></ol>
-<p>It can sit above or below Buy 2, and there can be several. Above is better, since it means the lows are rising.</p>
-<h3>Case one: the zone keeps extending</h3>
-<figure class="fig" data-w="l21" data-flip="A zone forms after Sell 2 and price swings back and forth. Any top fractal near the upper edge could be a Quasi Sell 2."><figcaption>A zone forms after Buy 2 and price swings back and forth. Any bottom fractal near the lower edge could be a Quasi Buy 2.</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>This is the same real move as just above, zoomed in. After Buy 2, price came back near the bottom of the zone. That is where a quasi Buy 2 sits.</figcaption></figure>
-<p><b>Choose a direction first.</b> In an up zone, look for Quasi Buy 2. In a down zone, look for Quasi Sell 2. To go the other way, you need a reason from a larger level.</p>
-<p><b>Then wait for all three:</b></p>
-<ol><li>A fractal on this level: a bottom to go long, a top to go short.</li><li>Divergence one level down.</li><li>A price near the edge: low in the zone for longs, high in the zone for shorts.</li></ol>
-<p>Do not enter near the midline. Neither side is close, and you will swing between small gains and small losses. The first target is the opposite edge.</p>
-<h3>Case two: a rest inside a strong trend</h3>
-<figure class="fig" data-w="l22" data-flip="The bounce stays below the old zone’s ZD, so it is a Sell 3. It also helps build a new down zone, and the top fractal inside that is a Quasi Sell 2."><figcaption>The pullback stays above the old zone’s ZG, so it is a Buy 3. It also helps build a new up zone, and the bottom fractal inside that is a Quasi Buy 2.</figcaption></figure>
-<p>There are two places to watch. The first is the bottom fractal in the new zone, confirmed by divergence one level down. The second is the breakout from the new zone.</p>
-<div class="note"><p>After a second zone in the same direction, start watching for trend divergence. After a third, stop using this setup to chase.</p></div>
+<section class="ch" id="like2"><h2>Quasi Buy 2</h2>
+<div class="figs">
+<figure class="fig" data-w="l21"><figcaption>After Buy 2 price swings inside the zone. Lows near the bottom edge are Quasi Buy 2.</figcaption></figure>
+<figure class="fig" data-r="like2"><figcaption>On a real chart, the Quasi Buy 2 sits at the bottom of the zone, not at the midline.</figcaption></figure>
+<figure class="fig" data-w="l22"><figcaption>It can also appear in a new zone after a Buy 3.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="third"><h2>Is this Buy 3 any good?</h2>
-<p class="lead">Leave the zone, pull back, stay out. The hard part is knowing whether it really left.</p>
-<div class="pair">
-<figure class="fig" data-w="b3ok" data-flip="&lt;b&gt;It works&lt;/b&gt;The bounce stays below ZD and price soon breaks the previous low."><figcaption><b>It works</b>The pullback holds above ZG and price soon breaks the previous high.</figcaption></figure>
-<figure class="fig" data-w="b3no" data-flip="&lt;b&gt;It fails&lt;/b&gt;Price cannot make a new low, the lows rise, and it climbs back into the zone."><figcaption><b>It fails</b>Price cannot make a new high, the highs fall, and it drops back into the zone.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="b3ok"><figcaption>It worked: the pullback stayed out of the zone, then price made a new high.</figcaption></figure>
+<figure class="fig" data-r="b3no"><figcaption>It failed: a lower high, then a drop through the zone.</figcaption></figure>
 </div>
-<div class="pair">
-<figure class="fig" data-r="b3ok"><figcaption>A Buy 3 that worked. The pullback stopped well above ZG, then price made a new high.</figcaption></figure>
-<figure class="fig" data-r="b3no"><figcaption>A Buy 3 that failed. The second push fell short of the old high, then price dropped straight through the zone.</figcaption></figure>
-</div>
-<h3>Before entering: zoom in on the pullback</h3>
-<ol class="steps">
-<li>Check that the low is still above ZG.</li>
-<li>One level down, check that the pullback has completed a down segment. You need at least two drops to compare.</li>
-<li>Compare them. Only a weaker second drop counts as divergence. Having two drops does not mean they diverge.</li>
-<li>If a Buy 1 forms on the smaller level while Buy 3 holds on this one, the two levels are aligned.</li></ol>
-<h3>Look at how it left</h3>
-<p>A good exit is easy to see: a large body closes outside the zone, and the next candles pull away. If price crosses by a sliver and then hugs the edge, it may only be sweeping the <a href="#liquidity">stop pool</a> outside.</p>
-<h3>Prefer simple zones</h3>
-<p>Three legs form the zone, the fourth stays inside, the fifth leaves. That is simple. If price is still wandering after five or six legs, the zone is extending and breakouts are easily pulled back. In that case, look for sells near the top and buys near the bottom instead of chasing the break.</p>
-<h3>Buy 3 can fail</h3>
-<p>Common reasons: the move is nearly over, the rally has already diverged, or a sell signal on a larger level sits just overhead.</p>
-<h3>Can I just buy the breakout?</h3>
-<p>Sometimes price speeds away and never pulls back. So some traders buy the moment ZG breaks, or sell the moment ZD breaks. The trouble is that false breakouts are common, and entries bunched at the edge get shaken out again and again. Leave this one until you have experience.</p>
 </section>
 
 <section class="ch" id="two-three"><h2>The 2+3 buy</h2>
-<p class="lead">One low that is both a Buy 2 and a Buy 3.</p>
-<div class="pair">
-<figure class="fig" data-w="b23" data-flip="&lt;b&gt;2+3 sell&lt;/b&gt;The drop passes through the whole zone, and the first bounce stays below ZD."><figcaption><b>2+3 buy</b>The rise passes through the whole zone, and the first pullback stays above ZG.</figcaption></figure>
-<figure class="fig" data-w="only2" data-flip="&lt;b&gt;Only a Sell 2&lt;/b&gt;The bounce stays below Sell 1 but climbs back into the zone, so it is not a Sell 3."><figcaption><b>Only a Buy 2</b>The pullback holds above Buy 1 but falls back into the zone, so it is not a Buy 3.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="b23"><figcaption>Price ran through the whole zone and the first pullback held above it: Buy 2 and Buy 3 at once.</figcaption></figure>
+<figure class="fig" data-w="only2"><figcaption>If the pullback falls back inside, it is only a Buy 2.</figcaption></figure>
 </div>
-<figure class="fig" data-r="b23"><figcaption>After Buy 1, price ran through the whole zone. The first pullback stopped above ZG, so it is both a Buy 2 and a Buy 3.</figcaption></figure>
-<ol class="steps">
-<li>Start with a down zone made of three legs. Mark ZG.</li>
-<li>Price drops out of the zone, loses strength and forms Buy 1.</li>
-<li>The rise from Buy 1 must cross the <b>entire</b> zone. If it does not, this is not the setup.</li>
-<li>The first pullback makes no new low, so it is a Buy 2. It also stays above ZG, so it is a Buy 3.</li>
-<li>On a smaller chart, wait for a W shape near the low, and enter once the second foot holds.</li>
-<li>The first target is the previous high. Consider taking profit in parts there.</li></ol>
 </section>
 
-<section class="ch" id="hound"><h2>The Hound: the only exception</h2>
-<p class="lead">Everyone expects a drop, and price breaks up instead. The failed sell becomes a buy.</p>
-<figure class="fig" data-w="hound" data-flip="① Price closes below the low that looked like a Buy 3, and ② is back inside the zone. Both are needed for the trigger. The first target is the far edge."><figcaption>① Price closes above the high that looked like a Sell 3, and ② is back inside the zone. Both are needed for the trigger. The first target is the far edge.</figcaption></figure>
-<figure class="fig" data-r="hound"><figcaption>Price left the zone downward and bounced, which looked like a Sell 3. Instead it closed above the bounce high and back above ZD, then reached the other side of the zone.</figcaption></figure>
-<h3>How a Hound buy forms</h3>
-<ol class="steps">
-<li><b>Exit:</b> the structure layer closes below ZD.</li>
-<li><b>Looks like a Sell 3:</b> price bounces to a high, and nothing closes back above ZD in the meantime.</li>
-<li><b>Failure:</b> the entry layer closes above that high and back above ZD. That candle is the trigger.</li></ol>
-<p>If price comes straight back without the second step, it is just a false break. Record it, but do not use the Hound rules.</p>
-<h3>What makes it an exception</h3>
-<table class="stack"><thead><tr><th>Item</th><th>Normal entry</th><th>Hound</th></tr></thead><tbody>
-<tr><td>Direction</td><td>Both views must agree</td><td>Allowed when they disagree or one is neutral. No Hound buy if both lean down</td></tr>
-<tr><td>Reason line</td><td>Depends on the view</td><td>ZD or the bounce high, whichever is higher</td></tr>
-<tr><td>Stop</td><td>Depends on the view</td><td>Beyond the lowest point of the run of rising candles that brought price back</td></tr>
-<tr><td>Exit</td><td>May keep half if it pays enough</td><td>Everything out at the first target</td></tr>
-</tbody></table>
-<p>If that stop would fall inside the zone, use the lowest point since the bounce high instead. The rule <a href="#agree">just turned, do not trade the other way</a> applies to the Hound too.</p>
-<h3>When it expires</h3>
-<p>If the structure layer closes below the low before the bounce, drop that bounce high and wait for the next. If a new zone forms, or price has already closed above ZG, the whole setup is void.</p>
-<div class="note"><p><b>A failed Buy 3 works the same way.</b> If price breaks the key low and falls back into the zone, that is a Hound sell, with the lower edge as the target. Flip the chart to see it.</p></div>
-<p>The idea is that the exit has already swept one side’s stops. The people who trusted it are trapped, and price is drawn to the other side of the zone. It is rare, so expect long waits.</p>
-</section>
-
-<section class="ch" id="entry"><h2>Pullback, then signal candle</h2>
-<div class="note"><p><b>A side note.</b> This is another way to enter, and the four steps do not use it. Do not mix it with the three views, or you will not be able to tell later which one worked.</p></div>
-<p class="lead">Wait for a strong side to show itself, for the reply to be feeble, then join the strong side.</p>
-<figure class="fig" data-c="abc" data-flip="A is a strong fall and b is a feeble bounce. After the signal candle, place an order at its low that fills only if price breaks it."><figcaption>A is a strong rise and b is a feeble pullback. After the signal candle, place an order at its high that fills only if price breaks it.</figcaption></figure>
-<h3>A: a real push</h3>
-<p>On your small entry chart, look for four or more candles in a row the same way, at least two of them <a href="#candle">trend candles</a>. With only three, one must be unusually large.</p>
-<h3>b: a weak reply</h3>
-<p>The smaller the pullback candles, the better. Drop the idea if either happens:</p>
-<ul><li>Three or more candles in a row against you.</li><li>Price returns to where A began.</li></ul>
-<h3>The signal candle: when to act</h3>
-<p>During the pullback, a candle appears in the same direction as A. Wait for it to close.</p>
-<table class="stack"><thead><tr><th>Method</th><th>Good side</th><th>Cost</th></tr></thead><tbody>
-<tr><td>Enter at the close</td><td>Better price</td><td>Price may turn without ever breaking out</td></tr>
-<tr><td>Place an order at its high</td><td>One more confirmation</td><td>Worse price, stop further away</td></tr>
-</tbody></table>
-<p>If you are new, start with the order. If the pullback makes a new low before it fills, cancel and wait for the next signal candle.</p>
-<h3>Where it works best</h3>
-<p>If the pullback lands in a <a href="#place">gap</a>, or holds at a <a href="#points">Buy 2 or Buy 3</a>, then structure, location and candles all support the same entry. If the larger direction is wrong, a pretty signal candle changes nothing.</p>
-</section>
-
-<section class="ch" id="trade"><h2>Size, exits and moving the stop</h2>
-<p class="lead">Risk at most 1% of the account on a trade, fees included.</p>
-<h3>Work out the size first</h3>
-<div class="eq">Size = account × 1% ÷ (stop distance + round-trip fee)</div>
-<p>A wider stop means a smaller size, and the money at risk stays the same. Enter your account in the <a href="#netr">net R calculator</a> and it works this out too.</p>
-<h3>Once you are in</h3>
-<table class="stack"><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
-<tr><td>Net R below 2</td><td>Take everything out at the first target</td></tr>
-<tr><td>Net R of 2 or more</td><td>Take half out at the first target and move the stop on the rest to break-even</td></tr>
-<tr><td>It is a Hound</td><td>Whatever the R, everything out at the first target</td></tr>
-<tr><td>Price touches the stop</td><td>A wick is enough. Get out, and never average down</td></tr>
-<tr><td>The two views stop agreeing</td><td>Keep the original stop and target. Do not leave early</td></tr>
-</tbody></table>
-<p>For a long, break-even is the entry price plus the round-trip fee.</p>
-<h3>Following with the other half</h3>
-<ul><li>Each time the structure layer closes at a new high, move the stop beyond the low of the pullback before it.</li><li>If the structure layer forms three pushes or an M top against you, move the stop beyond that pattern’s reason line.</li><li>The stop only ever moves in your favour.</li></ul>
-<h3>Why not take half at 1R?</h3>
-<p>Take half at 1R, move the rest to break-even, and the smallest win is only 0.5R while a loss costs 1R. If every win ended that way, you would need to be right two times in three just to break even. When the target is that close, take it all.</p>
-<h3>Signals use the close, stops use the wick</h3>
-<p>The close answers “has the structure changed?” The stop answers “how much can I lose?” Waiting for a close before stopping out would lose more than the 1% you planned. The cost is that price sometimes comes back right after you are out.</p>
-<div class="note"><p><b>If you feel a rush to win the money back, stop.</b> Watching price reach your target after you left often hurts more than a plain loss, and it is when careless trades begin.</p></div>
-</section>
-
-<section class="ch" id="conflict"><h2>When several signals fire at once</h2>
-<p class="lead">Decide in advance and you will not freeze in the moment.</p>
-<table class="stack"><thead><tr><th>Situation</th><th>What to do</th><th>Why</th></tr></thead><tbody>
-<tr><td>The views trigger one after another</td><td>The first fill counts. Cancel the other orders</td><td>They all watch the same move, so another trade is just adding</td></tr>
-<tr><td>Two can enter at the same moment</td><td>Use the one with the furthest stop</td><td>A closer stop makes the ratio look better and gets hit more easily</td></tr>
-<tr><td>One view was stopped out</td><td>The others may still enter on a new trigger</td><td>Each view gets one fill per move. The Hound counts separately</td></tr>
-<tr><td>A Hound buy and a Hound sell together</td><td>Take neither</td><td>Both sides are faking, so there is no answer</td></tr>
-<tr><td>A row of matching lows</td><td>Treat it as a stop pool. Wait for a sweep and return</td><td>Buying just in front of it often gets you swept out first</td></tr>
-<tr><td>Divergence, but direction has not changed</td><td>Write it down and keep to the plan</td><td>Divergence can repeat. Alone, it is not a turn</td></tr>
-<tr><td>Another key price stands in the way</td><td>Make it the first target and work out the ratio again</td><td>Skipping it only makes the numbers look good</td></tr>
-</tbody></table>
-<div class="note"><p><b>What is “the same move”?</b> For longs, it runs from the last confirmed high on the structure layer until the next high is confirmed. New lows along the way do not start a new move, so your loss count does not reset.</p></div>
-</section>
-
-<section class="ch" id="run"><h2>A full run-through</h2>
-<p class="lead">Three sketches first, with made-up numbers. Then two real trades, one that won and one that lost.</p>
-<h3>1. A Buy 3, taken to the end</h3>
-<figure class="fig" data-w="hero"><figcaption>② A close above the reason line at 234 triggers the entry. ③ The stop sits beyond the low of the pullback. ④ Take half at the first target.</figcaption></figure>
-<ol class="steps">
-<li><b>Direction:</b> the background layer closed above its old high, so SMC leans up. The direction layer has left its zone, so Structure leans up. They agree.</li>
-<li><b>Entry:</b> the zone on the structure layer runs from 170 to 200. Price left it and reached 300. The pullback fell to 222, bounced to 234, then fell to 210, always above 200. A close at 236 passes 234 and triggers the Buy 3.</li>
-<li><b>Price:</b> the stop is 209, so the risk is 27. The first target is the old high at 300, which makes 64. After fees, net R is about 2.35.</li>
-<li><b>Exit:</b> that is above 2, so take half at 300 and move the rest to break-even. With an account of 10,000, the size is about 3.7.</li></ol>
-<h3>2. A Hound, even though the views disagree</h3>
-<figure class="fig" data-w="hound"><figcaption>① Price passes the bounce high at 208, ② and is back above the lower edge at 220. The target is the upper edge, 258.</figcaption></figure>
-<ol class="steps">
-<li><b>Direction:</b> SMC leans up while Structure still leans down. Normal entries are off, so only a Hound is left to watch.</li>
-<li><b>Entry:</b> price dropped below 220 to 180, then bounced to 208 without getting back in, which looks like a Sell 3. It dipped to 196, then closed at 222, above both 208 and 220.</li>
-<li><b>Price:</b> the stop is 195, so the risk is 27. Reaching 258 makes 36. Net R is about 1.32, above 1.</li>
-<li><b>Exit:</b> a Hound keeps nothing back. Everything out at 258.</li></ol>
-<h3>3. Right direction, still a pass</h3>
-<figure class="fig" data-w="drop"><figcaption>The trigger at 109.6 is almost touching the first target at 110.</figcaption></figure>
-<ol class="steps">
-<li><b>Direction:</b> both views lean up.</li>
-<li><b>Entry:</b> price fell from 110 to 100, bounced to 109.5 and fell to 101. A close at 109.6 passes the reason line at 109.5 and triggers.</li>
-<li><b>Price:</b> with a stop at 99.9 and a target of 110, that is only 0.04R before fees. The qualifying price is about 104.9, far below the reason line. Let it go.</li></ol>
-<h3>4. Real chart: a short that worked</h3>
-<figure class="fig" data-r="win"><figcaption>② is the entry and ④ is the exit. A short is the reverse of a long: the stop is above and the target is below.</figcaption></figure>
-<ol class="steps">
-<li><b>Direction:</b> SMC on the daily chart and Structure on the 4-hour chart both leaned down.</li>
-<li><b>Entry:</b> The 1-hour zone was 4,394 to 4,441. Price left it downward and bounced without getting back in. A 15-minute close at 4,313.9 broke the reason line at 4,316.7, which triggered the Sell 3.</li>
-<li><b>Prices:</b> The stop was 4,388.7, a risk of 75. The target was the old low at 4,225.9, a gain of 88. Net R was about 1.1, just enough.</li>
-<li><b>Exit:</b> Below 2, so everything comes out at the target. Price got there about four hours later.</li></ol>
-<h3>5. Real chart: rules followed, still a loss</h3>
-<figure class="fig" data-r="loss"><figcaption>After the entry at ② price did not rise. It hit the stop at ④.</figcaption></figure>
-<ol class="steps">
-<li><b>Direction:</b> Both views leaned up.</li>
-<li><b>Entry:</b> The 1-hour zone was 1,894 to 1,913, and the pullback stayed above it. A 15-minute close at 2,006.9 passed the reason line at 1,999, which triggered the Buy 3.</li>
-<li><b>Prices:</b> Stop 1,972.4, target 2,069.9, net R about 1.7. That passes.</li>
-<li><b>Exit:</b> Price hit the stop a little over an hour later. The loss was 1R.</li></ol>
-<p>Nothing was done wrong here. It simply lost. That is why you decide the most you can lose before every trade, instead of assuming that a full set of conditions must win.</p>
-<div class="note"><p><b>Most of the time you will stop partway.</b> If the views disagree, wait. If it does not pay, let it go. Doing nothing is also a result.</p></div>
-</section>
-
-<section class="ch" id="frames"><h2>Five charts, one job each</h2>
-<p class="lead">Pick a set of timeframes before you open a chart. Stay with the same set for the whole trade.</p>
-<table class="stack"><thead><tr><th>Layer</th><th>What it is for</th><th>Set A</th><th>Set B</th></tr></thead><tbody>
-<tr><td>Background</td><td>Direction for SMC</td><td>Weekly</td><td>Daily</td></tr>
-<tr><td>Direction</td><td>Direction for Structure</td><td>Daily</td><td>4-hour</td></tr>
-<tr><td>Structure</td><td>Key prices and targets, shared by all three</td><td>4-hour</td><td>1-hour</td></tr>
-<tr><td>Entry</td><td>Structure and SMC entries</td><td>1-hour</td><td>15-minute</td></tr>
-<tr><td>Pattern</td><td>Pattern entries</td><td>15-minute</td><td>5-minute</td></tr>
-</tbody></table>
-<p>Set A is slower, with wider stops, so fees take a smaller share. Set B gives more chances and pays more in fees.</p>
-<h3>What counts as a key price</h3>
-<ul><li>The upper edge ZG and lower edge ZD of a zone on the structure layer.</li><li><a href="#swing">Turning points</a> on the structure layer or higher. To serve as a target, no wick may have touched it yet.</li><li>Last week’s high and low. For Set B, add yesterday’s high and low.</li></ul>
-<div class="note"><p><b>Use closed candles only.</b> An open candle keeps changing. Judging direction from it means changing your answer all day.</p></div>
-<div class="note"><p>These timeframes were chosen for markets that trade nearly 24 hours a day. They do not carry over directly to stocks that close and open with gaps.</p></div>
-</section>
-
-<section class="ch" id="swing"><h2>Turning points: one rule</h2>
-<p class="lead">A low counts only after a close above the old high. With one rule for turns, everyone draws the same chart.</p>
-<figure class="fig" data-c="swing" data-flip="The dashed line is the low of the highest candle. Once a later candle closes below it, that high is confirmed."><figcaption>The dashed line is the high of the lowest candle. Once a later candle closes above it, that low is confirmed.</figcaption></figure>
-<figure class="fig" data-r="swing"><figcaption>A line is drawn at the high of the lowest candle. Three candles later price closed above it, so the low was confirmed.</figcaption></figure>
-<ol class="steps"><li>Remember the lowest candle so far and draw a line at its high.</li><li>If a lower candle appears, switch to that one and redraw the line.</li><li>When a candle <b>closes</b> above the line, the low is confirmed.</li><li>Now look for a high in the same way, with everything reversed.</li></ol>
-<p>Highs and lows always alternate. Each leg needs at least two candles in its direction. With only one, there is no new leg and the old one continues.</p>
-<h3>How this differs from fractals</h3>
-<p><a href="#fractal">Fractals</a> and <a href="#move">legs</a> are the foundation for understanding structure. When you draw a chart for the four steps, use this rule instead. It is a single rule and needs no candle merging. Its legs are shorter and more frequent, so its zones are smaller too.</p>
-<div class="note"><p><b>An unconfirmed turn cannot be used.</b> You may sketch it as a dashed line and note the close that would confirm it. Do not judge direction or place a stop from it.</p></div>
-</section>
-
-<section class="ch" id="lean"><h2>How Structure sets direction</h2>
-<p class="lead">Look at the zone on the direction layer. Leaving it gives a direction, and so does failing to leave.</p>
-<div class="pair">
-<figure class="fig" data-w="leanUp" data-flip="&lt;b&gt;Leaving the zone&lt;/b&gt;A close below ZD and below the last confirmed low means lean down."><figcaption><b>Leaving the zone</b>A close above ZG and above the last confirmed high means lean up.</figcaption></figure>
-<figure class="fig" data-w="leanBack" data-flip="&lt;b&gt;A failed exit&lt;/b&gt;Price leaves upward and pulls back to a low. A later close below ZG and below that low means lean down."><figcaption><b>A failed exit</b>Price drops out and bounces to a high. A later close above ZD and above that high means lean up.</figcaption></figure>
+<section class="ch" id="bias"><h2>SMC: direction from the big chart</h2>
+<div class="figs">
+<figure class="fig" data-c="crtS"><figcaption>Swept the old high and closed back below: lean down.</figcaption></figure>
+<figure class="fig" data-c="crtR"><figcaption>Closed above the old high: lean up.</figcaption></figure>
+<figure class="fig" data-c="crtI"><figcaption>Touched neither side: no direction yet.</figcaption></figure>
+<figure class="fig" data-r="crtS"><figcaption>A real sweep: price reached the target the next day.</figcaption></figure>
+<figure class="fig" data-r="crtR"><figcaption>A real breakout: it closed above the old high and went higher the next day.</figcaption></figure>
 </div>
-<figure class="fig" data-r="lean"><figcaption>Price closed above the zone and above the last high, so Structure turned to lean up. Later the low rose, and the invalidation line moved up with it.</figcaption></figure>
-<p>With no zone, Structure is neutral. Each drop out of a zone can use the second case only once.</p>
-<h3>The invalidation line: when the lean ends</h3>
-<p>As soon as you lean up, draw an invalidation line. A close below it returns you to neutral.</p>
-<ul><li>Leaning up because price left the zone: use ZG or the last low, whichever is higher.</li><li>Leaning up because an exit failed: use the last low.</li><li>Each time a higher low forms, move the line up to it. It never moves down.</li></ul>
-<div class="note"><p><b><a href="#beichi">Divergence</a> does not change direction.</b> Price can still make another high after it. Write divergence down, but do not use it to block a trade or flip your direction.</p></div>
+<div class="tool" id="bs"><h3>Direction calculator</h3><p>Enter two closed weekly or daily candles. The starting numbers are examples.</p><div class="in" id="bsIn"></div><div class="res" id="bsOut" aria-live="polite"></div><p class="say" id="bsSay" aria-live="polite"></p></div>
 </section>
 
-<section class="ch" id="agree"><h2>New trades need both to agree</h2>
-<p class="lead">Each view answers up, down or neutral. Then put them together. Neutral is not agreement.</p>
+<section class="ch" id="lean"><h2>Structure: direction from the zone</h2>
+<div class="figs">
+<figure class="fig" data-w="leanUp"><figcaption>A close out of the zone leans up. A close below the invalidation line ends it.</figcaption></figure>
+<figure class="fig" data-w="leanBack"><figcaption>A failed drop out of the zone also leans up.</figcaption></figure>
+<figure class="fig" data-r="lean"><figcaption>On a real chart, the line moves up as the lows rise.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="agree"><h2>Both must agree before a new trade</h2>
 <div class="tool" id="ag"><h3>Put them together</h3><p>Choose what each view says now.</p>
 <p class="hint">Structure</p><div class="seg" id="agA" role="group" aria-label="Direction from Structure"></div>
 <p class="hint">SMC</p><div class="seg" id="agB" role="group" aria-label="Direction from SMC"></div>
 <p class="say" id="agSay" aria-live="polite"></p></div>
-<p>When either view changes its answer, open no new trades from that close onward. Cancel orders that have not filled, and discard any half-finished entry. Trades already open keep their original stop and target.</p>
-<h3>Just turned? Do not trade the other way yet</h3>
-<figure class="fig" data-w="just" data-flip="The up lean has just ended. Price may only be resting, or it may have turned. Wait for a new high on the direction layer before thinking about longs."><figcaption>The down lean has just ended. Price may only be resting, or it may have turned. Wait for a new low on the direction layer before thinking about shorts.</figcaption></figure>
-<p>After Structure’s down lean ends, wait until the direction layer confirms a low that formed <b>after</b> it ended. Only then may you short again. That low need not be below the old one. For longs, reverse it.</p>
-<div class="note"><p><b>What agreement costs:</b> you will usually miss the first part of a reversal. And since both views watch the same price, agreement is not two independent pieces of evidence.</p></div>
+<figure class="fig" data-w="just"><figcaption>Right after a turn, wait for a new low to be confirmed before going back.</figcaption></figure>
 </section>
 
 <section class="ch" id="chan-entry"><h2>Structure entries</h2>
-<p class="lead">First you need a buy point. Then let the smaller chart finish its first pullback, and wait for a close above the bounce in the middle of it.</p>
-<div class="pair">
-<figure class="fig" data-w="ce3" data-flip="&lt;b&gt;Sell 3&lt;/b&gt;Price leaves the zone and bounces, staying below ZD throughout. A close below the reason line is the trigger."><figcaption><b>Buy 3</b>Price leaves the zone and pulls back, staying above ZG throughout. A close above the reason line is the trigger.</figcaption></figure>
-<figure class="fig" data-w="ce2" data-flip="&lt;b&gt;Sell 2 candidate&lt;/b&gt;After a new high, price closes below the low between the two highs. Then wait for the first bounce."><figcaption><b>Buy 2 candidate</b>After a new low, price closes above the high between the two lows. Then wait for the first pullback.</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="ce3"><figcaption>Buy 3: enter when price closes above the reason line.</figcaption></figure>
+<figure class="fig" data-r="cein"><figcaption>A real Buy 3: enter only once ② closes above the reason line.</figcaption></figure>
+<figure class="fig" data-w="ce2"><figcaption>Buy 2 candidate: price passes the middle high first, then wait for the pullback.</figcaption></figure>
 </div>
-<h3>First, the location</h3>
-<ul><li><b>Buy 3:</b> the structure layer closes above ZG. From the top of this move on, no candle on the entry layer may close at or below ZG.</li><li><b>Buy 2 candidate:</b> the latest low is below the one before it, and price then closes above the high between them. The starting low must not break again.</li></ul>
-<h3>Then, the trigger</h3>
-<ol class="steps"><li>On the entry layer, price makes a first drop from the top.</li><li>It bounces to a high. That high is the <b>reason line</b>.</li><li>It drops again. Note whether this drop is shorter than the first. Record it, but do not block the trade over it.</li><li>A close above the reason line is the trigger. The stop goes beyond the lowest point of this pullback.</li></ol>
-<p>If you pass on a trigger, wait for a new bounce high and a new close above it.</p>
-<div class="note"><p>This version is simplified so that you can follow it the same way each time. The smaller-level divergence taught in <a href="#third">Is this Buy 3 any good?</a> is recorded here but not required. That is also why Buy 2 is only a “candidate”: its starting low may be no more than a deep pullback.</p></div>
+</section>
+
+<section class="ch" id="liquidity"><h2>Stop pools and sweeps</h2>
+<div class="figs">
+<figure class="fig" data-w="pool"><figcaption>Rows of matching highs or lows have many stops sitting just outside.</figcaption></figure>
+<figure class="fig" data-c="wick"><figcaption>Closing back inside is a sweep. Staying outside is a breakout.</figcaption></figure>
+<figure class="fig" data-r="sweep"><figcaption>A real sweep: past the old high, back below, then a big fall.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="shift"><h2>The turn line</h2>
+<div class="figs">
+<figure class="fig" data-c="cisd"><figcaption>Find the last run of falling candles. The open of its first candle is the turn line.</figcaption></figure>
+<figure class="fig" data-r="cisd"><figcaption>After the sweep, a close past the turn line is the first confirmation.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="smc-entry"><h2>SMC entries</h2>
-<p class="lead">A sweep, a close through the turn line, a gap left behind, then an order waiting for price to return. Four events, in that order.</p>
-<figure class="fig" data-c="smc" data-flip="A wick passes the old high and closes back below. Price then closes through the turn line and leaves the yellow gap. The order fills when price returns to the gap’s lower edge."><figcaption>A wick passes the old low and closes back above. Price then closes through the turn line and leaves the yellow gap. The order fills when price returns to the gap’s upper edge.</figcaption></figure>
-<figure class="fig" data-r="smc"><figcaption>Sweep of the old low, a close past the turn line, a gap, and a fill at the top of the gap. All four came in order.</figcaption></figure>
-<ol class="steps">
-<li><b>Sweep:</b> on the structure layer, one candle’s wick pierces a key low and the candle closes back above it.</li>
-<li><b>Turn line:</b> on the entry layer, price closes through the <a href="#shift">turn line</a>. If a new low forms before you place the order, redraw from that low.</li>
-<li><b>Gap:</b> in three candles in a row, the third one’s low is above the first one’s high. The middle candle must come after the sweep, and no later than the candle that closed through the turn line. If there are several gaps, use the latest.</li>
-<li><b>Order:</b> place it at the upper edge of the gap. If the <a href="#netr">qualifying price</a> is lower, use that instead.</li></ol>
-<p>The reason line is the lower edge of the gap. The stop goes beyond the lowest point of the sweep. With no gap there is no SMC entry. The cost is missing slow, steady rises that leave no gap.</p>
-<h3>When it expires</h3>
-<p>Drop the old setup if the structure layer closes below the swept price, or if a new sweep appears.</p>
+<div class="figs">
+<figure class="fig" data-c="smc"><figcaption>Sweep, break the turn line, leave a gap, then wait for price to come back.</figcaption></figure>
+<figure class="fig" data-r="smc"><figcaption>On a real chart: filled at the top of the gap, then price rose.</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="pattern"><h2>Pattern entries: three pushes and the W</h2>
-<p class="lead">On your smallest chart, let the pattern finish. Only a close through the line counts as an entry.</p>
-<h3>Three-push pullback</h3>
-<div class="pair">
-<figure class="fig" data-w="tp1" data-flip="&lt;b&gt;Flat lower edge&lt;/b&gt;Three lows at about the same level, with each bounce smaller. Draw the line at the lowest low."><figcaption><b>Flat upper edge</b>Three highs at about the same level, with each dip smaller. Draw the line at the highest high.</figcaption></figure>
-<figure class="fig" data-w="tp2" data-flip="&lt;b&gt;Rising lower edge&lt;/b&gt;Each low is above the last. Join the first and third lows."><figcaption><b>Falling upper edge</b>Each high is below the last. Join the first and third highs.</figcaption></figure>
+<section class="ch" id="pattern"><h2>Pattern entries</h2>
+<div class="figs">
+<figure class="fig" data-w="tp1"><figcaption>Three pushes at one line. Enter only on a close through it.</figcaption></figure>
+<figure class="fig" data-w="tp2"><figcaption>A falling upper edge works too.</figcaption></figure>
+<figure class="fig" data-r="tp"><figcaption>Real three pushes, in the downward version.</figcaption></figure>
+<figure class="fig" data-w="wide"><figcaption>Getting wider: skip it.</figcaption></figure>
+<figure class="fig" data-w="up3"><figcaption>Each high is higher: skip it.</figcaption></figure>
+<figure class="fig" data-c="wb"><figcaption>W bottom: enter on a close above the neckline.</figcaption></figure>
+<figure class="fig" data-r="wb"><figcaption>A real W bottom: price rose after passing the neckline.</figcaption></figure>
 </div>
-<figure class="fig" data-r="tp"><figcaption>This is the short version. Three pushes reached about the same low while each bounce got lower. In the end price closed below the edge.</figcaption></figure>
-<ul><li>If the three highs differ by less than 15% of the pattern’s height, treat the edge as flat. If each high is above the last, skip it.</li><li>No push may be wider than 1.15 times the first. With a flat edge, the pushes may not widen at all.</li><li>A pattern that keeps widening shows a fight getting wilder. Skip it.</li><li>No candle may have closed through the edge before the pattern is complete.</li></ul>
-<p>The reason line is the upper edge at the trigger. The stop goes beyond the last low of the pattern.</p>
-<h3>The W bottom</h3>
-<figure class="fig" data-c="wb" data-flip="&lt;b&gt;M top&lt;/b&gt;The second top’s wick reaches the first top’s body, and its close stays inside the first top’s wick. A later close below the neckline is the trigger."><figcaption><b>W bottom</b>The second low’s wick reaches the first low’s body, and its close stays above the first low’s wick. A later close above the neckline is the trigger.</figcaption></figure>
-<figure class="fig" data-r="wb"><figcaption>The second low is a little higher than the first. Price closed above the neckline and then rose.</figcaption></figure>
-<p>The neckline is the highest <b>close</b> between the two lows, not the highest wick. It is also the reason line. The stop goes beyond the lower of the two lows.</p>
-<h3>One more condition for both</h3>
-<p>The trigger candle must close through the line and also above the previous candle’s high. It must be the first candle to do so after the last low. If a wick breaks that last low first, the pattern is void.</p>
-<div class="note"><p><b>The smaller the chart, the more patterns and the more false breaks.</b> This view often fires first, with a close stop, so fees hurt it most. Always finish step ③ before entering.</p></div>
+</section>
+
+<section class="ch" id="hound"><h2>The Hound: the only exception</h2>
+<div class="figs">
+<figure class="fig" data-w="hound"><figcaption>What looked like a Sell 3 failed, and price crossed to the other side of the zone.</figcaption></figure>
+<figure class="fig" data-r="hound"><figcaption>On a real chart: a close back above ZD is the trigger, and everything comes out at ZG.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="conflict"><h2>When several views trigger</h2>
+<div class="figs">
+<figure class="fig" data-p="first"><figcaption>Take one trade only: the first to fill.</figcaption></figure>
+<figure class="fig" data-w="far"><figcaption>If two trigger together, use the farther stop.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="netr"><h2>Take off fees, then judge</h2>
-<p class="lead">Even bought at the reason line, a trade should pay more than it risks once fees are out.</p>
-<h3>Write down three prices first</h3>
-<ul><li><b>Reason line:</b> shows whether your reason for entering still holds. For a long, a close back below it means the reason is gone.</li><li><b>Stop:</b> the price that proves you wrong, plus one smallest price step beyond it.</li><li><b>First target:</b> the nearest <a href="#frames">key price</a> above the close you plan to enter on. The high of the current move counts too. If there is nothing above, skip the trade.</li></ul>
-<p>The distance to your stop is called 1R, the unit you are putting at risk. Making twice that distance is 2R. After fees it is <b>net R</b>, and it must be above 1.</p>
-<table class="stack"><thead><tr><th>Entry</th><th>Reason line</th><th>Stop goes beyond</th></tr></thead><tbody>
-<tr><td>Buy 3, Buy 2 candidate</td><td>The bounce high that was passed</td><td>The lowest point of this pullback</td></tr>
-<tr><td>SMC sweep</td><td>Lower edge of the gap</td><td>The lowest point of the sweep</td></tr>
-<tr><td>Three pushes</td><td>The upper edge at the trigger</td><td>The last low of the pattern</td></tr>
-<tr><td>W bottom</td><td>The neckline</td><td>The lower of the two lows</td></tr>
-<tr><td>Hound buy</td><td>ZD or the bounce high, whichever is higher</td><td>The lowest point of the rising run that brought price back</td></tr>
-</tbody></table>
+<div class="figs">
+<figure class="fig" data-p="ladder"><figcaption>A trade is worth it only if it can gain more than it risks.</figcaption></figure>
+<figure class="fig" data-p="fees"><figcaption>The closer the stop, the more fees eat (at 0.03% per side).</figcaption></figure>
+<figure class="fig" data-w="wait"><figcaption>Too expensive now, but the qualifying price is above the reason line, so place an order there.</figcaption></figure>
+<figure class="fig" data-r="drop"><figcaption>② is too close to the target and the qualifying price is below the reason line, so skip it. Price later fell to the stop.</figcaption></figure>
+</div>
 <div class="tool" id="rr"><h3>Net R calculator</h3><p>It starts with a made-up Buy 3. For a short, just enter a stop above the entry.</p><div class="in" id="rrIn"></div><div class="res" id="rrOut" aria-live="polite"></div><p class="say" id="rrSay" aria-live="polite"></p></div>
-<h3>When it falls short of 1</h3>
-<figure class="fig" data-w="drop" data-flip="The trigger is too close to the first target. The trade only pays at the qualifying price, which is far on the wrong side of the reason line. Let it go."><figcaption>The trigger is too close to the first target. The trade only pays at the qualifying price, which is far on the wrong side of the reason line. Let it go.</figcaption></figure>
-<figure class="fig" data-r="drop"><figcaption>At ② price closed above the reason line. Only 502 was left to the target, against 2,134 at risk to the stop. The qualifying price was below the reason line, so let it go. Price hit the stop level about seven and a half hours later.</figcaption></figure>
-<p>Work out the <b>qualifying price</b>, the entry at which net R is exactly 1. For a long:</p>
-<ul><li>If it is above the reason line, place an order and wait for price to come back.</li><li>If it is below the reason line, let the trade go. To fill, price would first have to break your reason for entering.</li></ul>
-<div class="eq">Long: (target + stop) ÷ (2 + 4 × fee per side)<br>Short: (target + stop) ÷ (2 − 4 × fee per side)</div>
-<h3>When to cancel an order</h3>
-<p>Before it fills, cancel if price closes back below the reason line, touches the stop, reaches the first target, or the two views stop agreeing. For a Hound, cancel only when both views turn against it.</p>
-<h3>The closer the stop, the heavier the fees</h3>
-<p>With a fee of 0.03% per side:</p>
-<table class="stack"><thead><tr><th>Stop distance</th><th>Round-trip fee</th><th>Needed before fees</th></tr></thead><tbody>
-<tr><td>0.1%</td><td>0.60R</td><td>2.20R</td></tr><tr><td>0.2%</td><td>0.30R</td><td>1.60R</td></tr><tr><td>0.3%</td><td>0.20R</td><td>1.40R</td></tr><tr><td>0.5%</td><td>0.12R</td><td>1.24R</td></tr></tbody></table>
-<p>Slippage and funding costs are not included, so real results will be a little worse.</p>
 </section>
 
-<section class="ch" id="guard"><h2>Stop limits and the no-trade list</h2>
-<p class="lead">Before being right, make sure you cannot keep losing in the same place.</p>
-<h3>Reach one of these and stop</h3>
-<table class="stack"><thead><tr><th>Scope</th><th>Limit</th></tr></thead><tbody>
-<tr><td>One day</td><td>Down 2R, stop until tomorrow</td></tr>
-<tr><td>One week</td><td>Down 4R, stop until next week</td></tr>
-<tr><td>Open trades</td><td>Two at most. Markets that move together count as one</td></tr>
-<tr><td>One market</td><td>One trade at a time, no adding</td></tr>
-<tr><td><a href="#conflict">The same move</a></td><td>After two losses, or once a trade has reached its first target, no new trades</td></tr>
-<tr><td>The same key price</td><td>After two losses there, long or short, leave it alone</td></tr>
-<tr><td>Patterns</td><td>After two losses in a row in one direction, pause that direction until the direction layer confirms a new turning point</td></tr>
-</tbody></table>
-<h3>If any answer is yes, do not trade</h3>
-<ul>
-<li>Do the two views disagree, or is one neutral, and this is not a Hound?</li>
-<li>Are you trading against a direction both views share? Not even a Hound may.</li>
-<li>Has direction just turned, with no new turning point, and you want to trade the other way?</li>
-<li>Is the candle still open?</li>
-<li>Has none of the three entries fully completed, only a condition or two?</li>
-<li>Is the qualifying price on the wrong side of the reason line?</li>
-<li>Did you move the stop closer, or skip the nearest key price, to improve the numbers?</li>
-<li>Is the pattern widening, trading very thin, or the market closed?</li>
-</ul>
-<div class="note"><p>2R, 4R and “two losses” were chosen in advance, without data behind them. What matters is writing them down before you start, not changing them after a loss.</p></div>
+<section class="ch" id="trade"><h2>Size and exits</h2>
+<div class="figs">
+<figure class="fig" data-p="size"><figcaption>With a farther stop, buy less. The loss stays the same.</figcaption></figure>
+<figure class="fig" data-w="out1"><figcaption>Net R below 2: everything out at the first target.</figcaption></figure>
+<figure class="fig" data-w="out2"><figcaption>Net R of 2 or more: take half, then keep moving the stop up for the rest.</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="journal"><h2>Write every trade down</h2>
-<p class="lead">Only a record can tell you if the rules work. Log the trades you skipped too.</p>
-<table class="stack"><thead><tr><th>When</th><th>What to record</th></tr></thead><tbody>
-<tr><td>Before entry</td><td>A screenshot with no later candles on the right, both directions, which view gave the entry, reason line, entry, stop, first target, net R</td></tr>
-<tr><td>Tags</td><td>Whether the last drop of the pullback was shorter, whether there was divergence, whether the entry was inside a zone</td></tr>
-<tr><td>After exit</td><td>Actual result in R, slippage, any broken rules</td></tr>
-<tr><td>Trades not taken</td><td>The step where you stopped, and how many R it would have made</td></tr>
-</tbody></table>
-<h3>Keep separate books</h3>
-<ul><li>Keep one for each of the three views and one for the Hound, as if the others did not exist. A combined book favours whichever view fires first.</li><li>Track direction three ways: Structure alone, SMC alone, and both agreeing. Only then can you see whether agreement helps.</li></ul>
-<h3>How many trades are enough?</h3>
-<p>Collect at least 100, across both rising and falling markets, before drawing conclusions. The number 100 is a convention, not proof. Markets that move together are not separate samples.</p>
-<div class="note"><p><b>Do not adjust the numbers after seeing the results.</b> Fix settings such as 15%, 1.15 times and 1% before you test. Tune while looking at the answers and you can always produce a pretty record.</p></div>
+<section class="ch" id="guard"><h2>When to stop</h2>
+<figure class="fig" data-p="guard"><figcaption>At the thick line, stop. No new trades.</figcaption></figure>
+</section>
+
+<section class="ch" id="run"><h2>One full run-through</h2>
+<div class="figs">
+<figure class="fig" data-r="win"><figcaption>A real win: short at ②, everything out at the target at ④.</figcaption></figure>
+<figure class="fig" data-r="loss"><figcaption>A real loss: the rules were followed, and it still hit the stop for −1R.</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="practice"><h2>Practice charts</h2>
-<p class="lead">Each chart stops halfway. Make your call, then see what happens.</p>
+<p class="lead">Each chart stops halfway. Guess first, then look.</p>
 <p class="score" id="pScore" aria-live="polite"></p>
 <figure class="fig"><svg id="pSvg" role="img" aria-label="Practice chart"></svg><figcaption><span id="pInfo"></span></figcaption></figure>
 <h3 id="pQ"></h3><div class="opts" id="pOpts"></div><p class="why" id="pWhy" aria-live="polite"></p>
 <div class="pn"><button class="btn alt" id="pPrev">Previous</button><button class="btn" id="pNext">Next</button></div>
+</section>
+
+<section class="ch" id="journal"><h2>Write every trade down</h2>
+<figure class="fig" data-p="log"><figcaption>This is the record of the losing trade above.</figcaption></figure>
 </section>
 
 <section class="ch" id="terms"><h2>Glossary</h2>
@@ -695,29 +313,29 @@ var LANG = (function () {
 <table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody id="gl"></tbody></table><p id="none" hidden>No match. Try another word.</p>
 </section>
 
-<section class="ch" id="limits"><h2>Limits, and how this differs from the original</h2>
-<p class="lead">This method organises your thinking. It does not predict the future.</p>
-<h3>Stay sceptical about</h3>
-<ul><li><b>Results.</b> Nothing here has been backtested. Setting the three views against each other shows only that the rules do not contradict themselves and can be followed. It does not show that they make money.</li><li><b>Waiting.</b> A fractal needs its third candle to close, and a turning point needs a close past the line. What you see now may still change.</li><li><b>Hindsight.</b> Finished charts always look obvious, and make you overrate what you could have known.</li><li><b>Different exchanges.</b> Daily and weekly candles may start and end at different times, and that can change the direction.</li></ul>
-<h3>Where the rules come from</h3>
-<table class="stack"><thead><tr><th>Rule</th><th>Source</th><th>Cost</th></tr></thead><tbody>
-<tr><td>Pivot zones, three buys and sells, Hound</td><td>Adapted from Chan theory lessons</td><td>Using them for direction, and the invalidation line, are this site’s additions</td></tr>
-<tr><td>Candle ranges, sweeps, turn line, gaps</td><td>Adapted from common SMC practice</td><td>Requiring a gap means missing slow rises</td></tr>
-<tr><td>Three pushes, W bottom</td><td>Adapted from chart-pattern study</td><td>The 15% and 1.15 limits are this site’s own</td></tr>
-<tr><td>Two views agree, any of three enters</td><td>Chosen by this site</td><td>Fewer, later trades, and one wrong view is enough to get you in</td></tr>
-<tr><td>Reason line, stop limits</td><td>Chosen by this site</td><td>No data behind the numbers</td></tr>
-</tbody></table>
-<h3>Differences from the original theory</h3>
-<p>People read Chan theory in different ways. This site uses a version that is practical to apply. These points differ from the usual reading of the original Chinese essays.</p>
-<table class="stack"><thead><tr><th>Topic</th><th>This site</th><th>Usual reading</th></tr></thead><tbody>
-<tr><td>What makes a zone</td><td>The overlap of three legs in a row</td><td>The overlap of at least three consecutive moves from the level below. Using single legs is the smallest version</td></tr>
-<tr><td>Zone direction</td><td>Named up or down by how price entered</td><td>A zone has no direction. Direction comes from how zones sit relative to each other</td></tr>
-<tr><td>Buy 1</td><td>The low after a decline weakens, including small-to-big turns</td><td>Usually the low of a trend divergence. Range divergence gives a “quasi Buy 1”, and small-to-big turns wait for Buy 2</td></tr>
-<tr><td>Divergence</td><td>Length first. In the routine it is recorded and never blocks a trade</td><td>Often uses MACD area as an aid, and is central to finding buy and sell points</td></tr>
-<tr><td>Buy 3</td><td>Only asks whether closes stay outside the zone</td><td>Often requires the smaller move to finish completely</td></tr>
-<tr><td>Quasi Buy 2</td><td>A bottom fractal in an up zone after Buy 2</td><td>Mentions similar buys, but readers disagree on the exact conditions</td></tr>
-<tr><td>Hound setup</td><td>Trading the reverse of a failed signal</td><td>Not an original term</td></tr>
-</tbody></table>
+<section class="ch" id="limits"><h2>It always looks easy afterwards</h2>
+<div class="figs">
+<figure class="fig" data-r="before"><figcaption>At the time, this is all you can see.</figcaption></figure>
+<figure class="fig" data-r="later"><figcaption>Only later do you see this. The method has not been backtested and may not make money.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="candle"><h2>What one candle says</h2>
+<div class="figs">
+<figure class="fig" data-c="body"><figcaption>A big body means one side won. Long wicks mean no winner yet.</figcaption></figure>
+<figure class="fig" data-c="lap"><figcaption>Overlapping candles are going nowhere. Wait for a close outside.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="place"><h2>Pricey or cheap</h2>
+<div class="figs">
+<figure class="fig" data-w="prem"><figcaption>Above the halfway line is pricey, below it is cheap.</figcaption></figure>
+<figure class="fig" data-c="gap"><figcaption>Candles 1 and 3 do not touch. The space between them is the gap.</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="entry"><h2>Pullback, then a signal candle</h2>
+<figure class="fig" data-c="abc"><figcaption>A strong push, a weak pullback, then enter when price passes the signal candle.</figcaption></figure>
 </section>
 
 </main></div>
@@ -745,644 +363,256 @@ var LANG = (function () {
 <main>
 
 <section class="ch" id="system"><h2>看圖就照這四步</h2>
-<p class="lead">先看兩派是不是站同一邊，再等三派裡有一派說可以進。下單前，先算好看錯會賠多少。</p>
-<p>這裡把三種看圖的方法合在一起，你可以想成三個幫手：</p>
-<ul><li><b>結構派</b>：從纏論來的，看<a href="#zhongshu">中樞</a>和買賣點。它管方向，也能喊進場。</li><li><b>SMC 派</b>：看大家的<a href="#liquidity">止損堆</a>在哪、有沒有被掃掉。它也管方向，也能喊進場。</li><li><b>形態學派</b>：看<a href="#pattern">三推和 W 底</a>這種形狀。它只管進場。</li></ul>
-<table class="stack"><thead><tr><th>步驟</th><th>問自己</th><th>答案是「沒有」的話</th></tr></thead><tbody>
-<tr><td>① 方向</td><td>結構派和 SMC 派<a href="#agree">站同一邊</a>了嗎</td><td>先不開新單，只剩<a href="#hound">獵犬</a>可以看</td></tr>
-<tr><td>② 進場</td><td>三派裡，有一派的條件都到齊了嗎</td><td>繼續等。有一派就夠，不用等第二派</td></tr>
-<tr><td>③ 算價格</td><td>扣掉手續費，<a href="#netr">賺的還是比賠的多</a>嗎</td><td>掛單等好一點的價格，不然就放掉</td></tr>
-<tr><td>④ 出場</td><td>止損、目標、<a href="#trade">買多少</a>都寫好了嗎</td><td>先寫好再下單</td></tr>
-</tbody></table>
+<figure class="fig" data-p="flow"><figcaption>每一步都是「有」，才往下走。</figcaption></figure>
 <div class="tool" id="ck"><h3>進場檢查表</h3><p>打開你自己的圖，從第一題開始，過了就打勾。它會跟你說現在該等什麼。</p>
 <div class="seg" id="ckR" role="group" aria-label="進場種類"></div><div class="cks" id="ckL"></div><p class="say" id="ckSay" aria-live="polite"></p><button class="btn alt2" id="ckX">全部清除</button></div>
-<div class="note"><p><b>這套還沒有用舊資料測過，不保證會賺錢。</b>它的好處是每次都照一樣的做法，哪裡有問題，事後比較好找。先拿舊圖和小錢練習。</p></div>
 </section>
 
 <section class="ch" id="same"><h2>同一件事，三種說法</h2>
-<p class="lead">名詞一大堆，其實常常在講同一件事。看懂發生什麼事就好，不用背三套。</p>
-<table class="stack"><thead><tr><th>發生什麼事</th><th>結構派</th><th>SMC 派</th><th>形態學派</th></tr></thead><tbody>
-<tr><td>兩邊拉鋸</td><td>中樞、盤整</td><td>兩邊的止損越堆越多</td><td>高低點擠在一起，形狀慢慢出來</td></tr>
-<tr><td>推的人沒力了</td><td>背馳</td><td>掃過前低又收回來</td><td>三推越來越窄，或 W 底的右腳撐住</td></tr>
-<tr><td>換另一邊當家</td><td>收盤超過前一個反彈高點</td><td>收盤突破轉向線</td><td>收盤突破頸線或上緣</td></tr>
-<tr><td>第一次回頭看看</td><td>二買、三買</td><td>回到缺口</td><td>不一定要等回頭</td></tr>
-<tr><td>先騙你，再往反方向走</td><td>獵犬模型</td><td>先掃一邊，再去另一邊</td><td>假突破</td></tr>
-</tbody></table>
-<h3>方向為什麼要兩派都點頭</h3>
-<p>結構派看得出價格有沒有離開中樞，但反應慢。SMC 派只比兩根大 K 線，反應快，可是常常變來變去。等兩派都同意，機會會變少，也會慢一點，但比較不會一直猶豫。</p>
-<h3>一個理由不要算成三個</h3>
-<p>三派看的是<b>同一段價格</b>。一根大 K 線可能留下缺口，又突破轉向線，還超過頸線。感覺有三個理由，其實就是那一根 K 線。所以三派一起喊進場，也只進一筆，不加碼。</p>
-<div class="note"><p><b>很像，但不是一模一樣。</b>中樞一定要有三段漲跌。掃過前低又收回來，也不一定有背馳。</p></div>
+<figure class="fig" data-p="names"><figcaption>名字不一樣，講的常常是同一段走勢。</figcaption></figure>
+</section>
+
+<section class="ch" id="frames"><h2>五張圖，各看一件事</h2>
+<figure class="fig" data-p="frames"><figcaption>先選甲組或乙組，同一筆單從頭到尾都用同一組。</figcaption></figure>
 </section>
 
 <section class="ch" id="kline"><h2>先把 K 線整理乾淨</h2>
-<p class="lead">有些 K 線根本分不出誰高誰低。先把它們併成一根，圖會好看很多。</p>
-<p>每根 K 線都有最高價和最低價。如果一根整個被旁邊那根包住，就叫<b>包含</b>。這兩根比不出高低，所以要合併。</p>
-<h3>怎麼合併</h3>
-<p>先看合併之前，價格是往上還是往下走：</p>
-<div class="eq">往上走：高點挑高的，低點也挑高的<br>往下走：高點挑低的，低點也挑低的</div>
-<p>怎麼知道往上還是往下？跟前面那一根比就好。高點變高就是往上，高點變低就是往下。</p>
-<figure class="fig" data-c="incl"><figcaption>K3 整根被 K2 包住。K1 到 K2 是往上走，所以高點拿 22、低點拿 16，併成藍色那一根。</figcaption></figure>
-<p>併完的新 K 線，再跟下一根比。還是包住就再併一次，併到沒有為止。這一步只看最高和最低，不用管開盤和收盤。</p>
-</section>
-
-<section class="ch" id="candle"><h2>一根 K 線在說什麼</h2>
-<div class="note"><p><b>補充：</b>四步沒有用到這個，但學了可以看懂單獨一根 K 線在說什麼。</p></div>
-<p class="lead">一根 K 線就像一場小比賽。先看誰贏，再看贏多少。</p>
-<figure class="fig" data-c="body" data-flip><figcaption>左邊實體大、影線短，買方贏得很清楚。右邊實體小、影線長，還沒分出勝負。</figcaption></figure>
-<ul><li><b>趨勢K</b>：實體大、影線短，有一邊贏得很明顯。</li><li><b>非趨勢K</b>：實體小、影線長，兩邊還在拉鋸。</li></ul>
-<p>多大才算大？沒有固定答案，跟旁邊幾根比就知道。</p>
-<h3>疊在一起，就是沒有前進</h3>
-<figure class="fig" data-c="lap" data-flip><figcaption>前四根都疊在一起，價格沒有前進。第五根收盤突破範圍，才算有一方贏了。</figcaption></figure>
-<p>疊在一起的時候先不做，等收盤走出去再跟。五分鐘圖上疊成一團的 K 線，換到三十分鐘圖，可能就只是一根影線很長的小 K。這跟<a href="#level">放大看</a>是同一個道理。</p>
-<h3>影線是試過但失敗的痕跡</h3>
-<p>下影線很長，代表價格往下試過，但站不住。同一個地方連續兩次都下不去，就值得注意。不過一路下跌時，也常常看到長下影線。所以光看一根影線，不能決定方向，也不能進場。</p>
+<figure class="fig" data-c="incl"><figcaption>K3 被 K2 整個包住，就併成一根；往上走時，高點和低點都挑高的。</figcaption></figure>
 </section>
 
 <section class="ch" id="fractal"><h2>分型：三根 K 線看轉彎</h2>
-<p class="lead">三根 K 線，就能看出一個最小的轉彎。</p>
-<p>K 線整理完之後，隨便挑三根連在一起的來看：</p>
-<ul><li><b>頂分型</b>：中間那根最高，像一座小山。</li><li><b>底分型</b>：中間那根最低，像一個小谷。</li></ul>
-<p>「最高」是指它的高點和低點都比左右兩根高。「最低」就是都比左右兩根低。</p>
-<h3>轉得夠不夠力</h3>
-<p>看第三根走了多遠。先找第一根的<b>中線</b>，就是最高價加最低價除以二。頂分型的第三根收在中線下面，就比較有力；還收在中線上面，就比較弱。</p>
-<figure class="fig" data-c="fx" data-flip><figcaption>虛線是 K1 的中線。左邊的第三根收盤有越過中線，右邊沒有。</figcaption></figure>
-<p>弱的分型常常只是喘口氣，等等又往原本的方向走。這種叫<b>中繼分型</b>。</p>
-<h3>這個分型能不能信，看三件事</h3>
-<ol><li>它自己夠不夠力。</li><li>放到小一級的圖看，裡面有沒有越走越沒力（後面講<a href="#beichi">背馳</a>時會教）。</li><li>旁邊有沒有大圖上的重要支撐或壓力。</li></ol>
+<div class="figs">
+<figure class="fig" data-c="fx"><figcaption>第三根收盤越過第一根的中線，轉得比較有力。</figcaption></figure>
+<figure class="fig" data-r="fractal"><figcaption>中間那根最高，左右兩根都比較低，就是頂分型。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="move"><h2>一段漲跌</h2>
-<p class="lead">把谷底和山頂連起來，一堆 K 線就變成簡單的上上下下。</p>
-<p>底分型連到下一個頂分型，就是<b>一段上漲</b>。頂分型連到下一個底分型，就是<b>一段下跌</b>。要符合三個條件：</p>
-<ul><li>一個頂、一個底輪流來，而且不能用到同一根 K 線。</li><li>兩個分型中間，至少要有一根沒被用到的 K 線。</li><li>上漲的終點要比起點高，下跌的終點要比起點低。</li></ul>
-<figure class="fig" data-c="move" data-flip><figcaption>這是最短的一段：從最低那根數到最高那根，剛好五根 K 線。</figcaption></figure>
-<p>連續出現兩個頂分型，就用比較高的那個。連續兩個底分型，就用比較低的那個。</p>
-<div class="note"><p>有些人的規則比較鬆，沒關係。選一種就好，但選了就一直用它。今天這樣畫、明天那樣畫，後面就沒辦法比力氣了。</p></div>
+<div class="figs">
+<figure class="fig" data-c="move"><figcaption>底分型的最低點連到頂分型的最高點，中間至少隔一根，就是一段上漲。</figcaption></figure>
+<figure class="fig" data-r="leg"><figcaption>真的走勢也一樣，從最低連到最高，就是一段上漲。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="segment"><h2>線段</h2>
-<p class="lead">至少三段漲跌，而且前三段有疊到，就合成一個線段。</p>
-<p>線段就是大一號的「一段」，方向跟它的第一段一樣。往上的線段中間會有回落，只要結構沒壞，那都只是路上的小休息。</p>
-<h3>線段走到哪裡算完</h3>
-<p>拿往上的線段來說。把裡面每一段下跌都挑出來，每一段當成一根 K 線：起點是高點，終點是低點。這串「K 線」出現頂分型，往上的線段就走完了。</p>
-<figure class="fig" data-w="seg" data-flip><figcaption>藍色是挑出來的四段下跌。第三段的高點和低點都比左右兩段高，排成頂分型，所以線段走到最高點就結束。</figcaption></figure>
-<div class="note"><p>有一種特別情況：頂分型的前兩段中間有缺口，也就是價格沒有疊到。這時還要等反方向也出現分型才算數。剛開始知道有這件事就好。</p></div>
-<p>實際看盤時，很多人直接把大一級圖上的「一段」當成線段。像一小時圖上一個往下的線段，在四小時圖上常常就只是一段下跌。小圖和大圖的這種對應，後面會一直用到。</p>
+<figure class="fig" data-w="seg"><figcaption>藍色的下跌排成頂分型，這個往上的線段就走完了。</figcaption></figure>
+</section>
+
+<section class="ch" id="swing"><h2>轉折點：抓高低</h2>
+<div class="figs">
+<figure class="fig" data-c="swing"><figcaption>收盤超過最低那根的最高點，低點才算數。</figcaption></figure>
+<figure class="fig" data-r="swing"><figcaption>這次等了三根，收盤才越過虛線。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="zhongshu"><h2>中樞</h2>
-<p class="lead">連續三段漲跌都走過的價格區間，就叫中樞。這是整套方法的中心。</p>
-<div class="eq">上邊 ZG ＝ 三段的高點裡，最低的那個<br>下邊 ZD ＝ 三段的低點裡，最高的那個<br>ZG 比 ZD 高，中樞才算數</div>
-<figure class="fig" data-w="zs"><figcaption>①②③ 疊在一起的地方就是中樞。GG 和 DD 是最遠去過的高點和低點，中軸是 ZG 和 ZD 的正中間。</figcaption></figure>
-<figure class="fig" data-r="zs"><figcaption>三段漲跌都走過 96,750 到 97,600，這就是中樞。來回大約七小時後，價格才往上離開。</figcaption></figure>
-<p>只有兩段還不算，一定要等第三段。疊到的地方太窄也不算，這裡的標準是至少要有三段平均大小的 15%。</p>
-<p>你可以把中樞想成一塊磁鐵。離開的力氣不夠，價格常常又被吸回來。</p>
-<h3>上漲中樞和下跌中樞</h3>
-<p>看價格從哪邊進來。從下面漲上來的，叫<b>上漲中樞</b>。從上面跌下來的，叫<b>下跌中樞</b>。之後在中樞裡要先找買點還是賣點，就看這個。</p>
-<p>三段只疊到一點點的，叫<b>奔走中樞</b>。代表另一邊幾乎沒擋住，很快就被推走了。這種很容易漏畫。</p>
-<h3>中樞出來之後，會有三種走法</h3>
-<div class="trio">
-<figure class="fig" data-w="ext"><figcaption><b>延伸</b>價格一直跑回來，中樞越拉越長。超過九段，就當成大一級的中樞來看。</figcaption></figure>
-<figure class="fig" data-w="born"><figcaption><b>新生</b>價格走遠了，在別的地方又排出一個新的中樞，跟舊的沒疊到。</figcaption></figure>
-<figure class="fig" data-w="merge"><figcaption><b>擴展</b>兩個中樞去過的範圍碰在一起（虛線中間），就合成一個大一級的中樞。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="zs"><figcaption>三段漲跌都走過的價格，就是中樞。</figcaption></figure>
+<figure class="fig" data-r="zs"><figcaption>來回大約七小時，價格才往上離開。</figcaption></figure>
+<figure class="fig" data-w="ext"><figcaption>延伸：一直跑回來，中樞越拉越長。</figcaption></figure>
+<figure class="fig" data-w="born"><figcaption>新生：走遠了，在別的地方排出新的中樞。</figcaption></figure>
+<figure class="fig" data-w="merge"><figcaption>擴展：兩個中樞去過的地方碰在一起，合成更大的中樞。</figcaption></figure>
 </div>
 <div class="tool" id="calc"><h3>中樞計算器</h3>
 <p>填三段的高點和低點，再填離開之後回調的低點，看看是不是後面會教的<a href="#points">三買</a>。先幫你放了一組示範數字。</p>
 <div class="in" id="calcIn"></div><div class="res" id="calcOut" aria-live="polite"></div><p class="say" id="calcSay" aria-live="polite"></p></div>
 </section>
 
-<section class="ch" id="trend"><h2>現在是盤整還是趨勢</h2>
-<p class="lead">數一數有幾個中樞就知道了。</p>
-<div class="pair">
-<figure class="fig" data-w="range"><figcaption><b>盤整</b>只有一個中樞，價格在同一個地方跑來跑去。</figcaption></figure>
-<figure class="fig" data-w="trend" data-flip><figcaption><b>趨勢</b>至少兩個一樣大、同方向的中樞，而且彼此沒有疊到。</figcaption></figure>
+<section class="ch" id="trend"><h2>盤整還是趨勢</h2>
+<div class="figs">
+<figure class="fig" data-w="range"><figcaption>只有一個中樞，是盤整。</figcaption></figure>
+<figure class="fig" data-w="trend"><figcaption>兩個中樞一高一低、沒有疊到，是趨勢。</figcaption></figure>
+<figure class="fig" data-r="trend"><figcaption>真實的上漲趨勢：A 走完，再走出更高的 B。</figcaption></figure>
 </div>
-<figure class="fig" data-r="trend"><figcaption>兩個中樞一高一低，沒有疊到，這就是上漲趨勢。</figcaption></figure>
-<p>趨勢可以拆成 <b>a＋A＋b＋B＋c</b>。大寫的 A 和 B 是兩個中樞。小寫的 a 走進第一個中樞，b 連接兩個中樞，c 離開最後一個中樞。後面要比力氣，比的就是 b 和 c。</p>
-<h3>每段走勢都會走完</h3>
-<p>纏論叫它<b>走勢終完美</b>。意思是上漲、下跌、盤整，早晚都會走完，然後換成另外兩種的其中一種。</p>
-<p>所以跌完了，不代表馬上會大漲，也可能先盤整。兩種情況都先想好，比硬猜一邊好。</p>
 </section>
 
 <section class="ch" id="level"><h2>看不清楚，就放大看</h2>
-<p class="lead">大圖看不懂的地方，換小一級的圖來看。</p>
-<p>「級別」先當成你在看哪個週期的圖就好。常見的搭配是日線配四小時、四小時配一小時、三十分鐘配十五分鐘。嚴格來說，級別是結構一層一層疊出來的，跟週期只是差不多對得上。</p>
-<div class="pair">
-<figure class="fig" data-w="big" data-flip><figcaption><b>四小時圖</b>藍色這段回調，看起來就是一條直線。</figcaption></figure>
-<figure class="fig" data-w="zoom" data-flip><figcaption><b>一小時圖</b>同一段回調放大來看，裡面其實有三段，還能比前後兩次下跌誰比較有力。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="big"><figcaption>四小時圖上，這段回調只是一小段。</figcaption></figure>
+<figure class="fig" data-r="zoom"><figcaption>放大到一小時圖，裡面有兩次下跌，第二次比較短。</figcaption></figure>
 </div>
-<div class="pair">
-<figure class="fig" data-r="big"><figcaption>四小時圖上，這段回調看起來只是一小段。</figcaption></figure>
-<figure class="fig" data-r="zoom"><figcaption>把同一段回調放大到一小時圖，裡面有跌、彈、再跌三段，而且第二次跌得比較短。</figcaption></figure>
-</div>
-<h3>區間套：一層一層放大</h3>
-<p>大圖走到重要的地方，就放大到小一級，看裡面有沒有越走越沒力。沒有的話，大圖這段多半還沒走完。有的話，再往下一級看，一路找到轉彎的地方。</p>
-<h3>共振：大小圖都說同一件事</h3>
-<p>不同級別在同一個地方，都出現同方向的買賣點，就叫<b>共振</b>。這樣比較有把握，但不是一定會對。</p>
-<div class="note"><p>說「這裡是一買」之前，先講清楚是哪張圖的一買。四小時漲到一半的回調，在四小時圖上不會有新的一買。放到一小時圖上，它可能是一整段下跌，裡面就有一小時自己的一買。</p></div>
-</section>
-
-<section class="ch" id="bias"><h2>SMC 派：看大圖定方向</h2>
-<p class="lead">拿兩根收完的大 K 線來比，就知道現在偏哪一邊。</p>
-<p>把前一根的高點和低點當成上下兩條線，看剛收完的這根碰到線之後怎麼走。這招英文叫 CRT，意思是 K 線範圍規則。</p>
-<div class="trio">
-<figure class="fig" data-c="crtS" data-flip><figcaption><b>掃高後收回</b>影線越過前高，收盤又回到前高下方。偏向看跌，目標是這根的低點。</figcaption></figure>
-<figure class="fig" data-c="crtR" data-flip><figcaption><b>收盤突破前高</b>真的走出去了。偏向看漲，目標是這根的高點。</figcaption></figure>
-<figure class="fig" data-c="crtI"><figcaption><b>包在裡面</b>上面下面都沒碰到前一根的線。看不出方向，先不選邊。</figcaption></figure>
-</div>
-<div class="pair">
-<figure class="fig" data-r="crtS"><figcaption>掃高又收回來：日線衝過前高，收盤掉回下面。隔天就到了參考目標。</figcaption></figure>
-<figure class="fig" data-r="crtR"><figcaption>收盤突破前高：日線收在前高上面。隔天超過了這根的高點，後面就走得比較慢。</figcaption></figure>
-</div>
-<div class="tool" id="bs"><h3>方向計算器</h3><p>填兩根收完的週線或日線。裡面的數字只是範例，可以直接改。</p><div class="in" id="bsIn"></div><div class="res" id="bsOut" aria-live="polite"></div><p class="say" id="bsSay" aria-live="polite"></p></div>
-<h3>用在四步的哪裡</h3>
-<p>這就是第 ① 步裡 <b>SMC 派</b>的答案。只看<a href="#frames">背景層</a>剛收完的那根，跟它前一根比。每收完一根，就重看一次。</p>
-<ul><li>兩邊都掃過，收盤又回到裡面：算中性。</li><li>收盤剛好停在前高或前低：也算中性。</li><li>圖上寫的目標只是參考，到了就記一下。真正進場的目標，要看<a href="#netr">結構層的關鍵價位</a>。</li></ul>
-<h3>一直被一根大 K 線包住</h3>
-<figure class="fig" data-c="inside" data-flip><figcaption>後面的 K 線都在第一根的範圍裡。等範圍的低點被掃過又收回來，再看有沒有反向的機會。</figcaption></figure>
-<p>在範圍裡面，價格怎麼跑都有可能。看不清楚就先別動。</p>
-<div class="note"><p><b>有方向，不等於可以進場。</b>它只是告訴你要找買點還是賣點，而且還要<a href="#agree">結構派也同意</a>。</p></div>
-</section>
-
-<section class="ch" id="liquidity"><h2>止損堆與掃</h2>
-<p class="lead">很多人把止損放在差不多的地方，價格常常會先跑去碰一下。</p>
-<figure class="fig" data-w="pool"><figcaption>高點差不多高，上面就堆著做空的人的止損。低點差不多低，下面就堆著做多的人的止損。</figcaption></figure>
-<p>上面那堆常寫成 BSL，下面那堆叫 SSL。看它們有兩個用處：知道哪裡容易出現<b>假突破</b>，也大概知道價格想往哪裡跑。</p>
-<h3>是掃，還是真的突破</h3>
-<figure class="fig" data-c="wick" data-flip><figcaption>左邊衝過前高，收盤掉回來，這是掃。右邊收盤留在前高上方，這是突破。</figcaption></figure>
-<figure class="fig" data-r="sweep"><figcaption>影線衝過前高，把上面的止損掃掉，收盤又掉回來。接著就大跌。</figcaption></figure>
-<p>差別只看收盤。掃了又回來，就想反轉。真的突破了，就想跟著走。K 線還沒收完，先別急著說是哪一種。</p>
-<h3>掃完，又跌得比較沒力</h3>
-<p>掃很常見，不是每次都會反轉。如果剛好也有<a href="#beichi">背馳</a>，就更值得看：價格創新低，掃掉止損，又收回來，而且跌得比前一段沒力。這套做法裡，<a href="#smc-entry">SMC 派進場</a>就是從掃開始的。背馳記下來就好，沒有也可以。</p>
-<h3>先騙你一下，再真的走</h3>
-<p>常見的節奏有三段。先橫著走，兩邊都堆滿止損。再往錯的方向衝一下，掃掉一邊。最後才往真正的方向走，去碰另一邊。所以在中樞裡看到突破，先想想現在是哪一段。</p>
-<div class="note"><p><b>不要剛好站在止損堆前面進場。</b>在一排低點的上面一點點做多，很容易先被掃出去。等它掃完再收回來，位置會好很多。</p></div>
-</section>
-
-<section class="ch" id="place"><h2>現在算貴還是便宜</h2>
-<div class="note"><p><b>補充：</b>四步只用到這裡的「缺口」，其他的當成多一種看法就好。</p></div>
-<p class="lead">方向對了，買在不好的位置還是會賠。先看價格在整段的上半還是下半。</p>
-<figure class="fig" data-w="prem"><figcaption>從這段的低點量到高點，中間畫一條線。上半部偏貴，適合找賣點。下半部偏便宜，適合找買點。</figcaption></figure>
-<p>有些人規定，要做反轉就一定要買在便宜的那一半。四步沒有用這條，改用<a href="#netr">淨 R</a> 看離目標夠不夠遠。不過它還是很好的提醒：買在偏貴的地方，上面通常沒剩多少可以漲。</p>
-<div class="note"><p><b>先講清楚你量的是哪一段。</b>同一個價格，在一小時圖上可能偏貴，在日線上卻偏便宜。用小圖量的位置，目標也要用小圖的。</p></div>
-<h3>缺口</h3>
-<figure class="fig" data-c="gap" data-flip><figcaption>第 2 根漲得太快，第 1 根的高點和第 3 根的低點沒有碰到，中間留下缺口。價格回來碰到缺口後繼續上漲。</figcaption></figure>
-<p>這種缺口叫 FVG。上漲留下的缺口常變成支撐，下跌留下的常變成壓力。如果收盤整個穿過去，就會反過來，支撐變壓力、壓力變支撐，叫做 IFVG。</p>
-<h3>哪些地方值得等</h3>
-<ul><li>中樞的上邊和下邊。</li><li>大一級圖上的缺口。</li><li>一段漲跌的起點或終點，尤其是突破之後讓結構變樣的那種。</li><li>大行情開始前，最後一根反方向的 K 線。</li></ul>
-<p>有兩三個剛好在同一區，就可以多看一眼。但走到那裡只是提醒你開始注意，還不能進場。卡在<a href="#zhongshu">中軸</a>附近、兩邊都不靠，就不做。</p>
 </section>
 
 <section class="ch" id="beichi"><h2>背馳：越走越沒力</h2>
-<p class="lead">價格還在創新低，但這次跌得比上次沒力，這就是背馳。</p>
-<p>看到背馳，代表這段可能快走完了。上漲也一樣：還在創新高，但越推越推不動。</p>
-<div class="note"><p><b>在這四步裡，背馳只要記下來，不會用它擋單。</b>它能幫你看懂走到哪裡了。但背馳完常常再背馳一次，所以不拿它當進場條件。</p></div>
 <div class="tool"><h3>拉拉看，多短才算背馳</h3>
 <svg id="bcSvg" role="img" aria-label="前後兩段下跌的長度比較，拖動下方滑桿改變後一段的長度"></svg>
 <label for="bcR">後一段跌多長（前一段是 100）</label>
-<input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p><p class="hint">這裡用 80 當「明顯比較短」的標準，只是示範方便。真的看圖時沒有固定數字，要一眼看出差很多才算。</p></div>
-<h3>三種看法，照順序來</h3>
-<ol class="steps">
-<li><b>先比長度。</b>後一段有創新低，但明顯比較短，就是沒力了。中間有中樞的話，比走進中樞和離開中樞的那兩段。</li>
-<li><b>再看 MACD。</b>價格創新低，快慢線卻沒有跟著創新低，或柱子的面積小很多。</li>
-<li><b>最後看成交量。</b>價格還在走，量卻沒跟上，甚至變少。</li></ol>
-<p>兩段差不多長，看不出來，就比<b>斜率</b>，也就是誰比較陡。後一段比較平，就是比較沒力。後一段更陡，就不能說它沒力。</p>
-<figure class="fig" data-w="macd" data-flip="圖的下半部是 MACD 柱的示意。c 這段價格更高，柱子的面積卻比 b 小很多。"><figcaption>圖的下半部是 MACD 柱的示意。c 這段價格更低，柱子的面積卻比 b 小很多。</figcaption></figure>
-<div class="note"><p><b>順序不要反過來。</b>長度看不出沒力，只有 MACD 說背馳，很多時候是假的。要想半天才勉強說得通的背馳，也不要用。</p></div>
-<h3>看 K 線也會有感覺</h3>
-<figure class="fig" data-w="push2" data-flip><figcaption>價格兩次推向同一個高點都過不去，上漲快沒力了。</figcaption></figure>
-<figure class="fig" data-r="bei"><figcaption>價格又創新低，但這次跌得比較短，下面的 MACD 柱也小很多。後來就漲上去了。</figcaption></figure>
-<p>一整段還沒走完，K 線常常就先洩漏了。以上漲來說，注意這幾件事：</p>
-<ul><li>回調越來越常出現，也越來越深。</li><li>上漲的 K 線變小，下跌的 K 線變多。</li><li>兩次推到同一個地方，都過不去。</li></ul>
-<p>看到這些，就小心一點，或先收一些獲利。但還不能反過來做。要反過來，一樣要等<a href="#agree">兩派站到同一邊</a>。</p>
-<h3>沒有背馳的時候</h3>
-<p>後一段跟前一段一樣有力，甚至更長，就要想到它可能還會繼續走。跌很多了，不代表跌完了。</p>
+<input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p></div>
+<div class="figs">
+<figure class="fig" data-w="macd"><figcaption>價格創新低，MACD 柱卻小很多。</figcaption></figure>
+<figure class="fig" data-r="bei"><figcaption>真實的背馳：第二次跌得比較短，後來就漲上去了。</figcaption></figure>
+<figure class="fig" data-w="push2"><figcaption>兩次都推不過同一個高點，也是沒力了。</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="ending"><h2>一段走勢會怎麼結束</h2>
-<p class="lead">有四種結束的方式，轉彎的力道都不一樣。</p>
-<p>下面用上漲結束來說明，按按鈕可以看下跌的版本。藍色是拿來比力氣的兩段。</p>
-<div class="pair">
-<figure class="fig" data-w="e1" data-flip><figcaption><b>趨勢背馳</b>走出兩個以上的中樞才背馳。四種裡面最要注意的就是它。</figcaption></figure>
-<figure class="fig" data-w="e2" data-flip><figcaption><b>中樞背馳</b>只有一個中樞，離開的那段明顯比走進來的短。</figcaption></figure>
-<figure class="fig" data-w="e3" data-flip><figcaption><b>線段背馳</b>還沒有中樞，只能比前後兩段。很常見，可能只是休息。</figcaption></figure>
-<figure class="fig" data-w="e4" data-flip><figcaption><b>小轉大</b>後一段明明更有力，卻直接反轉。在這張圖裡看不到背馳。</figcaption></figure>
+<section class="ch" id="ending"><h2>一段走勢怎麼結束</h2>
+<div class="figs">
+<figure class="fig" data-w="e1"><figcaption>趨勢背馳：走出兩個中樞後，最後一段變短。</figcaption></figure>
+<figure class="fig" data-w="e2"><figcaption>中樞背馳：離開的那段比走進來的短。</figcaption></figure>
+<figure class="fig" data-w="e3"><figcaption>線段背馳：沒有中樞，只比前後兩段。</figcaption></figure>
+<figure class="fig" data-w="e4"><figcaption>小轉大：後一段更長，卻直接反轉。</figcaption></figure>
 </div>
-<h3>小轉大又分兩種</h3>
-<ol><li>小圖先背馳，帶著大圖一起轉。這種一層一層放大，找得到。</li><li>連最小的圖都沒有背馳，大圖還是轉了。這種事先看不出越走越沒力。</li></ol>
-<p>小轉大常出現在兩種時候：一種是走得又急又快，一種是碰到大圖的重要位置。遇到就提高警覺，但不要因為「感覺很像」就先反著做。等小圖的結構真的轉過來，或等二買、二賣出來，會穩一點。</p>
 </section>
 
 <section class="ch" id="again"><h2>背馳之後的兩個坑</h2>
-<p class="lead">背馳只是說原本那邊累了，沒有說另一邊已經上場。</p>
-<h3>第一個坑：背了又背</h3>
-<figure class="fig" data-w="again" data-flip><figcaption>後一段比較短，真的背馳了。但賣方沒有出手，買方休息完又往上推。</figcaption></figure>
-<figure class="fig" data-r="again"><figcaption>後一段比較短，看起來背馳了。結果只彈一下，又跌了一大段。這時候搶進去買就會賠。</figcaption></figure>
-<p>想少踩一點坑，可以多看兩件事：</p>
-<ul><li><b>好幾張圖一起背馳。</b>四小時背馳了，再看一小時、三十分鐘裡面是不是也背馳。</li><li><b>小圖真的轉過來了。</b>以上漲結束來說，看小圖有沒有先後出現一賣、二賣，甚至三賣。</li></ul>
-<h3>第二個坑：反彈完，會不會再破前低</h3>
-<p>這是看盤的經驗，不是理論規定的。它說的是下跌之後的反彈。先回頭看，前面那段下跌有沒有背馳。</p>
-<div class="pair">
-<figure class="fig" data-w="r1"><figcaption><b>前面沒有背馳</b>跌的力氣還在。反彈一沒力，就要小心再破前低。</figcaption></figure>
-<figure class="fig" data-w="r2"><figcaption><b>前面已經背馳</b>跌的力氣已經變小。反彈完再掉下來，不一定會破前低。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="again"><figcaption>背馳了，結果只彈一下又大跌，所以不要急著搶進去。</figcaption></figure>
+<figure class="fig" data-w="r1"><figcaption>前面沒有背馳，反彈完要小心再破前低。</figcaption></figure>
+<figure class="fig" data-w="r2"><figcaption>前面已經背馳，再掉下來不一定會破前低。</figcaption></figure>
 </div>
-<div class="note"><p>高點和低點附近有時會突然爆量。但量變大，也可能只是趨勢還在走。不要只看成交量就說要轉彎了。</p></div>
-</section>
-
-<section class="ch" id="shift"><h2>轉向線：第一個確認</h2>
-<p class="lead">掃過又收回來，只是「可能」要轉。收盤突破轉向線，才看得出另一邊真的出手了。</p>
-<figure class="fig" data-c="cisd" data-flip><figcaption>最低點前面，有一串連續下跌的 K 線，從「起點」開始。它的開盤價就是轉向線，收盤突破才算。</figcaption></figure>
-<figure class="fig" data-r="cisd"><figcaption>先跌破前低，再拉回來。收盤剛好越過轉向線，這就是第一個確認。後面也有回頭測試，不是一路往上。</figcaption></figure>
-<h3>怎麼畫</h3>
-<ol class="steps"><li>找到剛出來的最低點。</li><li>往回看，找跌到這個低點的最後一串下跌 K 線。中間夾了一根上漲 K，就從它後面重新數。</li><li>用這串第一根的開盤價，畫一條橫線。</li><li>等 K 線<b>收盤</b>在線上面。只有影線碰到不算。</li></ol>
-<p>這條線英文叫 CISD。做空的話，就找漲到最高點的那串上漲 K，等收盤跌破。</p>
-<h3>跟二買比，誰先誰後</h3>
-<table class="stack"><thead><tr><th>確認</th><th>什麼時候出現</th><th>特色</th></tr></thead><tbody>
-<tr><td>轉向線</td><td>最早，剛離開低點就有</td><td>價格好，但假的也多</td></tr>
-<tr><td>超過前一個反彈高點</td><td>晚一點</td><td>高點不再變低，結構開始變了</td></tr>
-<tr><td>二買</td><td>最晚，要等回調守住</td><td>比較可靠，但價格可能差一點</td></tr>
-</tbody></table>
-<p>這三個是同一次轉彎的前、中、後段。四步裡，<a href="#smc-entry">SMC 派進場</a>用轉向線，<a href="#chan-entry">結構派進場</a>用二買。</p>
-<div class="note"><p><b>位置不對的轉向線不要用。</b>前面沒有掃過止損堆，只是在區間中間隨便冒出來的，直接跳過。</p></div>
 </section>
 
 <section class="ch" id="points"><h2>一買、二買、三買</h2>
-<p class="lead">一買抓轉彎，二買看低點有沒有守住，三買看有沒有真的離開中樞。</p>
-<figure class="fig" data-w="bs" data-flip><figcaption>同一段走勢裡的三個買點。賣點就是整個反過來，按「上下顛倒」就能看。</figcaption></figure>
-<figure class="fig" data-r="bs"><figcaption>一買是最低點，二買沒有跌破它，三買守在中樞上面。這是事後標的，當下不會這麼清楚。</figcaption></figure>
-<table class="stack"><thead><tr><th>買點</th><th>在哪裡</th><th>走到哪算成功</th><th>好處和難處</th></tr></thead><tbody>
-<tr><td>一買</td><td>跌到沒力之後的最低點</td><td>漲過前一段下跌的起點，高點不再一直變低</td><td>價格最便宜，但最難抓，很容易買在半路</td></tr>
-<tr><td>二買</td><td>一買之後第一次回調的低點，沒有跌破一買</td><td>漲過前面的高點，繼續走</td><td>有一買可以防守，但上面可能被前高擋住</td></tr>
-<tr><td>三買</td><td>往上離開中樞後，回調的低點還在 ZG 上面</td><td>離開中樞，繼續往上</td><td>有機會跟到趨勢，但買得比較貴，也可能失敗</td></tr>
-</tbody></table>
-<h3>到哪裡就要承認看錯</h3>
-<ul><li>一買：跌破一買的低點，代表它其實還有力氣跌。</li><li>二買：一樣看一買的低點，跌破就不算了。</li><li>三買：跌回 ZG 下面，代表沒有真的離開中樞。</li></ul>
-<div class="note"><p><b>剛開始先學二買和三買。</b>一買要在還在跌的時候就下判斷，很吃經驗。遇到跌得又直又急、也看不到背馳，連一買在哪都還不知道。</p></div>
-<div class="note"><p><b>小轉大也可能走出一買。</b>那個低點沒有背馳可以參考，當下很難認出來。等二買出來再說，比較穩。</p></div>
+<div class="figs">
+<figure class="fig" data-w="bs" data-flip><figcaption>整頁最後要看懂的就是這張圖：一買、二買、中樞、三買。</figcaption></figure>
+<figure class="fig" data-r="bs"><figcaption>真實走勢裡的一買、二買、三買。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="like2"><h2>類二買與類二賣</h2>
-<p class="lead">二買過了，三買還沒來，中間這段震盪就靠類二買找位置。</p>
-<p>「類」就是「很像」的意思。三個條件都要有：</p>
-<ol><li>在二買<b>之後</b>才出現。</li><li>這段震盪已經有三段漲跌疊在一起，變成上漲中樞。</li><li>中樞裡出現底分型。</li></ol>
-<p>它可以比二買高，也可以比二買低，而且可以有好幾個。比二買高的話，表示底部越墊越高，比較理想。</p>
-<h3>第一種：中樞一直拉長</h3>
-<figure class="fig" data-w="l21" data-flip><figcaption>二買之後走出中樞，價格來回跑。靠近下邊的底分型，都可能是類二買。</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>跟上面那張真實走勢是同一段，放大來看。二買之後，價格在中樞裡又回到下邊附近，這就是類二買的位置。</figcaption></figure>
-<p><b>先選邊。</b>上漲中樞先找類二買，下跌中樞先找類二賣。想反著做，要有更大的圖給你理由。</p>
-<p><b>再等三件事都到齊：</b></p>
-<ol><li>這張圖出現分型：做多看底分型，做空看頂分型。</li><li>小一級的圖出現背馳。</li><li>位置要靠邊：做多要夠低，做空要夠高。</li></ol>
-<p>不要在中軸附近進場。那裡離兩邊都差不多，很容易一下賺、一下賠。目標先看中樞的另一邊。</p>
-<h3>第二種：漲到一半休息</h3>
-<figure class="fig" data-w="l22" data-flip><figcaption>回調守在舊中樞的 ZG 上方，是三買。它和後面的走勢又排出新的上漲中樞，裡面的底分型就是類二買。</figcaption></figure>
-<p>這裡有兩個地方可以看。第一個是新中樞裡的底分型，用小一級的背馳來確認。第二個是後來突破新中樞的地方。</p>
-<div class="note"><p>同方向的中樞走到第二個，就要開始注意趨勢背馳。走到第三個之後，就別再用這招追了。</p></div>
+<div class="figs">
+<figure class="fig" data-w="l21"><figcaption>二買之後在中樞裡來回，靠近下邊的低點就是類二買。</figcaption></figure>
+<figure class="fig" data-r="like2"><figcaption>真實走勢：類二買出現在中樞的下邊，不在中軸。</figcaption></figure>
+<figure class="fig" data-w="l22"><figcaption>也可能出現在三買之後的新中樞裡。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="third"><h2>這個三買好不好</h2>
-<p class="lead">離開中樞、回調、沒有跌回去，看起來很簡單。難的是看出它是不是真的離開。</p>
-<div class="pair">
-<figure class="fig" data-w="b3ok" data-flip><figcaption><b>成功</b>回調守住 ZG，很快就突破前高。</figcaption></figure>
-<figure class="fig" data-w="b3no" data-flip><figcaption><b>失敗</b>反彈過不了前高，高點越來越低，最後跌回中樞。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="b3ok"><figcaption>成功：回調沒回到中樞，接著又創新高。</figcaption></figure>
+<figure class="fig" data-r="b3no"><figcaption>失敗：沒過前高，接著跌穿中樞。</figcaption></figure>
 </div>
-<div class="pair">
-<figure class="fig" data-r="b3ok"><figcaption>成功的三買：回調離 ZG 很遠就停住，接著又創新高。</figcaption></figure>
-<figure class="fig" data-r="b3no"><figcaption>失敗的三買：第二次往上沒過前高，接著一口氣跌穿中樞。</figcaption></figure>
-</div>
-<h3>進場前，把這次回調放大看</h3>
-<ol class="steps">
-<li>先看回調的低點還在不在 ZG 上面。</li>
-<li>換到小一級的圖，看回調有沒有走完一個往下的線段。至少要有前後兩次下跌，才有東西可以比。</li>
-<li>比這兩次下跌。後一次比較沒力，才算小一級背馳。有兩段可以比，不代表一定有背馳。</li>
-<li>小一級出現一買，剛好這張圖也是三買，就是大小圖一起共振。</li></ol>
-<h3>看它是怎麼離開的</h3>
-<p>好的離開很好認：一根大 K 線收在中樞外面，後面幾根也越走越遠。如果只超出一點點，又一直黏在邊邊，可能只是在掃外面的<a href="#liquidity">止損堆</a>。</p>
-<h3>中樞越簡單越好</h3>
-<p>三段排出中樞，第四段還在裡面，第五段就離開，這是簡單的中樞。走了五、六段還在裡面繞，就是拉長的中樞，這時候突破很容易又被拉回來。在拉長的中樞裡，靠上面先找賣點，靠下面先找買點，不要一突破就追。</p>
-<h3>三買也會失敗</h3>
-<p>常見的原因有：這波快走到底了、上漲已經背馳，或上面剛好碰到更大的圖的賣點。</p>
-<h3>可以一突破就進場嗎</h3>
-<p>有時候價格一離開中樞就一路衝，不給你回調。所以有人一突破 ZG 就做多，一跌破 ZD 就做空。問題是假突破很多，大家又都擠在邊邊進場，很容易被來回洗出去。剛開始先不要用。</p>
 </section>
 
 <section class="ch" id="two-three"><h2>2+3 買點</h2>
-<p class="lead">同一個低點，是二買，剛好也是三買。</p>
-<div class="pair">
-<figure class="fig" data-w="b23" data-flip><figcaption><b>2+3 買點</b>上漲穿過整個中樞，第一次回調守在 ZG 上方。</figcaption></figure>
-<figure class="fig" data-w="only2" data-flip><figcaption><b>只是二買</b>回調沒破一買，但掉回中樞裡，所以不是三買。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-r="b23"><figcaption>上漲穿過整個中樞，第一次回調又守在上面，二買剛好也是三買。</figcaption></figure>
+<figure class="fig" data-w="only2"><figcaption>回調掉回中樞裡，就只是二買。</figcaption></figure>
 </div>
-<figure class="fig" data-r="b23"><figcaption>一買之後，價格一口氣穿過整個中樞。第一次回調停在 ZG 上面，所以是二買，也是三買。</figcaption></figure>
-<ol class="steps">
-<li>先有三段漲跌排出的下跌中樞，把 ZG 標出來。</li>
-<li>價格跌破中樞，越跌越沒力，走出一買。</li>
-<li>一買之後的上漲，要穿過<b>整個</b>中樞。沒穿過，就不是 2+3。</li>
-<li>第一次回調沒有創新低，所以是二買。低點也還在 ZG 上面，所以又是三買。</li>
-<li>換到小圖，等低點附近走出像 W 的兩隻腳，第二隻腳踩穩再進場。</li>
-<li>目標先看前一段的高點，到了可以分幾次賣。</li></ol>
 </section>
 
-<section class="ch" id="hound"><h2>獵犬模型：唯一的例外</h2>
-<p class="lead">大家都覺得會跌，價格卻往上衝。賣點失敗了，反而變成買點。</p>
-<figure class="fig" data-w="hound" data-flip><figcaption>① 收盤越過看起來像三賣的那個高點，② 也回到中樞裡面。兩個都有才能進場，目標先看中樞的另一邊。</figcaption></figure>
-<figure class="fig" data-r="hound"><figcaption>跌出中樞後反彈，看起來像三賣。結果收盤超過反彈高點，也回到 ZD 上面，後來走到中樞的另一邊。</figcaption></figure>
-<h3>獵犬買點怎麼來的</h3>
-<ol class="steps">
-<li><b>跌出去：</b>結構層收盤跌出 ZD。</li>
-<li><b>很像三賣：</b>反彈出一個高點，而且這段時間都沒有收盤回到 ZD 上面。</li>
-<li><b>結果失敗：</b>進場層收盤超過那個高點，也回到 ZD 上面。這一根就是觸發。</li></ol>
-<p>沒有第 2 步，直接就收回來的，叫假跌破。記下來就好，不能用獵犬的規則進場。</p>
-<h3>它特別在哪裡</h3>
-<table class="stack"><thead><tr><th>項目</th><th>一般進場</th><th>獵犬</th></tr></thead><tbody>
-<tr><td>方向</td><td>兩派要站同一邊</td><td>兩派不同邊，或有一派中性，也能做。但兩派都偏空時，不做獵犬買</td></tr>
-<tr><td>理由線</td><td>看是哪一派進場</td><td>ZD 和反彈高點，挑比較高的</td></tr>
-<tr><td>止損</td><td>看是哪一派進場</td><td>拉回來那一串連續上漲 K 線，放在它最低點的外面</td></tr>
-<tr><td>出場</td><td>賺得夠多可以留一半</td><td>到第一目標就全部出場</td></tr>
-</tbody></table>
-<p>如果算出來的止損跑到中樞裡面，就改用反彈高點之後的最低點。<a href="#agree">剛轉彎，先別急著做回去</a>這條，獵犬也要遵守。</p>
-<h3>什麼時候就不算了</h3>
-<p>結構層收盤跌破反彈前的低點，這個反彈高點就不要用了，等下一個。如果換了新中樞，或收盤已經超過 ZG，整次都不算。</p>
-<div class="note"><p><b>三買失敗也是一樣的道理。</b>看起來像三買，結果價格跌破關鍵的低點，又回到中樞裡，就是獵犬賣點，目標是中樞的下邊。按圖上的按鈕就能看。</p></div>
-<p>為什麼會這樣？因為剛才那次離開，已經掃掉一邊的止損，相信它的人也被套住了，價格就容易被拉到中樞的另一邊。這種機會很少，可能要等很久。</p>
-</section>
-
-<section class="ch" id="entry"><h2>等回調，再等訊號K</h2>
-<div class="note"><p><b>補充：</b>這是另一種進場方法，四步沒有用到。不要跟三派的進場混著用，不然事後分不出是哪一種有用。</p></div>
-<p class="lead">先看誰比較強，等另一邊反擊得軟軟的，再跟著強的那邊進場。</p>
-<figure class="fig" data-c="abc" data-flip><figcaption>A 是有力的上漲，b 是沒力的回調。出現訊號K後，在它的高點掛條件單，突破才成交。</figcaption></figure>
-<h3>A：先要有人用力推</h3>
-<p>在進場的小圖上，連續 4 根以上同方向，裡面至少 2 根是<a href="#candle">趨勢K</a>。只有 3 根的話，要有一根特別大。</p>
-<h3>b：回調要軟</h3>
-<p>回調的 K 線越小越好。出現下面任何一種，這次就放掉：</p>
-<ul><li>連續 3 根以上反方向的 K 線。</li><li>價格回到 A 的起點。</li></ul>
-<h3>訊號K：可以動手了</h3>
-<p>回調中又出現一根跟 A 同方向的 K 線，等它收完。</p>
-<table class="stack"><thead><tr><th>做法</th><th>好處</th><th>壞處</th></tr></thead><tbody>
-<tr><td>收完直接進</td><td>價格比較好</td><td>可能根本沒突破就掉頭</td></tr>
-<tr><td>在訊號K高點掛條件單</td><td>多確認一次</td><td>價格比較差，止損比較遠</td></tr>
-</tbody></table>
-<p>條件單就是價格走到那裡才會成交的單，剛開始可以先用這種。還沒成交，價格又創了回調新低，就取消，等下一根訊號K。</p>
-<h3>用在哪裡最好</h3>
-<p>回調剛好掉進<a href="#place">缺口</a>，或停在<a href="#points">二買、三買</a>的位置，就等於結構、位置和 K 線都幫你說話。大方向不對的話，訊號K再漂亮也不做。</p>
-</section>
-
-<section class="ch" id="trade"><h2>買多少、怎麼出場</h2>
-<p class="lead">每一筆最多賠掉帳戶的 1%，手續費也算在裡面。</p>
-<h3>先算要買多少</h3>
-<div class="eq">數量 ＝ 帳戶 × 1% ÷（止損距離＋一買一賣的手續費）</div>
-<p>止損比較遠，就買少一點，賠的錢還是一樣。在<a href="#netr">淨 R 計算器</a>填帳戶金額，它會直接幫你算。</p>
-<h3>進場之後</h3>
-<table class="stack"><thead><tr><th>情況</th><th>怎麼做</th></tr></thead><tbody>
-<tr><td>淨 R 不到 2</td><td>到第一目標全部出場</td></tr>
-<tr><td>淨 R 有 2 以上</td><td>到第一目標先出一半，另一半的止損搬到保本價</td></tr>
-<tr><td>這筆是獵犬</td><td>不管幾 R，到第一目標全部出場</td></tr>
-<tr><td>碰到止損</td><td>影線碰到就出場，不要再買來攤平</td></tr>
-<tr><td>兩派不站同一邊了</td><td>照原本的止損和目標走，不用提早跑</td></tr>
-</tbody></table>
-<p>保本價就是進場價再加上一買一賣的手續費，在這裡出場不賺不賠。</p>
-<h3>剩下的一半怎麼顧</h3>
-<ul><li>結構層每次收盤創新高，就把止損搬到前面那次回調低點的外面。</li><li>結構層走出反方向的三推或 M 頭，就搬到它的理由線外面。</li><li>止損只能往對你有利的方向搬。</li></ul>
-<h3>為什麼 1R 就到的目標，不能只出一半</h3>
-<p>在 1R 出一半，另一半搬到保本，最差的贏法只賺 0.5R，可是輸一次要賠 1R。每次都這樣的話，三次要贏兩次才打平。所以目標太近，不如一次賣完。</p>
-<h3>進場看收盤，止損看影線</h3>
-<p>收盤是看「結構變了沒」，止損是管「最多賠多少」。如果等收盤才止損，賠的錢會超過先算好的 1%。壞處是，有時候剛被掃出去，價格又走回來。</p>
-<div class="note"><p><b>發現自己急著想賺回來，就先停手。</b>提早賣掉，結果看到價格走到目標，常常比賠錢還難受。這時候最容易亂下單。</p></div>
-</section>
-
-<section class="ch" id="conflict"><h2>三派一起喊進場，聽誰的</h2>
-<p class="lead">先把規則講好，到時候就不用猶豫。</p>
-<table class="stack"><thead><tr><th>情況</th><th>怎麼做</th><th>為什麼</th></tr></thead><tbody>
-<tr><td>三派一個接一個喊進場</td><td>先成交的算，其他掛單撤掉</td><td>三派看的是同一段價格，再進一筆就等於加碼</td></tr>
-<tr><td>同一時間都能進</td><td>用止損最遠的那個</td><td>止損越近，帳面越好看，也越容易被掃掉</td></tr>
-<tr><td>一派止損了</td><td>另外兩派有新的機會，還可以進</td><td>同一派在同一段最多成交一次。獵犬另外算</td></tr>
-<tr><td>獵犬買和獵犬賣一起出現</td><td>兩個都不做</td><td>兩邊都在騙人，看不出答案</td></tr>
-<tr><td>看到一排差不多低的低點</td><td>當成止損堆，等它被掃過再收回來</td><td>站在它前面先買，很容易先被掃出去</td></tr>
-<tr><td>看到背馳，但方向還沒變</td><td>記下來，照原本的計畫走</td><td>背馳完可能再背馳，光看它不能說已經轉了</td></tr>
-<tr><td>半路上還有一個關鍵價位</td><td>把它當第一目標，重算一次</td><td>假裝沒看到，只是讓數字變好看</td></tr>
-</tbody></table>
-<div class="note"><p><b>「同一段」是從哪裡到哪裡？</b>做多的話，從結構層最近一個成立的高點開始，到下一個高點成立為止，都算同一段。中間一直創新低，也還是同一段，虧了幾次要接著算，不能歸零。</p></div>
-</section>
-
-<section class="ch" id="run"><h2>從頭到尾走一次</h2>
-<p class="lead">先看三張示意圖，數字是編的。再看兩筆真實走勢，一筆賺、一筆賠。</p>
-<h3>一、三買，照著做完</h3>
-<figure class="fig" data-w="hero"><figcaption>② 收盤超過理由線 234，可以進場。③ 止損放在回調最低點外面。④ 到第一目標先出一半。</figcaption></figure>
-<ol class="steps">
-<li><b>方向：</b>背景層收在前高上面，SMC 派偏多。方向層也離開中樞了，結構派也偏多。兩派站同一邊。</li>
-<li><b>進場：</b>結構層的中樞是 170 到 200。離開後漲到 300，回調先跌到 222，彈到 234，再跌到 210，都還在 200 上面。接著收盤 236，超過 234，結構派的三買觸發。</li>
-<li><b>算價格：</b>止損 209，看錯賠 27。第一目標是前高 300，看對賺 64。扣掉手續費，淨 R 大約 2.35。</li>
-<li><b>出場：</b>超過 2，所以到 300 先出一半，另一半搬到保本價。帳戶有 10,000 的話，大約買 3.7。</li></ol>
-<h3>二、獵犬，兩派不同邊也能做</h3>
-<figure class="fig" data-w="hound"><figcaption>① 超過反彈高點 208，② 回到中樞下邊 220 的上面，目標是上邊 258。</figcaption></figure>
-<ol class="steps">
-<li><b>方向：</b>SMC 派偏多，結構派還在偏空。一般的單不能做，只剩獵犬可以看。</li>
-<li><b>進場：</b>跌出 220 後到了 180，反彈到 208，沒有回到中樞，看起來像三賣。接著拉回到 196，再往上收在 222，超過 208，也回到 220 上面。</li>
-<li><b>算價格：</b>止損 195，看錯賠 27。到 258 可以賺 36，淨 R 大約 1.32，有超過 1。</li>
-<li><b>出場：</b>獵犬不留單，到 258 全部賣掉。</li></ol>
-<h3>三、方向看對了，還是要放掉</h3>
-<figure class="fig" data-w="drop"><figcaption>進場價 109.6，幾乎已經貼著第一目標 110。</figcaption></figure>
-<ol class="steps">
-<li><b>方向：</b>兩派都偏多。</li>
-<li><b>進場：</b>從 110 跌到 100，彈到 109.5，再跌到 101。收盤 109.6 超過理由線 109.5，觸發了。</li>
-<li><b>算價格：</b>止損 99.9，目標 110，還沒扣費就只有 0.04R。達標價大約 104.9，比理由線低很多，所以放掉。</li></ol>
-<h3>四、真實走勢：做空，賺了一筆</h3>
-<figure class="fig" data-r="win"><figcaption>② 是進場，④ 是出場。做空跟做多整個反過來，止損在上面，目標在下面。</figcaption></figure>
-<ol class="steps">
-<li><b>方向：</b>日線看 SMC 派，4 小時看結構派，兩派都偏空。</li>
-<li><b>進場：</b>1 小時的中樞是 4,394 到 4,441。跌出去後反彈，一直沒回到中樞裡。15 分收盤 4,313.9，跌破理由線 4,316.7，三賣觸發。</li>
-<li><b>算價格：</b>止損 4,388.7，看錯賠 75。目標是前低 4,225.9，看對賺 88。淨 R 大約 1.1，剛好有過。</li>
-<li><b>出場：</b>不到 2，所以到目標全部出場。大約四小時後就到了。</li></ol>
-<h3>五、真實走勢：照規則做，還是賠了</h3>
-<figure class="fig" data-r="loss"><figcaption>② 進場後沒有往上走，④ 就碰到止損了。</figcaption></figure>
-<ol class="steps">
-<li><b>方向：</b>兩派都偏多。</li>
-<li><b>進場：</b>1 小時的中樞是 1,894 到 1,913，回調一直守在上面。15 分收盤 2,006.9，超過理由線 1,999，三買觸發。</li>
-<li><b>算價格：</b>止損 1,972.4，目標 2,069.9，淨 R 大約 1.7，有過。</li>
-<li><b>出場：</b>一個多小時後就碰到止損，賠掉 1R。</li></ol>
-<p>這筆沒有做錯，就是賠了。所以每一筆都要先講好最多賠多少，不能覺得條件都到齊就一定會賺。</p>
-<div class="note"><p><b>大部分時候，你都會停在半路。</b>兩派不同邊就等，算出來不划算就放掉。什麼都不做，也是照規則走。</p></div>
-</section>
-
-<section class="ch" id="frames"><h2>五張圖，各看一件事</h2>
-<p class="lead">開圖之前先選甲組或乙組。同一筆單，從頭到尾都用同一組。</p>
-<table class="stack"><thead><tr><th>層</th><th>看什麼</th><th>甲組</th><th>乙組</th></tr></thead><tbody>
-<tr><td>背景層</td><td>SMC 派看方向</td><td>週線</td><td>日線</td></tr>
-<tr><td>方向層</td><td>結構派看方向</td><td>日線</td><td>4 小時</td></tr>
-<tr><td>結構層</td><td>找重要價位和目標，三派一起用</td><td>4 小時</td><td>1 小時</td></tr>
-<tr><td>進場層</td><td>結構派和 SMC 派找進場</td><td>1 小時</td><td>15 分</td></tr>
-<tr><td>型態層</td><td>形態學派找進場</td><td>15 分</td><td>5 分</td></tr>
-</tbody></table>
-<p>甲組比較慢，止損比較遠，手續費吃掉的比例小。乙組機會多，但手續費比較傷。</p>
-<h3>哪些價位算重要</h3>
-<p>後面說的「關鍵價位」，就是這幾種：</p>
-<ul><li>結構層中樞的上邊 ZG 和下邊 ZD。</li><li>結構層或更大的圖上的<a href="#swing">轉折點</a>。要拿來當目標的話，得是還沒被影線碰過的。</li><li>上一週的最高和最低。乙組再加上昨天的最高和最低。</li></ul>
-<div class="note"><p><b>只看收完的 K 線。</b>還沒收完的會一直變，你的答案也會跟著一直變。</p></div>
-<div class="note"><p>這兩組週期是給幾乎 24 小時都在交易的商品用的。股票會休市，隔天還會跳空開盤，不能直接拿來用。</p></div>
-</section>
-
-<section class="ch" id="swing"><h2>轉折點：抓高低</h2>
-<p class="lead">收盤超過舊高，低點才算數。只有這一條規則，誰來畫都一樣。</p>
-<figure class="fig" data-c="swing" data-flip><figcaption>虛線畫在最低那根 K 線的最高點。後面有 K 線收盤越過它，這個低點就成立。</figcaption></figure>
-<figure class="fig" data-r="swing"><figcaption>最低那根的最高點畫一條線。三根之後收盤超過它，低點就成立了。</figcaption></figure>
-<ol class="steps"><li>記住目前最低的那根 K 線，在它的最高點畫一條線。</li><li>後面又有更低的，就換成新的那根，線也重畫。</li><li>有 K 線<b>收盤</b>超過這條線，低點就成立。</li><li>接著換找高點，做法全部反過來。</li></ol>
-<p>高點和低點一定輪流出現。每一段至少要有 2 根同方向的 K 線。只有 1 根的話不算換邊，原本那段繼續走。</p>
-<h3>跟分型差在哪</h3>
-<p><a href="#fractal">分型</a>和<a href="#move">一段漲跌</a>幫你看懂結構是怎麼來的。真的要照四步畫圖時，用抓高低就好，因為只有一條規則，也不用先合併 K 線。這樣畫出來的段會比較短、比較多，中樞也會小一點。</p>
-<div class="note"><p><b>還沒成立的轉折點，先不要用。</b>你可以先畫虛線，旁邊寫「收盤超過多少才算」。但不要拿它看方向，也不要拿它放止損。</p></div>
+<section class="ch" id="bias"><h2>SMC 派：看大圖定方向</h2>
+<div class="figs">
+<figure class="fig" data-c="crtS"><figcaption>掃過前高又收回來，偏向看跌。</figcaption></figure>
+<figure class="fig" data-c="crtR"><figcaption>收盤突破前高，偏向看漲。</figcaption></figure>
+<figure class="fig" data-c="crtI"><figcaption>上下都沒碰到，看不出方向。</figcaption></figure>
+<figure class="fig" data-r="crtS"><figcaption>真實的掃高：隔天就跌到目標。</figcaption></figure>
+<figure class="fig" data-r="crtR"><figcaption>真實的突破：收盤站在前高上面，隔天再創新高。</figcaption></figure>
+</div>
+<div class="tool" id="bs"><h3>方向計算器</h3><p>填兩根收完的週線或日線。裡面的數字只是範例，可以直接改。</p><div class="in" id="bsIn"></div><div class="res" id="bsOut" aria-live="polite"></div><p class="say" id="bsSay" aria-live="polite"></p></div>
 </section>
 
 <section class="ch" id="lean"><h2>結構派：看中樞定方向</h2>
-<p class="lead">看方向層的中樞。價格走出去了，或走出去又失敗跑回來，都會告訴你方向。</p>
-<div class="pair">
-<figure class="fig" data-w="leanUp" data-flip><figcaption><b>離開中樞</b>收盤高過 ZG，也高過最近一個成立的高點，就偏多。</figcaption></figure>
-<figure class="fig" data-w="leanBack" data-flip><figcaption><b>跌出後失敗</b>跌出中樞，反彈出一個高點。後來收盤回到 ZD 上方，也越過那個高點，就偏多。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="leanUp"><figcaption>收盤離開中樞，偏多；跌破失效線就不算了。</figcaption></figure>
+<figure class="fig" data-w="leanBack"><figcaption>跌出去又收回來，也偏多。</figcaption></figure>
+<figure class="fig" data-r="lean"><figcaption>真實走勢：低點墊高，失效線就跟著往上搬。</figcaption></figure>
 </div>
-<figure class="fig" data-r="lean"><figcaption>收盤高過中樞，也高過前一個高點，結構派變成偏多。後來低點墊高，失效線也跟著往上搬。</figcaption></figure>
-<p>沒有中樞，就是中性。同一次跌出去，第二種情況只能用一次。</p>
-<h3>失效線：跌破就不算偏多了</h3>
-<p>一偏多，就馬上畫一條失效線。收盤跌破它，就變回中性。</p>
-<ul><li>因為離開中樞才偏多：ZG 和最近的低點，挑比較高的那個。</li><li>因為跌出去又失敗才偏多：用最近的低點。</li><li>後面每出現一個更高的低點，線就跟著往上搬。只能往上，不能往下。</li></ul>
-<div class="note"><p><b>看到<a href="#beichi">背馳</a>，方向也不變。</b>背馳完，價格還是可能再創新高。記下來就好，不用因為它不敢進場，也不要因為它就反過來做。</p></div>
 </section>
 
 <section class="ch" id="agree"><h2>兩派站同一邊，才開新單</h2>
-<p class="lead">兩派各自說偏多、偏空還是中性，再放在一起看。中性不算同意。</p>
 <div class="tool" id="ag"><h3>放在一起看</h3><p>點一下兩派現在的答案。</p>
 <p class="hint">結構派</p><div class="seg" id="agA" role="group" aria-label="結構派的方向"></div>
 <p class="hint">SMC 派</p><div class="seg" id="agB" role="group" aria-label="SMC 派的方向"></div>
 <p class="say" id="agSay" aria-live="polite"></p></div>
-<p>只要有一派改變看法，那根 K 線收完之後就不開新單。還沒成交的掛單撤掉，等到一半的條件也不算了，從頭再等。已經成交的單，照原本的止損和目標走。</p>
-<h3>剛轉彎，先別急著做回去</h3>
-<figure class="fig" data-w="just" data-flip><figcaption>剛剛還偏空，現在失效了。價格可能只是休息，也可能真的轉了。等方向層走出新的低點，再想做空的事。</figcaption></figure>
-<p>結構派的偏空失效之後，要等方向層確認一個<b>失效以後才出現</b>的低點，才可以再做空。這個低點不用比舊的低。做多就反過來。</p>
-<div class="note"><p><b>等兩派同意，也有代價：</b>剛反轉的那一段，通常吃不到。而且兩派看的是同一段價格，一起點頭也不等於有兩份證據。</p></div>
+<figure class="fig" data-w="just"><figcaption>剛轉彎先別急著做回去，等新的低點成立。</figcaption></figure>
 </section>
 
 <section class="ch" id="chan-entry"><h2>結構派怎麼進場</h2>
-<p class="lead">先有買點，再到小一級的圖等它回調完，等收盤超過中間那個反彈高點。</p>
-<div class="pair">
-<figure class="fig" data-w="ce3" data-flip><figcaption><b>三買</b>離開中樞後回調，一直守在 ZG 上方。收盤越過理由線，就是觸發。</figcaption></figure>
-<figure class="fig" data-w="ce2" data-flip><figcaption><b>二買候選</b>創新低後，收盤越過兩個低點中間的高點。接著等第一次回調。</figcaption></figure>
+<div class="figs">
+<figure class="fig" data-w="ce3"><figcaption>三買：收盤超過理由線，就可以進場。</figcaption></figure>
+<figure class="fig" data-r="cein"><figcaption>真實的三買：等 ② 收盤越過理由線才進場。</figcaption></figure>
+<figure class="fig" data-w="ce2"><figcaption>二買候選：先越過中間高點，再等第一次回調。</figcaption></figure>
 </div>
-<p><b>「觸發」就是條件都到齊、可以進場的那一根。</b>後面會一直用到這個詞。</p>
-<h3>先看位置對不對</h3>
-<ul><li><b>三買：</b>結構層收盤走到 ZG 上面。從這次回調的最高點開始，進場層不能有 K 線收在 ZG 或更低的地方。</li><li><b>二買候選：</b>最近的低點比前一個低，後來收盤又超過兩個低點中間的高點。起點那個低點不能再跌破。</li></ul>
-<h3>再等可以進的那一刻</h3>
-<ol class="steps"><li>換到進場層，從最高點先跌一段。</li><li>反彈出一個高點。這個高點就是<b>理由線</b>。</li><li>再跌一段。看看有沒有比第一段短，記下來就好，不會因此不進場。</li><li>收盤超過理由線，就是觸發。止損放在這次回調最低點的外面。</li></ol>
-<p>這次放掉了，就要等新的反彈高點出來，再被收盤超過，才算下一次機會。</p>
-<div class="note"><p>這裡有刻意簡化，讓你每次都能照著做。前面<a href="#third">這個三買好不好</a>講的小一級背馳，在這裡記下來就好，沒有也能進。二買會叫「候選」，是因為它的起點可能只是一次比較深的回調。</p></div>
+</section>
+
+<section class="ch" id="liquidity"><h2>止損堆與掃</h2>
+<div class="figs">
+<figure class="fig" data-w="pool"><figcaption>一排差不多高或低的點，外面堆著很多人的止損。</figcaption></figure>
+<figure class="fig" data-c="wick"><figcaption>收盤收回來是掃，留在外面才是突破。</figcaption></figure>
+<figure class="fig" data-r="sweep"><figcaption>真實的掃高：衝過前高又收回來，接著大跌。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="shift"><h2>轉向線</h2>
+<div class="figs">
+<figure class="fig" data-c="cisd"><figcaption>往回找最後一串下跌 K 線，第一根的開盤價就是轉向線。</figcaption></figure>
+<figure class="fig" data-r="cisd"><figcaption>掃過前低後，收盤越過轉向線，這是第一個確認。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="smc-entry"><h2>SMC 派怎麼進場</h2>
-<p class="lead">先掃低，再突破轉向線，留下缺口，然後掛單等價格回來。這四件事要照順序發生。</p>
-<figure class="fig" data-c="smc" data-flip><figcaption>影線掃過前低又收回來，接著收盤突破轉向線，留下黃色的缺口。價格回到缺口上緣就成交。</figcaption></figure>
-<figure class="fig" data-r="smc"><figcaption>掃過前低、突破轉向線、留下缺口，再回到缺口上緣成交。四件事都照順序來。</figcaption></figure>
-<ol class="steps">
-<li><b>掃低：</b>結構層有一根 K 線，影線刺穿重要的低點，收盤又回到上面。</li>
-<li><b>轉向線：</b>換到進場層，等收盤突破<a href="#shift">轉向線</a>。還沒掛單就又創新低，線要用新的最低點重畫。</li>
-<li><b>缺口：</b>連續三根 K 線，第三根的低點比第一根的高點還高，中間空出來的就是缺口。中間那根要在掃低之後，最晚就是突破轉向線的那根。缺口有好幾個，就用最晚的。</li>
-<li><b>掛單：</b>掛在缺口的上緣。如果<a href="#netr">達標價</a>算出來更低，就掛在達標價。</li></ol>
-<p>理由線是缺口的下緣，止損放在掃出來的最低點外面。沒有缺口，SMC 派就不進場。所以那種慢慢漲、沒留缺口的行情，會錯過。</p>
-<h3>什麼時候就不算了</h3>
-<p>結構層收盤跌破被掃的那個價位，或又掃了一次新的低點，舊的就不要用了。</p>
+<div class="figs">
+<figure class="fig" data-c="smc"><figcaption>掃低、突破轉向線、留下缺口，再等價格回來。</figcaption></figure>
+<figure class="fig" data-r="smc"><figcaption>真實走勢：回到缺口上緣成交，接著往上走。</figcaption></figure>
+</div>
 </section>
 
-<section class="ch" id="pattern"><h2>形態學派怎麼進場：三推和 W 底</h2>
-<p class="lead">在最小的圖上等形狀走完。收盤突破那條線，才可以進。</p>
-<h3>三推回調</h3>
-<p>價格往同一條線推了三次，都還沒過去。</p>
-<div class="pair">
-<figure class="fig" data-w="tp1" data-flip><figcaption><b>水平上緣</b>三個高點差不多高，每次回調越來越淺。用最高的高點畫一條橫線。</figcaption></figure>
-<figure class="fig" data-w="tp2" data-flip><figcaption><b>下斜上緣</b>三個高點一個比一個低。把第一個和第三個高點連起來。</figcaption></figure>
+<section class="ch" id="pattern"><h2>形態學派怎麼進場</h2>
+<div class="figs">
+<figure class="fig" data-w="tp1"><figcaption>三推：三次都推到同一條線，收盤突破才進場。</figcaption></figure>
+<figure class="fig" data-w="tp2"><figcaption>上緣往下斜也可以。</figcaption></figure>
+<figure class="fig" data-r="tp"><figcaption>真實的三推，這是往下的版本。</figcaption></figure>
+<figure class="fig" data-w="wide"><figcaption>越走越寬，不做。</figcaption></figure>
+<figure class="fig" data-w="up3"><figcaption>高點一個比一個高，不做。</figcaption></figure>
+<figure class="fig" data-c="wb"><figcaption>W 底：收盤突破頸線才進場。</figcaption></figure>
+<figure class="fig" data-r="wb"><figcaption>真實的 W 底：突破頸線後往上走。</figcaption></figure>
 </div>
-<figure class="fig" data-r="tp"><figcaption>這是往下的版本。低點推了三次都差不多低，反彈的高點越來越低，最後收盤跌破下緣。</figcaption></figure>
-<ul><li>三個高點的差距，不到整個形狀高度的 15%，就算一樣高。高點一個比一個高的，不做。</li><li>每一推的寬度，最多是第一推的 1.15 倍。上緣是平的話，不能越推越寬。</li><li>越走越寬叫「擴散」，兩邊越打越兇，不做。</li><li>形狀還沒走完，就已經有收盤突破過上緣，也不做。</li></ul>
-<p>理由線是進場那時候的上緣，止損放在最後一個低點的外面。</p>
-<h3>W 底</h3>
-<figure class="fig" data-c="wb" data-flip="&lt;b&gt;M 頭&lt;/b&gt;右頂的影線碰到左頂的實體，收盤沒有突破左頂的影線。後來收盤跌破頸線，就是觸發。"><figcaption><b>W 底</b>右底的影線碰到左底的實體，收盤沒有跌破左底的影線。後來收盤突破頸線，就是觸發。</figcaption></figure>
-<figure class="fig" data-r="wb"><figcaption>右底比左底高一點，收盤突破頸線後就往上走。</figcaption></figure>
-<p>頸線要用兩個底中間最高的<b>收盤價</b>來畫，不是影線。理由線就是頸線。止損放在兩個底裡面比較低的那個外面。</p>
-<h3>兩種都還要多看一件事</h3>
-<p>進場的那根，收盤要突破線，還要比前一根的最高價高。而且要是最後一個低點之後，第一根做到的。如果影線先跌破最後一個低點，這個形狀就不算了。</p>
-<div class="note"><p><b>圖越小，形狀越多，騙人的也越多。</b>這一派常常最早喊進場，止損又近，所以最怕手續費。一定要做完第 ③ 步再進場。</p></div>
+</section>
+
+<section class="ch" id="hound"><h2>獵犬：唯一的例外</h2>
+<div class="figs">
+<figure class="fig" data-w="hound"><figcaption>看起來像三賣卻失敗，價格反而走到中樞的另一邊。</figcaption></figure>
+<figure class="fig" data-r="hound"><figcaption>真實走勢：收盤回到 ZD 上面觸發，到 ZG 就全部出場。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="conflict"><h2>三派一起喊進場，聽誰的</h2>
+<div class="figs">
+<figure class="fig" data-p="first"><figcaption>只做一筆，先成交的算。</figcaption></figure>
+<figure class="fig" data-w="far"><figcaption>同時可以進，就用比較遠的止損。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="netr"><h2>先扣手續費，再看划不划算</h2>
-<p class="lead">就算剛好買在理由線，扣完手續費，賺的也要比賠的多。這樣才值得做。</p>
-<h3>先寫下三個價格</h3>
-<ul><li><b>理由線：</b>你進場的理由還在不在，就看這條線。做多的話，收盤跌回線下面，理由就沒了。</li><li><b>止損：</b>到這個價格就是看錯了。再往外多放一格，也就是最小的跳動單位。</li><li><b>第一目標：</b>從準備進場那根的收盤往上找，最近的一個<a href="#frames">關鍵價位</a>。這一段的高點也算。上面什麼都沒有，就不做。</li></ul>
-<p>進場價到止損的距離，叫做 <b>1R</b>，也就是這筆打算賠的量。賺到兩倍的距離就是 2R。扣完手續費剩下的，叫<b>淨 R</b>，要大於 1。</p>
-<table class="stack"><thead><tr><th>進場</th><th>理由線</th><th>止損放在誰的外面</th></tr></thead><tbody>
-<tr><td>三買、二買候選</td><td>被超過的那個反彈高點</td><td>這次回調的最低點</td></tr>
-<tr><td>SMC 掃低</td><td>缺口下緣</td><td>掃出來的最低點</td></tr>
-<tr><td>三推突破</td><td>進場那時候的上緣</td><td>形狀的最後一個低點</td></tr>
-<tr><td>W 底</td><td>頸線</td><td>兩個底裡面比較低的</td></tr>
-<tr><td>獵犬買</td><td>ZD 和反彈高點，挑比較高的</td><td>拉回來那串上漲 K 線的最低點</td></tr>
-</tbody></table>
+<div class="figs">
+<figure class="fig" data-p="ladder"><figcaption>賺的比賠的多，才值得做。</figcaption></figure>
+<figure class="fig" data-p="fees"><figcaption>止損越近，手續費吃掉越多（用單邊 0.03% 算）。</figcaption></figure>
+<figure class="fig" data-w="wait"><figcaption>現在太貴，但達標價還在理由線上面，就掛單等。</figcaption></figure>
+<figure class="fig" data-r="drop"><figcaption>② 離目標太近，達標價又在理由線下面，放掉；後來真的跌到止損。</figcaption></figure>
+</div>
 <div class="tool" id="rr"><h3>淨 R 計算器</h3><p>先幫你放了一筆三買的示範數字。要做空，把止損填在進場價上面就好。</p><div class="in" id="rrIn"></div><div class="res" id="rrOut" aria-live="polite"></div><p class="say" id="rrSay" aria-live="polite"></p></div>
-<h3>淨 R 不到 1 怎麼辦</h3>
-<figure class="fig" data-w="drop" data-flip><figcaption>進場時離第一目標太近，賺不到什麼。要等到達標價才划算，但它遠在理由線的另一邊，所以放掉。</figcaption></figure>
-<figure class="fig" data-r="drop"><figcaption>② 收盤超過理由線，但離目標只剩 502，止損卻要賠 2,134。達標價又在理由線下面，所以放掉。七個多小時後，價格真的跌到止損。</figcaption></figure>
-<p>先算<b>達標價</b>，就是淨 R 剛好等於 1 的進場價。以做多來說：</p>
-<ul><li>達標價在理由線上面：掛單等價格回來。</li><li>達標價在理由線下面：放掉。因為要等到那個價格，你進場的理由早就被跌破了。</li></ul>
-<div class="eq">做多達標價 ＝（目標＋止損）÷（2＋4×單邊費率）<br>做空達標價 ＝（目標＋止損）÷（2－4×單邊費率）</div>
-<h3>什麼時候要撤單</h3>
-<p>掛單還沒成交，只要出現下面一種，就撤掉：</p>
-<ul><li>收盤跌回理由線下面。</li><li>先碰到止損，或先到了第一目標。</li><li>兩派不再站同一邊。獵犬例外，兩派一起轉到反方向才撤。</li></ul>
-<h3>止損越近，手續費越傷</h3>
-<p>用單邊 0.03% 來算：</p>
-<table class="stack"><thead><tr><th>止損離進場價</th><th>一買一賣的手續費</th><th>扣費前至少要超過</th></tr></thead><tbody>
-<tr><td>0.1%</td><td>0.60R</td><td>2.20R</td></tr><tr><td>0.2%</td><td>0.30R</td><td>1.60R</td></tr><tr><td>0.3%</td><td>0.20R</td><td>1.40R</td></tr><tr><td>0.5%</td><td>0.12R</td><td>1.24R</td></tr></tbody></table>
-<p>成交時買貴一點、賣便宜一點的滑價，還有抱單的費用，都沒算進去。實際會再差一些。</p>
+</section>
+
+<section class="ch" id="trade"><h2>買多少、怎麼出場</h2>
+<div class="figs">
+<figure class="fig" data-p="size"><figcaption>止損遠就買少一點，賠的錢都一樣。</figcaption></figure>
+<figure class="fig" data-w="out1"><figcaption>淨 R 不到 2：到第一目標全部出場。</figcaption></figure>
+<figure class="fig" data-w="out2"><figcaption>淨 R 有 2 以上：先出一半，剩下的止損一路往上搬。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="guard"><h2>什麼時候該停手</h2>
-<p class="lead">先別想賺多少，先讓自己不要在同一個地方一直賠。</p>
-<h3>碰到就停</h3>
-<table class="stack"><thead><tr><th>範圍</th><th>停手線</th></tr></thead><tbody>
-<tr><td>一天</td><td>虧 2R 就停，明天再說</td></tr>
-<tr><td>一週</td><td>虧 4R 就停，下週再說</td></tr>
-<tr><td>手上的單</td><td>同時最多 2 筆。會一起漲跌的商品，算同一筆</td></tr>
-<tr><td>同一個商品</td><td>一次只拿一筆，不加碼</td></tr>
-<tr><td><a href="#conflict">同一段</a></td><td>加起來虧兩筆，或已經有一筆到過第一目標，就不再開新單</td></tr>
-<tr><td>同一個關鍵價位</td><td>不管做多做空，加起來虧兩筆就不再做</td></tr>
-<tr><td>形態學派</td><td>同方向連虧兩筆，這個方向先停。等方向層確認新的轉折點再繼續</td></tr>
-</tbody></table>
-<h3>下面只要有一個「是」，就不要做</h3>
-<ul>
-<li>兩派不站同一邊，或有一派中性，而且這筆又不是獵犬？</li>
-<li>兩派站同一邊，你卻想反著做？獵犬也不行。</li>
-<li>剛轉彎，新的轉折點還沒確認，就想做回去？</li>
-<li>K 線還沒收完？</li>
-<li>三派的條件都沒到齊，只有其中一兩個？</li>
-<li>達標價已經跑到理由線的另一邊？</li>
-<li>為了讓數字好看，把止損移近，或假裝沒看到最近的關鍵價位？</li>
-<li>形狀越走越寬、沒什麼人在交易，或正在休市？</li>
-</ul>
-<div class="note"><p>2R、4R 和「虧兩筆」都是先講好的數字，沒有資料證明這樣最好。重點是動手前就寫下來，不要虧了才改。</p></div>
+<figure class="fig" data-p="guard"><figcaption>碰到粗線就停，不要再開新單。</figcaption></figure>
 </section>
 
-<section class="ch" id="journal"><h2>每一筆都記下來</h2>
-<p class="lead">規則有沒有用，要看紀錄才知道。沒做的單也要記。</p>
-<table class="stack"><thead><tr><th>時間</th><th>記什麼</th></tr></thead><tbody>
-<tr><td>進場前</td><td>截圖（右邊不能有後來的 K 線）、兩派的方向、哪一派進場、理由線、進場價、止損、第一目標、淨 R</td></tr>
-<tr><td>小標籤</td><td>回調的後段有沒有比較短、有沒有背馳、進場時是不是在中樞裡面</td></tr>
-<tr><td>出場後</td><td>實際賺或賠幾 R、滑價多少、有沒有不照規則做</td></tr>
-<tr><td>沒做的單</td><td>停在哪一步，後來會是幾 R</td></tr>
-</tbody></table>
-<h3>帳要分開記</h3>
-<ul><li>三派和獵犬各記一本，當作其他的都不存在。混在一起看，最早喊進場的那派會佔便宜。</li><li>方向也分三種記：只看結構派、只看 SMC 派、兩派站同一邊。這樣才知道等兩派同意到底有沒有用。</li></ul>
-<h3>要記幾筆才看得準</h3>
-<p>至少 100 筆，而且漲的時候、跌的時候都要有，再來看結果。100 只是大家習慣用的數字，不是到了就能證明什麼。會一起漲跌的商品，也不能當成不同的紀錄。</p>
-<div class="note"><p><b>看到結果後，不要回頭改數字。</b>15%、1.15 倍、1% 這些，測試前就先定好。一邊看答案一邊改，成績永遠可以很漂亮。</p></div>
+<section class="ch" id="run"><h2>從頭到尾走一次</h2>
+<div class="figs">
+<figure class="fig" data-r="win"><figcaption>真實走勢，賺了一筆：② 做空進場，④ 到目標全部出場。</figcaption></figure>
+<figure class="fig" data-r="loss"><figcaption>真實走勢，賠了一筆：照規則進場，還是碰到止損，賠 1R。</figcaption></figure>
+</div>
 </section>
 
 <section class="ch" id="practice"><h2>走勢練習場</h2>
-<p class="lead">圖只畫到一半。你先猜，再看後面怎麼走。</p>
+<p class="lead">圖只畫到一半，先猜再看。</p>
 <p class="score" id="pScore" aria-live="polite"></p>
 <figure class="fig"><svg id="pSvg" role="img" aria-label="練習題走勢圖"></svg><figcaption><span id="pInfo"></span></figcaption></figure>
 <h3 id="pQ"></h3><div class="opts" id="pOpts"></div><p class="why" id="pWhy" aria-live="polite"></p>
 <div class="pn"><button class="btn alt" id="pPrev">上一題</button><button class="btn" id="pNext">下一題</button></div>
+</section>
+
+<section class="ch" id="journal"><h2>每一筆都記下來</h2>
+<figure class="fig" data-p="log"><figcaption>上面賠的那筆，紀錄就長這樣。</figcaption></figure>
 </section>
 
 <section class="ch" id="terms"><h2>術語表</h2>
@@ -1391,29 +621,29 @@ var LANG = (function () {
 <table class="stack"><thead><tr><th>術語</th><th>意思</th></tr></thead><tbody id="gl"></tbody></table><p id="none" hidden>找不到這個詞，換個字試試。</p>
 </section>
 
-<section class="ch" id="limits"><h2>這套方法做不到什麼</h2>
-<p class="lead">它能幫你理清楚想法，但不能告訴你明天會漲還是跌。</p>
-<h3>學的時候，先保留一點懷疑</h3>
-<ul><li><b>還沒用舊資料測過。</b>只是讓三派互相挑毛病，確定規則不會自己打架、真的能照著做。這不能證明會賺錢。</li><li><b>每個訊號都要等。</b>分型要等第三根收完，轉折點要等收盤超過。你現在看到的結構，常常還會變。</li><li><b>事後看，每張圖都很清楚。</b>拿走完的圖來驗證，很容易覺得自己當時也看得出來。</li><li><b>每家交易所的 K 線不一樣。</b>日線和週線從幾點開始算不同，方向就可能不同。</li></ul>
-<h3>規則從哪裡來</h3>
-<table class="stack"><thead><tr><th>規則</th><th>哪裡來的</th><th>要付出什麼</th></tr></thead><tbody>
-<tr><td>中樞、三類買賣點、獵犬</td><td>整理自纏論課程</td><td>拿來定方向，還有失效線，是這裡自己加的</td></tr>
-<tr><td>K 線範圍、掃低、轉向線、缺口</td><td>整理自 SMC 常見的用法</td><td>一定要有缺口才進場，慢慢漲的會錯過</td></tr>
-<tr><td>三推、W 底</td><td>整理自形態學</td><td>15% 和 1.15 倍是這裡自己定的</td></tr>
-<tr><td>兩派定方向、三派任一派進場</td><td>這裡自己定的</td><td>機會變少也變慢，而且只要一派看錯，你就會進場</td></tr>
-<tr><td>理由線、停手線</td><td>這裡自己定的</td><td>數字沒有資料證明</td></tr>
-</tbody></table>
-<h3>跟纏論原文不一樣的地方</h3>
-<p>每個人對纏論的解讀都不太一樣。這裡用的是比較好照著做的版本，下面幾點跟原文常見的說法不同。</p>
-<table class="stack"><thead><tr><th>主題</th><th>這個網站</th><th>原文常見的說法</th></tr></thead><tbody>
-<tr><td>中樞怎麼組成</td><td>連續三段漲跌疊在一起的地方</td><td>至少三個連在一起、小一級的走勢，疊到的部分才是中樞。用一段段漲跌來畫，是最小一層的做法</td></tr>
-<tr><td>中樞有沒有方向</td><td>看價格從哪邊進來，分成上漲中樞和下跌中樞</td><td>中樞自己沒有方向，要看前後兩個中樞的位置</td></tr>
-<tr><td>一買</td><td>跌到沒力之後的低點，小轉大也算</td><td>多半是指趨勢背馳的低點。盤整背馳常叫類一買，小轉大常常等二買才做</td></tr>
-<tr><td>背馳</td><td>先比長度。四步裡只記下來，不擋單</td><td>常用 MACD 柱的面積幫忙看，而且是找買賣點的重點</td></tr>
-<tr><td>三買</td><td>只看收盤有沒有一直在中樞外面</td><td>常要求小一級的走勢整個走完</td></tr>
-<tr><td>類二買</td><td>二買之後，上漲中樞裡的底分型</td><td>有提過類似的買點，但詳細條件每個人說的不同</td></tr>
-<tr><td>獵犬模型</td><td>買賣點失敗，就反過來做</td><td>原文沒有這個詞</td></tr>
-</tbody></table>
+<section class="ch" id="limits"><h2>事後看，永遠比較簡單</h2>
+<div class="figs">
+<figure class="fig" data-r="before"><figcaption>當下你只看得到這樣。</figcaption></figure>
+<figure class="fig" data-r="later"><figcaption>後來才知道會這樣走；這套還沒用舊資料測過，不保證會賺錢。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="candle"><h2>一根 K 線在說什麼</h2>
+<div class="figs">
+<figure class="fig" data-c="body"><figcaption>實體大，有一邊贏了；影線長，還沒分出勝負。</figcaption></figure>
+<figure class="fig" data-c="lap"><figcaption>疊在一起就是沒有前進，等收盤走出去。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="place"><h2>現在算貴還是便宜</h2>
+<div class="figs">
+<figure class="fig" data-w="prem"><figcaption>一半以上偏貴，一半以下偏便宜。</figcaption></figure>
+<figure class="fig" data-c="gap"><figcaption>第一根和第三根沒碰到，中間就是缺口。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="entry"><h2>等回調，再等訊號K</h2>
+<figure class="fig" data-c="abc"><figcaption>先有力地推，再軟軟地回，突破訊號K才進場。</figcaption></figure>
 </section>
 
 </main></div>
@@ -1422,10 +652,11 @@ var LANG = (function () {
 <script>
 if (LANG === 'zh') { document.documentElement.lang = 'zh-TW'; document.getElementById('app').replaceChildren(document.getElementById('zh').content); }
 </script>
-<script src="text.js?v=6"></script>
-<script src="figs.js?v=5"></script>
-<script src="real-data.js?v=5"></script>
-<script src="real.js?v=5"></script>
+<script src="text.js?v=7"></script>
+<script src="figs.js?v=6"></script>
+<script src="real-data.js?v=6"></script>
+<script src="real.js?v=6"></script>
+<script src="pics.js?v=1"></script>
 <script src="app.js?v=7"></script>
 </body>
 </html>

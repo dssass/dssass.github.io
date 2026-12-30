@@ -1,10 +1,10 @@
 // 實際走勢圖：每一根都是交易所的歷史 K 線，資料在 real-data.js 的 REAL。
 // k 每根 [開,高,低,收]；path 連起來的轉折點 [根,價]；box 區間 [起,迄,上,下,名稱]；
-// line 水平線 [價,起,迄,名稱,淡色]；mark 標記 [根,價,名稱,在下方]；after 答完才出現的標記；cut 練習題先畫到第幾根；macd 柱
+// line 水平線 [價,起,迄,名稱,淡色]；mark 標記 [根,價,名稱,在下方]；after 答完才出現的標記；tag 只有字 [根,價,字,對齊]；cut 練習題先畫到第幾根；macd 柱
 const fmtP = v => v.toLocaleString('en-US', { maximumFractionDigits: v < 1000 ? 1 : 0 });
 function drawReal(svg, S, o = {}) {
   const W = svg.clientWidth; if (!W) return;
-  const n = S.k.length, upto = o.upto ?? n - 1, m = S.macd ? 74 : 0, H = Math.round(Math.min(400, Math.max(300, W * .5))) + m;
+  const n = S.k.length, upto = o.upto ?? S.show ?? n - 1, m = S.macd ? 74 : 0, H = Math.round(Math.min(400, Math.max(300, W * .5))) + m;
   const lines = (S.line || []).filter(l => l[1] <= upto), R = Math.max(50, ...lines.map(l => tw(tr(l[3]), 13) + 12)), L = 8, T = 32, B = 46 + m;
   const cw = (W - L - R) / n, x = i => L + (i + .5) * cw;
   const seen = S.k.slice(0, upto + 1), lv = lines.map(l => l[0]); // 練習題只用看得到的部分定比例，不洩漏後面
@@ -44,6 +44,7 @@ function drawReal(svg, S, o = {}) {
     if (no) { later.push(() => { const Y = cy + (below ? 17 : -17) + dy; s += `<circle cx="${cx}" cy="${Y}" r="9" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${cx}" y="${Y + 4.5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; }); continue; }
     later.push(() => { s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/>`; text(cx, below ? cy + 22 + dy : cy - 11 + dy, tr(t), 'k'); });
   }
+  for (const [i, v, t, a = 'middle'] of S.tag || []) if (i <= upto) later.push(() => text(x(i), y(v), tr(t), 'k', a));
   later.forEach(f => f());
   text(L, H - 8, S.from, 'm', 'start'); text(W - R, H - 8, S.to, 'm', 'end');
   svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;

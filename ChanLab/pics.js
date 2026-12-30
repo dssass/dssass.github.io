@@ -1,0 +1,83 @@
+// 不是走勢的圖（流程、週期、手續費、停手線）。文字寫成 [中文, 英文]，寬度依容器計算。
+const PIC = {
+  // 四步流程
+  flow: { h: () => 384, draw(g) {
+    const R = [['①', ['兩派站同一邊？', 'Both agree?'], ['先等', 'Wait']], ['②', ['有一派說可以進？', 'One trigger?'], ['繼續等', 'Wait more']], ['③', ['扣掉手續費還划算？', 'Worth it?'], ['放掉', 'Let it go']], ['④', ['止損、目標寫好了？', 'Exits set?'], ['先寫好', 'Write them']]];
+    const w = Math.min(g.W - 32, 560), x = (g.W - w) / 2, nw = g.en ? 104 : 80;
+    R.forEach(([n, q, no], i) => { const y = 16 + i * 76;
+      g.rect(x, y, w - nw - 26, 50, 'var(--box)', 'var(--boxl)'); g.num(x + 22, y + 25, n); g.text(x + 42, y + 31, q, 'b', 'start');
+      g.arrow(x + w - nw - 26, y + 25, x + w - nw - 3, y + 25); g.rect(x + w - nw, y + 5, nw, 40, 'none', 'var(--mute)'); g.text(x + w - nw / 2, y + 30, no, 'm');
+      g.arrow(x + 22, y + 50, x + 22, y + 74); g.text(x + 34, y + 68, ['有', 'Yes'], 'm', 'start'); });
+    g.rect(x, 320, w - nw - 26, 46, 'var(--hl)', 'var(--ink)'); g.text(x + (w - nw - 26) / 2, 349, ['下單', 'Place the order'], 'd'); } },
+  // 三派的說法
+  names: { h: () => 420, draw(g) {
+    const R = [[['兩邊拉鋸', 'Back and forth'], [0,9,3,8,1,9,2], ['中樞', 'pivot zone'], ['兩邊堆滿止損', 'stops pile up'], ['高低點擠在一起', 'tight highs, lows']],
+      [['推的人沒力了', 'Out of push'], [10,3,7,1,5], ['背馳', 'divergence'], ['掃低又收回來', 'sweep, return'], ['W 底的右腳', 'W, second low']],
+      [['換另一邊當家', 'Side flips'], [6,1,4,0,10], ['超過反彈高點', 'above bounce'], ['突破轉向線', 'above turn line'], ['突破頸線', 'above neckline']],
+      [['第一次回頭', 'First pullback'], [0,8,4,10], ['二買、三買', 'Buy 2, Buy 3'], ['回到缺口', 'back to the gap'], ['不用等', 'no need to wait']]];
+    const pw = Math.min(150, g.W * .32), x0 = 16;
+    R.forEach(([t, p, ...n], i) => { const y = 14 + i * 101;
+      if (i) g.line(12, y - 6, g.W - 12, y - 6, 'var(--mute)', '2 5');
+      g.poly(p.map((v, j) => [x0 + 8 + j * (pw - 24) / (p.length - 1), y + 56 - v * 4.6]), 'var(--ink)', 2.6); g.text(x0 + pw / 2 - 4, y + 82, t, 'k');
+      [['結構派', 'Structure'], ['SMC 派', 'SMC'], ['形態學派', 'Patterns']].forEach((s, j) => { const Y = y + 22 + j * 27; g.text(x0 + pw + 8, Y, s, 'm', 'start'); g.text(x0 + pw + (g.en ? 78 : 72), Y, n[j], '', 'start'); }); }); } },
+  // 五層週期
+  frames: { h: () => 344, draw(g) {
+    const R = [[['背景層', 'Background'], ['SMC 派看方向', 'SMC direction'], ['週線', 'Week'], ['日線', 'Day']], [['方向層', 'Direction'], ['結構派看方向', 'Structure direction'], ['日線', 'Day'], ['4 小時', '4h']], [['結構層', 'Structure'], ['找價位和目標', 'Prices and targets'], ['4 小時', '4h'], ['1 小時', '1h']], [['進場層', 'Entry'], ['結構派、SMC 派進場', 'Structure, SMC entry'], ['1 小時', '1h'], ['15 分', '15m']], [['型態層', 'Pattern'], ['形態學派進場', 'Pattern entry'], ['15 分', '15m'], ['5 分', '5m']]];
+    const w = Math.min(g.W - 24, 620), x = (g.W - w) / 2, c = 58;
+    g.text(x + w - c * 1.5, 24, ['甲組', 'Set A'], 'k'); g.text(x + w - c / 2, 24, ['乙組', 'Set B'], 'k');
+    R.forEach((r, i) => { const y = 36 + i * 60, d = i * 9; g.rect(x + d, y, w - 2 * c - d - 6, 50, i < 2 ? 'var(--box)' : 'none', 'var(--boxl)'); g.text(x + d + 10, y + 21, r[0], 'b', 'start'); g.text(x + d + 10, y + 41, r[1], 'm', 'start');
+      g.text(x + w - c * 1.5, y + 31, r[2], 'b'); g.text(x + w - c / 2, y + 31, r[3], 'b'); }); } },
+  // 三派先後喊進場
+  first: { h: () => 214, draw(g) {
+    const a = g.en ? 84 : 78, b = g.W - 18, at = f => a + (b - a) * f;
+    [[['結構派', 'Structure'], .28, 1], [['SMC 派', 'SMC'], .55, 0], [['形態學派', 'Patterns'], .78, 0]].forEach(([t, f, ok], i) => { const y = 52 + i * 54;
+      g.text(12, y + 5, t, 'm', 'start'); g.line(a, y, b, y, 'var(--mute)', '2 5');
+      if (ok) { g.dot(at(f), y); g.text(at(f), y - 15, ['先成交，算這筆', 'Filled first: use it'], 'k'); } else { g.cross(at(f), y); g.text(at(f), y - 14, ['撤單', 'Cancel'], 'm'); } });
+    g.arrow(a, 196, b, 196); g.text(b, 188, ['時間', 'Time'], 'm', 'end'); } },
+  // 賺賠比
+  ladder: { h: () => 304, draw(g) {
+    const m = g.W / 2, L = Math.max(14, m - 190), R = Math.min(g.W - 14, m + 190), y = { t: 34, e: 176, r: 196, s: 256 };
+    g.rect(m - 34, y.t, 68, y.e - y.t, 'color-mix(in srgb,var(--up) 28%,transparent)', 'var(--up)'); g.rect(m - 34, y.e, 68, y.s - y.e, 'color-mix(in srgb,var(--dn) 28%,transparent)', 'var(--dn)');
+    g.line(L, y.t, R, y.t, 'var(--ink)', '7 4'); g.line(L, y.e, R, y.e, 'var(--ink)'); g.line(L, y.r, R, y.r, 'var(--mute)', '2 5'); g.line(L, y.s, R, y.s, 'var(--ink)', '7 4');
+    g.text(L, y.t - 8, ['第一目標', 'First target'], 'k', 'start'); g.text(L, y.e - 8, ['進場', 'Entry'], 'k', 'start'); g.text(R, y.r + 17, ['理由線', 'Reason line'], 'm', 'end'); g.text(L, y.s + 19, ['止損', 'Stop'], 'k', 'start');
+    g.text(m + 46, 110, ['看對賺這麼多', 'Gain if right'], 'b', 'start'); g.text(m - 46, 230, ['看錯賠 1R', 'Loss: 1R'], 'b', 'end');
+    g.text(m, 292, ['扣掉手續費，賺 ÷ 賠 要大於 1', 'After fees, gain ÷ loss must be above 1'], 'k'); } },
+  // 手續費
+  fees: { h: () => 214, draw(g) {
+    const a = g.en ? 92 : 96, w = g.W - a - 70; g.text(12, 24, ['止損多遠', 'Stop'], 'm', 'start'); g.text(a + 4, 24, ['手續費吃掉多少', g.en && g.W < 420 ? 'Eaten by fees' : 'How much fees eat'], 'm', 'start');
+    [['0.1%', .6], ['0.2%', .3], ['0.3%', .2], ['0.5%', .12]].forEach(([t, v], i) => { const y = 38 + i * 42; g.text(12, y + 21, [t, t], 'b', 'start'); g.rect(a, y, w * v / .6, 28, i ? 'var(--box)' : 'var(--dn)', i ? 'var(--boxl)' : 'var(--dn)'); g.text(a + w * v / .6 + 8, y + 20, [v.toFixed(2) + 'R', v.toFixed(2) + 'R'], 'b', 'start'); }); } },
+  // 面積一樣＝賠的一樣
+  size: { h: () => 250, draw(g) {
+    const u = Math.min(1, (g.W - 40) / 340), x1 = g.W * .25, x2 = g.W * .72, b = 196, f = 'color-mix(in srgb,var(--dn) 24%,transparent)';
+    const A = [x1, 60 * u, 140], B = [x2, 168 * u, 50];
+    for (const [c, w, h] of [A, B]) { g.rect(c - w / 2, b - h, w, h, f, 'var(--dn)'); g.text(c, b - h / 2 + 5, ['賠 1%', '1%'], 'b'); }
+    g.text(x1, b - 152, ['止損遠', 'Far stop'], 'k'); g.text(x2, b - 62, ['止損近', 'Near stop'], 'k'); g.text(x1, b + 24, ['買少一點', 'Buy less'], 'k'); g.text(x2, b + 24, ['可以買多一點', 'Can buy more'], 'k');
+    g.text(g.W / 2, b + 46, ['寬＝買多少　高＝止損多遠', 'Width = size, height = stop distance'], 'm'); } },
+  // 停手線
+  guard: { h: () => 262, draw(g) {
+    const a = g.en ? 100 : 92, w = Math.min(64, (g.W - a - 78) / 4);
+    [[['今天', 'Today'], 2, 'R'], [['這週', 'This week'], 4, 'R'], [['同一段', 'Same move'], 2, ''], [['手上的單', 'Open'], 2, '']].forEach(([t, n, r], i) => { const y = 18 + i * 60;
+      g.text(12, y + 26, t, 'b', 'start');
+      for (let j = 0; j < n; j++) { g.rect(a + j * (w + 4), y, w, 40, i < 3 ? 'color-mix(in srgb,var(--dn) 26%,transparent)' : 'var(--box)', i < 3 ? 'var(--dn)' : 'var(--boxl)'); g.text(a + j * (w + 4) + w / 2, y + 26, i < 3 ? (r ? ['−1R', '−1R'] : ['虧', 'Loss']) : ['單', 'Trade'], 'm'); }
+      const X = a + n * (w + 4) + 4; g.line(X, y - 5, X, y + 45, 'var(--ink)', '', 3); g.text(X + 8, y + 26, i < 3 ? ['停手', 'Stop'] : ['滿了', 'Full'], 'k', 'start'); }); } },
+  // 交易紀錄
+  log: { h: () => 318, draw(g) {
+    const w = Math.min(g.W - 28, 460), x = (g.W - w) / 2; g.rect(x, 14, w, 290, 'var(--bg)', 'var(--ink)');
+    [[['方向', 'Direction'], ['兩派都偏多', 'Both lean up']], [['誰喊進場', 'Trigger'], ['結構派，三買', 'Structure, Buy 3']], [['進場', 'Entry'], ['2,006.9', '2,006.9']], [['止損', 'Stop'], ['1,972.4', '1,972.4']], [['第一目標', 'First target'], ['2,069.9', '2,069.9']], [['淨 R', 'Net R'], ['1.7', '1.7']], [['結果', 'Result'], ['−1R，有照規則做', '−1R, rules followed']]].forEach(([k, v], i) => { const y = 14 + i * 41.4;
+      if (i) g.line(x, y, x + w, y, 'var(--grid)', '', 1.5); g.text(x + 14, y + 27, k, 'm', 'start'); g.text(x + (g.en ? 112 : 100), y + 27, v, i === 6 ? 'k' : 'b', 'start'); }); } },
+};
+function drawPic(svg, P) {
+  const W = svg.clientWidth; if (!W) return;
+  const en = LANG === 'en', H = P.h(W); let s = '';
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'), sw = (d, w) => `stroke-width="${w}"${d ? ` stroke-dasharray="${d}"` : ''}`;
+  const g = { W, H, en,
+    rect: (x, y, w, h, f, c) => { s += `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${h}" rx="4" fill="${f}" stroke="${c}" stroke-width="1.6"/>`; },
+    line: (a, b, c, d, col, dash, w = 1.6) => { s += `<path d="M${a} ${b}L${c} ${d}" fill="none" stroke="${col}" ${sw(dash, w)}/>`; },
+    poly: (p, col, w) => { s += `<polyline points="${p.map(q => q.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`; },
+    arrow: (a, b, c, d) => { const t = Math.atan2(d - b, c - a), q = k => `${c - 7 * Math.cos(t + k)} ${d - 7 * Math.sin(t + k)}`; s += `<path d="M${a} ${b}L${c} ${d}M${q(.5)}L${c} ${d}L${q(-.5)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`; },
+    dot: (x, y) => { s += `<circle cx="${x}" cy="${y}" r="7" class="dot" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>`; },
+    cross: (x, y) => { s += `<path d="M${x - 6} ${y - 6}l12 12m0-12l-12 12" stroke="var(--dn)" stroke-width="3"/>`; },
+    num: (x, y, n) => { s += `<circle cx="${x}" cy="${y}" r="13" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:15px;font-weight:700">${'①②③④'.indexOf(n) + 1}</text>`; },
+    text: (x, y, t, c = '', a = 'middle') => { s += `<text x="${x}" y="${y}" text-anchor="${a}" class="${c === 'k' || c === 'm' ? c : ''}"${c === 'b' ? ' style="font-weight:700"' : c === 'd' ? ' style="fill:#14161f;stroke:none;font-weight:700;font-size:17px"' : ''}>${esc(en ? t[1] : t[0])}</text>`; } };
+  P.draw(g); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
