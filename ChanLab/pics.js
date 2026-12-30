@@ -1,5 +1,26 @@
 // 不是走勢的圖（流程、週期、手續費、停手線）。文字寫成 [中文, 英文]，寬度依容器計算。
 const PIC = {
+  // 一根 K 線的各部位
+  candle: { h: () => 292, draw(g) {
+    const A = Math.max(g.en ? 74 : 78, g.W * .27), B = Math.max(A + 128, g.W * .66), y = [34, 76, 186, 226];
+    [[A, 1], [B, 0]].forEach(([x, up]) => { const c = up ? 'var(--up)' : 'var(--dn)';
+      g.line(x, y[0], x, y[3], c, '', 3); g.rect(x - 19, y[1], 38, y[2] - y[1], c, c);
+      [['最高價', 'High'], up ? ['收盤價', 'Close'] : ['開盤價', 'Open'], up ? ['開盤價', 'Open'] : ['收盤價', 'Close'], ['最低價', 'Low']].forEach((t, i) => { const a = x + (i % 3 ? 22 : 4); g.line(a, y[i], x + 32, y[i], 'var(--mute)', '2 4'); g.text(x + 36, y[i] + 5, t, i % 3 ? 'b' : '', 'start'); });
+      g.text(x, 262, up ? ['綠色：漲', 'Green: rose'] : ['紅色：跌', 'Red: fell'], 'k'); });
+    g.text(A - 27, 136, ['實體', 'Body'], 'k', 'end'); g.text(A - 10, 60, ['影線', 'Wick'], 'k', 'end'); g.text(A - 10, 212, ['影線', 'Wick'], 'k', 'end'); } },
+  // 小週期合成大週期
+  tf: { h: () => 292, draw(g) {
+    const K = [[10,14,9,13],[13,15,11,12],[12,18,11.5,17],[17,20,16,19]], Y = v => 226 - (v - 9) * 17, w = Math.min(g.W, 460), o = (g.W - w) / 2, st = w * .13;
+    const bar = (x, k, b) => { const c = k[3] >= k[0] ? 'var(--up)' : 'var(--dn)', t = Y(Math.max(k[0], k[3])); g.line(x, Y(k[1]), x, Y(k[2]), c, '', 2.6); g.rect(x - b / 2, t, b, Y(Math.min(k[0], k[3])) - t, c, c); };
+    K.forEach((k, i) => bar(o + w * .12 + i * st, k, st * .5)); g.arrow(o + w * .61, 130, o + w * .71, 130); bar(o + w * .84, [10,20,9,19], st * .8);
+    g.text(o + w * .12 + st * 1.5, 262, ['15 分，四根', 'Four 15-min'], 'k'); g.text(o + w * .84, 262, ['1 小時', '1 hour'], 'k'); } },
+  // 做多與做空
+  sides: { h: () => 250, draw(g) {
+    const h = g.W / 2; g.line(h, 20, h, 230, 'var(--mute)', '2 5');
+    [[0, 1], [h, 0]].forEach(([o, up]) => { const a = o + h * .2, b = o + h * .8, f = v => up ? v : 252 - v, P = [[a, f(172)], [o + h * .42, f(122)], [o + h * .55, f(140)], [b, f(84)]];
+      g.text(o + h / 2, 34, up ? ['做多', 'Long'] : ['做空', 'Short'], 'k'); g.poly(P, 'var(--ink)', 2.8); g.dot(...P[0]); g.dot(...P[3]);
+      g.text(a, up ? 200 : 64, up ? ['先買', 'Buy'] : ['先賣', 'Sell'], 'b'); g.text(b, up ? 66 : 196, up ? ['再賣', 'Sell'] : ['買回來', 'Buy back'], 'b');
+      g.text(o + h / 2, 230, up ? ['漲了就賺', 'Gain if it rises'] : ['跌了就賺', 'Gain if it falls'], 'm'); }); } },
   // 四步流程
   flow: { h: () => 384, draw(g) {
     const R = [['①', ['兩派站同一邊？', 'Both agree?'], ['先等', 'Wait']], ['②', ['有一派說可以進？', 'One trigger?'], ['繼續等', 'Wait more']], ['③', ['扣掉手續費還划算？', 'Worth it?'], ['放掉', 'Let it go']], ['④', ['止損、目標寫好了？', 'Exits set?'], ['先寫好', 'Write them']]];

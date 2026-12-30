@@ -32,6 +32,37 @@ FLOW.forEach(id => {
   if (n && n !== lastStep) { sec.querySelector('h2').insertAdjacentHTML('beforebegin', rail(n)); lastStep = n; } // 只在換步驟時出現
 });
 
+/* ---------- 名詞：點一下看解釋 ---------- */
+// 同一段裡每個詞只標第一次；這一段正在教的詞不標
+const ALIAS = X.gl.flatMap(g => (X.alias[g[0]] || g[0].split(LANG === 'zh' ? '／' : ' / ').map(a => LANG === 'zh' ? a : a.toLowerCase())).map(a => [a, g])).sort((a, b) => b[0].length - a[0].length);
+const reg = a => { const e = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return LANG === 'zh' ? e : '\\b' + (/^[a-z]/.test(e) ? `[${e[0]}${e[0].toUpperCase()}]${e.slice(1)}` : e) + (/[a-z]$/.test(e) ? 's?' : '') + '\\b'; };
+const WORDS = new RegExp(ALIAS.map(a => `(${reg(a[0])})`).join('|'), 'g');
+const found = m => ALIAS[m.slice(1).findIndex(x => x != null)][1];
+const USED = {};
+const usedIn = sec => USED[sec.id] ??= new Set([...(sec.querySelector('h2').textContent + ' ' + (sec.querySelector('.what')?.textContent || '')).matchAll(WORDS)].map(found).filter(g => g[1] === sec.id));
+const word = (g, t, c) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.textContent = t; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => tip(b, g); return b; };
+const link = (el, used) => { const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('a,button,label,small') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT), all = []; while (walk.nextNode()) all.push(walk.currentNode);
+  all.forEach(n => { const s = n.data, out = []; let at = 0; for (const m of s.matchAll(WORDS)) { const g = found(m); if (used.has(g)) continue; used.add(g); out.push(s.slice(at, m.index), word(g, m[0], 't')); at = m.index + m[0].length; } if (at) n.replaceWith(...out, s.slice(at)); }); };
+// 圖上出現、下面那句話沒提到的詞，列在圖的下方
+const chips = (text, used, title) => { const gs = new Set(); for (const m of text.matchAll(WORDS)) { const g = found(m); if (!used.has(g)) { used.add(g); gs.add(g); } }
+  if (!gs.size) return null; const d = document.createElement('div'); d.className = 'chips'; d.append(Object.assign(document.createElement('span'), { textContent: title }), ...[...gs].map(g => word(g, g[0], 'chip'))); return d; };
+const box = document.createElement('div'); box.id = 'tip'; box.hidden = true; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'tipT'); document.body.append(box);
+let from = null;
+const shut = back => { if (box.hidden) return; box.hidden = true; from?.classList.remove('on'); if (back) from?.focus({ preventScroll: true }); from = null; };
+const tip = (b, g) => { const same = from === b; shut(); if (same) return; from = b; b.classList.add('on');
+  const here = b.closest('.ch')?.id === g[1];
+  box.innerHTML = `<b id="tipT">${g[0]}</b><p>${g[2]}</p><div>${here ? '' : `<a href="#${g[1]}">${U.see}</a>`}<button type="button">${U.close}</button></div>`; box.hidden = false;
+  box.querySelector('button').onclick = () => shut(true); box.querySelector('a')?.addEventListener('click', () => shut());
+  box.style.cssText = ''; if (innerWidth > 640) { const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, up = r.bottom + h + 16 > innerHeight;
+    box.style.cssText = `position:absolute;bottom:auto;right:auto;left:${Math.max(16, Math.min(document.documentElement.clientWidth - w - 16, r.left))}px;top:${scrollY + (up ? r.top - h - 8 : r.bottom + 8)}px`; }
+  box.focus({ preventScroll: true }); };
+addEventListener('click', e => { if (from && !box.contains(e.target) && !from.contains(e.target)) shut(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
+
+/* ---------- 學習順序 ---------- */
+const ICON = ['<path class="g" d="M32 5v30"/><rect class="gf" x="26" y="12" width="12" height="15"/>','<path class="g" d="M16 16v18M32 5v20M48 16v18"/><rect class="gf" x="12" y="20" width="8" height="10"/><rect class="gf" x="28" y="9" width="8" height="11"/><rect class="gf" x="44" y="20" width="8" height="10"/>','<path d="M12 34 52 6"/>','<path d="M6 35 22 17l9 9L56 5"/>','<rect class="z" x="14" y="13" width="36" height="14"/><path d="M4 36 16 11l10 18 10-18 10 18L60 5"/>','<rect class="z" x="8" y="23" width="20" height="11"/><rect class="z" x="36" y="7" width="20" height="11"/><path d="M4 38l8-16 7 13 7-13 12-16 7 13 7-13 6-2"/>','<path d="M6 4 24 27l10-11 12 19 12-9"/><path class="h" d="M6 4 24 27M34 16l12 19"/>','<path d="M4 6 18 34l10-14 8 9L48 8l6 7 6-9"/><circle cx="18" cy="34" r="4"/><circle cx="36" cy="29" r="4"/><circle cx="54" cy="15" r="4"/>','<path d="M8 20h48"/><circle cx="8" cy="20" r="5"/><circle cx="24" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="56" cy="20" r="5"/>'];
+$('path').innerHTML = X.path.map((p, i) => `<li><a href="#${p[0]}"><svg viewBox="0 0 64 40" aria-hidden="true">${ICON[i]}</svg><span><b>${p[1]}</b>${p[2]}</span></a></li>`).join('');
+
 /* ---------- 圖 ---------- */
 const redraw = new Map();
 const ro = new ResizeObserver(es => es.forEach(e => redraw.get(e.target)?.()));
@@ -45,7 +76,7 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
   const base = split(html), turned = fig.dataset.flip ? split(fig.dataset.flip) : mirror(base); let flip = false; cap.firstChild.innerHTML = base;
   const draw = () => (wave ? drawWave : drawCandles)(svg, S, { flip });
   if ('flip' in fig.dataset) { const b = document.createElement('button'); b.className = 'flip'; b.textContent = U.flip; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); draw(); }; cap.append(b); }
+    b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); link(cap.firstChild, new Set()); draw(); }; cap.append(b); }
   watch(svg, draw);
 });
 
@@ -65,10 +96,10 @@ document.querySelectorAll('.fig[data-p]').forEach(fig => {
 
 /* ---------- 首頁走勢 ---------- */
 const TELL = [4,5,6,8,9,9,9].map((n, i) => [n, X.tell[i]]);
-let step = TELL.length - 1;
-const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = TELL[step][1]; $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
-$('heroNext').onclick = () => { step = (step + 1) % TELL.length; hero(); };
-$('heroBack').onclick = () => { step = Math.max(0, step - 1); hero(); };
+let step = TELL.length - 1, fresh = true;
+const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = fresh ? X.hi : TELL[step][1]; link($('heroText'), new Set()); $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
+$('heroNext').onclick = () => { fresh = false; step = (step + 1) % TELL.length; hero(); };
+$('heroBack').onclick = () => { fresh = false; step = Math.max(0, step - 1); hero(); };
 watch($('heroSvg'), hero);
 
 /* ---------- 背馳滑桿 ---------- */
@@ -179,6 +210,16 @@ const GL = X.gl;
 const gl = () => { const q = $('q').value.trim().toLowerCase(), r = GL.filter(g => (g[0] + g[2]).toLowerCase().includes(q)); $('gl').innerHTML = r.map(g => `<tr><td><a href="#${g[1]}">${g[0]}</a></td><td data-l="${U.mean}">${g[2]}</td></tr>`).join(''); $('none').hidden = r.length > 0; };
 $('q').oninput = gl; gl();
 document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySelectorAll('th')].map(x => x.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = h[i])); });
+
+/* ---------- 標出名詞 ---------- */
+requestAnimationFrame(() => requestAnimationFrame(() => { // 等圖畫好，才讀得到圖上的字
+  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'basic', 'words', 'map'].includes(sec.id)) return;
+    const used = usedIn(sec);
+    sec.querySelectorAll('.what dd').forEach(d => link(d, used));
+    sec.querySelectorAll('.fig,.tool').forEach(f => { const tool = f.matches('.tool'), cap = tool ? null : f.querySelector('figcaption span') || f.querySelector('figcaption');
+      if (cap) link(cap, used); else f.querySelectorAll('p:not([aria-live])').forEach(p => link(p, used));
+      const c = chips(tool ? f.innerText : [...f.querySelectorAll('svg text')].map(t => t.textContent).join('\n'), used, tool ? U.inbox : U.inpic); if (c) f.append(c); }); });
+}));
 
 /* ---------- 目錄、閱讀位置 ---------- */
 const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (open) $('toc').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); };
