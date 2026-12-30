@@ -293,23 +293,28 @@
         .finder-dice .i { font-size: 18px; transition: rotate 0.6s var(--spring); }
         .finder-dice:hover .i { rotate: 180deg; }
         .finder-empty { padding: 48px 0; text-align: center; color: var(--dim); }
-        .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+        .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
         .cat { padding: 22px 22px 10px; border-radius: 24px; background: rgba(14, 16, 24, 0.72); border: 1px solid rgba(239, 233, 221, 0.12); }
         .cat summary { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; list-style: none; pointer-events: none; }
         .cat summary::-webkit-details-marker { display: none; }
         .cat summary b { font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--gold-hi); }
         .cat summary span { font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
         .cat summary small, .cat summary .i { display: none; }
-        .cat ul { list-style: none; }
-        .cat li + li { border-top: 1px solid var(--line); }
+        .cat ul { list-style: none; display: grid; column-gap: 36px; overflow: hidden; }
+        .cat li { border-top: 1px solid var(--line); margin-top: -1px; min-width: 0; }   /* 第一列的線藏在 ul 上緣外 */
+        /* 桌機四欄格：項目多的卡片寬一點、裡面再分欄，每一列高度才會齊 */
+        .cat-travel, .cat-habit, .cat-life { grid-column: span 2; }
+        .cat-science { grid-column: 1 / -1; }
+        .cat-travel ul, .cat-habit ul, .cat-life:has(li:nth-child(3)) ul { grid-template-columns: 1fr 1fr; }
+        .cat-science ul { grid-template-columns: repeat(3, 1fr); }
         .cat-link { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 10px 0; transition: color 0.3s; }
         .cat-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.7), transparent 38%), linear-gradient(135deg, var(--c1), var(--c2)); transition: transform 0.45s var(--spring); }
         .cat-link b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
-        .cat-link small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
+        .cat-link small { text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
         .cat-link:hover { color: var(--gold-hi); }
         .cat-link:hover .cat-dot { transform: scale(1.18); }
         .cat [hidden], .cat[hidden] { display: none; }
-        @media (max-width: 1024px) { .cats { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 1024px) { .cats { grid-template-columns: 1fr 1fr; } .cat-science ul { grid-template-columns: 1fr 1fr; } }
 
         /* ================= 接續上次（最近開過的網站，只存在這台裝置） ================= */
         .resume { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 50px 0 0; }
@@ -451,6 +456,8 @@
             .cat[open] summary .i { rotate: 180deg; }
             .cat summary small { display: block; grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--dim); }
             .cat[open] summary small { display: none; }
+            .cat { grid-column: auto; }
+            .cat .cat-list { grid-template-columns: 1fr; }
             .cat ul { border-top: 1px solid var(--line); padding-bottom: 6px; }
         }
 
@@ -565,8 +572,8 @@
                 <span class="fill">Travel</span><svg class="spark"><use href="#i-spark"/></svg><span>Food &amp; Life</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">J-1 Guide</span><svg class="spark"><use href="#i-spark"/></svg><span>Interactive Guide</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">Investment</span><svg class="spark"><use href="#i-spark"/></svg><span>Side Quests</span><svg class="spark"><use href="#i-spark"/></svg>
             </div></div>
             <div class="band band-b"><div class="track">
-                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
-                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span>旅行與留學</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>投資理財</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">科學</span><svg class="spark"><use href="#i-spark"/></svg><span>健康與習慣</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span>生活工具</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span>旅行與留學</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>投資理財</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">科學</span><svg class="spark"><use href="#i-spark"/></svg><span>健康與習慣</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span>生活工具</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
             </div></div>
         </div>
 
@@ -687,33 +694,33 @@
     <script>
         /* ---------- 分類小站：新增網站時在 MORE 加一行，cat 填下面的代號 ---------- */
         const MORE_CATS = [
-            ['travel', '旅行'], ['food', '美食'], ['play', '好奇心'],
-            ['learn', '學習理財'], ['rhythm', '作息習慣'], ['life', '生活工具']
+            ['travel', '旅行與留學'], ['food', '美食'], ['money', '投資理財'],
+            ['science', '科學'], ['habit', '健康與習慣'], ['life', '生活工具']
         ];
         const MORE = [
-            { cat: 'travel', href: '/Timezone', title: '跨時區約時間', text: '找出台灣、美國、歐洲都醒著的時段', c1: '#8b6cff', c2: '#c6f432', kw: '時差 會議 開會 timezone' },
-            { cat: 'learn', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
             { cat: 'travel', href: '/TravelKit/', title: '旅行準備', text: '時差、插頭、小費、打包清單、旅伴分帳', c1: '#e0a800', c2: '#556b2f', kw: '選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費、打包清單，旅伴分帳也在這裡。' },
+            { cat: 'travel', href: '/Timezone', title: '跨時區約時間', text: '找出台灣、美國、歐洲都醒著的時段', c1: '#8b6cff', c2: '#c6f432', kw: '時差 會議 開會 timezone' },
             { cat: 'travel', href: '/SunTimes/', title: '世界日出日落', text: '各城市的日出日落和日照長短', c1: '#f2a541', c2: '#1b2340', kw: '看各城市的日出日落時間，以及一年裡日照長短怎麼變。' },
+            { cat: 'travel', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
             { cat: 'food', href: '/GongguanEat/', title: '公館吃什麼', text: '公館到大安 412 家店，抽一家就出發', c1: '#feca57', c2: '#e8603c', kw: '公館到大安 412 家店，選時段、類別和距離，抽一家就出發。' },
             { cat: 'food', href: '/BobaOrder/', title: '珍奶點餐助手', text: '選好甜度冰塊，組出一句中文點餐', c1: '#f6d6a8', c2: '#8b5a2b', kw: '選飲料、甜度、冰塊和配料，組出一句完整的中文點餐。' },
+            { cat: 'money', href: '/ChanLab/', title: '纏論走勢教室', text: '走勢結構、SMC 和形態學，合成四步看圖流程', c1: '#ffe14a', c2: '#2340d9', isNew: true, kw: '纏論 缠论 chan 中樞 背馳 買賣點 k線 技術分析 股票 加密貨幣 交易 trading 掃流動性 fvg 裸k smc 形態學 w底 m頭 三推 獵犬 走勢結構、SMC 和形態學合成一套四步流程，36 章都有圖解，還有進場檢查表、淨 R 計算器和練習場。' },
+            { cat: 'money', href: '/MoneyKit/', title: '理財試算', text: '發薪日存錢、複利、貸款、目標反推', c1: '#e2b86b', c2: '#5a2c12', isNew: true, kw: '複利 房貸 利息 存錢 薪水 發薪 預備金 compound loan 發薪日先存多少、定期定額複利、貸款還款、存錢目標反推，還能比較先還貸款還是投資。' },
+            { cat: 'science', href: '/SciLab/', title: '理化看得見', text: '國中理化 18 個單元的互動圖解', c1: '#e98a4b', c2: '#17694f', isNew: true, kw: '國中 理化 自然 會考 物理 化學 光 力 電 磁 酸鹼 公式 迷思 國中理化 18 個單元的互動圖解：拉滑桿看透鏡成像、浮力、酸鹼滴定、電路和電磁感應怎麼變。' },
+            { cat: 'science', href: '/ADCLab/', title: 'ADC 互動實驗室', text: '調參數看取樣、量化、SAR 和 ΔΣ', c1: '#ff8a47', c2: '#004f4d', isNew: true, kw: 'adc 類比數位轉換器 ic 設計 電路 電子 取樣 量化 頻譜 fft sar 類比電壓怎麼變成數字：調參數看取樣、量化、SAR 和 ΔΣ 當場模擬，還有故障診斷和計算題。' },
+            { cat: 'science', href: '/SolarScale/', title: '口袋太陽系', text: '行星真實的大小和距離', c1: '#f3a712', c2: '#1c2a44', kw: '把太陽縮成一顆球，看行星真實的大小和距離。' },
+            { cat: 'science', href: '/EarthYear/', title: '地球的一年', text: '把 45.4 億年壓成一年', c1: '#6fb1ff', c2: '#0f2a2e', isNew: true, kw: '地球歷史 earth 把 45.4 億年壓成一年：恐龍在 12 月 26 日消失，人類在跨年前 35 分鐘才出現。' },
+            { cat: 'science', href: '/BirthdayOdds/', title: '生日巧合計算', text: '幾個人裡就可能有兩人同一天生日？', c1: '#fecfef', c2: '#ff7e8a', kw: '幾個人聚在一起，就很可能有兩個人同一天生日？' },
+            { cat: 'science', href: '/ThunderCount/', title: '閃電離你多遠', text: '從閃光到雷聲的秒數算出距離', c1: '#ffe27a', c2: '#232a4d', isNew: true, kw: '打雷 雷雨 lightning thunder 看到閃光按一下、聽到雷聲再按一下，算出距離和雷雨是否正在靠近。' },
+            { cat: 'habit', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },
+            { cat: 'habit', href: '/RunPace/', title: '跑步配速', text: '配速、距離、完賽時間互換，附每公里分段', c1: '#ff8a5c', c2: '#14181f', kw: '換算配速、距離和完賽時間，附每公里分段。' },
+            { cat: 'habit', href: '/daily.html', title: '每日修行', text: '每天的任務和習慣，還有決定期限', c1: '#f472b6', c2: '#7c3aed', isNew: true, kw: '決定 選擇 猶豫 期限 習慣 每天的任務和習慣一頁記下來；拿不定主意的事，寫下條件、設好期限再選。' },
+            { cat: 'habit', href: '/LifeWeeks/', title: '人生週曆', text: '把人生畫成一格一格的星期', c1: '#e5e5e5', c2: '#2a2a2a', kw: '把人生畫成一格一格的星期，標出走過的重要時刻。' },
             { cat: 'life', href: '/LifeKit/', title: '生活小幫手', text: '買菜比價、坪數換算、洗衣標籤、煮蛋計時', c1: '#ffd84d', c2: '#3a6ea5', kw: '買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤、煮蛋計時。' },
-            { cat: 'rhythm', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },
-            { cat: 'rhythm', href: '/RunPace/', title: '跑步配速', text: '配速、距離、完賽時間互換，附每公里分段', c1: '#ff8a5c', c2: '#14181f', kw: '換算配速、距離和完賽時間，附每公里分段。' },
-            { cat: 'rhythm', href: '/LifeWeeks/', title: '人生週曆', text: '把人生畫成一格一格的星期', c1: '#e5e5e5', c2: '#2a2a2a', kw: '把人生畫成一格一格的星期，標出走過的重要時刻。' },
-            { cat: 'rhythm', href: '/daily.html', title: '每日修行', text: '每天的任務和習慣，還有決定期限', c1: '#f472b6', c2: '#7c3aed', isNew: true, kw: '決定 選擇 猶豫 期限 習慣 每天的任務和習慣一頁記下來；拿不定主意的事，寫下條件、設好期限再選。' },
-            { cat: 'play', href: '/BirthdayOdds/', title: '生日巧合計算', text: '幾個人裡就可能有兩人同一天生日？', c1: '#fecfef', c2: '#ff7e8a', kw: '幾個人聚在一起，就很可能有兩個人同一天生日？' },
-            { cat: 'play', href: '/SolarScale/', title: '口袋太陽系', text: '行星真實的大小和距離', c1: '#f3a712', c2: '#1c2a44', kw: '把太陽縮成一顆球，看行星真實的大小和距離。' },
-            { cat: 'learn', href: '/MoneyKit/', title: '理財試算', text: '發薪日存錢、複利、貸款、目標反推', c1: '#e2b86b', c2: '#5a2c12', isNew: true, kw: '複利 房貸 利息 存錢 薪水 發薪 預備金 compound loan 發薪日先存多少、定期定額複利、貸款還款、存錢目標反推，還能比較先還貸款還是投資。' },
-            { cat: 'learn', href: '/SciLab/', title: '理化看得見', text: '國中理化 18 個單元的互動圖解', c1: '#e98a4b', c2: '#17694f', isNew: true, kw: '國中 理化 自然 會考 物理 化學 光 力 電 磁 酸鹼 公式 迷思 國中理化 18 個單元的互動圖解：拉滑桿看透鏡成像、浮力、酸鹼滴定、電路和電磁感應怎麼變。' },
-            { cat: 'learn', href: '/ADCLab/', title: 'ADC 互動實驗室', text: '調參數看取樣、量化、SAR 和 ΔΣ', c1: '#ff8a47', c2: '#004f4d', isNew: true, kw: 'adc 類比數位轉換器 ic 設計 電路 電子 取樣 量化 頻譜 fft sar 類比電壓怎麼變成數字：調參數看取樣、量化、SAR 和 ΔΣ 當場模擬，還有故障診斷和計算題。' },
-            { cat: 'play', href: '/EarthYear/', title: '地球的一年', text: '把 45.4 億年壓成一年', c1: '#6fb1ff', c2: '#0f2a2e', isNew: true, kw: '地球歷史 earth 把 45.4 億年壓成一年：恐龍在 12 月 26 日消失，人類在跨年前 35 分鐘才出現。' },
-            { cat: 'food', href: '/FridgeLife/', title: '冰箱保存期限', text: '剩菜和肉在冷藏、冷凍各能放幾天', c1: '#bfe9ff', c2: '#1f4e6b', isNew: true, kw: '冷藏 冷凍 fridge 剩菜、肉、海鮮和蛋在冷藏、冷凍各能放幾天，選存放日就算出最後食用日。' },
-            { cat: 'life', href: '/DayCount/', title: '倒數日', text: '任何日期的倒數，可以存好幾個並分享', c1: '#ffb86b', c2: '#3b1d4a', isNew: true, kw: '倒數 countdown 日期 替任何日期做倒數：還有幾天、幾個平日和週末，可以存好幾個並分享。' },
-            { cat: 'life', href: '/TVFit/', title: '電視該買幾吋', text: '從沙發到牆的距離，看哪個尺寸剛好', c1: '#9aa7ff', c2: '#16182e', isNew: true, kw: '電視 尺寸 觀看距離 tv 輸入沙發到牆的距離，看哪個尺寸剛好，附等比例的房間示意圖。' },
-            { cat: 'life', href: '/ThunderCount/', title: '閃電離你多遠', text: '從閃光到雷聲的秒數算出距離', c1: '#ffe27a', c2: '#232a4d', isNew: true, kw: '打雷 雷雨 lightning thunder 看到閃光按一下、聽到雷聲再按一下，算出距離和雷雨是否正在靠近。' },
             { cat: 'life', href: '/CPRBeat/', title: 'CPR 節拍器', text: '按壓節拍和計數，附徒手 CPR 四步驟', c1: '#ff8f8f', c2: '#3a0d14', isNew: true, kw: '急救 心肺復甦 每分鐘 100 到 120 下的按壓節拍和計數，附徒手 CPR 四步驟。' },
-            { cat: 'learn', href: '/ChanLab/', title: '纏論走勢教室', text: '走勢結構、SMC 和形態學，合成四步看圖流程', c1: '#ffe14a', c2: '#2340d9', isNew: true, kw: '纏論 缠论 chan 中樞 背馳 買賣點 k線 技術分析 股票 加密貨幣 交易 trading 掃流動性 fvg 裸k smc 形態學 w底 m頭 三推 獵犬 走勢結構、SMC 和形態學合成一套四步流程，36 章都有圖解，還有進場檢查表、淨 R 計算器和練習場。' }
+            { cat: 'life', href: '/DayCount/', title: '倒數日', text: '任何日期的倒數，可以存好幾個並分享', c1: '#ffb86b', c2: '#3b1d4a', isNew: true, kw: '倒數 countdown 日期 替任何日期做倒數：還有幾天、幾個平日和週末，可以存好幾個並分享。' },
+            { cat: 'life', href: '/FridgeLife/', title: '冰箱保存期限', text: '剩菜和肉在冷藏、冷凍各能放幾天', c1: '#bfe9ff', c2: '#1f4e6b', isNew: true, kw: '冷藏 冷凍 fridge 剩菜、肉、海鮮和蛋在冷藏、冷凍各能放幾天，選存放日就算出最後食用日。' },
+            { cat: 'life', href: '/TVFit/', title: '電視該買幾吋', text: '從沙發到牆的距離，看哪個尺寸剛好', c1: '#9aa7ff', c2: '#16182e', isNew: true, kw: '電視 尺寸 觀看距離 tv 輸入沙發到牆的距離，看哪個尺寸剛好，附等比例的房間示意圖。' }
         ];
         (() => {
             const box = document.getElementById('cats'), phone = matchMedia('(max-width: 640px)');
@@ -721,9 +728,9 @@
             const norm = t => t.toLowerCase().replace(/\s+/g, '');
             box.innerHTML = MORE_CATS.map(([id, name]) => {
                 const list = MORE.filter(m => m.cat === id);
-                return `<details class="cat reveal" open>
+                return `<details class="cat cat-${id} reveal" open>
                     <summary><b>${name}</b><span>${list.length}</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><small>${list.map(m => esc(m.title)).join('、')}</small></summary>
-                    <ul>${list.map(m => `<li data-find="${esc(norm(name + m.title + m.text + m.href + (m.kw || '')))}"><a class="cat-link" href="${m.href}" target="_blank" rel="noopener" style="--c1:${m.c1};--c2:${m.c2}"><span class="cat-dot" aria-hidden="true"></span><span><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></a></li>`).join('')}</ul>
+                    <ul class="cat-list">${list.map(m => `<li data-find="${esc(norm(name + m.title + m.text + m.href + (m.kw || '')))}"><a class="cat-link" href="${m.href}" target="_blank" rel="noopener" style="--c1:${m.c1};--c2:${m.c2}"><span class="cat-dot" aria-hidden="true"></span><span><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></a></li>`).join('')}</ul>
                 </details>`;
             }).join('');
             document.getElementById('moreCount').textContent = MORE.length;

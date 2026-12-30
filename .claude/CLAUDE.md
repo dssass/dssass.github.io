@@ -20,7 +20,7 @@
 1. 抓最新的 main，開一個分支。先看首頁和 `_old/_src/sites/IDEAS.md`，確認沒有做過類似的網站。
 2. 建立 `<Slug>/index.html`，放在 repo 根目錄。需要的 JS、CSS、圖片可以放在同一個資料夾。
 3. 做分享預覽圖 `<Slug>/og.png`，`<head>` 照下面「分享預覽圖」寫。
-4. 首頁分類：在根目錄 `index.html` 的 `MORE` 陣列加一行。欄位是 `cat`、`href`、`title`、`text`、`c1`、`c2`、`kw`（搜尋用的關鍵字），新網站可加 `isNew: true`；`cat` 用上方 `MORE_CATS` 已有的代號。首頁的星球和精選大卡片不要自己加，見「首頁」。
+4. 首頁分類：在根目錄 `index.html` 的 `MORE` 陣列加一行。欄位是 `cat`、`href`、`title`、`text`、`c1`、`c2`、`kw`（搜尋用的關鍵字），新網站可加 `isNew: true`；`cat` 用上方 `MORE_CATS` 已有的代號：`travel` 旅行與留學、`food` 美食、`money` 投資理財、`science` 科學、`habit` 健康與習慣、`life` 生活工具。改分類或名稱時，金色跑馬燈的文字要一起改。首頁的星球和精選大卡片不要自己加，見「首頁」。
 5. 在 `sitemap.xml` 加一行 `https://www.dssass.com/<Slug>/`。
 6. 照「上線前檢查」做完，再推到 main 或合併 PR，就會自動上線。
 
