@@ -1086,6 +1086,27 @@ a { color: inherit; }
 .dest-c { min-width: 0; font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 900px) { .pl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ---------- 範例行程（還沒有行程的人，第一步就能先看成品） ---------- */
+.exs { display: flex; gap: 10px; margin: 0 -16px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 16px; }
+.exs::-webkit-scrollbar { display: none; }
+.ex {
+  flex: 0 0 158px; padding: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  border: var(--bw) solid var(--ink); border-radius: 18px;
+  background: var(--card); text-align: left;
+  scroll-snap-align: start;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.ex svg { display: block; width: 100%; height: auto; border-bottom: var(--bw) solid var(--ink); }
+.ex span { display: block; padding: 9px 12px 11px; }
+.ex strong { display: block; font-size: 1rem; line-height: 1.3; }
+.ex small { display: block; margin-top: 2px; font-size: .75rem; font-weight: 700; line-height: 1.45; color: #6f685d; }
+.ex:active { transform: translateY(2px); }
+@media (hover: hover) { .ex:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); } }
+.ex:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.picker.first .pk-nav > .mclose { display: none; }
+@media (min-width: 900px) { .exs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; padding: 2px 0; overflow: visible; } }
+
 .backup ul { margin: 8px 0 0; padding-left: 20px; }
 .backup li { margin: 2px 0; }
 .bk-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -3738,7 +3759,7 @@ function adoptTrip(obj) {
 
 function placeToStop(id, time) {
   const p = PLACES[id];
-  return { pid: id, name: p.name, note: p.note, time: time || '', q: p.q, dur: durOf(id) };
+  return { pid: id, name: p.title || p.name, note: p.note, time: time || '', q: p.q, dur: durOf(id) };
 }
 function routeToDay(r) {
   return {
@@ -3802,7 +3823,7 @@ function schedule(d, legs) {
 }
 const dayEnd = (d, sch) => d.stops.length ? sch[sch.length - 1].t + d.stops[d.stops.length - 1].dur : toMin(d.start);
 const legText = l => l
-  ? `${l.est ? '✈️ 約 ' : '🚗 '}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
+  ? `${l.est && l.dist > 1e6 ? '✈️' : '🚗'} ${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
   : '🚗/✈️ 移動';
 
 function mapsUrl(origin, list) {
@@ -5862,7 +5883,8 @@ function renderWizard() {
   const t = WZ_TEXT[wz.step];
   $('#pkKicker').textContent = t.kicker;
   $('#pkTitle').textContent = t.title;
-  $('#pkLead').textContent = t.lead;
+  $('#pkLead').textContent = wz.first && wz.step === 1 ? '選好國家、城市和景點，就會自動分天，同一天排成順路的順序。' : t.lead;
+  picker.classList.toggle('first', wz.first && wz.step === 1);
   $('#pkProg').style.width = (wz.step / 3 * 100) + '%';
   $('#pkBack').style.visibility = wz.step > 1 ? 'visible' : 'hidden';
   $('#pkClose').hidden = wz.first;
@@ -5877,10 +5899,64 @@ function renderWizard() {
   renderWizFoot();
 }
 
+// ---------- 範例行程：一點就看到排好的樣子。順序照地理位置排，停留時間另外設定，一天不會排到半夜
+const EX_ART = {
+  tokyo: '<rect width="160" height="92" stroke="none" fill="#fbdbe4"/><circle cx="34" cy="26" r="11" fill="#ee9a95"/><path d="M52 92 L88 40 Q95 34 102 40 L142 92Z" fill="#a9cfe6"/><path d="M78 54 L88 40 Q95 34 102 40 L113 54 L106 51 L100 57 L94 51 L87 57Z" fill="#fffdf8"/><path d="M44 16 V26 M38 92 L42 44 H46 L50 92 M41 56 H47 M40 68 H48" fill="none"/><path d="M28 92 Q41 72 42 26 H46 Q47 72 60 92 H51 Q44 78 37 92Z" fill="#e2706b"/><path d="M37 62 H51 M40.5 46 H47.5"/><path d="M66 92 V80 H78 V92 M78 92 V72 H88 V92 M118 92 V76 H130 V92 M130 92 V82 H146 V92" fill="#fffdf8"/>',
+  kyoto: '<rect width="160" height="92" stroke="none" fill="#f9e6b5"/><circle cx="126" cy="24" r="10" fill="#ee9a95"/><path d="M0 74 Q30 46 62 66 Q96 38 128 62 Q146 54 160 64 V92 H0Z" fill="#b9cf7a"/><path d="M57 38 H63 L64 92 H54Z M97 38 H103 L106 92 H96Z" fill="#e2706b"/><rect x="48" y="44" width="64" height="7" fill="#e2706b"/><rect x="76" y="31" width="8" height="13" fill="#fffdf8"/><path d="M38 20 Q80 30 122 20 L120 31 Q80 37 40 31Z" fill="#e2706b"/><path d="M71 92 L74 70 H86 L89 92Z" fill="#fffdf8"/><path d="M73 78 H87 M72 85 H88" stroke-width="1.6"/>',
+  seoul: '<rect width="160" height="92" stroke="none" fill="#cfeeea"/><path d="M0 70 Q26 40 54 60 Q80 30 112 56 Q138 40 160 62 V92 H0Z" fill="#94d3b4"/><path d="M130 47 V22 M130 22 V12" fill="none"/><path d="M126 34 H134 L132 26 H128Z" fill="#fffdf8"/><rect x="34" y="66" width="84" height="26" fill="#efe3cb"/><path d="M68 92 V80 Q68 73 76 73 Q84 73 84 80 V92Z" fill="#4d473f"/><path d="M46 92 V83 Q46 79 50 79 Q54 79 54 83 V92Z M98 92 V83 Q98 79 102 79 Q106 79 106 83 V92Z" fill="#4d473f"/><rect x="46" y="54" width="60" height="12" fill="#e2706b"/><path d="M58 54 V66 M70 54 V66 M82 54 V66 M94 54 V66"/><path d="M32 55 Q46 52 54 42 H98 Q106 52 120 55Z" fill="#6ccfc7"/><rect x="58" y="34" width="36" height="8" fill="#e2706b"/><path d="M44 35 Q56 32 62 24 H90 Q96 32 108 35Z" fill="#6ccfc7"/>',
+  paris: '<rect width="160" height="92" stroke="none" fill="#cfe5f6"/><path d="M12 32 Q12 24 20 25 Q24 16 33 21 Q42 20 42 30 Q42 34 38 34 H16 Q12 34 12 32Z M112 24 Q112 17 119 18 Q123 10 131 15 Q140 14 140 23 Q140 27 136 27 H116 Q112 27 112 24Z" fill="#fffdf8"/><path d="M0 92 Q14 70 30 80 Q42 70 52 92Z M108 92 Q118 70 132 80 Q148 68 160 88 V92Z" fill="#94d3b4"/><path d="M80 6 V14" fill="none"/><path d="M77 14 H83 L86 40 Q90 72 108 92 H94 Q90 76 80 76 Q70 76 66 92 H52 Q70 72 74 40Z" fill="#f3c46a"/><path d="M71 42 H89 V48 H71Z M63 66 H97 V72 H63Z" fill="#fffdf8"/><path d="M75 48 L87 66 M85 48 L73 66" stroke-width="1.6"/>'
+};
+const EXAMPLES = [
+  { id: 'tokyo', cc: ['JP'], cities: ['JP-tokyo'], title: '東京 2 天', sub: '淺草寺、晴空塔、澀谷', days: [
+    ['東京第 1 天：淺草到東京鐵塔', '新宿御苑週一休園，排日期時記得避開。', '09:00', [['sensoji', 90], ['x_JP_9', 120], ['x_JP_14', 150], ['tokyotower', 90]]],
+    ['東京第 2 天：新宿到澀谷', '', '09:30', [['x_JP_12', 90], ['x_JP_10', 90], ['x_JP_15', 180]]]] },
+  { id: 'kyoto', cc: ['JP'], cities: ['JP-kyoto'], title: '京都 2 天', sub: '伏見稻荷、清水寺', days: [
+    ['京都第 1 天：伏見稻荷到錦市場', '第 1 天從伏見一路往市中心走，第 2 天從嵐山往回走，比較不繞路。', '08:30', [['fushimi', 120], ['x_JP_76', 60], ['x_JP_0', 120], ['x_JP_77', 90]]],
+    ['京都第 2 天：嵐山到二條城', '', '08:30', [['x_JP_73', 150], ['x_JP_1', 90], ['x_JP_75', 90]]]] },
+  { id: 'seoul', cc: ['KR'], cities: ['KR-seoul'], title: '首爾 2 天', sub: '景福宮、北村、弘大', days: [
+    ['首爾第 1 天：景福宮到南山', '景福宮週二休館、昌德宮週一休館，排日期時記得避開。', '09:30', [['gyeongbok', 120], ['x_KR_1', 90], ['x_KR_3', 120], ['nseoul', 90]]],
+    ['首爾第 2 天：昌德宮到弘大', '', '09:30', [['x_KR_30', 120], ['x_KR_4', 120], ['x_KR_5', 180]]]] },
+  { id: 'paris', cc: ['FR'], cities: ['FR-paris'], title: '巴黎 2 天', sub: '羅浮宮、鐵塔、聖心堂', days: [
+    ['巴黎第 1 天：羅浮宮到凱旋門', '羅浮宮週二休館、奧塞美術館週一休館，排日期時記得避開。', '09:00', [['louvre', 210], ['x_FR_28', 30], ['x_FR_2', 90], ['x_FR_1', 60]]],
+    ['巴黎第 2 天：鐵塔到聖心堂', '', '09:00', [['eiffel', 120], ['x_FR_27', 90], ['x_FR_6', 150], ['x_FR_3', 90]]]] }
+];
+const exampleDays = ex => ex.days.map(([title, tip, start, stops]) => ({
+  title, tip, start, stops: stops.map(([id, dur]) => ({ ...placeToStop(id), dur }))
+}));
+// 目前的行程是不是還沒動過的範例（動過就算使用者自己的，不會被換掉）
+function isUntouchedExample() {
+  const now = JSON.stringify(cleanDays(state.days));
+  return EXAMPLES.some(ex => JSON.stringify(cleanDays(exampleDays(ex))) === now);
+}
+function examplesHTML() {
+  if (state.days.some(d => d.stops.length)) return '';
+  return `<div class="pk-reg">還沒想好？先看一份排好的行程</div><div class="exs">` + EXAMPLES.map(ex =>
+    `<button class="ex" type="button" data-ex="${ex.id}">
+      <svg viewBox="0 0 160 92" stroke="#1d1a16" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${EX_ART[ex.id]}</svg>
+      <span><strong>${ex.title}</strong><small>${ex.sub}</small></span>
+    </button>`).join('') + '</div>';
+}
+function openExample(id) {
+  const ex = EXAMPLES.find(x => x.id === id);
+  if (!ex || state.days.some(d => d.stops.length)) return;
+  state.cc = cleanCC(ex.cc);
+  state.cities = cleanCities(ex.cities);
+  state.picked = true;
+  state.days = exampleDays(ex);
+  state.active = 0;
+  ui.overview = false;
+  ui.cat = 'mine';
+  save();
+  picker.hidden = true;                // 直接看行程；小技巧視窗等下次再出現，不要擋住第一眼
+  wz.seq++;
+  render();
+  toast('這是範例，可以直接改成自己的');
+}
+
 // ---------- ① 國家
 function renderStepCountries() {
   const q = $('#pkSearch').value.trim().toLowerCase();
-  let html = '';
+  let html = q ? '' : examplesHTML();
   REGIONS.forEach(([r, label]) => {
     const list = Object.keys(COUNTRIES).filter(c => {
       const x = COUNTRIES[c];
@@ -6090,7 +6166,7 @@ function finishWizard(withPlaces) {
   let added = 0;
   if (withPlaces && wz.sel.size) {
     const days = daysFromPicks();
-    const keep = state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面
+    const keep = isUntouchedExample() ? [] : state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面；沒動過的範例就換掉
     state.days = keep.concat(days).slice(0, 14);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
@@ -6105,6 +6181,8 @@ function finishWizard(withPlaces) {
 
 // ---------- 事件
 $('#pkBody').addEventListener('click', e => {
+  const ex = e.target.closest('[data-ex]');
+  if (ex) { openExample(ex.dataset.ex); return; }
   const cb = e.target.closest('[data-cc]');
   if (cb) {
     const c = cb.dataset.cc;
