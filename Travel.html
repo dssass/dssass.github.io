@@ -537,6 +537,7 @@ a { color: inherit; }
 .btn .ic, .sw-acts .ic { margin: 0; color: inherit; }
 .chip .ic, .pill .ic, .sp-tags .ic, .mf-chip .ic, .star .ic, .leg .ic, .st .ic { margin-right: 5px; }
 .chip .ic, .star .ic, .leg .ic, .mnote .ic { color: inherit; }
+.empty .btn { color: var(--ink); }
 .star .ic, .st .ic { fill: var(--gold); color: var(--ink); }
 .star .ic { fill: #fff; margin-right: 3px; }
 .st { margin-left: 5px; }
@@ -1701,7 +1702,7 @@ const COUNTRIES = {
   AU: { name: '澳洲', en: 'Australia', flag: '🇦🇺', region: 'oceania', plugs: ['I'], volt: '230V', cur: '澳幣 AUD', tz: 'Australia/Sydney', tzNote: '以雪梨計；各州不同', sos: '000', entry: '持台灣護照要先用 AustralianETA App 申請 ETA', drive: '左' },
   NZ: { name: '紐西蘭', en: 'New Zealand', flag: '🇳🇿', region: 'oceania', plugs: ['I'], volt: '230V', cur: '紐幣 NZD', tz: 'Pacific/Auckland', sos: '111', entry: '持台灣護照免簽，要先線上申請 NZeTA', drive: '左' }
 };
-const REGIONS = [['asia', '🌏 亞洲'], ['europe', '🏰 歐洲'], ['americas', '🗽 美洲'], ['africa', '🦁 非洲'], ['oceania', '🦘 大洋洲']];
+const REGIONS = [['asia', '亞洲', 'pagoda'], ['europe', '歐洲', 'castle'], ['americas', '美洲', 'torch'], ['africa', '非洲', 'paw'], ['oceania', '大洋洲', 'island']];
 const VISA_URL = 'https://www.boca.gov.tw/cp-37-220-9f130-1.html';
 const cleanCC = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && COUNTRIES[c]))].slice(0, 40) : [];
 const inMine = p => !state.cc.length || p.cc.some(c => state.cc.includes(c));
@@ -5119,7 +5120,7 @@ sheetBody.addEventListener('submit', async e => {
     if (day.stops.some(s => s.pid === hit)) { toast('這個景點已經在這天了'); return; }
     day.stops.push(placeToStop(hit));
     save(); render({ keepScroll: true });
-    toast(`已加入 · ${PLACES[hit].name}`);
+    toast(`已加入 · ${PLACES[hit].title || PLACES[hit].name}`);
     return;
   }
 
@@ -5846,10 +5847,32 @@ function inCat(p, c) {
 }
 function matchesSearch(p) {
   if (!ui.search) return true;
-  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en)].join(' ').toLowerCase();
-  return hay.includes(ui.search.toLowerCase());
+  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+    ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase();
+  return hay.includes(ui.search.toLowerCase()) || placeAndName(p);
+}
+// 「城市或國家＋景點」連著打也找得到，例如「巴黎鐵塔」「日本富士山」
+function placeAndName(p) {
+  const q = ui.search.toLowerCase().replace(/\s+/g, '');
+  return [...p.cc.map(c => COUNTRIES[c].name), ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name.replace(/（.*/, '') : '')]
+    .some(n => n && q.length > n.length + 1 && q.startsWith(n) && String(p.title || p.name).includes(q.slice(n.length)));
 }
 const filteredPlaces = () => Object.entries(PLACES).filter(([, p]) => inCat(p, ui.cat) && matchesSearch(p));
+// 名稱、城市、國家對到的排前面，只在介紹裡提到的排後面（搜「巴黎」先看到巴黎的景點，不是東京鐵塔）
+function nameHit(p) {
+  const q = ui.search.toLowerCase();
+  return [p.name, p.title, tagText(p.tag), p.area, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+    ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase().includes(q) || placeAndName(p);
+}
+// 目前的分類裡沒有對到名稱的，就改列全部分類（目的地選日本，也搜得到巴黎）；more 是其他分類還有幾個
+function explorePlaces() {
+  const mine = filteredPlaces();
+  if (!ui.search) return { list: mine, wide: false, more: 0 };
+  const rank = a => a.map(x => [x, nameHit(x[1]) ? 0 : 1]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  const all = Object.entries(PLACES).filter(([, p]) => matchesSearch(p));
+  const wide = ui.cat !== 'all' && all.length > mine.length && !mine.some(([, p]) => nameHit(p)) && (!mine.length || all.some(([, p]) => nameHit(p)));
+  return { list: rank(wide ? all : mine), wide, more: wide ? 0 : all.length - mine.length };
+}
 
 function renderExplore() {
   const sel = $('#addTarget');
@@ -5865,11 +5888,13 @@ function renderExplore() {
     return `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === ui.cat}">${ic ? ICO[ic] : ''}${label}<span>${n}</span></button>`;
   }).join('');
 
-  const results = filteredPlaces();
-  $('#resultCount').textContent = `找到 ${results.length} 個景點`;
+  const { list: results, wide, more } = explorePlaces();
+  const catName = ui.cat === 'mine' ? '我的目的地' : (CATS.find(c => c[0] === ui.cat) || [])[1];
+  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個` : `找到 ${results.length} 個景點`;
   const grid = $('#cardGrid');
   if (!results.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>找不到符合的預設景點</strong>你可以直接到「行程」頁面，手動搜尋並加入全球的任何地點！</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>${ui.search ? `內建景點沒有「${esc(ui.search)}」` : '找不到符合的內建景點'}</strong>行程頁可以搜尋並加入全世界的地點。
+      <div style="margin-top:12px"><button class="btn teal" type="button" data-goadd>${ui.search ? '到行程頁搜尋這個地點' : '到行程頁搜尋'}</button></div></div>`;
     return;
   }
 
@@ -5902,7 +5927,7 @@ function renderExplore() {
     </article>`;
   }).join('') + (results.length > ui.exLimit
     ? `<button class="btn block" type="button" data-more style="grid-column:1/-1">顯示更多（還有 ${results.length - ui.exLimit} 個）</button>`
-    : '');
+    : more ? `<button class="btn block" type="button" data-allcat style="grid-column:1/-1">其他分類還有 ${more} 個，看全部</button>` : '');
   hydrateImages(grid);
 }
 
@@ -5919,13 +5944,29 @@ function addPlace(id) {
   ui.overview = false;
   save();
   render({ fit: ui.view === 'plan' });
-  toast(`已加入 D${state.active + 1} · ${p.name}`, true);
+  toast(`已加入 D${state.active + 1} · ${p.title || p.name}`, true);
 }
 
+// 帶著剛才打的字到行程頁的搜尋框，由使用者自己按「加入」
+function searchInPlan(q) {
+  if (!state.days.length) {
+    state.days = [{ title: '自由行程', tip: '', start: '09:00', stops: [] }];
+    state.active = 0;
+    save();
+  }
+  ui.overview = false;
+  showView('plan');
+  render();
+  if (!mq.matches) setSheet('max');
+  const input = acInput();
+  if (input) { input.value = q; input.focus({ preventScroll: true }); input.scrollIntoView({ block: 'center' }); }
+}
 $('#view-explore').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) { ui.cat = chip.dataset.cat; ui.exLimit = 60; renderExplore(); return; }
   if (e.target.closest('[data-more]')) { ui.exLimit += 60; renderExplore(); return; }
+  if (e.target.closest('[data-allcat]')) { ui.cat = 'all'; ui.exLimit = 60; renderExplore(); $('#view-explore').scrollTop = 0; return; }
+  if (e.target.closest('[data-goadd]')) { searchInPlan(ui.search); return; }
   const add = e.target.closest('[data-place]');
   if (add) { addPlace(add.dataset.place); return; }
   const det = e.target.closest('[data-detail]');
@@ -5942,7 +5983,7 @@ $('#addTarget').addEventListener('change', e => {
   }
 });
 $('#randomBtn').addEventListener('click', () => {
-  const pool = filteredPlaces();
+  const pool = explorePlaces().list;
   const src = pool.length ? pool : Object.entries(PLACES);
   openPlace(src[Math.floor(Math.random() * src.length)][0]);
 });
@@ -6159,7 +6200,7 @@ function openExample(id) {
 function renderStepCountries() {
   const q = $('#pkSearch').value.trim().toLowerCase();
   let html = q ? '' : examplesHTML();
-  REGIONS.forEach(([r, label]) => {
+  REGIONS.forEach(([r, label, ic]) => {
     const list = Object.keys(COUNTRIES).filter(c => {
       const x = COUNTRIES[c];
       if (x.region !== r) return false;
@@ -6168,7 +6209,7 @@ function renderStepCountries() {
         ...Object.keys(CITIES).filter(k => CITIES[k].cc === c).map(k => CITIES[k].name + ' ' + CITIES[k].en)].join(' ').toLowerCase().includes(q);
     });
     if (!list.length) return;
-    html += `<div class="pk-reg">${label}</div><div class="ccgrid">` + list.map(c => {
+    html += `<div class="pk-reg">${ICO[ic]}${label}</div><div class="ccgrid">` + list.map(c => {
       const x = COUNTRIES[c];
       const cities = Object.keys(CITIES).filter(k => CITIES[k].cc === c).map(k => CITIES[k].name.replace(/（.*）/, ''));
       return `<button class="cc" type="button" data-cc="${c}" aria-pressed="${wz.cc.includes(c)}">
