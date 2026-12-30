@@ -12,9 +12,8 @@ const FLOW = [...LIST.filter(c => !EXTRA.includes(c) && !TAIL.includes(c[0])), .
 document.querySelector('main').append(...FLOW.map($));
 $('toc').innerHTML = [...UNITS.slice(0, -2), UNITS.at(-1), UNITS.at(-2)].map(u => `<div><b>${u[0]}</b>${u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')}</div>`).join('');
 
-/* ---------- 想一想 ---------- */
+/* ---------- 選擇題（練習場用） ---------- */
 // [題目, 選項, 正確答案索引, 解釋]
-const ASK = X.ask;
 function quiz(box, q, after) {
   const [t, opts, ok, why] = q;
   box.innerHTML = '';
@@ -27,19 +26,10 @@ function quiz(box, q, after) {
 const STEP = {};
 Object.entries(X.at).forEach(([id, t]) => { const n = t.match(/[①②③④]/)[0]; STEP[n] ??= [id, t.split(/[：:]/).pop().trim()]; });
 const rail = now => `<ol class="rail">${Object.keys(STEP).sort().map(n => `<li><a href="#${STEP[n][0]}"${n === now ? ' aria-current="step"' : ''}><i>${n}</i>${STEP[n][1]}</a></li>`).join('')}</ol>`;
-// 這兩段先看圖，再讀定義
-['move', 'zhongshu'].forEach(id => $(id).querySelector('.lead').after($(id).querySelector('.fig')));
 let lastStep = '';
 FLOW.forEach(id => {
   const sec = $(id), n = X.at[id]?.match(/[①②③④]/)[0];
   if (n && n !== lastStep) { sec.querySelector('h2').insertAdjacentHTML('beforebegin', rail(n)); lastStep = n; } // 只在換步驟時出現
-  if (id === 'system') sec.querySelector('.lead').insertAdjacentHTML('afterend', rail());
-  if (ASK[id]) {
-    const d = document.createElement('div'); d.className = 'ask';
-    d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
-    quiz(d.querySelector('.opts'), ASK[id], (_, t) => d.querySelector('.why').textContent = t);
-    sec.append(d);
-  }
 });
 
 /* ---------- 圖 ---------- */
@@ -62,8 +52,15 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
 document.querySelectorAll('.fig[data-r]').forEach(fig => {
   const S = REAL[fig.dataset.r], cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent);
-  cap.innerHTML = `<span><b>${U.real(S.s, S.tf, S.date)}</b><br>${cap.innerHTML}</span>`; fig.prepend(svg);
+  cap.innerHTML = `<span>${cap.innerHTML}<small>${U.real(S.s, S.tf, S.date)}</small></span>`; fig.prepend(svg);
   watch(svg, () => drawReal(svg, S));
+});
+
+// 流程、週期這類不是走勢的圖，資料在 pics.js
+document.querySelectorAll('.fig[data-p]').forEach(fig => {
+  const cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent); fig.prepend(svg);
+  watch(svg, () => drawPic(svg, PIC[fig.dataset.p]));
 });
 
 /* ---------- 首頁走勢 ---------- */
