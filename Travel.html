@@ -541,7 +541,8 @@ a { color: inherit; }
   font-weight: 900;
 }
 .field input { min-width: 0; border: 0; outline: 0; background: transparent; font: 800 1rem "Outfit", sans-serif; text-align: right; }
-.stack { display: grid; gap: 10px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.field > span:first-child { flex: 0 0 auto; white-space: nowrap; }
 .ovday {
   width: 100%; padding: 12px;
   display: flex; align-items: center; gap: 12px;
@@ -967,7 +968,7 @@ a { color: inherit; }
 /* ---------- Destination row ---------- */
 .field.dest { width: 100%; text-align: left; cursor: pointer; }
 .dest-v { min-width: 0; display: flex; align-items: center; gap: 8px; font-weight: 800; }
-.dest-v .flag { min-width: 0; font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dest-v .flag { flex: 0 0 auto; max-width: 50%; font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dest-v b { flex: 0 0 auto; color: var(--teal-ink); font-size: .84rem; }
 
 /* ---------- Country picker ---------- */
@@ -3859,6 +3860,21 @@ function schedule(d, legs) {
   });
 }
 const dayEnd = (d, sch) => d.stops.length ? sch[sch.length - 1].t + d.stops[d.stops.length - 1].dur : toMin(d.start);
+// 把排好順序的站切成幾天：每天 09:00 出發，最多 4 站，盡量 19:00 前結束；單站就超時的自己一天
+const DAY_LIMIT = 19 * 60;
+function splitDays(stops) {
+  const endOf = a => { const d = { start: '09:00', stops: a }; return dayEnd(d, schedule(d, dayLegs(d))); };
+  const fits = a => a.length === 1 || (a.length <= 4 && endOf(a) <= DAY_LIMIT);
+  const greedy = [];
+  stops.forEach(s => {
+    const last = greedy[greedy.length - 1];
+    if (last && fits(last.concat(s))) last.push(s); else greedy.push([s]);
+  });
+  // 天數相同時平均分，不要一天塞滿、一天只剩一站
+  const n = greedy.length, even = [];
+  for (let k = 0, i = 0; k < n; k++) { const size = Math.ceil((stops.length - i) / (n - k)); even.push(stops.slice(i, i + size)); i += size; }
+  return even.every(a => a.length && fits(a)) ? even : greedy;
+}
 const legText = l => l
   ? `${l.est && l.dist > 1e6 ? '✈️' : '🚗'} ${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
   : '🚗/✈️ 移動';
@@ -6193,7 +6209,7 @@ function itemToStop(it) {
   const name = String(it.name).slice(0, 120), addr = String(it.addr || '').slice(0, 300);
   return { name, note: String(it.desc || addr).slice(0, 400), time: '', q: addr ? `${name}, ${addr}` : name, dur: 120, lat: it.ll[0], lng: it.ll[1] };
 }
-function daysFromPicks() {
+function daysFromPicks(tight) {       // tight：天數快超過 14 天上限時，改成每天固定排 4 站
   const days = [];
   wz.cities.forEach(cid => {
     const c = CITIES[cid], flag = COUNTRIES[c.cc].flag;
@@ -6205,16 +6221,14 @@ function daysFromPicks() {
       rest.sort((a, b) => hav(last, a.ll) - hav(last, b.ll));
       ord.push(rest.shift());
     }
-    const n = Math.ceil(ord.length / 4), size = Math.ceil(ord.length / n);
-    for (let k = 0; k < n; k++) {
-      days.push({
-        title: `${flag} ${c.name}${n > 1 ? `（${k + 1}）` : ''}`,
-        tip: '', start: '09:00',
-        stops: ord.slice(k * size, k * size + size).map(itemToStop)
-      });
-    }
+    const all = ord.map(itemToStop);
+    const parts = tight ? Array.from({ length: Math.ceil(all.length / 4) }, (_, k) => all.slice(k * 4, k * 4 + 4)) : splitDays(all);
+    parts.forEach((stops, k) => days.push({
+      title: `${flag} ${c.name}${parts.length > 1 ? `（${k + 1}）` : ''}`,
+      tip: '', start: '09:00', stops
+    }));
   });
-  if (days.length) days[0].tip = '🪄 依城市自動分天，同一天照順路排好。可以拖曳調整順序，按 ⋯ 改停留時間。';
+  if (days.length) days[0].tip = '依城市自動分天，同一天照順路排好。可以拖曳調整順序，按 ⋯ 改停留時間。';
   return days;
 }
 function finishWizard(withPlaces) {
@@ -6222,10 +6236,13 @@ function finishWizard(withPlaces) {
   state.cities = cleanCities(wz.cities);
   state.picked = true;
   ui.cat = state.cc.length ? 'mine' : (ui.cat === 'mine' ? 'star' : ui.cat);
-  let added = 0;
+  let added = 0, lost = 0;
   if (withPlaces && wz.sel.size) {
-    const days = daysFromPicks();
     const keep = isUntouchedExample() ? [] : state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面；沒動過的範例就換掉
+    let days = daysFromPicks();
+    if (keep.length + days.length > 14) days = daysFromPicks(true);
+    lost = countStops(days.slice(Math.max(0, 14 - keep.length)));
+    if (lost && days[0]) days[0].tip = `一趟最多排 14 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
     state.days = keep.concat(days).slice(0, 14);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
@@ -6234,7 +6251,8 @@ function finishWizard(withPlaces) {
   save();
   closePicker();
   render();
-  if (added) { toast(`已建立 ${added} 天行程 ✨ 可以拖曳調整順序`); tipsAfterNewTrip(); }
+  if (added) toast(`已建立 ${added} 天行程，可以拖曳調整順序`);
+  if (added) tipsAfterNewTrip();
   else if (state.cc.length && !state.days.some(d => d.stops.length)) toast('可以一鍵自動排出草稿，或到「探索」挑景點');
 }
 
@@ -6352,10 +6370,11 @@ function sortedRoutes() {
   return ROUTES.slice().sort((a, b) => hit(b) - hit(a));
 }
 
-// 依選好的國家自動排：每國的景點先挑精選，距離 250 km 內的排同一天（最多 4 站），同天內用最近鄰排序
+// 依選好的國家自動排：每國挑 8 個景點（精選優先），60 km 內的排在一起，再依時間切成幾天；各區照遠近接著走
 function autoDays() {
-  const days = [], seen = new Set();
-  state.cc.forEach(c => {
+  const seen = new Set();
+  const near = (from, list, ll) => list.reduce((m, x) => hav(from, ll(x)) < hav(from, ll(m)) ? x : m);
+  const byCountry = state.cc.map(c => {
     const x = COUNTRIES[c];
     let pool = placesIn(c).filter(id => PLACES[id].ll && !seen.has(id));
     pool.forEach(id => seen.add(id));
@@ -6363,27 +6382,41 @@ function autoDays() {
     pool = pool.slice(0, 8);
     const groups = [];
     while (pool.length) {
-      const seed = pool.shift(), g = [seed];
-      pool = pool.filter(id => {
-        if (g.length < 4 && hav(PLACES[seed].ll, PLACES[id].ll) < 250) { g.push(id); return false; }
-        return true;
-      });
-      const ord = [g.shift()];
+      const seed = pool[0];
+      let g = pool.filter(id => hav(PLACES[seed].ll, PLACES[id].ll) < 60);
+      pool = pool.filter(id => !g.includes(id));
+      const ord = [seed];
+      g = g.filter(id => id !== seed);
       while (g.length) {
-        const last = PLACES[ord[ord.length - 1]].ll;
-        g.sort((p, q) => hav(last, PLACES[p].ll) - hav(last, PLACES[q].ll));
-        ord.push(g.shift());
+        const next = near(PLACES[ord[ord.length - 1]].ll, g, id => PLACES[id].ll);
+        ord.push(next);
+        g = g.filter(id => id !== next);
       }
       groups.push(ord);
     }
-    groups.forEach(ord => days.push({
-      title: `${x.flag} ${x.name}` + (groups.length > 1 ? `：${shortName(PLACES[ord[0]].title || PLACES[ord[0]].name)}一帶` : ''),
-      tip: '',
-      start: '09:00',
-      stops: ord.map(id => placeToStop(id))
-    }));
-  });
-  if (days.length) days[0].tip = '🪄 依你選的國家自動分組：同一天的景點彼此距離比較近。可以拖曳調整順序、刪掉不想去的，或到「探索」再加。';
+    const days = [];
+    let rest = groups, at = null;
+    while (rest.length) {
+      const g = at ? near(at, rest, o => PLACES[o[0]].ll) : rest[0];
+      rest = rest.filter(o => o !== g);
+      at = PLACES[g[g.length - 1]].ll;
+      splitDays(g.map(id => placeToStop(id))).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
+    }
+    return { x, days };
+  }).filter(o => o.days.length);
+  // 超過 14 天時，從天數最多的國家拿掉最不重要的一天，讓每個國家都排得到
+  let total = byCountry.reduce((a, o) => a + o.days.length, 0);
+  while (total > 14) {
+    const o = byCountry.reduce((m, y) => y.days.length > m.days.length ? y : m);
+    if (o.days.length < 2) break;
+    const low = Math.min(...o.days.map(d => d.rank));
+    o.days.splice(o.days.map(d => d.rank).lastIndexOf(low), 1);
+    total--;
+  }
+  const days = byCountry.flatMap(({ x, days }) => days.map(({ title, tip, start, stops }) => ({
+    title: `${x.flag} ${x.name}` + (days.length > 1 ? `：${shortName(stops[0].name)}一帶` : ''), tip, start, stops
+  })));
+  if (days.length) days[0].tip = '依你選的國家自動分組：同一天的景點彼此距離比較近。可以拖曳調整順序、刪掉不想去的，或到「探索」再加。';
   return days.slice(0, 14);
 }
 function autoCardHTML() {
