@@ -2,9 +2,9 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f6fa">
+  <meta name="theme-color" content="#0c0f12">
   <meta name="description" content="Alpha-Sim 免費股票量化分析工作台：個股圖表、SMC、籌碼判讀、比較、投資組合、估值與情境模擬。無 AI，無付費 API。">
-  <title>Alpha-Sim 6.20｜股票量化分析工作台</title>
+  <title>Alpha-Sim 7.0｜股票量化分析工作台</title>
 <link rel="canonical" href="https://www.dssass.com/stock/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSSASS">
@@ -14,12 +14,13 @@
 <meta property="og:image" content="https://www.dssass.com/og-image.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./style.css?v=6.27">
+  <link rel="stylesheet" href="./style.css?v=7.00">
+  <link rel="stylesheet" href="./desk.css?v=7.00">
 </head>
-<body>
+<body data-page="overview">
 <div class="layout">
   <header class="appbar">
-    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V6.27</small></div></div>
+    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V7.0</small></div></div>
     <nav id="sideNav" class="topnav" aria-label="功能分頁">
       <button data-page="overview" class="navbtn active"><span>◈</span> 個股總覽</button>
       <button data-page="smc" class="navbtn"><span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2v14M13 2v14"/><rect x="3" y="5" width="4" height="7" rx="1" fill="currentColor"/><rect x="11" y="7" width="4" height="5" rx="1"/></svg></span> 價格行為／SMC</button>
@@ -51,7 +52,7 @@
             <div class="ticker-picker-foot">點一下標的即可分析。也可直接輸入其他代碼，按 Enter 或「開始分析」。★ 收藏僅儲存在本機瀏覽器。</div>
           </div>
         </div>
-        <div class="field"><label for="period">歷史期間</label><select id="period"><option value="1y">近 1 年</option><option value="2y" selected>近 2 年</option><option value="5y">近 5 年</option><option value="10y">近 10 年</option></select></div>
+        <div class="field f-period"><label for="period">歷史期間</label><select id="period"><option value="1y">近 1 年</option><option value="2y" selected>近 2 年</option><option value="5y">近 5 年</option><option value="10y">近 10 年</option></select></div>
         <div class="field"><label for="riskFree">無風險利率（%）</label><input id="riskFree" type="number" min="0" max="20" step="0.5" value="2"></div>
         <div class="field"><label for="dataMode">資料模式</label><select id="dataMode"><option value="live">公開行情</option><option value="demo">示範數據</option></select></div>
         <button class="primary-btn" id="analyzeBtn">開始分析 →</button>
@@ -59,11 +60,11 @@
       
       <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
       <div id="workspace" class="workspace"></div>
-      <footer>Alpha-Sim 6.20 · 非投資建議 · 資料非即時</footer>
+      <footer>Alpha-Sim 7.0 · 非投資建議 · 資料非即時</footer>
     </main>
   </div>
 </div>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
-<script type="module" src="./app.js?v=6.27"></script>
+<script type="module" src="./app.js?v=7.00"></script>
 </body>
 </html>

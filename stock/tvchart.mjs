@@ -3,8 +3,8 @@
  * 互動：十字游標、拖曳平移、滾輪縮放（以游標為中心）、雙擊回到最新。
  * 只負責畫圖，不計算任何訊號。
  */
-const C={up:'#0f9f88',down:'#e0445c',upVol:'rgba(15,159,136,.30)',downVol:'rgba(224,68,92,.30)',
-  grid:'#eef1f6',axis:'#64748b',axisLine:'#e2e8f0',cross:'#94a3b8',crossBg:'#334155',text:'#0f172a'};
+const C={up:'#3fb68b',down:'#e5625e',upVol:'rgba(63,182,139,.38)',downVol:'rgba(229,98,94,.38)',
+  grid:'rgba(255,255,255,.045)',axis:'#8b949e',axisLine:'#20262c',cross:'#5d6771',crossBg:'#39424b',text:'#e6e9ec',bg:'#0c0f12'};
 const FONT='11px Inter,"Noto Sans TC",system-ui,sans-serif';
 const isNum=v=>v!==null&&v!==undefined&&Number.isFinite(v);
 
@@ -39,7 +39,7 @@ export function createTVChart(wrap,opt){
   // 價格軸感應區：手指放在這裡時不捲動頁面，改為縮放價格
   const axisHit=document.createElement('div');axisHit.className='tv-axis-hit';wrap.appendChild(axisHit);
   let o=opt,N=o.bars.length;
-  const v={count:Math.min(N,o.initialCount||150),offset:null,hover:null,geo:null,yMan:null};
+  const v={count:Math.min(N,o.initialCount||150),offset:null,hover:null,geo:null,yMan:null,mark:null};
   const rightPad=()=>-Math.max(Math.min(o.rightBars||3,Math.round(v.count*0.2)),Math.round(v.count*0.06),3);
   const clamp=()=>{
     v.count=Math.max(Math.min(15,N),Math.min(N,Math.round(v.count)));
@@ -60,6 +60,7 @@ export function createTVChart(wrap,opt){
     for(let i=i0;i<=i1;i++){lo=Math.min(lo,bars[i].low);hi=Math.max(hi,bars[i].high);
       for(const l of o.lines||[]){const x=l.data[i];if(isNum(x)){lo=Math.min(lo,x);hi=Math.max(hi,x);}}}
     for(const L of o.levels||[])if(isNum(L.price)){lo=Math.min(lo,L.price);hi=Math.max(hi,L.price);}
+    {const span=hi-lo;for(const p of o.fitPrices?.()||[])if(isNum(p)&&p>lo-span*0.45&&p<hi+span*0.45){lo=Math.min(lo,p);hi=Math.max(hi,p);}}
     if(!isFinite(lo)){lo=0;hi=1;}if(lo===hi){lo-=1;hi+=1;}
     const range=hi-lo;hi+=range*0.07;lo-=range*(o.volume?0.20:0.07);
     if(v.yMan){lo=v.yMan.lo;hi=v.yMan.hi;}
@@ -138,8 +139,9 @@ export function createTVChart(wrap,opt){
       if(L.label){c.font='600 11px Inter,"Noto Sans TC",system-ui,sans-serif';const tw=c.measureText(L.label).width;
         c.fillStyle=L.color;c.fillRect(plotW-tw-14,yy-17,tw+10,16);c.fillStyle='#fff';c.textAlign='left';c.fillText(L.label,plotW-tw-9,yy-5);c.font=FONT;}}
     for(const f of o.over||[])f(c,v.geo);
+    o.tool?.draw(c,v.geo);
     // 最新價虛線
-    const last=bars[N-1],lastCol=last.close>=last.open?C.up:C.down,ly=Math.round(y(last.close))+.5;
+    const last=bars[N-1],mk=v.mark??last.close,lastCol=mk>=last.open?C.up:C.down,ly=Math.round(y(mk))+.5;
     c.strokeStyle=lastCol;c.setLineDash([1,3]);c.beginPath();c.moveTo(0,ly);c.lineTo(plotW,ly);c.stroke();c.setLineDash([]);
     c.restore();
     if(o.pane){const top=padT+plotH+paneGap;
@@ -149,7 +151,7 @@ export function createTVChart(wrap,opt){
     // 右軸標籤：價位線、最新價
     const axisTag=(p,bg,fg='#fff')=>{const yy=y(p);if(yy<padT||yy>padT+plotH)return;c.fillStyle=bg;c.fillRect(plotW+1,yy-9,padR-2,18);c.fillStyle=fg;c.textAlign='left';c.fillText(fmtPrice(p),plotW+7,yy+4);};
     for(const L of o.levels||[])if(isNum(L.price))axisTag(L.price,L.color);
-    c.font='600 11px Inter,"Noto Sans TC",system-ui,sans-serif';axisTag(last.close,lastCol);c.font=FONT;
+    c.font='600 11px Inter,"Noto Sans TC",system-ui,sans-serif';axisTag(mk,lastCol,'#07110d');c.font=FONT;
 
     // 十字游標
     const h=v.hover;
@@ -161,6 +163,7 @@ export function createTVChart(wrap,opt){
       c.fillStyle=C.crossBg;c.fillRect(bx,H-padB+1,tw,padB-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(dl,bx+tw/2,H-9);
       setLegend(hi2);
     }else setLegend(N-1);
+    o.onDraw?.(v.geo);
   }
   function fillBand(c,pts){
     c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(const p of pts)c.lineTo(p[0],p[1]);
@@ -193,6 +196,7 @@ export function createTVChart(wrap,opt){
   const onDown=ev=>{if(ev.button!==0&&ev.pointerType==='mouse')return;const p=pos(ev);
     ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d0:Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),count0:v.count};drag=null;wrap.classList.add('dragging');return;}
+    if(!inAxis(p)&&v.geo&&o.tool?.down(p,v.geo)){drag={tool:true,id:ev.pointerId};try{wrap.setPointerCapture(ev.pointerId);}catch{}v.hover=p;req();return;}
     if(inAxis(p)){drag={axis:true,y:ev.clientY,lo:v.geo.lo,hi:v.geo.hi,moved:true,id:ev.pointerId};wrap.classList.add('dragging');try{wrap.setPointerCapture(ev.pointerId);}catch{}return;}
     drag={x:ev.clientX,y:ev.clientY,off:v.offset,lo:v.geo?.lo,hi:v.geo?.hi,moved:false,id:ev.pointerId};v.hover=p;req();};
   const onMove=ev=>{
@@ -200,6 +204,7 @@ export function createTVChart(wrap,opt){
     if(ptrs.has(ev.pointerId))ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
     if(pinch&&ptrs.size>=2&&v.geo){const [a,b]=[...ptrs.values()],d=Math.max(10,Math.hypot(a.x-b.x,a.y-b.y)),r=wrap.getBoundingClientRect();
       zoom((pinch.count0*pinch.d0/d)/v.count,(a.x+b.x)/2-r.left);return;}
+    if(v.geo&&(!drag||drag.tool)&&o.tool?.move(p,v.geo,!!drag)){v.hover=p;req();return;}
     if(drag?.axis&&v.geo){const dy=ev.clientY-drag.y,f=Math.exp(dy/(v.geo.plotH*0.6)),c=(drag.lo+drag.hi)/2,r=(drag.hi-drag.lo)*f;
       v.yMan={lo:c-r/2,hi:c+r/2};req();return;}
     if(drag&&v.geo){const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
@@ -211,6 +216,7 @@ export function createTVChart(wrap,opt){
   };
   const onUp=ev=>{
     if(ev){ptrs.delete(ev.pointerId);if(ptrs.size<2&&pinch){pinch=null;wrap.classList.remove('dragging');}}
+    if(drag?.tool){drag=null;o.tool?.up(ev?pos(ev):v.hover||{px:0,py:0});return;}
     // 觸控雙擊：圖表區回到最新，價格軸恢復自動範圍
     if(ev&&ev.type==='pointerup'&&ev.pointerType==='touch'&&drag&&!drag.moved&&!drag.axis){const t=Date.now(),p=pos(ev);
       if(lastTap&&t-lastTap.t<320&&Math.hypot(p.px-lastTap.px,p.py-lastTap.py)<30){if(inAxis(p))resetY();else reset();lastTap=null;}else lastTap={t,px:p.px,py:p.py};}
@@ -225,7 +231,7 @@ export function createTVChart(wrap,opt){
     if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!ev.ctrlKey){if(v.geo){v.offset-=Math.round(ev.deltaX/v.geo.step);req();}return;}
     zoom(ev.deltaY>0?1.12:1/1.12,pos(ev).px);
   };
-  const onDbl=ev=>{if(inAxis(pos(ev)))resetY();else reset();};
+  const onDbl=ev=>{if(o.tool&&o.tool.tool!=='cursor')return;if(inAxis(pos(ev)))resetY();else reset();};
   wrap.addEventListener('pointerdown',onDown);wrap.addEventListener('pointermove',onMove);
   wrap.addEventListener('pointerup',onUp);wrap.addEventListener('pointercancel',onUp);wrap.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')onLeave();});
   wrap.addEventListener('wheel',onWheel,{passive:false});wrap.addEventListener('dblclick',onDbl);
@@ -233,6 +239,12 @@ export function createTVChart(wrap,opt){
 
   o._ver=1;draw();
   return {
+    setCount(n){v.count=n;v.offset=null;v.yMan=null;draw();},
+    setView(w){if(!w)return;v.count=w.count;v.offset=w.offset;v.yMan=w.yMan;draw();},
+    /** 即時價：更新最新價線；inBar 時一併更新最後一根 K 棒。 */
+    setMark(p,inBar){v.mark=p;const b=o.bars[N-1];if(inBar&&b){b.close=p;b.high=Math.max(b.high,p);b.low=Math.min(b.low,p);lastLegend=-1;}req();},
+    image(){const k=document.createElement('canvas');k.width=canvas.width;k.height=canvas.height;const c=k.getContext('2d');c.fillStyle=C.bg;c.fillRect(0,0,k.width,k.height);c.drawImage(canvas,0,0);return k;},
+    geo:()=>v.geo,
     draw:req,zoom,reset,resetY,yScale,view:()=>({count:v.count,offset:v.offset,yMan:v.yMan}),
     update(next){const keep=N===next.bars.length;o={...o,...next,_ver:(o._ver||0)+1};N=o.bars.length;if(!keep){v.yMan=null;v.offset=null;v.count=Math.min(N,o.initialCount||150);}lastLegend=-1;draw();},
     destroy(){ro?.disconnect();wrap.removeEventListener('wheel',onWheel);}

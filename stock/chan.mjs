@@ -19,7 +19,8 @@ export const LAYER={
   '1d':{lid:0,tag:'日',name:'日線',ink:'#E6C229',sec:86400,lower:'4h'},
   '4h':{lid:1,tag:'4H',name:'4 小時',ink:'#EC4899',sec:14400,lower:'1h'},
   '1h':{lid:2,tag:'1h',name:'1 小時',ink:'#7951B0',sec:3600,lower:'15m'},
-  '15m':{lid:3,tag:'15分',name:'15 分',ink:'#14B8A6',sec:900,lower:null}
+  '15m':{lid:3,tag:'15分',name:'15 分',ink:'#14B8A6',sec:900,lower:'5m'},
+  '5m':{lid:4,tag:'5分',name:'5 分',ink:'#F97316',sec:300,lower:null}
 };
 export const CHAN_DEFAULTS={
   useInclusion:true,strengthMode:'mid',snapEnds:true,showWeak:false,
