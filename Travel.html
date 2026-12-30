@@ -743,6 +743,8 @@ a { color: inherit; }
 .gm-style { font-family: "Noto Sans TC", sans-serif; }
 /* 備援地圖（Leaflet）：圓心對準座標、底圖調成跟頁面同一個暖色調 */
 .osm-pin { position: absolute; transform: translate(-50%, -50%); }
+/* Google 地圖還沒確定能用之前先不露出來，被拒絕時訪客才不會看到錯誤視窗 */
+.map-wrap.gm-wait #map { opacity: 0; }
 .map-wrap.osm .gpin, .map-wrap.osm .me-dot { transform: none; }
 .map-wrap.osm .leaflet-container { background: #f6efe3; font: inherit; z-index: 0; }
 .map-wrap.osm .leaflet-tile-pane { filter: sepia(.28) saturate(.82) brightness(1.03); }
@@ -3953,6 +3955,16 @@ const GM_FIX = {
   BillingNotEnabledMapError: () => `<b>專案還沒綁定帳單</b>Google 地圖一定要綁信用卡才能用（每月有免費額度，個人網站通常用不完）。到 Google Cloud →「帳單」綁定。`
 };
 let gmCode = '';
+// Google 因為帳單或金鑰拒絕時記 12 小時：這段時間再來就直接開備援地圖，不必先等 Google 失敗一次。
+// 帳單或金鑰修好後，最慢 12 小時所有人都會回到 Google 地圖。網路斷線不記。
+const GMNO_KEY = 'global_gmaps_refused_v1', GMNO_MS = 12 * 3600e3;
+function gmRefused() {
+  try { localStorage.setItem(GMNO_KEY, String(Date.now())); } catch (e) {}
+  useOsm();
+}
+function gmRefusedLately() {
+  try { const ago = Date.now() - Number(localStorage.getItem(GMNO_KEY)); return ago >= 0 && ago < GMNO_MS; } catch (e) { return false; }
+}
 ['error', 'warn'].forEach(k => {
   const orig = console[k];
   console[k] = function (...args) {
@@ -3962,7 +3974,7 @@ let gmCode = '';
         gmCode = m[1];
         const fix = GM_FIX[gmCode];       // 修法只寫在主控台給站長看，訪客看到的是備援地圖
         if (fix) orig.call(console, '[給站長] ' + fix().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-        useOsm();
+        gmRefused();
       }
     } catch (e) {}
     return orig.apply(this, args);
@@ -4066,7 +4078,7 @@ async function useOsm() {
     el.removeAttribute('style');
     old.replaceWith(el);
     markerPool.clear(); linePool.clear(); meMk = null;
-    mapWrap.classList.remove('nomap'); mapWrap.classList.add('osm');
+    mapWrap.classList.remove('nomap', 'gm-wait'); mapWrap.classList.add('osm');
     G = osmEngine(window.L);
     initMap();
     drawMap();
@@ -4082,7 +4094,8 @@ async function useOsm() {
 // 非同步載入 Google Maps（官方建議的 loading=async 寫法，不會擋住頁面）
 function loadGoogleMaps() {
   if (!GMAPS_KEY) { useOsm(); return; }
-  window.gm_authFailure = () => useOsm();
+  if (gmRefusedLately()) { console.info('[給站長] Google 地圖上次因為帳單或金鑰被拒絕，12 小時內先用備援地圖'); useOsm(); return; }
+  window.gm_authFailure = gmRefused;
   if (location.protocol === 'file:') { gmCode = 'RefererNotAllowedMapError'; }   // 直接開檔案一定會被擋，先講清楚
   window.__gmapsReady = async () => {
     if (osmOn) return;
@@ -4090,11 +4103,21 @@ function loadGoogleMaps() {
       await Promise.all(['core', 'maps', 'marker'].map(n => google.maps.importLibrary(n)));
       if (osmOn) return;                 // 等待期間 Google 已經拒絕，改用備援地圖了
       G = google.maps;
+      mapWrap.classList.add('gm-wait');
       initMap();
       drawMap();
-      mapReady = true;
-      trySplash();
-      setTimeout(maybeShowCoach, 600);
+      // 底圖畫好後再等半秒（Google 的拒絕訊息通常這時才到）；一直沒畫好，最多等 3 秒
+      let shown = false;
+      const show = () => {
+        if (shown || osmOn) return;
+        shown = true;
+        mapWrap.classList.remove('gm-wait');
+        mapReady = true;
+        trySplash();
+        setTimeout(maybeShowCoach, 600);
+      };
+      G.event.addListenerOnce(map, 'tilesloaded', () => setTimeout(show, 500));
+      setTimeout(show, 3000);
       // 地點搜尋（Places API New）；載入失敗也不影響地圖，會自動退回 OpenStreetMap 搜尋
       google.maps.importLibrary('places').then(() => { if (osmOn) return; placesOK = true; refineExtras(); }).catch(() => {});
     } catch (e) { useOsm(); }
