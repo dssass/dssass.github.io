@@ -3630,21 +3630,6 @@ function cleanDays(days) {
 }
 
 function load() {
-  const m = location.hash.match(/^#trip=(.+)$/);
-  if (m) {
-    try {
-      const raw = decodeTrip(m[1]);
-      const obj = Array.isArray(raw) ? { days: raw } : raw;
-      const days = cleanDays(obj.days);
-      if (days && days.length) {
-        state = { start: cleanDate(obj.start), days, active: 0, cc: cleanCC(obj.cc), cities: cleanCities(obj.cities), picked: true };
-        save();
-        history.replaceState(null, '', location.pathname + location.search);
-        return 'shared';
-      }
-    } catch (e) {}
-  }
-
   try {
     const v = JSON.parse(localStorage.getItem(KEY));
     const days = v && cleanDays(v.days);
@@ -3757,6 +3742,55 @@ function adoptTrip(obj) {
   return true;
 }
 
+// ---------- 收到分享連結：自己已經有行程時先問，不直接蓋掉
+const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+const tripPeek = days => {
+  const names = days.flatMap(d => d.stops.map(s => shortName(s.name)));
+  return { sum: `${days.length} 天 · ${names.length} 個地點`, names: names.slice(0, 3).join('、') + (names.length > 3 ? '等' : '') };
+};
+let sharedObj = null;
+// 網址裡有分享連結就處理並回傳 true；#t= 是新格式，#trip= 是舊格式
+function openSharedLink() {
+  const m = location.hash.match(/^#(t|trip)=(.+)$/);
+  if (!m) return false;
+  (async () => {
+    const raw = m[1] === 't' ? await unpackTrip(m[2]) : decodeTrip(m[2]);
+    receiveTrip(Array.isArray(raw) ? { days: raw } : raw);
+  })().catch(() => {
+    clearHash();
+    toast('這個分享連結讀不出來，可能不完整');
+    if (!state.picked && !state.days.length) openPicker(true);
+  });
+  return true;
+}
+function receiveTrip(obj) {
+  const theirs = cleanDays(obj && obj.days);
+  if (!theirs || !theirs.length) throw new Error('empty');
+  const mine = cleanDays(state.days);
+  if (JSON.stringify(theirs) === JSON.stringify(mine)) { clearHash(); toast('這份行程已經在你這裡了'); return; }
+  if (!mine.some(d => d.stops.length) || isUntouchedExample()) { useShared(obj, '已載入朋友分享的行程'); return; }
+  sharedObj = obj;
+  const a = tripPeek(theirs), b = tripPeek(mine), canAdd = mine.length + theirs.length <= 14;
+  openModal(`
+    <div class="mhead">
+      <div><small>朋友分享的行程</small><h2 id="mTitle">你已經有自己的行程了</h2></div>
+      <button class="mclose" type="button" data-close aria-label="關閉">×</button>
+    </div>
+    <p class="lead">朋友的行程有 ${esc(a.sum)}：${esc(a.names)}。想怎麼放？</p>
+    <div class="cl-pick">
+      ${canAdd ? `<button type="button" class="cl-opt" data-shared="add"><b>接在我的行程後面</b><span>朋友的第 1 天會變成 D${mine.length + 1}，你排好的都不變。</span></button>` : ''}
+      <button type="button" class="cl-opt" data-shared="replace"><b>換成朋友的行程</b><span>你的 ${esc(b.sum)}（${esc(b.names)}）會被換掉。</span></button>
+      <button type="button" class="cl-opt" data-shared="keep"><b>保留我的，不載入</b></button>
+    </div>`);
+}
+function useShared(obj, msg, undo) {
+  if (!adoptTrip(obj)) return;
+  clearHash();
+  if (!picker.hidden) closePicker();
+  render();
+  showView('plan');
+  toast(msg, false, undo);
+}
 function placeToStop(id, time) {
   const p = PLACES[id];
   return { pid: id, name: p.title || p.name, note: p.note, time: time || '', q: p.q, dur: durOf(id) };
@@ -5530,6 +5564,28 @@ modal.addEventListener('click', e => {
   if (e.target === modal || e.target.closest('[data-close]')) closeModal();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+mpanel.addEventListener('click', e => {
+  const b = e.target.closest('[data-shared]');
+  if (!b || !sharedObj) return;
+  const obj = sharedObj, how = b.dataset.shared, before = JSON.stringify(state);
+  sharedObj = null;
+  closeModal();
+  const undo = { label: '復原', fn: () => { state = JSON.parse(before); ui.overview = !state.days.length; ui.cat = state.cc.length ? 'mine' : 'star'; save(); render(); toast('已換回原本的行程'); } };
+  if (how === 'replace') { useShared(obj, '已換成朋友的行程', undo); return; }
+  clearHash();
+  if (how !== 'add') return;
+  const add = cleanDays(obj.days), at = state.days.length;
+  if (at + add.length > 14) { toast('加起來超過 14 天，放不下'); return; }
+  state.days = state.days.concat(add);
+  state.cc = cleanCC(state.cc.concat(obj.cc || []));
+  state.cities = cleanCities(state.cities.concat(obj.cities || []));
+  state.active = at;
+  ui.overview = false;
+  save();
+  render();
+  showView('plan');
+  toast(`已接在後面，從 D${at + 1} 開始`, false, undo);
+});
 
 function openPlace(id) {
   const p = PLACES[id];
@@ -6442,7 +6498,8 @@ function homeScreenTip() {
 }
 // 顯示小技巧視窗。force＝不管之前看過沒（每次新建行程都會跳）
 function showTips(force) {
-  if (splashOn || !tipBox.hidden || !picker.hidden) return;
+  if (splashOn || !tipBox.hidden || !picker.hidden || modal.classList.contains('show')) return;
+  if (!force && toastAction) return;                          // 提示訊息上有「復原」之類的按鈕時不要蓋住它
   if (!force) {
     if (!map || mapWrap.classList.contains('nomap') || ui.view !== 'plan') return;
     try { if (localStorage.getItem(COACH_KEY)) return; } catch (e) {}
@@ -6487,28 +6544,16 @@ function trySplash() {
 setTimeout(trySplash, 3400);
 setTimeout(hideSplash, 4800);
 
-const sharedNew = location.hash.match(/^#t=([jz][A-Za-z0-9_-]+)$/);
-const loaded = load();
+load();
 ui.overview = !state.days.length;
 ui.cat = state.cc.length ? 'mine' : 'star';
 if (state.days.some(d => d.stops.length)) sh.name = 'min';      // 已經有行程：先看地圖，面板往上拉就是行程
 renderPack();
 layoutSheet();
 render();
-if (loaded === 'shared') toast('已載入朋友分享的行程 🎉');
-else if (!sharedNew && !state.picked && !state.days.length) openPicker(true);
-if (sharedNew) {
-  history.replaceState(null, '', location.pathname + location.search);
-  unpackTrip(sharedNew[1]).then(obj => {
-    if (!adoptTrip(obj)) throw new Error('empty');
-    if (!picker.hidden) closePicker();
-    render();
-    toast('已載入朋友分享的行程 🎉');
-  }).catch(() => {
-    toast('這個分享連結讀不出來，可能不完整');
-    if (!state.picked && !state.days.length) openPicker(true);
-  });
-}
+const fromLink = openSharedLink();
+if (!fromLink && !state.picked && !state.days.length) openPicker(true);
+window.addEventListener('hashchange', openSharedLink);      // 頁面已經開著時，在同一個分頁貼上分享連結
 
 // 請瀏覽器不要隨便清掉這個網站的資料（iPhone 加入主畫面後最有效）
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
