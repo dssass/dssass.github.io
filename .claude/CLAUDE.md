@@ -31,7 +31,7 @@
 1. 抓最新的 main，直接改根目錄裡的那個檔案。網址 `/Travel` 對應 `Travel.html`，`/SciLab/` 對應 `SciLab/index.html`。
 2. 只改使用者要改的部分，不要順手改他已經決定的結構、內容和結論。
 3. 網站改名、合併或刪除要先問使用者。同意後在 `_redirects` 加舊網址的轉址，並更新 `MORE` 和 `sitemap.xml`。
-4. 不要改 `localStorage` 的鍵名和格式，不然使用者存過的資料和遊戲進度會不見。`AllDark/`、`StateQuiz/`、`CodeBreak/`、`Chopsticks/`、`BrainLab/` 是舊遊戲網址的轉址頁，不要刪。
+4. 不要改 `localStorage` 的鍵名和格式，不然使用者存過的資料和遊戲進度會不見。`AllDark/`、`StateQuiz/`、`CodeBreak/`、`Chopsticks/`、`BrainLab/` 是舊遊戲網址的轉址頁，不要刪。`TVFit/`、`FridgeLife/`、`DayCount/` 是併進 `LifeKit/` 的舊網址轉址頁，舊分享連結和工具裡的分享按鈕都靠它們，也不要刪。
 5. 照「上線前檢查」做完再推到 main。
 
 ## 上線前檢查

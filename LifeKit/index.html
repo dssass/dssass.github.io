@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生活小幫手｜DSSASS</title>
-<meta name="description" content="買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤和煮蛋計時，日常小事一頁處理。">
+<meta name="description" content="買菜比價、冰箱保存期限、煮蛋計時、洗衣標籤、坪斤台尺換算、紙張尺寸、電視該買幾吋、倒數日，日常會用到的小工具都在這一頁。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dssass.com">
 <meta property="og:title" content="生活小幫手｜DSSASS">
-<meta property="og:description" content="買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤和煮蛋計時，日常小事一頁處理。">
+<meta property="og:description" content="買菜比價、冰箱保存期限、煮蛋計時、洗衣標籤、坪斤台尺換算、紙張尺寸、電視該買幾吋、倒數日，日常會用到的小工具都在這一頁。">
+<link rel="canonical" href="https://www.dssass.com/LifeKit/">
 <meta property="og:url" content="https://www.dssass.com/LifeKit/">
 <meta property="og:image" content="https://www.dssass.com/LifeKit/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,160 +21,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f4f6f2; --card:#fff; --ink:#1b2a22; --ink2:#4d5d54; --mute:#86948b; --line:#d6ddd5; --soft:#eef2ec;
-  --tag:#ff5b2e; --green:#0f5a46; --yellow:#ffd23f; --blue:#2c5da8;
-  --disp:"Bricolage Grotesque","Noto Sans TC",system-ui,sans-serif; --body:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC",system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-a{color:var(--green)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
-.wrap{width:min(1060px,calc(100% - 32px));margin:0 auto}
-.n{font-family:var(--disp);font-variant-numeric:tabular-nums}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
-.home{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);text-decoration:none;font-size:14px}
-.home svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top span{color:var(--mute);font-size:14px}
-
-.hero{padding:20px 0 26px}
-.hero h1{margin:0;font:800 clamp(34px,6vw,64px)/1.05 var(--disp);letter-spacing:-.02em}
-.hero p{margin:10px 0 22px;color:var(--ink2);max-width:36em}
-.tags{display:flex;flex-wrap:wrap;gap:14px}
-.tagl{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:200px;padding:14px 22px 14px 42px;text-decoration:none;color:#fff;background:var(--tag);
-  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);border-radius:0 12px 12px 0;transition:transform .15s}
-.tagl::before{content:"";position:absolute;left:20px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--bg)}
-.tagl b{font:800 22px/1.2 var(--disp)}
-.tagl span{font-size:13.5px;opacity:.9}
-.tagl.g{background:var(--green)} .tagl.y{background:var(--yellow);color:var(--ink)}
-.tagl:hover{transform:translateY(-2px)}
-
-.zone{padding:16px 0 10px}
-.zone>h2{margin:0 0 12px;font:800 30px/1.2 var(--disp);display:flex;align-items:center;gap:12px}
-.zone>h2 i{width:14px;height:14px;border-radius:50%;background:var(--c)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:var(--card);border-radius:20px;padding:20px 22px;scroll-margin-top:16px}
-.card.wide{grid-column:1/-1}
-.card h3{margin:0 0 2px;font:700 20px/1.3 var(--disp)}
-.card .sub{margin:0 0 14px;color:var(--ink2);font-size:14px}
-.empty{color:var(--mute);background:var(--soft);border-radius:12px;padding:12px 14px;margin:0;font-size:14px}
-.btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500}
-.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:12px}
-.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;font-size:14px;color:var(--ink2)}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-label.f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink2)}
-input.in,select.in{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:15px;min-width:0;width:100%}
-
-/* price */
-.prow{display:grid;grid-template-columns:28px 1.4fr 1fr .7fr 1fr 1fr 32px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px dashed var(--line)}
-.prow .lt{width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 14px/1 var(--disp);margin-bottom:6px}
-.prow .x{border:0;background:none;color:var(--mute);font-size:16px;margin-bottom:6px}
-.pctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:6px}
-.pctl label.f{width:auto}
-.rank{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.rank li{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--soft);overflow:hidden}
-.rank li .barf{position:absolute;left:0;top:0;bottom:0;background:rgba(15,90,70,.1);z-index:0}
-.rank li>*{position:relative;z-index:1}
-.rank li.win{background:#fff1ec;box-shadow:inset 0 0 0 2px var(--tag)}
-.rank .pr{font:800 20px/1.1 var(--disp)}
-.rank small{display:block;color:var(--ink2);font-size:12.5px}
-.rank .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--tag);color:#fff}
-
-/* units */
-.conv{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
-.conv input.in{width:140px;font:700 20px/1.2 var(--disp)}
-.conv select.in{width:auto}
-.ulist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ulist li{background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.ulist li b{font:700 19px/1.2 var(--disp)}
-.ulist li span{font-size:13px;color:var(--ink2)}
-.ulist li.tw{background:#fff7d6}
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.quick button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
-
-/* paper */
-.paperwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-.papers{display:flex;flex-wrap:wrap;gap:6px}
-.papers button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font:600 14px/1.4 var(--disp)}
-.papers button[aria-pressed="true"]{border-color:var(--c);background:var(--c);color:#fff}
-.pinfo{margin-top:12px;font-size:14px;color:var(--ink2)}
-.pinfo b{display:block;font:800 26px/1.2 var(--disp);color:var(--ink)}
-svg.pdraw{width:100%;height:auto;max-height:320px;display:block}
-
-/* laundry */
-.lcats{margin-bottom:10px}
-.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
-.syms button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--ink2);line-height:1.3}
-.syms button svg{width:40px;height:40px;color:var(--ink)}
-.syms button[aria-pressed="true"]{border-color:var(--green);background:#e5f2ec}
-.catnote{font-size:13px;color:var(--ink2);margin:8px 0 0}
-.mylabel{margin-top:14px;background:var(--soft);border-radius:14px;padding:12px 14px}
-.mylabel h4{margin:0 0 8px;font-size:14.5px}
-.slots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.slots span{width:44px;height:44px;border-radius:10px;background:#fff;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--mute)}
-.slots span svg{width:34px;height:34px;color:var(--ink)}
-.slots span.on{border-style:solid;border-color:var(--green)}
-.howto{margin:0;padding-left:18px;font-size:14px}
-.howto li{margin:3px 0}
-
-/* egg */
-.eggs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.eggs button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px;text-align:left}
-.eggs button .m{font:800 24px/1.1 var(--disp)}
-.eggs button .y{display:block;width:26px;height:26px;border-radius:50%;margin-bottom:6px;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
-.eggs button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.eggdesc{font-size:14px;color:var(--ink2);margin:10px 0}
-.timer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--ink);color:#fff}
-.timer .clock{font:800 48px/1 var(--disp);font-variant-numeric:tabular-nums;min-width:4ch}
-.timer .ph{font-size:14px;opacity:.85}
-.timer .btn{background:none;color:#fff;border-color:rgba(255,255,255,.35)}
-.timer .btn.solid{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-.timer.done{background:var(--tag)}
-.steps{margin:12px 0 0;padding-left:20px;font-size:14px;color:var(--ink2)}
-.steps li{margin:3px 0}
-
-footer{padding:24px 0 40px;color:var(--mute);font-size:12.5px}
-footer p{margin:4px 0;max-width:80ch}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);max-width:calc(100% - 32px);background:var(--ink);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
-.toast.show{opacity:1;transform:translateX(-50%)}
-
-@media (max-width:860px){.grid,.paperwrap{grid-template-columns:1fr}}
-@media (max-width:640px){
-  .prow{grid-template-columns:28px 1fr 1fr 32px;}
-  .prow .nm{grid-column:2/4}
-  .prow .pp{grid-column:2/3} .prow .kk{grid-column:3/4}
-  .prow .ss{grid-column:2/3} .prow .uu{grid-column:3/4}
-  .prow .x{grid-column:4;grid-row:1}
-  .card{padding:18px 16px}
-  .ulist{grid-template-columns:1fr}
-  .eggs{grid-template-columns:repeat(2,1fr)}
-  .tagl{min-width:0;flex:1 1 100%}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tagl,.toast{transition:none}}
-</style>
+<link rel="stylesheet" href="style.css?v=1">
 </head>
-<body>
+<body data-room="kit">
 <div class="wrap">
-  <header class="top"><a class="home" href="/"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>DSSASS</a><span>生活小幫手</span></header>
+  <header class="top"><a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>DSSASS</a><span class="name" id="kName">生活小幫手</span>
+    <span class="lang" id="lang" role="group" aria-label="Language" hidden><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-Hant-TW">中</button></span></header>
   <section class="hero">
-    <h1>生活小幫手</h1>
-    <p>買菜比價、量尺寸、看懂洗衣標籤、煮一顆剛好的蛋。日常會遇到的小問題，放在同一頁。</p>
-    <nav class="tags" aria-label="跳到">
-      <a class="tagl" href="#price"><b>買菜比價</b><span>哪一包比較划算，台斤也能比</span></a>
-      <a class="tagl g" href="#units"><b>單位與尺寸</b><span>坪、斤、台尺，A4 和 Letter</span></a>
-      <a class="tagl y" href="#laundry"><b>家事</b><span>洗衣標籤、煮蛋計時</span></a>
-    </nav>
+    <h1 id="kTitle">生活小幫手</h1>
+    <p id="kLead">買菜、冰箱、家事、量尺寸，日常會遇到的小問題。挑一張吊牌，工具就在下面打開。</p>
   </section>
+  <nav class="rack" id="rack" aria-label="工具">
+    <a href="#price" style="--c:#ff5b2e;--fg:#fff"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 14h22l-2.4 19H11.4z"/><path d="M14.5 18v-5.5a5.5 5.5 0 0 1 11 0V18"/><path d="M15.5 25.5l3.2 3 6-6"/></svg><b>買菜比價</b><small>哪包比較划算</small></span></span></a>
+    <a href="#fridge" style="--c:#a9dfd0;--fg:#10302b"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="4" width="20" height="31" rx="4"/><path d="M10 15.5h20M15 8.5v3M15 20v6M13 35v2M27 35v2"/></svg><b>冰箱期限</b><small>還能放幾天</small></span></span></a>
+    <a href="#egg" style="--c:#f2c6a0;--fg:#1b2a22"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="shell" d="M20 5c6 0 11 8.7 11 16.5A11 11 0 0 1 9 21.5C9 13.7 14 5 20 5z"/><circle cx="20" cy="22.5" r="5.2" fill="#ffb21a" stroke="none"/></svg><b>煮蛋計時</b><small>幾分鐘剛好</small></span></span></a>
+    <a href="#laundry" style="--c:#ffd23f;--fg:#1b2a22"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12l4.2 21h23.6L36 12"/><path d="M4 12c2.7 2.7 5.3 2.7 8 0s5.3-2.7 8 0 5.3 2.7 8 0 5.3-2.7 8 0"/><path d="M15 25.5h10"/></svg><b>洗衣標籤</b><small>符號看得懂</small></span></span></a>
+    <a href="#units" style="--c:#0f5a46;--fg:#fff"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="13" width="32" height="14" rx="2.5"/><path d="M10 13v6M15.3 13v4M20.6 13v6M25.9 13v4M31 13v6"/></svg><b>單位換算</b><small>坪、斤、台尺</small></span></span></a>
+    <a href="#paper" style="--c:#2c5da8;--fg:#fff"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 6h12l6 6v17H13z"/><path d="M25 6v6h6"/><path d="M13 12H9v22h16v-5"/></svg><b>紙張尺寸</b><small>跟 A4 比大小</small></span></span></a>
+    <a href="#tv" style="--c:#121a33;--fg:#5ee6ff"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="8" width="32" height="20" rx="2.5"/><path d="M14 34h12M20 28v6"/><path d="M10 22l6-7"/></svg><b>電視尺寸</b><small>該買幾吋</small></span></span></a>
+    <a href="#days" style="--c:#b4532a;--fg:#fffdf8"><span class="sway"><span class="tg"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="8" width="28" height="26" rx="3.5"/><path d="M6 16h28M13.5 4.5v6M26.5 4.5v6"/><path d="M18 22l3-2v9.5"/></svg><b>倒數日</b><small>還有幾天</small></span></span></a>
+  </nav>
 
-  <section class="zone" style="--c:var(--tag)">
-    <h2><i></i>買菜比價</h2>
-    <div class="card wide" id="price">
-      <h3>哪一包比較便宜？</h3>
+  <!-- 買菜比價、單位、紙張、洗衣、煮蛋 -->
+  <main class="pane r-kit" data-room="kit">
+  <p class="zhonly" id="zhonly" lang="en" hidden>This tool is only in Chinese for now.</p>
+  <section class="zone">
+    <div class="card wide" data-tool="price">
+      <h2>哪一包比較便宜？</h2>
       <p class="sub">輸入價格和份量，換算成同一個單位排名。傳統市場的「一斤多少」可以直接跟超市的「每 100 克」比。</p>
       <div class="pctl">
         <label class="f">幣別<select class="in" id="pCur"></select></label>
@@ -185,19 +59,18 @@ footer p{margin:4px 0;max-width:80ch}
     </div>
   </section>
 
-  <section class="zone" style="--c:var(--green)">
-    <h2><i></i>單位與尺寸</h2>
+  <section class="zone">
     <div class="grid">
-      <div class="card" id="units">
-        <h3>台灣單位換算</h3>
+      <div class="card" data-tool="units">
+        <h2>台灣單位換算</h2>
         <p class="sub">台灣買房論坪、買水果論斤、木工論台尺。輸入數字，其他單位一起換好。黃色是台灣單位。</p>
         <div class="seg" id="uTabs" role="group" aria-label="種類"></div>
         <div class="conv"><input class="in" id="uVal" inputmode="decimal" aria-label="數值"><select class="in" id="uUnit" aria-label="單位"></select></div>
         <ul class="ulist" id="uList"></ul>
         <div class="quick" id="uQuick"></div>
       </div>
-      <div class="card" id="paper">
-        <h3>紙張尺寸</h3>
+      <div class="card" data-tool="paper">
+        <h2>紙張尺寸</h2>
         <p class="sub">點一個尺寸，看它跟 A4 比起來多大。</p>
         <div class="paperwrap">
           <div><div class="papers" id="papers"></div><div class="pinfo" id="pinfo"></div></div>
@@ -207,20 +80,19 @@ footer p{margin:4px 0;max-width:80ch}
     </div>
   </section>
 
-  <section class="zone" style="--c:var(--yellow)">
-    <h2><i></i>家事</h2>
+  <section class="zone">
     <div class="grid">
-      <div class="card" id="laundry">
-        <h3>洗衣標籤</h3>
+      <div class="card" data-tool="laundry">
+        <h2>洗衣標籤</h2>
         <p class="sub">點衣服標籤上看到的符號，每一類選一個，下面會整理成照著做就對的洗衣說明。</p>
         <div class="seg lcats" id="lCats" role="group" aria-label="符號類別"></div>
         <div class="syms" id="syms"></div>
         <p class="catnote" id="catnote"></p>
-        <div class="mylabel"><h4>這件衣服怎麼洗</h4><div class="slots" id="slots"></div><ul class="howto" id="howto"></ul>
+        <div class="mylabel"><h3>這件衣服怎麼洗</h3><div class="slots" id="slots"></div><ul class="howto" id="howto"></ul>
           <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn" id="lCopy">複製說明</button><button type="button" class="btn" id="lClear">清除</button></div></div>
       </div>
-      <div class="card" id="egg">
-        <h3>水煮蛋計時</h3>
+      <div class="card" data-tool="egg">
+        <h2>水煮蛋計時</h2>
         <p class="sub">選蛋黃熟度和蛋的大小，水滾了把蛋放進去就按開始。時間到會響。</p>
         <div class="eggs" id="eggs"></div>
         <p class="eggdesc" id="eggdesc"></p>
@@ -236,8 +108,206 @@ footer p{margin:4px 0;max-width:80ch}
     <p>台灣單位：1 坪 = 400/121 平方公尺、1 台斤 = 600 克、1 台尺 = 10/33 公尺。紙張尺寸依 ISO 216、JIS P 0138 與北美規格。洗衣符號依 ISO 3758／GINETEX，不確定時以衣服本身的標籤為準。煮蛋時間出自 RecipeTin Eats〈How to boil eggs〉（約 55 克的大顆蛋從冰箱直接放進滾水）。</p>
     <p>你輸入的比價和選擇只存在這個瀏覽器。<a href="/privacy/">隱私權政策</a></p>
   </footer>
+  </main>
+
+  <!-- 冰箱保存期限 -->
+  <main class="pane r-fridge" data-room="fridge" hidden>
+  <div class="intro">
+    <div>
+      <h2 class="room-h" id="fr-h1">How long does it <span>keep?</span></h2>
+      <p class="sub" data-i="sub">Fridge and freezer times for leftovers, meat, seafood and eggs. Pick the day you put it away and get an eat-by date.</p>
+    </div>
+    <svg class="fridge-art" viewBox="0 0 84 110" aria-hidden="true"><rect x="4" y="2" width="76" height="106" rx="12" fill="#fff" stroke="#10302b" stroke-width="3"/><line x1="4" y1="38" x2="80" y2="38" stroke="#10302b" stroke-width="3"/><rect x="14" y="14" width="5" height="16" rx="2.5" fill="#2f63d0"/><rect x="14" y="48" width="5" height="26" rx="2.5" fill="#0f8a73"/><circle cx="58" cy="20" r="7" fill="#dfe8fb"/><path d="M58 14v12M52.8 17l10.4 6M52.8 23l10.4-6" stroke="#2f63d0" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="fr-q" type="search" autocomplete="off" data-ip="ph" placeholder="Search: pizza, chicken, eggs…" aria-label="Search food">
+  </div>
+  <div class="chips" id="fr-chips"></div>
+
+  <div class="layout">
+    <div class="card detail" id="fr-detail"></div>
+    <div id="fr-listWrap"><div class="list" id="fr-list"></div></div>
+    <div class="card mine" id="fr-mine"></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact"><b data-i="f1t">Keep the fridge at 40°F (4°C) or below</b><p data-i="f1">The fridge times on this page assume that temperature. A warmer fridge shortens them.</p></div>
+    <div class="fact"><b data-i="f2t">Freezer times are about quality</b><p data-i="f2">Food kept frozen at 0°F (−18°C) stays safe indefinitely. After the time shown, it may just taste worse.</p></div>
+    <div class="fact"><b data-i="f3t">The shorter date wins</b><p data-i="f3">If the package has a "use by" date that comes sooner, follow the package. When the range is "3 to 4 days", aim for the earlier day.</p></div>
+  </div>
+
+  <footer>
+    <p data-i="src">Sources: storage times from the <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts" target="_blank" rel="noopener">FoodSafety.gov Cold Food Storage Chart</a> (U.S. Department of Health &amp; Human Services, last reviewed September 19, 2023). Mayonnaise and gravy/broth from the <a href="https://www.health.mn.gov/people/foodsafety/store/cold.html" target="_blank" rel="noopener">Minnesota Department of Health storage chart</a>.</p>
+    <p data-i="priv">General guidelines, not a guarantee. No sign-up and nothing is sent anywhere: your fridge list and language choice are saved only in this browser.</p>
+  </footer>
+  </main>
+
+  <!-- 電視該買幾吋 -->
+  <main class="pane r-tv" data-room="tv" hidden>
+  <h2 class="room-h" id="tv-h1">TV<b>FIT</b></h2>
+  <p class="sub" data-i="sub">How far is your sofa from the wall? Get the TV size that fills your view the way film engineers recommend, and see whether 4K actually shows from your seat.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="tv-calc-h">
+      <h2 id="tv-calc-h" class="hide-visually" style="position:absolute;left:-9999px" data-i="calcH">Calculator</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tv-tabD" class="on" data-mode="dist" data-i="tabD">I know my distance</button>
+        <button type="button" id="tv-tabS" data-mode="size" data-i="tabS">I have a TV</button>
+      </div>
+
+      <div id="tv-paneD">
+        <label class="lbl" for="tv-dist" data-i="distL">Eyes to screen</label>
+        <div class="row">
+          <div class="num"><input id="tv-dist" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="2.5"><span id="tv-uLbl">m</span></div>
+          <div class="unit" role="group" aria-label="Unit"><button type="button" data-u="m" class="on">m</button><button type="button" data-u="ft">ft</button></div>
+        </div>
+        <input id="tv-distR" type="range" min="80" max="600" step="5" value="250" aria-label="Distance">
+        <p class="hint" data-i="distHint">Measure from where your eyes are when you sit, not from the sofa's back.</p>
+
+        <div class="big">
+          <div class="k" data-i="recK">Best size for you</div>
+          <div class="v" id="tv-recV">60–82<small>in</small></div>
+          <div class="r" id="tv-recR"></div>
+        </div>
+        <div class="pills">
+          <div class="pill"><div class="k" data-i="p30">Everyday (SMPTE 30°)</div><div class="v" id="tv-p30v">–</div></div>
+          <div class="pill"><div class="k" data-i="p40">Cinema (THX 40°)</div><div class="v" id="tv-p40v">–</div></div>
+        </div>
+      </div>
+
+      <div id="tv-paneS" hidden>
+        <label class="lbl" for="tv-size" data-i="sizeL">Your TV (diagonal, 16:9)</label>
+        <select id="tv-size"></select>
+        <div class="big">
+          <div class="k" data-i="seatK">Sit about this far away</div>
+          <div class="v" id="tv-seatV">–</div>
+          <div class="r" id="tv-seatR"></div>
+        </div>
+        <div class="pills">
+          <div class="pill"><div class="k" data-i="dimK">Screen width × height</div><div class="v" id="tv-dimV">–</div></div>
+          <div class="pill"><div class="k" data-i="k4K">Full 4K detail within</div><div class="v" id="tv-k4V">–</div></div>
+        </div>
+      </div>
+
+      <div class="acts">
+        <button type="button" class="btn pri" id="tv-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span data-i="share">Share result</span></button>
+        <button type="button" class="btn" id="tv-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i="copy">Copy link</span></button>
+      </div>
+    </section>
+
+    <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+      <section class="card">
+        <h2 data-i="roomH">Your living room, from above (to scale)</h2>
+        <svg class="room" id="tv-room" viewBox="0 0 600 340" role="img" aria-label="Top-down diagram"></svg>
+        <div class="legend"><span><i style="background:var(--glow)"></i><span id="tv-lgA">Your view angle</span></span><span><i style="background:rgba(93,242,166,.5)"></i><span data-i="lgZ">30°–40° sweet spot</span></span></div>
+      </section>
+
+      <section class="card">
+        <h2 id="tv-tblH" data-i="tblH">Every common size, from your seat</h2>
+        <div class="scroll-x">
+        <table>
+          <thead><tr><th data-i="thS">Size</th><th data-i="thA">Angle</th><th style="width:34%" class="hide-s" data-i="thB">Fill</th><th data-i="thV">Verdict</th><th data-i="th4">4K visible?</th></tr></thead>
+          <tbody id="tv-tb"></tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2 data-i="whyH">Why these numbers</h2>
+    <div class="facts">
+      <div class="fact"><h3 data-i="f1h">30° for everyday</h3><p data-i="f1p">SMPTE, the film and TV engineering society, recommends the screen fill at least 30° of your horizontal view. Good for news, sports and mixed use.</p></div>
+      <div class="fact"><h3 data-i="f2h">36°–40° for movies</h3><p data-i="f2p">THX suggests 36° to 40° for a cinema feel. Go wider and you start turning your head to follow the action.</p></div>
+      <div class="fact"><h3 data-i="f3h">When 4K stops mattering</h3><p data-i="f3p">With normal (20/20) vision you can tell apart details about 1 arcminute wide. Sit farther than the point where one 4K pixel shrinks below that, and 4K looks the same as 1080p.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div data-i="srcH">Sources and method</div>
+    <ol>
+      <li><a href="https://inchcalculator.com/tv-size-viewing-distance-calculator" target="_blank" rel="noopener" data-i="s1">Inch Calculator: SMPTE 30° and THX 36°–40° viewing angles</a></li>
+      <li><a href="https://www.rtings.com/tv/learn/size-to-distance-relationship" target="_blank" rel="noopener" data-i="s2">RTINGS: TV size to distance relationship</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Visual_acuity" target="_blank" rel="noopener" data-i="s3">Wikipedia: Visual acuity (20/20 ≈ 1 arcminute)</a></li>
+    </ol>
+    <p data-i="meth">Screen width = 2 × distance × tan(angle ÷ 2); a 16:9 screen is 0.872 × its diagonal wide. These are guidelines, not rules: room light, seating and taste matter too.</p>
+    <p data-i="priv">No sign-up, nothing sent anywhere. Only your language and unit choice are saved in this browser.</p>
+  </footer>
+  </main>
+
+  <!-- 倒數日 -->
+  <main class="pane r-days" data-room="days" hidden>
+  <p class="kick" data-i="kick"></p>
+  <h2 class="room-h serif" data-i="h1"></h2>
+
+  <section class="stage" aria-live="off">
+    <span class="mode" id="dc-mode"></span>
+    <div class="evname serif" id="dc-evname"></div>
+    <div class="evdate" id="dc-evdate"></div>
+    <div class="flips">
+      <div class="unit big"><div class="tile" id="dc-fD">0</div><small id="dc-lD"></small></div>
+      <div class="unit"><div class="tile" id="dc-fH">00</div><small id="dc-lH"></small></div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit"><div class="tile" id="dc-fM">00</div><small id="dc-lM"></small></div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit"><div class="tile" id="dc-fS">00</div><small id="dc-lS"></small></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b id="dc-xSleeps">0</b><span id="dc-tSleeps"></span></div>
+      <div class="fact"><b id="dc-xWeeks">0</b><span id="dc-tWeeks"></span></div>
+      <div class="fact"><b id="dc-xWork">0</b><span id="dc-tWork"></span></div>
+      <div class="fact"><b id="dc-xWe">0</b><span id="dc-tWe"></span></div>
+    </div>
+    <div class="dots-h">
+      <h2 class="serif" data-i="dotsH"></h2>
+      <div class="legend"><span><i style="background:#c9d1e0"></i><span data-i="lgWd"></span></span><span><i style="background:#d99a1e"></i><span data-i="lgWe"></span></span><span><i style="background:#b4532a"></i><span data-i="lgEnd"></span></span></div>
+    </div>
+    <div class="dots" id="dc-dots" aria-hidden="true"></div>
+    <div class="dots-more" id="dc-dotsMore"></div>
+  </section>
+
+  <div class="panel">
+    <section class="box">
+      <h2 class="serif" data-i="makeH"></h2>
+      <label for="dc-inName" data-i="nameL"></label>
+      <input type="text" id="dc-inName" maxlength="60" autocomplete="off">
+      <div class="two">
+        <div><label for="dc-inDate" data-i="dateL"></label><input type="date" id="dc-inDate"></div>
+        <div><label for="dc-inTime" data-i="timeL"></label><input type="time" id="dc-inTime" value="00:00"></div>
+      </div>
+      <div class="chips" id="dc-chips">
+        <button type="button" class="chip" data-p="ny" data-i="pNY"></button>
+        <button type="button" class="chip" data-p="xmas" data-i="pXmas"></button>
+        <button type="button" class="chip" data-p="fri" data-i="pFri"></button>
+        <button type="button" class="chip" data-p="d100" data-i="p100"></button>
+        <button type="button" class="chip" data-p="bday" data-i="pBday"></button>
+      </div>
+      <div class="acts">
+        <button type="button" class="btn" id="dc-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="share"></span></button>
+        <button type="button" class="btn alt" id="dc-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-i="save"></span></button>
+      </div>
+    </section>
+    <section class="box">
+      <h2 class="serif" data-i="savedH"></h2>
+      <ul class="saved" id="dc-saved"></ul>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i="how"></p>
+    <p data-i="priv"></p>
+    <p><a href="/privacy/" data-i="privacy"></a></p>
+  </footer>
+  </main>
 </div>
-<div class="toast" id="toast" role="status"></div>
-<script src="app.js" defer></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="kit.js?v=1"></script>
+<script src="app.js?v=2"></script>
+<script src="fridge.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+<script src="days.js?v=1"></script>
+<script>Kit.ready();</script>
 </body>
 </html>

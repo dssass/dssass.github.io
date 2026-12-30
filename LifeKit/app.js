@@ -1,11 +1,11 @@
-/* 生活小幫手：買菜比價、台灣單位、紙張尺寸、洗衣標籤、煮蛋計時 */
+/* 生活小幫手：買菜比價、台灣單位、紙張尺寸、洗衣標籤、煮蛋計時（外框和切換在 kit.js） */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無痕模式 */ } }
-  var tt; function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 1800); }
+  var toast = function (m) { Kit.toast(m, 1800); };
   function copy(text, msg) { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { toast(msg); }, function () { toast("無法自動複製"); }); else toast("無法自動複製"); }
   function num(v) { v = parseFloat(String(v).replace(/,/g, "").replace(/[^0-9.]/g, "")); return isFinite(v) ? v : NaN; }
   function nice(v, d) { if (!isFinite(v)) return "—"; var a = Math.abs(v), p = d != null ? d : a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 3; return v.toLocaleString("en-US", { maximumFractionDigits: p }); }
@@ -38,7 +38,7 @@
     } catch (e) { return false; }
   }
   function saveP() { lsSet(DKEY, b64e(JSON.stringify({ c: P.cur, r: P.per, i: P.items.map(function (it) { return [it.n, it.p, it.k, it.s, it.u]; }) }))); }
-  (function () { var d = new URLSearchParams(location.search).get("d"); if (!(d && decode(d))) { var s = lsGet(DKEY); if (!(s && decode(s))) P.items = [blank(), blank()]; } })();
+  (function () { var d = Kit.qp("price", "d"); if (!(d && decode(d))) { var s = lsGet(DKEY); if (!(s && decode(s))) P.items = [blank(), blank()]; } })();
   function perObj() { return PERS.filter(function (x) { return x.k === P.per; })[0] || PERS[0]; }
   function renderPriceRows() {
     $("pCur").innerHTML = CURS.concat(CURS.indexOf(P.cur) < 0 ? [P.cur] : []).map(function (c) { return '<option' + (c === P.cur ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("");
@@ -222,7 +222,7 @@
     pro: "圓圈是給洗衣店看的，裡面的字母代表用哪種流程。"
   };
   var lcat = "wash", label = {};
-  (function () { var raw = new URLSearchParams(location.search).get("label") || lsGet("dssass-laundry-label"); if (raw) raw.split(",").forEach(function (id) { if (LAUN.BY[id]) label[LAUN.BY[id].c] = id; }); })();
+  (function () { var raw = Kit.qp("laundry", "label") || lsGet("dssass-laundry-label"); if (raw) raw.split(",").forEach(function (id) { if (LAUN.BY[id]) label[LAUN.BY[id].c] = id; }); })();
   function saveLabel() { lsSet("dssass-laundry-label", LAUN.CATS.map(function (c) { return label[c]; }).filter(Boolean).join(",")); }
   function renderLaundry() {
     $("lCats").innerHTML = LAUN.CATS.map(function (c) { return '<button type="button" data-c="' + c + '" aria-pressed="' + (c === lcat) + '">' + LCAT[c] + "</button>"; }).join("");
@@ -270,8 +270,8 @@
   }
   function tick() {
     var left = (E.end - Date.now()) / 1000;
-    if (left <= 0) { clearInterval(E.iv); beep(); if (E.phase === "cook") { E.phase = "done"; toast("蛋煮好了，現在就移到冷水裡"); } else { E.phase = "cooled"; toast("冷卻完成，可以剝殼了"); } paintTimer(); return; }
-    $("eClock").textContent = mmss(left); document.title = mmss(left) + " " + (E.phase === "cook" ? "煮蛋中" : "冷卻中") + "｜生活小幫手";
+    if (left <= 0) { clearInterval(E.iv); beep(); if (E.phase === "cook") { E.phase = "done"; toast("蛋煮好了，現在就移到冷水裡"); } else { E.phase = "cooled"; toast("冷卻完成，可以剝殼了"); } Kit.badge("egg", E.phase === "done" ? "蛋好了" : "可剝殼"); paintTimer(); return; }
+    $("eClock").textContent = mmss(left); Kit.badge("egg", mmss(left), mmss(left) + " " + (E.phase === "cook" ? "煮蛋中" : "冷卻中") + "｜生活小幫手");
   }
   function run(sec, phase) { E.phase = phase; E.end = Date.now() + sec * 1000; clearInterval(E.iv); E.iv = setInterval(tick, 250); tick(); paintTimer(); }
   function bindEgg() {
@@ -283,9 +283,9 @@
       else if (E.phase === "cook" || E.phase === "cool") { E.left = (E.end - Date.now()) / 1000; E.prev = E.phase; clearInterval(E.iv); E.phase = "paused"; paintTimer(); }
       else if (E.phase === "paused") run(E.left, E.prev || "cook");
       else if (E.phase === "done") run(COOL, "cool");
-      else if (E.phase === "cooled") { E.phase = "ready"; document.title = "生活小幫手｜DSSASS"; paintTimer(); }
+      else if (E.phase === "cooled") { E.phase = "ready"; Kit.badge("egg", ""); paintTimer(); }
     });
-    $("eReset").addEventListener("click", function () { clearInterval(E.iv); E.phase = "ready"; document.title = "生活小幫手｜DSSASS"; paintTimer(); });
+    $("eReset").addEventListener("click", function () { clearInterval(E.iv); E.phase = "ready"; Kit.badge("egg", ""); paintTimer(); });
   }
 
   /* ================= 啟動 ================= */
