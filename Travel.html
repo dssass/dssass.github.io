@@ -530,6 +530,11 @@ a { color: inherit; }
 .p-globe { position: absolute; right: 12px; top: 5px; width: 76px; height: 57px; }
 .ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.24em; margin-right: 7px; color: var(--teal-ink); }
 .btn .ic, .sw-acts .ic { margin: 0; color: inherit; }
+.chip .ic, .pill .ic, .sp-tags .ic, .mf-chip .ic, .star .ic, .leg .ic, .st .ic { margin-right: 5px; }
+.chip .ic, .star .ic, .leg .ic, .mnote .ic { color: inherit; }
+.star .ic, .st .ic { fill: var(--gold); color: var(--ink); }
+.star .ic { fill: #fff; margin-right: 3px; }
+.st { margin-left: 5px; }
 [data-ico] { font-style: normal; display: contents; }
 .ib[data-ico] { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 12px; background: var(--c); }
 .ib .ic { width: 20px; height: 20px; margin: 0; color: var(--ink); }
@@ -3538,7 +3543,7 @@ const ROUTES = [
 const FULL_IDS = ['euro', 'asia', 'wonders'];
 
 const CATS = [
-  ['star', '⭐ 精選'], ['all', '全部'], ['asia', '🌏 亞洲'], ['europe', '🏰 歐洲'], ['americas', '🗽 美洲'], ['africa_oceania', '🦁 非/大洋'], ['nature', '🌲 自然'], ['history', '🏛️ 歷史']
+  ['star', '精選', 'star'], ['all', '全部'], ['asia', '亞洲', 'pagoda'], ['europe', '歐洲', 'castle'], ['americas', '美洲', 'torch'], ['africa_oceania', '非/大洋', 'paw'], ['nature', '自然', 'tree'], ['history', '歷史', 'column']
 ];
 const CAT_COLOR = { asia: '#f6b8cb', europe: '#a6def0', americas: '#f8d67f', africa_oceania: '#e0e0e0', nature: '#94e0d7', history: '#cbbcf2' };
 const DAY_COLORS = ['#ee9a95', '#7fd3cb', '#f3c46a', '#b3a5ef', '#f2a3c7', '#8fbcef', '#b9cf7a'];
@@ -3589,6 +3594,7 @@ function hav(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+const tagText = tag => String(tag || '').replace(/^\S+\s+/, '');   // 去掉開頭的圖示，只留地區文字
 function iconFromTag(tag) {
   const m = String(tag || '').match(/^\S+/);
   return m ? m[0] : '🌍';
@@ -3889,8 +3895,8 @@ function splitDays(stops) {
   return even.every(a => a.length && fits(a)) ? even : greedy;
 }
 const legText = l => l
-  ? `${l.est && l.dist > 1e6 ? '✈️' : '🚗'} ${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
-  : '🚗/✈️ 移動';
+  ? `${l.est && l.dist > 1e6 ? ICO.plane : ICO.car}${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
+  : ICO.car + '移動';
 
 function mapsUrl(origin, list) {
   if (!Array.isArray(list) || !list.length || !list[list.length - 1]?.q) {
@@ -3945,7 +3951,7 @@ const GM_FIX = {
     <ol><li>到 Google Cloud →「API 和服務」→「憑證」→ 點這把金鑰</li>
     <li>「網站限制」加入 <code>https://dssass.com/*</code> 和 <code>https://*.dssass.com/*</code></li>
     <li>儲存後等 1～5 分鐘再重新整理</li></ol>
-    ${location.protocol === 'file:' ? '<small>⚠️ 你是直接在電腦上打開檔案（file://），這種網址不能用金鑰。請上傳到網站後再看。</small>' : ''}`,
+    ${location.protocol === 'file:' ? '<small>你是直接在電腦上打開檔案（file://），這種網址不能用金鑰。請上傳到網站後再看。</small>' : ''}`,
   ApiNotActivatedMapError: () => `<b>專案還沒啟用 Maps JavaScript API</b>到 Google Cloud →「API 和服務」→「程式庫」，搜尋 Maps JavaScript API 並按「啟用」。`,
   ApiTargetBlockedMapError: () => `<b>金鑰的「API 限制」沒有勾 Maps JavaScript API</b>到「憑證」→ 這把金鑰 →「API 限制」，把 <b style="display:inline">Maps JavaScript API</b> 和 <b style="display:inline">Places API (New)</b> 都勾起來。`,
   InvalidKeyMapError: () => `<b>金鑰貼錯了</b>檔案裡 <code>GMAPS_KEY</code> 的值跟 Google Cloud 上的金鑰不一樣：檢查有沒有少字、多了空白或換行。`,
@@ -4511,20 +4517,20 @@ $('#poiBtn').addEventListener('click', e => {
 const kindOf = p => p.kind || (p.kind = classifyPlace(p.title || p.name).label);
 const kinds = (...ks) => p => ks.includes(kindOf(p));
 const FILTERS = [
-  ['star', '⭐ 精選', p => !!p.star],
-  ['nature', '⛰️ 自然', p => p.cats.includes('nature')],
-  ['history', '🏛️ 古蹟', p => p.cats.includes('history')],
-  ['city', '🏙️ 城市地標', kinds('地標建築', '地標／街區', '城市街區', '橋樑', '城市／小鎮', '老城／小鎮')],
-  ['museum', '🖼️ 博物館', kinds('博物館／文化')],
-  ['faith', '⛩️ 寺廟教堂', kinds('寺廟', '神社', '教堂／聖地', '清真寺')],
-  ['shop', '🛍️ 逛街市集', kinds('逛街／市集', '酒莊')],
-  ['fun', '🎢 樂園動物', kinds('主題樂園', '動物／生態')],
-  ['sea', '🏝️ 海灘溫泉', kinds('海灘／海島', '溫泉')]
+  ['star', '精選', 'star', p => !!p.star],
+  ['nature', '自然', 'mount', p => p.cats.includes('nature')],
+  ['history', '古蹟', 'column', p => p.cats.includes('history')],
+  ['city', '城市地標', 'city', kinds('地標建築', '地標／街區', '城市街區', '橋樑', '城市／小鎮', '老城／小鎮')],
+  ['museum', '博物館', 'photo', kinds('博物館／文化')],
+  ['faith', '寺廟教堂', 'torii', kinds('寺廟', '神社', '教堂／聖地', '清真寺')],
+  ['shop', '逛街市集', 'shop', kinds('逛街／市集', '酒莊')],
+  ['fun', '樂園動物', 'wheel', kinds('主題樂園', '動物／生態')],
+  ['sea', '海灘溫泉', 'wave', kinds('海灘／海島', '溫泉')]
 ];
 ui.mf = new Set();
 function passFilter(p) {
   if (!ui.mf.size) return true;
-  return FILTERS.some(([k, , fn]) => ui.mf.has(k) && fn(p));
+  return FILTERS.some(([k, , , fn]) => ui.mf.has(k) && fn(p));
 }
 function poiPool() {
   const ccWithCity = new Set(state.cities.map(c => CITIES[c].cc));
@@ -4537,9 +4543,9 @@ function updateFilterHead(n) {
 }
 function renderChips() {
   const pool = poiPool().map(([, p]) => p);
-  $('#mfChips').innerHTML = FILTERS.map(([k, label, fn]) => {
+  $('#mfChips').innerHTML = FILTERS.map(([k, label, ic, fn]) => {
     const n = pool.filter(fn).length;
-    return `<button type="button" class="mf-chip" data-mf="${k}" aria-pressed="${ui.mf.has(k)}"${n || ui.mf.has(k) ? '' : ' disabled'}>${label}<small>${n}</small></button>`;
+    return `<button type="button" class="mf-chip" data-mf="${k}" aria-pressed="${ui.mf.has(k)}"${n || ui.mf.has(k) ? '' : ' disabled'}><span>${ICO[ic]}${label}</span><small>${n}</small></button>`;
   }).join('');
 }
 function setFilterOpen(open) {
@@ -4603,9 +4609,9 @@ function showPlaceCard(id) {
   pcard.innerHTML = `
     <div class="sp-img" data-img="${esc(id)}" style="--tc:${placeColor(p)}">${imgTag(id)}${iconFromTag(p.tag)}</div>
     <div class="sp-txt">
-      <strong>${esc(p.title || p.name)}${p.star ? ' ⭐' : ''}</strong>
-      <small>${esc(where || p.tag)}</small>
-      <span class="sp-tags"><em>${esc(kindOf(p))}</em><em>⏱ ${esc(getDuration(p))}</em></span>
+      <strong>${esc(p.title || p.name)}${p.star ? '<i class="st" role="img" aria-label="精選">' + ICO.star + '</i>' : ''}</strong>
+      <small>${esc(where || tagText(p.tag))}</small>
+      <span class="sp-tags"><em>${esc(kindOf(p))}</em><em>${ICO.clock}${esc(getDuration(p))}</em></span>
     </div>
     ${p.noRoute ? '' : inDay ? `<span class="sp-add done">✓ ${target}</span>` : `<button class="sp-add" type="button" data-pcadd="${esc(id)}">＋ ${target}</button>`}`;
   pcard.hidden = false;
@@ -4668,7 +4674,7 @@ function renderHeader() {
   const s = state.days.reduce((a, d) => a + d.stops.length, 0);
   const flags = state.cc.length
     ? `<span class="flag">${flagsOf(state.cc.slice(0, 6))}</span>${state.cc.length > 6 ? ' +' + (state.cc.length - 6) : ''}`
-    : '🌍 選目的地';
+    : ICO.globe + '選目的地';
   $('#tripMeta').innerHTML = `${flags} · ${n ? `${n} 天 · ${s} 站` : '還沒開始排'} <span class="caret">▾</span>`;
   $('#dayTripMeta').innerHTML = $('#tripMeta').innerHTML;
   const d = cur();
@@ -4731,6 +4737,22 @@ Object.entries({
   pin: '<path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
   map: '<path d="M3.500 6.500 9 4l6 2.500L20.500 4v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20"/>',
   hand: '<path d="M8 12V6.500a1.500 1.500 0 0 1 3 0V11M11 10.500V5a1.500 1.500 0 0 1 3 0v5.500M14 10.500V6.500a1.500 1.500 0 0 1 3 0V14c0 4-2 6.500-5.500 6.500-3 0-4.300-1.500-5.700-4l-1.600-3a1.400 1.400 0 0 1 2.300-1.500L8 13.500"/>',
+  star: '<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.900-5.200 2.900 1-5.900L3.500 9.700l5.900-.8z"/>',
+  mount: '<path d="M2.500 19 9 7l4 7 2.500-4 6 9zM7.300 10.200 9 12l1.700-1.800"/>',
+  column: '<path d="M3.500 9 12 4l8.500 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.500 20h17M4.500 17h15"/>',
+  city: '<path d="M3.500 20.500h17M5 20.500V10h5v10.500M10 20.500V4h6v16.500M16 11h3.500v9.500M13 8v.01M13 12v.01M13 16v.01M7.500 14v.01"/>',
+  photo: '<rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17 5-4 3.500 2.500L16 11.500l4.500 4"/>',
+  torii: '<path d="M3 5c6 1.500 12 1.500 18 0M5 10h14M7.500 6v14.500M16.500 6v14.500M12 6.200V10"/>',
+  shop: '<path d="M5 8.500h14l1 12H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>',
+  wheel: '<circle cx="12" cy="10.500" r="7"/><path d="M12 3.500v14M5 10.500h14M9.500 17 8 21h8l-1.500-4"/>',
+  wave: '<path d="M3 9c3-3 5-3 7.500 0s4.500 3 10.500 0M3 14c3-3 5-3 7.500 0s4.500 3 10.500 0M3 19c3-3 5-3 7.500 0s4.500 3 10.500 0"/>',
+  castle: '<path d="M4 20.500V6h3v2.500h3V6h4v2.500h3V6h3v14.500zM10 20.500V16a2 2 0 0 1 4 0v4.500"/>',
+  torch: '<path d="M9 11h6l-1.500 10h-3zM12 3c3 2.500 3 5 1.500 8h-3C9 8 11 6.500 12 3z"/>',
+  paw: '<path d="M12 12c3 0 5.500 3 5.500 5.500S15.500 20 12 19.500 6.500 20 6.500 17.500 9 12 12 12z"/><circle cx="5" cy="11.500" r="1.500"/><circle cx="9" cy="6.500" r="1.700"/><circle cx="15" cy="6.500" r="1.700"/><circle cx="19" cy="11.500" r="1.500"/>',
+  pagoda: '<path d="M12 3v2.500M4.500 9.500C8 9 10.500 7.500 12 5.500c1.500 2 4 3.500 7.500 4M7.500 9.500V13M16.500 9.500V13M3.500 17c4-.3 6.500-1.800 8.500-4 2 2.200 4.500 3.700 8.500 4M6.500 17v3.500h11V17"/>',
+  tree: '<path d="M12 3 6.500 10.500H9L5 16.500h14L15 10.500h2.500zM12 16.500v4.500"/>',
+  camera: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11.500H4z"/><circle cx="12" cy="13" r="3.500"/>',
+  bulb: '<path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM10 20.500h4"/>',
   app: '<rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M12 8v5M9.500 10.500h5M11 18h2"/>'
 }).forEach(([k, d]) => { ICO[k] = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; });
 // 寫在 HTML 裡的圖示位置：<i data-ico="代號"></i>
@@ -4884,7 +4906,7 @@ function updateTimes() {
     el.textContent = (x.fixed ? '' : '≈ ') + fmtT(x.t);
     el.classList.toggle('est', !x.fixed);
   });
-  $$('[data-leg]', sheetBody).forEach(el => { el.textContent = legText(legs[+el.dataset.leg]); });
+  $$('[data-leg]', sheetBody).forEach(el => { el.innerHTML = legText(legs[+el.dataset.leg]); });
   const end = $('#dayEnd');
   if (end) end.textContent = '–' + fmtT(dayEnd(d, sch));
 }
@@ -5149,7 +5171,7 @@ function acRender(preds) {
   acItems = preds; acIndex = -1;
   if (!preds.length) { acClose(); return; }
   l.innerHTML = preds.map((p, k) => `<li role="option" id="ac${k}" data-ac="${k}" aria-selected="false">
-      <span aria-hidden="true">📍</span>
+      <span aria-hidden="true">${ICO.pin}</span>
       <div><b>${esc(p.mainText ? p.mainText.text : p.text.text)}</b>${p.secondaryText ? `<small>${esc(p.secondaryText.text)}</small>` : ''}</div>
     </li>`).join('') + '<li class="pw" aria-hidden="true">Powered by Google</li>';
   l.hidden = false;
@@ -5688,7 +5710,7 @@ function openPlace(id) {
 
   openModal(`
     <div class="mhead">
-      <div><small>${esc(p.tag)}</small><h2 id="mTitle">${esc(p.title || p.name)}</h2></div>
+      <div><small>${esc(tagText(p.tag))}</small><h2 id="mTitle">${esc(p.title || p.name)}</h2></div>
       <button class="mclose" type="button" data-close aria-label="關閉">×</button>
     </div>
     <div class="mcover">
@@ -5696,7 +5718,7 @@ function openPlace(id) {
       <div><strong>${esc(getArea(p))}</strong><span>建議停留 ${esc(getDuration(p))}</span></div>
     </div>
     <p class="mdesc">${esc(p.desc || '')}</p>
-    ${p.note ? `<div class="mnote">💡 ${esc(p.note)}</div>` : ''}
+    ${p.note ? `<div class="mnote">${ICO.bulb}${esc(p.note)}</div>` : ''}
     <div class="mact">
       ${p.noRoute ? `<span class="pill">${esc(p.noRoute)}</span>` :
         inDay ? `<span class="btn">✓ 已在 ${target}</span>` :
@@ -5804,9 +5826,9 @@ function renderExplore() {
       }).join('')
     : '<option>D1（會自動建立）</option>';
 
-  $('#chips').innerHTML = (state.cc.length ? [['mine', '📌 我的目的地']] : []).concat(CATS).map(([id, label]) => {
+  $('#chips').innerHTML = (state.cc.length ? [['mine', '我的目的地', 'pin']] : []).concat(CATS).map(([id, label, ic]) => {
     const n = Object.values(PLACES).filter(p => inCat(p, id)).length;
-    return `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === ui.cat}">${label}<span>${n}</span></button>`;
+    return `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === ui.cat}">${ic ? ICO[ic] : ''}${label}<span>${n}</span></button>`;
   }).join('');
 
   const results = filteredPlaces();
@@ -5828,14 +5850,14 @@ function renderExplore() {
     return `<article class="pcard">
       <div class="pc-top">
         <div class="thumb" data-img="${esc(id)}" style="--tc:${placeColor(p)}">${imgTag(id)}${iconFromTag(p.tag)}</div>
-        <div><div class="pc-tag">${esc(p.tag)}</div><h3>${esc(p.title || p.name)}</h3></div>
-        ${p.star ? '<span class="star">⭐ 精選</span>' : ''}
+        <div><div class="pc-tag">${esc(tagText(p.tag))}</div><h3>${esc(p.title || p.name)}</h3></div>
+        ${p.star ? `<span class="star">${ICO.star}精選</span>` : ''}
       </div>
       <div class="pc-body">
         <p>${esc(p.desc)}</p>
         <div class="pc-meta">
-          <span class="pill">📍 ${esc(getArea(p))}</span>
-          <span class="pill">⏱ ${esc(getDuration(p))}</span>
+          <span class="pill">${ICO.pin}${esc(getArea(p))}</span>
+          <span class="pill">${ICO.clock}${esc(getDuration(p))}</span>
         </div>
         <div class="pc-act">
           ${action}
@@ -5975,7 +5997,7 @@ async function share() {
   const url = location.origin + location.pathname + '#t=' + await packTrip();
   try {
     if (navigator.share) {
-      await navigator.share({ title: '我們的環球行程', text: '我排好的世界自由行行程，點開就能看 👇', url });
+      await navigator.share({ title: '我們的環球行程', text: '我排好的世界自由行行程，點開就能看', url });
       return;
     }
     await navigator.clipboard.writeText(url);
@@ -6200,7 +6222,7 @@ async function cityPlaces(cid) {
 const fmtCount = n => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 萬' : String(n);
 function plHTML(it) {
   const meta = [
-    it.star ? '⭐ 精選' : '',
+    it.star ? '精選' : '',
     it.rating ? `★ ${it.rating.toFixed(1)}${it.count ? `（${fmtCount(it.count)} 則評論）` : ''}` : '',
     it.type || ''
   ].filter(Boolean).join(' · ');
@@ -6211,7 +6233,7 @@ function plHTML(it) {
       <strong>${esc(it.name)}</strong>
       ${desc ? `<small>${esc(desc)}</small>` : ''}
       ${meta ? `<em>${esc(meta)}</em>` : ''}
-      ${it.credit ? `<em>📷 ${esc(it.credit)}</em>` : ''}
+      ${it.credit ? `<em>照片：${esc(it.credit)}</em>` : ''}
     </span>
     <span class="ck" aria-hidden="true">✓</span>
   </button>`;
