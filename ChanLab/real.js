@@ -5,10 +5,10 @@ const fmtP = v => v.toLocaleString('en-US', { maximumFractionDigits: v < 1000 ? 
 function drawReal(svg, S, o = {}) {
   const W = svg.clientWidth; if (!W) return;
   const n = S.k.length, upto = o.upto ?? S.show ?? n - 1, m = S.macd ? 74 : 0, H = Math.round(Math.min(400, Math.max(300, W * .5))) + m;
-  const lines = (S.line || []).filter(l => l[1] <= upto), R = Math.max(50, ...lines.map(l => tw(tr(l[3]), 13) + 12)), L = 8, T = 32, B = 46 + m;
+  const lines = (S.line || []).filter(l => l[1] <= upto), R = Math.max(50, S.pad ? tw(S.pad, 13) + 12 : 0, ...lines.map(l => tw(tr(l[3]), 13) + 12)), L = 8, T = 32, B = 46 + m;
   const cw = (W - L - R) / n, x = i => L + (i + .5) * cw;
-  const seen = S.k.slice(0, upto + 1), lv = lines.map(l => l[0]); // 練習題只用看得到的部分定比例，不洩漏後面
-  const lo = Math.min(...seen.map(k => k[2]), ...lv), hi = Math.max(...seen.map(k => k[1]), ...lv);
+  const seen = S.k.slice(0, upto + 1), all = S.steady ? S.k : seen, lv = lines.map(l => l[0]); // 練習題只用看得到的部分定比例，不洩漏後面；steady 讓每一步的比例不變
+  const lo = Math.min(...all.map(k => k[2]), ...lv), hi = Math.max(...all.map(k => k[1]), ...lv);
   const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   let s = '';
   const text = (tx, ty, t, c = '', a = 'middle') => {
@@ -41,7 +41,7 @@ function drawReal(svg, S, o = {}) {
   }
   for (const [i, v, t, below, dy = 0] of [...S.mark || [], ...(upto === n - 1 && S.after || [])]) if (i <= upto) {
     const cx = x(i), cy = y(v), no = '①②③④⑤'.indexOf(t) + 1;
-    if (no) { later.push(() => { const Y = cy + (below ? 17 : -17) + dy; s += `<circle cx="${cx}" cy="${Y}" r="9" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${cx}" y="${Y + 4.5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; }); continue; }
+    if (no) { later.push(() => { const Y = cy + (below ? 17 : -17) + dy; s += `<circle cx="${cx}" cy="${Y}" r="9" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${cx}" y="${Y + 4.5}" text-anchor="middle" style="fill:#12201f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; }); continue; }
     later.push(() => { s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/>`; text(cx, below ? cy + 22 + dy : cy - 11 + dy, tr(t), 'k'); });
   }
   for (const [i, v, t, a = 'middle'] of S.tag || []) if (i <= upto) later.push(() => text(x(i), y(v), tr(t), 'k', a));

@@ -2,9 +2,9 @@
 // p 轉折價；box 中樞 {a,b,hi,lo,t}；line 水平線 {v,a,b,t}；seg 段落名稱 {i,j,t}；
 // mark 標記點 {i,t}，i 可以是小數；hot 強調的段落 [i,j]；bar 力度柱 {a,b,h}
 const FIG = {
-  hero: {tall: 1, p: [120,205,165,200,170,300,222,234,210,330], box: [{a:1,b:4,hi:200,lo:170,t:'中樞'}],
-    line: [{v:300,a:5,b:9,t:'第一目標',m:1},{v:234,a:7,b:9,t:'理由線'},{v:200,a:4,b:9,t:'ZG'}],
-    mark: [{i:8,t:'③'},{i:8.217,t:'②'},{i:8.75,t:'④'}]},
+  wUp: {p: [100,170,135,230,200], line: [{v:170,a:1,b:4,m:1}], mark: [{i:1,t:'前高'},{i:2,t:'回調'},{i:2.45,t:'突破',side:-1}]},
+  wDn: {p: [230,160,195,100,130], line: [{v:160,a:1,b:4,m:1}], mark: [{i:1,t:'前低'},{i:2,t:'反彈'},{i:2.45,t:'跌破',side:-1}]},
+  wTrade: {p: [110,185,150,240,218], line: [{v:240,a:2,b:4,t:'第一目標'},{v:142,a:2,b:4,t:'止損'}], mark: [{i:2.25,t:'進場',side:1}]},
   leanUp: {p: [110,200,150,195,158,262,222,296], box: [{a:1,b:4,hi:195,lo:158}], line: [{v:195,a:4,b:7,t:'失效線'},{v:222,a:6,b:7,t:'上移',m:1}],
     mark: [{i:4.46,t:'轉為偏多',side:-1}]},
   leanBack: {p: [300,215,262,220,258,180,208,192,244], box: [{a:1,b:4,hi:258,lo:220}], line: [{v:220,a:4,b:8,t:'ZD'},{v:208,a:6,b:8,t:'反彈高點',m:1},{v:192,a:7,b:8,t:'失效線',m:1}],
@@ -159,7 +159,7 @@ function drawWave(svg, S, o = {}) {
     const c = Math.round(m.i), low = (p[c - 1] ?? p[c + 1]) > p[c];
     const no = '①②③④⑤⑥⑦'.indexOf(m.t) + 1;
     s += `<circle cx="${cx}" cy="${cy}" r="${no ? 9 : 6}" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>`;
-    if (no) { s += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; continue; }
+    if (no) { s += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" style="fill:#12201f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; continue; }
     later.push(() => m.side ? text(cx + m.side * 11, cy + 5, say(m.t), 'k', m.side > 0 ? 'start' : 'end') : text(cx, low ? cy + 25 : cy - 13, say(m.t), 'k'));
   }
   later.forEach(fn => fn());

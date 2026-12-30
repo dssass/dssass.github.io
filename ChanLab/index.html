@@ -1,386 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ChanLab: read one chart, start to finish</title>
-<meta name="description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, all on one page, with flippable charts, a net R calculator and practice.">
+<title>纏論走勢教室：先看實例，再學名詞</title>
+<meta name="description" content="給新手的看圖課。先看流程圖，再看一筆真的比特幣交易從買進走到賣出，最後才認識名詞。一頁從頭讀到尾，有真實走勢、進場檢查表、計算器和練習題。">
 <link rel="canonical" href="https://www.dssass.com/ChanLab/">
 <link rel="icon" href="/favicon.ico">
-<meta name="theme-color" content="#2340d9">
+<meta name="theme-color" content="#0b3b3a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSSASS">
-<meta property="og:title" content="ChanLab: read one chart, start to finish">
-<meta property="og:description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, all on one page, with flippable charts, a net R calculator and practice.">
+<meta property="og:title" content="纏論走勢教室：先看實例，再學名詞">
+<meta property="og:description" content="給新手的看圖課。先看流程圖，再看一筆真的比特幣交易從買進走到賣出，最後才認識名詞。一頁從頭讀到尾，有真實走勢、進場檢查表、計算器和練習題。">
 <meta property="og:url" content="https://www.dssass.com/ChanLab/">
-<meta property="og:image" content="https://www.dssass.com/ChanLab/og.png">
+<meta property="og:image" content="https://www.dssass.com/ChanLab/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
 <script>
 document.documentElement.classList.add('js');
-// 語言：網址 ?lang= → 上次的選擇 → 瀏覽器語言
-var LANG = (function () {
-  var q = new URLSearchParams(location.search).get('lang'), s;
-  try { s = JSON.parse(localStorage.getItem('chanlab-lang')); } catch (e) {}
-  var ok = function (v) { return v === 'en' || v === 'zh'; };
-  return ok(q) ? q : ok(s) ? s : /^zh/i.test(navigator.language || '') ? 'zh' : 'en';
-})();
+var LANG = 'zh'; // 目前只有中文版
 </script>
 <div id="app">
-<header class="top">
-<a class="back" href="/" aria-label="Back to dssass.com"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
-<a class="hand brand" href="#home">ChanLab</a>
-<nav aria-label="Main"><a href="#practice">Practice</a><a href="#terms">Glossary</a></nav>
-<div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-TW" aria-pressed="false">中</button></div>
-<button id="menu" aria-expanded="false" aria-controls="toc">Menu</button>
-</header>
-
-<section class="hero" id="home"><div>
-<div class="head"><h1>Read one chart,<br>start to finish</h1>
-<p>Structure from Chan theory (chanlun), SMC and chart patterns, joined into one four-step routine: set the direction, wait for an entry, check the price, exit as planned. Scroll down and take one idea at a time, then read this chart yourself.</p></div>
-<svg id="heroSvg" role="img" aria-label="A complete Buy 3: price leaves the zone upward, the pullback stays outside it, a close above the reason line gives the entry, then price reaches the first target"></svg>
-<div class="tell"><p id="heroText" aria-live="polite"></p>
-<div><button class="btn alt" id="heroBack">Back</button><button class="btn alt" id="heroNext">Replay</button><a class="btn" href="#system" id="start">Start reading</a></div></div>
-</div></section>
-
-<div class="shell" id="shell">
-<nav class="toc" id="toc" aria-label="Contents"></nav>
-<main>
-
-<section class="ch" id="system"><h2>Four steps, in order</h2>
-<figure class="fig" data-p="flow"><figcaption>Move on only when the answer is yes.</figcaption></figure>
-<div class="tool" id="ck"><h3>Entry checklist</h3><p>Look at your own chart, go in order and tick what has passed. It tells you where to stop for now.</p>
-<div class="seg" id="ckR" role="group" aria-label="Kind of entry"></div><div class="cks" id="ckL"></div><p class="say" id="ckSay" aria-live="polite"></p><button class="btn alt2" id="ckX">Clear all</button></div>
-</section>
-
-<section class="ch" id="same"><h2>One event, three names</h2>
-<figure class="fig" data-p="names"><figcaption>Different names, often for the very same move.</figcaption></figure>
-</section>
-
-<section class="ch" id="frames"><h2>Five charts, one job each</h2>
-<figure class="fig" data-p="frames"><figcaption>Pick Set A or Set B, and keep it for the whole trade.</figcaption></figure>
-</section>
-
-<section class="ch" id="kline"><h2>Merging candles</h2>
-<figure class="fig" data-c="incl"><figcaption>K3 sits inside K2, so merge them. In a rise, keep the higher high and the higher low.</figcaption></figure>
-</section>
-
-<section class="ch" id="fractal"><h2>Fractals: three candles, one turn</h2>
-<div class="figs">
-<figure class="fig" data-c="fx"><figcaption>A third close past the midline of the first candle makes a stronger turn.</figcaption></figure>
-<figure class="fig" data-r="fractal"><figcaption>The middle candle is the highest and both sides are lower: a top fractal.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="move"><h2>One leg up or down</h2>
-<div class="figs">
-<figure class="fig" data-c="move"><figcaption>Join the low of a bottom fractal to the high of a top fractal, with at least one free candle between them.</figcaption></figure>
-<figure class="fig" data-r="leg"><figcaption>Same thing on a real chart: from the lowest point to the highest, one leg up.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="segment"><h2>Segments</h2>
-<figure class="fig" data-w="seg"><figcaption>The blue drops line up as a top fractal, so this upward segment is over.</figcaption></figure>
-</section>
-
-<section class="ch" id="swing"><h2>Turning points: one rule</h2>
-<div class="figs">
-<figure class="fig" data-c="swing"><figcaption>A low counts once price closes above the high of the lowest candle.</figcaption></figure>
-<figure class="fig" data-r="swing"><figcaption>Here it took three candles to close above the dashed line.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="zhongshu"><h2>Pivot zones</h2>
-<div class="figs">
-<figure class="fig" data-w="zs"><figcaption>The prices that all three legs passed through form the zone.</figcaption></figure>
-<figure class="fig" data-r="zs"><figcaption>Price went back and forth for about seven hours before leaving upward.</figcaption></figure>
-<figure class="fig" data-w="ext"><figcaption>Extension: price keeps coming back and the zone gets longer.</figcaption></figure>
-<figure class="fig" data-w="born"><figcaption>New zone: price moves away and builds another one.</figcaption></figure>
-<figure class="fig" data-w="merge"><figcaption>Expansion: the ranges of two zones touch, so they merge into a bigger one.</figcaption></figure>
-</div>
-<div class="tool" id="calc"><h3>Pivot zone calculator</h3>
-<p>Enter the highs and lows of three legs, then the low of the pullback after price leaves, to see if it could be a <a href="#points">Buy 3</a>. The starting numbers are examples.</p>
-<div class="in" id="calcIn"></div><div class="res" id="calcOut" aria-live="polite"></div><p class="say" id="calcSay" aria-live="polite"></p></div>
-</section>
-
-<section class="ch" id="trend"><h2>Range or trend</h2>
-<div class="figs">
-<figure class="fig" data-w="range"><figcaption>One zone is a range.</figcaption></figure>
-<figure class="fig" data-w="trend"><figcaption>Two zones, one above the other with no overlap, make a trend.</figcaption></figure>
-<figure class="fig" data-r="trend"><figcaption>A real uptrend: zone A finishes, then a higher zone B forms.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="level"><h2>Zoom in when it is unclear</h2>
-<div class="figs">
-<figure class="fig" data-r="big"><figcaption>On the 4-hour chart this pullback is just one short leg.</figcaption></figure>
-<figure class="fig" data-r="zoom"><figcaption>On the 1-hour chart it holds two drops, and the second is shorter.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="beichi"><h2>Divergence: running out of push</h2>
-<div class="tool"><h3>Drag to see when it counts</h3>
-<svg id="bcSvg" role="img" aria-label="Two drops compared by length. The slider below changes the second one"></svg>
-<label for="bcR">Length of the second drop (the first is 100)</label>
-<input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p></div>
-<div class="figs">
-<figure class="fig" data-w="macd"><figcaption>Price makes a new low, but the MACD bars are much smaller.</figcaption></figure>
-<figure class="fig" data-r="bei"><figcaption>Real divergence: the second drop was shorter, and then price rose.</figcaption></figure>
-<figure class="fig" data-w="push2"><figcaption>Two failed pushes at the same high also show fading strength.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="ending"><h2>How a move ends</h2>
-<div class="figs">
-<figure class="fig" data-w="e1"><figcaption>Trend divergence: after two zones, the last leg gets shorter.</figcaption></figure>
-<figure class="fig" data-w="e2"><figcaption>Zone divergence: the leg out is shorter than the leg in.</figcaption></figure>
-<figure class="fig" data-w="e3"><figcaption>Leg divergence: no zone, just two legs to compare.</figcaption></figure>
-<figure class="fig" data-w="e4"><figcaption>Small-to-big turn: the second leg is longer, yet price reverses.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="again"><h2>Two traps after divergence</h2>
-<div class="figs">
-<figure class="fig" data-r="again"><figcaption>It diverged, bounced a little, then fell hard. Do not rush in.</figcaption></figure>
-<figure class="fig" data-w="r1"><figcaption>If the drop had not diverged, watch for a new low after the bounce.</figcaption></figure>
-<figure class="fig" data-w="r2"><figcaption>If it had diverged, the next dip may hold above the low.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="points"><h2>Buy 1, Buy 2, Buy 3</h2>
-<div class="figs">
-<figure class="fig" data-w="bs" data-flip="Three sells in one move: Sell 1, Sell 2, the zone, Sell 3."><figcaption>This is the chart to remember: Buy 1, Buy 2, the zone, Buy 3.</figcaption></figure>
-<figure class="fig" data-r="bs"><figcaption>Buy 1, Buy 2 and Buy 3 on a real chart.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="like2"><h2>Quasi Buy 2</h2>
-<div class="figs">
-<figure class="fig" data-w="l21"><figcaption>After Buy 2 price swings inside the zone. Lows near the bottom edge are Quasi Buy 2.</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>On a real chart, the Quasi Buy 2 sits at the bottom of the zone, not at the midline.</figcaption></figure>
-<figure class="fig" data-w="l22"><figcaption>It can also appear in a new zone after a Buy 3.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="third"><h2>Is this Buy 3 any good?</h2>
-<div class="figs">
-<figure class="fig" data-r="b3ok"><figcaption>It worked: the pullback stayed out of the zone, then price made a new high.</figcaption></figure>
-<figure class="fig" data-r="b3no"><figcaption>It failed: a lower high, then a drop through the zone.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="two-three"><h2>The 2+3 buy</h2>
-<div class="figs">
-<figure class="fig" data-r="b23"><figcaption>Price ran through the whole zone and the first pullback held above it: Buy 2 and Buy 3 at once.</figcaption></figure>
-<figure class="fig" data-w="only2"><figcaption>If the pullback falls back inside, it is only a Buy 2.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="bias"><h2>SMC: direction from the big chart</h2>
-<div class="figs">
-<figure class="fig" data-c="crtS"><figcaption>Swept the old high and closed back below: lean down.</figcaption></figure>
-<figure class="fig" data-c="crtR"><figcaption>Closed above the old high: lean up.</figcaption></figure>
-<figure class="fig" data-c="crtI"><figcaption>Touched neither side: no direction yet.</figcaption></figure>
-<figure class="fig" data-r="crtS"><figcaption>A real sweep: price reached the target the next day.</figcaption></figure>
-<figure class="fig" data-r="crtR"><figcaption>A real breakout: it closed above the old high and went higher the next day.</figcaption></figure>
-</div>
-<div class="tool" id="bs"><h3>Direction calculator</h3><p>Enter two closed weekly or daily candles. The starting numbers are examples.</p><div class="in" id="bsIn"></div><div class="res" id="bsOut" aria-live="polite"></div><p class="say" id="bsSay" aria-live="polite"></p></div>
-</section>
-
-<section class="ch" id="lean"><h2>Structure: direction from the zone</h2>
-<div class="figs">
-<figure class="fig" data-w="leanUp"><figcaption>A close out of the zone leans up. A close below the invalidation line ends it.</figcaption></figure>
-<figure class="fig" data-w="leanBack"><figcaption>A failed drop out of the zone also leans up.</figcaption></figure>
-<figure class="fig" data-r="lean"><figcaption>On a real chart, the line moves up as the lows rise.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="agree"><h2>Both must agree before a new trade</h2>
-<div class="tool" id="ag"><h3>Put them together</h3><p>Choose what each view says now.</p>
-<p class="hint">Structure</p><div class="seg" id="agA" role="group" aria-label="Direction from Structure"></div>
-<p class="hint">SMC</p><div class="seg" id="agB" role="group" aria-label="Direction from SMC"></div>
-<p class="say" id="agSay" aria-live="polite"></p></div>
-<figure class="fig" data-w="just"><figcaption>Right after a turn, wait for a new low to be confirmed before going back.</figcaption></figure>
-</section>
-
-<section class="ch" id="chan-entry"><h2>Structure entries</h2>
-<div class="figs">
-<figure class="fig" data-w="ce3"><figcaption>Buy 3: enter when price closes above the reason line.</figcaption></figure>
-<figure class="fig" data-r="cein"><figcaption>A real Buy 3: enter only once ② closes above the reason line.</figcaption></figure>
-<figure class="fig" data-w="ce2"><figcaption>Buy 2 candidate: price passes the middle high first, then wait for the pullback.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="liquidity"><h2>Stop pools and sweeps</h2>
-<div class="figs">
-<figure class="fig" data-w="pool"><figcaption>Rows of matching highs or lows have many stops sitting just outside.</figcaption></figure>
-<figure class="fig" data-c="wick"><figcaption>Closing back inside is a sweep. Staying outside is a breakout.</figcaption></figure>
-<figure class="fig" data-r="sweep"><figcaption>A real sweep: past the old high, back below, then a big fall.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="shift"><h2>The turn line</h2>
-<div class="figs">
-<figure class="fig" data-c="cisd"><figcaption>Find the last run of falling candles. The open of its first candle is the turn line.</figcaption></figure>
-<figure class="fig" data-r="cisd"><figcaption>After the sweep, a close past the turn line is the first confirmation.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="smc-entry"><h2>SMC entries</h2>
-<div class="figs">
-<figure class="fig" data-c="smc"><figcaption>Sweep, break the turn line, leave a gap, then wait for price to come back.</figcaption></figure>
-<figure class="fig" data-r="smc"><figcaption>On a real chart: filled at the top of the gap, then price rose.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="pattern"><h2>Pattern entries</h2>
-<div class="figs">
-<figure class="fig" data-w="tp1"><figcaption>Three pushes at one line. Enter only on a close through it.</figcaption></figure>
-<figure class="fig" data-w="tp2"><figcaption>A falling upper edge works too.</figcaption></figure>
-<figure class="fig" data-r="tp"><figcaption>Real three pushes, in the downward version.</figcaption></figure>
-<figure class="fig" data-w="wide"><figcaption>Getting wider: skip it.</figcaption></figure>
-<figure class="fig" data-w="up3"><figcaption>Each high is higher: skip it.</figcaption></figure>
-<figure class="fig" data-c="wb"><figcaption>W bottom: enter on a close above the neckline.</figcaption></figure>
-<figure class="fig" data-r="wb"><figcaption>A real W bottom: price rose after passing the neckline.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="hound"><h2>The Hound: the only exception</h2>
-<div class="figs">
-<figure class="fig" data-w="hound"><figcaption>What looked like a Sell 3 failed, and price crossed to the other side of the zone.</figcaption></figure>
-<figure class="fig" data-r="hound"><figcaption>On a real chart: a close back above ZD is the trigger, and everything comes out at ZG.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="conflict"><h2>When several views trigger</h2>
-<div class="figs">
-<figure class="fig" data-p="first"><figcaption>Take one trade only: the first to fill.</figcaption></figure>
-<figure class="fig" data-w="far"><figcaption>If two trigger together, use the farther stop.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="netr"><h2>Take off fees, then judge</h2>
-<div class="figs">
-<figure class="fig" data-p="ladder"><figcaption>A trade is worth it only if it can gain more than it risks.</figcaption></figure>
-<figure class="fig" data-p="fees"><figcaption>The closer the stop, the more fees eat (at 0.03% per side).</figcaption></figure>
-<figure class="fig" data-w="wait"><figcaption>Too expensive now, but the qualifying price is above the reason line, so place an order there.</figcaption></figure>
-<figure class="fig" data-r="drop"><figcaption>② is too close to the target and the qualifying price is below the reason line, so skip it. Price later fell to the stop.</figcaption></figure>
-</div>
-<div class="tool" id="rr"><h3>Net R calculator</h3><p>It starts with a made-up Buy 3. For a short, just enter a stop above the entry.</p><div class="in" id="rrIn"></div><div class="res" id="rrOut" aria-live="polite"></div><p class="say" id="rrSay" aria-live="polite"></p></div>
-</section>
-
-<section class="ch" id="trade"><h2>Size and exits</h2>
-<div class="figs">
-<figure class="fig" data-p="size"><figcaption>With a farther stop, buy less. The loss stays the same.</figcaption></figure>
-<figure class="fig" data-w="out1"><figcaption>Net R below 2: everything out at the first target.</figcaption></figure>
-<figure class="fig" data-w="out2"><figcaption>Net R of 2 or more: take half, then keep moving the stop up for the rest.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="guard"><h2>When to stop</h2>
-<figure class="fig" data-p="guard"><figcaption>At the thick line, stop. No new trades.</figcaption></figure>
-</section>
-
-<section class="ch" id="run"><h2>One full run-through</h2>
-<div class="figs">
-<figure class="fig" data-r="win"><figcaption>A real win: short at ②, everything out at the target at ④.</figcaption></figure>
-<figure class="fig" data-r="loss"><figcaption>A real loss: the rules were followed, and it still hit the stop for −1R.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="practice"><h2>Practice charts</h2>
-<p class="lead">Each chart stops halfway. Guess first, then look.</p>
-<p class="score" id="pScore" aria-live="polite"></p>
-<figure class="fig"><svg id="pSvg" role="img" aria-label="Practice chart"></svg><figcaption><span id="pInfo"></span></figcaption></figure>
-<h3 id="pQ"></h3><div class="opts" id="pOpts"></div><p class="why" id="pWhy" aria-live="polite"></p>
-<div class="pn"><button class="btn alt" id="pPrev">Previous</button><button class="btn" id="pNext">Next</button></div>
-</section>
-
-<section class="ch" id="journal"><h2>Write every trade down</h2>
-<figure class="fig" data-p="log"><figcaption>This is the record of the losing trade above.</figcaption></figure>
-</section>
-
-<section class="ch" id="terms"><h2 id="terms-h">Glossary</h2>
-<p class="lead">Look up any term, or tap it to jump to where it is explained.</p>
-<label for="q">Search terms</label><input id="q" type="search" placeholder="Try: pivot" autocomplete="off">
-<div class="scroll" tabindex="0" role="region" aria-labelledby="terms-h"><table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody id="gl"></tbody></table></div><p id="none" hidden>No match. Try another word.</p>
-</section>
-
-<section class="ch" id="limits"><h2>It always looks easy afterwards</h2>
-<div class="figs">
-<figure class="fig" data-r="before"><figcaption>At the time, this is all you can see.</figcaption></figure>
-<figure class="fig" data-r="later"><figcaption>Only later do you see this. The method has not been backtested and may not make money.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="candle"><h2>What one candle says</h2>
-<div class="figs">
-<figure class="fig" data-c="body"><figcaption>A big body means one side won. Long wicks mean no winner yet.</figcaption></figure>
-<figure class="fig" data-c="lap"><figcaption>Overlapping candles are going nowhere. Wait for a close outside.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="place"><h2>Pricey or cheap</h2>
-<div class="figs">
-<figure class="fig" data-w="prem"><figcaption>Above the halfway line is pricey, below it is cheap.</figcaption></figure>
-<figure class="fig" data-c="gap"><figcaption>Candles 1 and 3 do not touch. The space between them is the gap.</figcaption></figure>
-</div>
-</section>
-
-<section class="ch" id="entry"><h2>Pullback, then a signal candle</h2>
-<figure class="fig" data-c="abc"><figcaption>A strong push, a weak pullback, then enter when price passes the signal candle.</figcaption></figure>
-</section>
-
-</main></div>
-<footer><p>Charts marked “Real chart” use Binance’s public price history, with times in UTC. They were picked afterwards to teach a point, so they do not show how often a pattern works. All other charts and numbers are made up. Green means up and red means down. For learning only, not investment advice. Trading can lose money. <a href="/">dssass.com</a></p></footer>
-</div>
-<template id="zh">
 <header class="top">
 <a class="back" href="/" aria-label="回 dssass.com 首頁"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
 <a class="hand brand" href="#home">纏論走勢教室</a>
 <nav aria-label="主選單"><a href="#practice">練習場</a><a href="#terms">術語表</a></nav>
-<div class="lang" role="group" aria-label="語言"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-TW" aria-pressed="false">中</button></div>
 <button id="menu" aria-expanded="false" aria-controls="toc">目錄</button>
 </header>
 
-<section class="hero" id="home"><div>
-<div class="head"><h1>一張走勢圖，<br>從頭讀到尾</h1>
-<p>看圖只要四步：先看方向，等進場，算價格，照計畫出場。往下滑，一次看懂一件事，還有真實的比特幣和以太幣走勢可以對照。學完你就看得懂下面這張圖。</p></div>
-<svg id="heroSvg" role="img" aria-label="一筆完整的三買：價格往上離開中樞，回調守在中樞外面，收盤越過理由線時進場，最後到達第一目標"></svg>
-<div class="tell"><p id="heroText" aria-live="polite"></p>
-<div><button class="btn alt" id="heroBack">上一步</button><button class="btn alt" id="heroNext">從頭看一次</button><a class="btn" href="#system" id="start">從這裡開始</a></div></div>
+<section class="hero" id="home"><div class="open">
+<div><h1>先看懂一筆交易，<br>再學名詞</h1>
+<p>這張流程圖，就是一筆交易從頭到尾要問的事。先看過，再往下看一筆真的比特幣交易怎麼買、怎麼賣。名詞等一下再認識就好。</p>
+<a class="btn" href="#demo" id="start">看真的例子</a></div>
+<svg id="heroSvg" role="img" aria-label="流程圖：大圖往上，衝出去再回頭有守住，又開始往上，賺的比賠的多，才買進並寫好兩個價格。漲到目標價就賣掉賺錢，跌到認錯價就賣掉賠一點。"></svg>
 </div></section>
 
 <div class="shell" id="shell">
 <nav class="toc" id="toc" aria-label="目錄"></nav>
 <main>
 
+<section class="ch" id="demo"><h2>看一筆真的交易</h2>
+<div class="walk"><svg id="dSvg" role="img" aria-label="比特幣 1 小時走勢，一步一步標出買進和賣出的位置"></svg>
+<div class="tell"><p id="dText" aria-live="polite"></p>
+<div><button class="btn alt2" id="dBack">上一步</button><button class="btn" id="dNext">下一步</button><span id="dNo"></span></div></div>
+<p class="src" id="dSrc"></p></div>
+<h3>也有做錯的時候</h3>
+<figure class="fig" data-r="lossPlain"><figcaption>同樣的做法，這次買了之後跌到認錯價，賠一小筆就走。沒有每次都對的方法，所以要先寫好。</figcaption></figure>
+</section>
+
+<section class="ch" id="examples"><h2>再看幾個例子</h2>
+<p class="lead">這些是畫出來的，方便看清楚。綠色那塊是看對能賺的，紅色那塊是看錯會賠的。大圖的方向都先當作看好了。</p>
+<div class="figs exs" id="exs"></div>
+</section>
+
+<section class="ch" id="named"><h2>剛剛看到的，都有名字</h2>
+<figure class="fig" data-r="named"><figcaption>同一張圖，換成名詞來標。</figcaption></figure>
+<ul class="pairs" id="pairs"></ul>
+</section>
+
+<section class="ch" id="map"><h2>照這個順序學</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>想自己找出剛剛那樣的位置，要會看這些東西。每一個都是用前一個拼出來的。</dd></div><div><dt>為什麼要看</dt><dd>照順序看，就不會突然冒出沒學過的詞。</dd></div></dl>
+<ol class="path" id="path"></ol>
+<p class="tap">忘記意思沒關係。底下有虛線的詞，點一下就會跳出解釋。</p>
+</section>
+
+<section class="ch" id="basic"><h2>一根 K 線怎麼看</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>K 線是把一段時間裡的價格，畫成一根棒子。</dd></div><div><dt>為什麼要看</dt><dd>整張走勢圖都是它排出來的，先看懂一根就好。</dd></div></dl>
+<div class="figs">
+<figure class="fig" data-p="candle"><figcaption>收盤比開盤高就是漲，畫綠色；比開盤低就是跌，畫紅色。</figcaption></figure>
+<figure class="fig" data-p="tf"><figcaption>四根 15 分的 K 線，合起來就是一根 1 小時的 K 線。</figcaption></figure>
+</div>
+</section>
+
+<section class="ch" id="words"><h2>先認識這幾個詞</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>看圖時一直會用到的幾個字。</dd></div><div><dt>為什麼要看</dt><dd>後面每張圖都有它們，先看過就不會卡住。</dd></div></dl>
+<div class="figs">
+<figure class="fig" data-w="wUp"><figcaption>漲到一半先跌一點，叫回調；收盤超過前高，叫突破。</figcaption></figure>
+<figure class="fig" data-w="wDn"><figcaption>跌到一半先漲一點，叫反彈；收盤低於前低，叫跌破。</figcaption></figure>
+<figure class="fig" data-p="sides"><figcaption>覺得會漲就做多，覺得會跌就做空。</figcaption></figure>
+<figure class="fig" data-w="wTrade"><figcaption>碰到止損就認錯出場；到第一目標就先賺。</figcaption></figure>
+</div>
+</section>
+
 <section class="ch" id="system"><h2>看圖就照這四步</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>把前面學的排成四個問題，一題一題問。</dd></div><div><dt>為什麼要看</dt><dd>有一題答不出來就先等，不會看到漲就想追。</dd></div></dl>
 <figure class="fig" data-p="flow"><figcaption>每一步都是「有」，才往下走。</figcaption></figure>
 <div class="tool" id="ck"><h3>進場檢查表</h3><p>打開你自己的圖，從第一題開始，過了就打勾。它會跟你說現在該等什麼。</p>
 <div class="seg" id="ckR" role="group" aria-label="進場種類"></div><div class="cks" id="ckL"></div><p class="say" id="ckSay" aria-live="polite"></p><button class="btn alt2" id="ckX">全部清除</button></div>
 </section>
 
 <section class="ch" id="same"><h2>同一件事，三種說法</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>看圖有三種方法。結構派看中樞，SMC 派看大家的止損堆在哪，形態學派看圖形長什麼樣子。</dd></div><div><dt>為什麼要看</dt><dd>三種講的常常是同一件事，對起來就不用背三套。</dd></div></dl>
 <figure class="fig" data-p="names"><figcaption>名字不一樣，講的常常是同一段走勢。</figcaption></figure>
 </section>
 
 <section class="ch" id="frames"><h2>五張圖，各看一件事</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>同一個東西，用五種時間長短的圖來看。</dd></div><div><dt>為什麼要看</dt><dd>大圖決定往哪邊，小圖決定什麼時候進場。</dd></div></dl>
 <figure class="fig" data-p="frames"><figcaption>先選甲組或乙組，同一筆單從頭到尾都用同一組。</figcaption></figure>
 </section>
 
 <section class="ch" id="kline"><h2>先把 K 線整理乾淨</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>兩根 K 線，一根把另一根整個包住，就當成一根看。</dd></div><div><dt>為什麼要看</dt><dd>包住的時候分不出誰高誰低，先合併，後面才找得到轉彎。</dd></div></dl>
 <figure class="fig" data-c="incl"><figcaption>K3 被 K2 整個包住，就併成一根；往上走時，高點和低點都挑高的。</figcaption></figure>
 </section>
 
 <section class="ch" id="fractal"><h2>分型：三根 K 線看轉彎</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>連續三根 K 線，中間那根最高或最低。最高叫頂分型，最低叫底分型。</dd></div><div><dt>為什麼要看</dt><dd>它是最小的轉彎，後面的線都從這裡開始畫。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="fx"><figcaption>第三根收盤越過第一根的中線，轉得比較有力。</figcaption></figure>
 <figure class="fig" data-r="fractal"><figcaption>中間那根最高，左右兩根都比較低，就是頂分型。</figcaption></figure>
@@ -388,6 +120,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="move"><h2>一段漲跌</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>從一個底分型連到下一個頂分型，就是一段上漲。反過來就是一段下跌。</dd></div><div><dt>為什麼要看</dt><dd>把一堆 K 線變成一條線，圖就簡單多了。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="move"><figcaption>底分型的最低點連到頂分型的最高點，中間至少隔一根，就是一段上漲。</figcaption></figure>
 <figure class="fig" data-r="leg"><figcaption>真的走勢也一樣，從最低連到最高，就是一段上漲。</figcaption></figure>
@@ -395,10 +128,12 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="segment"><h2>線段</h2>
-<figure class="fig" data-w="seg"><figcaption>藍色的下跌排成頂分型，這個往上的線段就走完了。</figcaption></figure>
+<dl class="what"><div><dt>這是什麼</dt><dd>至少三段漲跌接起來，前三段有疊到，就是一條更大的線段。</dd></div><div><dt>為什麼要看</dt><dd>中間的小漲小跌先不管，只看大的往哪走。</dd></div></dl>
+<figure class="fig" data-w="seg"><figcaption>橘色的下跌排成頂分型，這個往上的線段就走完了。</figcaption></figure>
 </section>
 
 <section class="ch" id="swing"><h2>轉折點：抓高低</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>確定「這裡真的是低點或高點」的方法。</dd></div><div><dt>為什麼要看</dt><dd>不用猜，等收盤越過那條線再算數。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="swing"><figcaption>收盤超過最低那根的最高點，低點才算數。</figcaption></figure>
 <figure class="fig" data-r="swing"><figcaption>這次等了三根，收盤才越過虛線。</figcaption></figure>
@@ -406,6 +141,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="zhongshu"><h2>中樞</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>價格在同一個地方來回至少三段，三段都走過的那一塊，就是中樞。</dd></div><div><dt>為什麼要看</dt><dd>買的人和賣的人在這裡拉鋸。看價格從哪邊離開，就知道誰贏了。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="zs"><figcaption>三段漲跌都走過的價格，就是中樞。</figcaption></figure>
 <figure class="fig" data-r="zs"><figcaption>來回大約七小時，價格才往上離開。</figcaption></figure>
@@ -419,6 +155,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="trend"><h2>盤整還是趨勢</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>一直在同一個中樞來回，是盤整。中樞一個比一個高或低，是趨勢。</dd></div><div><dt>為什麼要看</dt><dd>先知道現在是在原地走，還是真的往前走。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="range"><figcaption>只有一個中樞，是盤整。</figcaption></figure>
 <figure class="fig" data-w="trend"><figcaption>兩個中樞一高一低、沒有疊到，是趨勢。</figcaption></figure>
@@ -427,6 +164,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="level"><h2>看不清楚，就放大看</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>同一段走勢，換成時間更短的圖來看，裡面會有更多細節。</dd></div><div><dt>為什麼要看</dt><dd>大圖看不出來的轉彎，小圖常常先看得到。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-r="big"><figcaption>四小時圖上，這段回調只是一小段。</figcaption></figure>
 <figure class="fig" data-r="zoom"><figcaption>放大到一小時圖，裡面有兩次下跌，第二次比較短。</figcaption></figure>
@@ -434,6 +172,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="beichi"><h2>背馳：越走越沒力</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>價格又創新低，但這次跌的力氣比上次小。往上也一樣。</dd></div><div><dt>為什麼要看</dt><dd>代表推的人快沒力了，價格可能要休息或轉彎。</dd></div></dl>
 <div class="tool"><h3>拉拉看，多短才算背馳</h3>
 <svg id="bcSvg" role="img" aria-label="前後兩段下跌的長度比較，拖動下方滑桿改變後一段的長度"></svg>
 <label for="bcR">後一段跌多長（前一段是 100）</label>
@@ -446,6 +185,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="ending"><h2>一段走勢怎麼結束</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>一段走勢停下來的四種樣子。</dd></div><div><dt>為什麼要看</dt><dd>先看前面有幾個中樞，就知道該拿哪兩段來比。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="e1"><figcaption>趨勢背馳：走出兩個中樞後，最後一段變短。</figcaption></figure>
 <figure class="fig" data-w="e2"><figcaption>中樞背馳：離開的那段比走進來的短。</figcaption></figure>
@@ -455,6 +195,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="again"><h2>背馳之後的兩個坑</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>看到背馳就衝進去，最常遇到的兩種狀況。</dd></div><div><dt>為什麼要看</dt><dd>背馳只說「累了」，沒有說「馬上轉彎」。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-r="again"><figcaption>背馳了，結果只彈一下又大跌，所以不要急著搶進去。</figcaption></figure>
 <figure class="fig" data-w="r1"><figcaption>前面沒有背馳，反彈完要小心再破前低。</figcaption></figure>
@@ -463,6 +204,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="points"><h2>一買、二買、三買</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>一買是跌到沒力的最低點，二買是第一次回調沒破那個低點，三買是漲出中樞後，回調沒掉回去。</dd></div><div><dt>為什麼要看</dt><dd>越後面越確定，但價格也越貴。賣點就是整張圖上下顛倒。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="bs" data-flip><figcaption>整頁最後要看懂的就是這張圖：一買、二買、中樞、三買。</figcaption></figure>
 <figure class="fig" data-r="bs"><figcaption>真實走勢裡的一買、二買、三買。</figcaption></figure>
@@ -470,6 +212,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="like2"><h2>類二買與類二賣</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>二買之後，價格又在中樞裡來回，靠近下邊的低點就叫類二買。「類」是「很像」的意思。</dd></div><div><dt>為什麼要看</dt><dd>錯過二買時，還有地方可以等。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="l21"><figcaption>二買之後在中樞裡來回，靠近下邊的低點就是類二買。</figcaption></figure>
 <figure class="fig" data-r="like2"><figcaption>真實走勢：類二買出現在中樞的下邊，不在中軸。</figcaption></figure>
@@ -478,6 +221,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="third"><h2>這個三買好不好</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>三買有時候會失敗，價格又掉回中樞。</dd></div><div><dt>為什麼要看</dt><dd>看它有沒有再創新高，早點發現不對。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-r="b3ok"><figcaption>成功：回調沒回到中樞，接著又創新高。</figcaption></figure>
 <figure class="fig" data-r="b3no"><figcaption>失敗：沒過前高，接著跌穿中樞。</figcaption></figure>
@@ -485,6 +229,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="two-three"><h2>2+3 買點</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>同一個低點，剛好是二買，也是三買。</dd></div><div><dt>為什麼要看</dt><dd>兩個理由疊在一起，比只有一個更有把握。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-r="b23"><figcaption>上漲穿過整個中樞，第一次回調又守在上面，二買剛好也是三買。</figcaption></figure>
 <figure class="fig" data-w="only2"><figcaption>回調掉回中樞裡，就只是二買。</figcaption></figure>
@@ -492,6 +237,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="bias"><h2>SMC 派：看大圖定方向</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>拿兩根收完的大 K 線來比，看後面那根有沒有越過前面那根。</dd></div><div><dt>為什麼要看</dt><dd>先知道大圖偏漲還是偏跌，再去看小圖。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="crtS"><figcaption>掃過前高又收回來，偏向看跌。</figcaption></figure>
 <figure class="fig" data-c="crtR"><figcaption>收盤突破前高，偏向看漲。</figcaption></figure>
@@ -503,6 +249,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="lean"><h2>結構派：看中樞定方向</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>看收盤是從中樞的哪一邊離開。從上面離開就偏多，從下面離開就偏空。</dd></div><div><dt>為什麼要看</dt><dd>同時畫一條失效線，碰到就知道自己看錯了。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="leanUp"><figcaption>收盤離開中樞，偏多；跌破失效線就不算了。</figcaption></figure>
 <figure class="fig" data-w="leanBack"><figcaption>跌出去又收回來，也偏多。</figcaption></figure>
@@ -511,6 +258,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="agree"><h2>兩派站同一邊，才開新單</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>把結構派和 SMC 派的答案放在一起看。</dd></div><div><dt>為什麼要看</dt><dd>兩個都說漲，才考慮做多。少一個都先等。</dd></div></dl>
 <div class="tool" id="ag"><h3>放在一起看</h3><p>點一下兩派現在的答案。</p>
 <p class="hint">結構派</p><div class="seg" id="agA" role="group" aria-label="結構派的方向"></div>
 <p class="hint">SMC 派</p><div class="seg" id="agB" role="group" aria-label="SMC 派的方向"></div>
@@ -519,6 +267,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="chan-entry"><h2>結構派怎麼進場</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>三買或二買出現後，等收盤越過一條線才動手。這條線叫理由線。</dd></div><div><dt>為什麼要看</dt><dd>多等這一下，可以少做很多假的。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="ce3"><figcaption>三買：收盤超過理由線，就可以進場。</figcaption></figure>
 <figure class="fig" data-r="cein"><figcaption>真實的三買：等 ② 收盤越過理由線才進場。</figcaption></figure>
@@ -527,6 +276,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="liquidity"><h2>止損堆與掃</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>很多人把止損放在前高或前低外面，擠在一起就叫止損堆。價格衝過去又縮回來，叫掃。</dd></div><div><dt>為什麼要看</dt><dd>看懂這個，就不會看到衝過前高就急著追。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="pool"><figcaption>一排差不多高或低的點，外面堆著很多人的止損。</figcaption></figure>
 <figure class="fig" data-c="wick"><figcaption>收盤收回來是掃，留在外面才是突破。</figcaption></figure>
@@ -535,6 +285,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="shift"><h2>轉向線</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>一條用來確認「真的轉彎了」的線。</dd></div><div><dt>為什麼要看</dt><dd>掃完不一定會轉，收盤越過這條線才比較像。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="cisd"><figcaption>往回找最後一串下跌 K 線，第一根的開盤價就是轉向線。</figcaption></figure>
 <figure class="fig" data-r="cisd"><figcaption>掃過前低後，收盤越過轉向線，這是第一個確認。</figcaption></figure>
@@ -542,6 +293,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="smc-entry"><h2>SMC 派怎麼進場</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>先掃低，再越過轉向線，中間留下一塊沒有重疊的缺口，等價格回到缺口再買。</dd></div><div><dt>為什麼要看</dt><dd>不用追高，價格也比較好。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="smc"><figcaption>掃低、突破轉向線、留下缺口，再等價格回來。</figcaption></figure>
 <figure class="fig" data-r="smc"><figcaption>真實走勢：回到缺口上緣成交，接著往上走。</figcaption></figure>
@@ -549,6 +301,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="pattern"><h2>形態學派怎麼進場</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>看圖形進場。三推是連推三次同一條線，W 底是兩個差不多低的底。</dd></div><div><dt>為什麼要看</dt><dd>圖形好認，但要等收盤突破才算完成。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="tp1"><figcaption>三推：三次都推到同一條線，收盤突破才進場。</figcaption></figure>
 <figure class="fig" data-w="tp2"><figcaption>上緣往下斜也可以。</figcaption></figure>
@@ -561,6 +314,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="hound"><h2>獵犬：唯一的例外</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>大家以為會繼續跌，結果沒有，價格反過來衝回中樞。這叫獵犬。</dd></div><div><dt>為什麼要看</dt><dd>看錯的人急著出場，價格常常會走到中樞的另一邊。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="hound"><figcaption>看起來像三賣卻失敗，價格反而走到中樞的另一邊。</figcaption></figure>
 <figure class="fig" data-r="hound"><figcaption>真實走勢：收盤回到 ZD 上面觸發，到 ZG 就全部出場。</figcaption></figure>
@@ -568,6 +322,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="conflict"><h2>三派一起喊進場，聽誰的</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>有時候三種方法會差不多同時說可以進場。</dd></div><div><dt>為什麼要看</dt><dd>先講好只做一筆，才不會不小心買太多。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-p="first"><figcaption>只做一筆，先成交的算。</figcaption></figure>
 <figure class="fig" data-w="far"><figcaption>同時可以進，就用比較遠的止損。</figcaption></figure>
@@ -575,6 +330,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="netr"><h2>先扣手續費，再看划不划算</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>R 是這筆看錯會賠的錢。賠 1 塊、賺 2 塊，就是 2R。淨 R 是再扣掉手續費。</dd></div><div><dt>為什麼要看</dt><dd>先算再下單，賺得比賠得多才做。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-p="ladder"><figcaption>賺的比賠的多，才值得做。</figcaption></figure>
 <figure class="fig" data-p="fees"><figcaption>止損越近，手續費吃掉越多（用單邊 0.03% 算）。</figcaption></figure>
@@ -585,6 +341,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="trade"><h2>買多少、怎麼出場</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>先決定最多賠多少，再算要買多少，最後照寫好的價格出場。</dd></div><div><dt>為什麼要看</dt><dd>一筆看錯不會傷太重，也不用臨時決定。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-p="size"><figcaption>止損遠就買少一點，賠的錢都一樣。</figcaption></figure>
 <figure class="fig" data-w="out1"><figcaption>淨 R 不到 2：到第一目標全部出場。</figcaption></figure>
@@ -593,6 +350,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="guard"><h2>什麼時候該停手</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>先寫好賠到哪裡就停，這條線叫停手線。「同一段」是大圖上的同一段走勢。</dd></div><div><dt>為什麼要看</dt><dd>賠錢的時候最容易亂做，所以要先講好。</dd></div></dl>
 <figure class="fig" data-p="guard"><figcaption>碰到粗線就停，不要再開新單。</figcaption></figure>
 </section>
 
@@ -629,6 +387,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="candle"><h2>一根 K 線在說什麼</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>從一根 K 線的胖瘦，看買賣兩邊誰比較有力。</dd></div><div><dt>為什麼要看</dt><dd>實體大比較有方向，影線長代表還在搶。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-c="body"><figcaption>實體大，有一邊贏了；影線長，還沒分出勝負。</figcaption></figure>
 <figure class="fig" data-c="lap"><figcaption>疊在一起就是沒有前進，等收盤走出去。</figcaption></figure>
@@ -636,6 +395,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="place"><h2>現在算貴還是便宜</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>把一整段從最低到最高切一半，看現在在上面還是下面。</dd></div><div><dt>為什麼要看</dt><dd>買在下半部，比較不會買貴。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="prem"><figcaption>一半以上偏貴，一半以下偏便宜。</figcaption></figure>
 <figure class="fig" data-c="gap"><figcaption>第一根和第三根沒碰到，中間就是缺口。</figcaption></figure>
@@ -643,20 +403,18 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="entry"><h2>等回調，再等訊號K</h2>
+<dl class="what"><div><dt>這是什麼</dt><dd>等價格先漲一段，再休息一下，出現一根往上的 K 線才進場。那根就叫訊號K。</dd></div><div><dt>為什麼要看</dt><dd>這是另一種簡單的進場方法，跟著大方向走。</dd></div></dl>
 <figure class="fig" data-c="abc"><figcaption>先有力地推，再軟軟地回，突破訊號K才進場。</figcaption></figure>
 </section>
 
 </main></div>
 <footer><p>標「真實走勢」的圖，用的是 Binance 公開的歷史價格，時間是 UTC。這些例子是事後挑出來教學的，不代表每次都會這樣走。其他圖和數字都是編的。綠色是漲，紅色是跌。這裡只教看圖，不是投資建議，交易可能會賠錢。<a href="/">dssass.com</a></p></footer>
-</template>
-<script>
-if (LANG === 'zh') { document.documentElement.lang = 'zh-TW'; document.getElementById('app').replaceChildren(document.getElementById('zh').content); }
-</script>
-<script src="text.js?v=7"></script>
-<script src="figs.js?v=6"></script>
-<script src="real-data.js?v=6"></script>
-<script src="real.js?v=6"></script>
-<script src="pics.js?v=1"></script>
-<script src="app.js?v=7"></script>
+</div>
+<script src="text.js?v=10"></script>
+<script src="figs.js?v=9"></script>
+<script src="real-data.js?v=7"></script>
+<script src="real.js?v=8"></script>
+<script src="pics.js?v=5"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
