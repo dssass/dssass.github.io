@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChanLab: read one chart, start to finish</title>
-<meta name="description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, with 36 short lessons, flippable charts, a net R calculator and practice.">
+<meta name="description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, all on one page, with flippable charts, a net R calculator and practice.">
 <link rel="canonical" href="https://www.dssass.com/ChanLab/">
 <link rel="icon" href="/favicon.ico">
 <meta name="theme-color" content="#2340d9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSSASS">
 <meta property="og:title" content="ChanLab: read one chart, start to finish">
-<meta property="og:description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, with 36 short lessons, flippable charts, a net R calculator and practice.">
+<meta property="og:description" content="A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, all on one page, with flippable charts, a net R calculator and practice.">
 <meta property="og:url" content="https://www.dssass.com/ChanLab/">
 <meta property="og:image" content="https://www.dssass.com/ChanLab/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="site.css?v=7">
 </head>
 <body>
 <script>
@@ -37,24 +37,21 @@ var LANG = (function () {
 <header class="top">
 <a class="back" href="/" aria-label="Back to dssass.com"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
 <a class="hand brand" href="#home">ChanLab</a>
-<nav aria-label="Main"><a href="#home">Lessons</a><a href="#practice">Practice</a><a href="#terms">Glossary</a></nav>
+<nav aria-label="Main"><a href="#practice">Practice</a><a href="#terms">Glossary</a></nav>
 <div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-TW" aria-pressed="false">中</button></div>
 <button id="menu" aria-expanded="false" aria-controls="toc">Menu</button>
 </header>
 
-<div id="homeview">
-<section class="hero"><div>
+<section class="hero" id="home"><div>
 <div class="head"><h1>Read one chart,<br>start to finish</h1>
-<p>Structure from Chan theory (chanlun), SMC and chart patterns, joined into one four-step routine: set the direction, wait for an entry, check the price, exit as planned. Learn one idea per lesson, then read this chart yourself.</p></div>
+<p>Structure from Chan theory (chanlun), SMC and chart patterns, joined into one four-step routine: set the direction, wait for an entry, check the price, exit as planned. Scroll down and take one idea at a time, then read this chart yourself.</p></div>
 <svg id="heroSvg" role="img" aria-label="A complete Buy 3: price leaves the zone upward, the pullback stays outside it, a close above the reason line gives the entry, then price reaches the first target"></svg>
 <div class="tell"><p id="heroText" aria-live="polite"></p>
-<div><button class="btn alt" id="heroBack">Back</button><button class="btn alt" id="heroNext">Replay</button><a class="btn" href="#system" id="start">Start lesson one</a></div></div>
+<div><button class="btn alt" id="heroBack">Back</button><button class="btn alt" id="heroNext">Replay</button><a class="btn" href="#system" id="start">Start reading</a></div></div>
 </div></section>
-<div class="home" id="units"></div>
-</div>
 
 <div class="shell" id="shell">
-<nav class="toc" id="toc" aria-label="Lessons"></nav>
+<nav class="toc" id="toc" aria-label="Contents"></nav>
 <main>
 
 <section class="ch" id="system"><h2>One routine, four steps</h2>
@@ -100,7 +97,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="candle"><h2>Strong and weak candles</h2>
-<div class="note"><p><b>Extra reading.</b> The four steps do not use this lesson, but it helps you see what a single candle is telling you.</p></div>
+<div class="note"><p><b>A side note.</b> The four steps do not use this part, but it helps you see what a single candle is telling you.</p></div>
 <p class="lead">Each candle is a small contest. See who won, then by how much.</p>
 <figure class="fig" data-c="body" data-flip="On the left, a large body and short wicks: sellers clearly won. On the right, a small body and long wicks: nobody has won yet."><figcaption>On the left, a large body and short wicks: buyers clearly won. On the right, a small body and long wicks: nobody has won yet.</figcaption></figure>
 <ul><li><b>Trend candle</b>: large body, short wicks. One side clearly won.</li><li><b>Undecided candle</b>: small body, long wicks. A standoff.</li></ul>
@@ -140,7 +137,7 @@ var LANG = (function () {
 <p>Take an up segment. Pull out every down leg inside it and treat each one as a candle: its start is the high and its end is the low. When that row of “candles” forms a top fractal, the up segment is over.</p>
 <figure class="fig" data-w="seg" data-flip="Blue marks the four up legs. The third has a lower high and a lower low than its neighbours, which makes a bottom fractal, so the segment ended at the lowest point."><figcaption>Blue marks the four down legs. The third has a higher high and a higher low than its neighbours, which makes a top fractal, so the segment ended at the peak.</figcaption></figure>
 <div class="note"><p>If there is a gap between the first two legs of that fractal, you also need a fractal in the opposite direction to confirm. For now, just know that this case exists.</p></div>
-<p>In practice, many traders treat one leg on a larger chart as a segment on the smaller one. A down segment on the 1-hour chart is often a single down leg on the 4-hour chart. You will use this idea in almost every lesson.</p>
+<p>In practice, many traders treat one leg on a larger chart as a segment on the smaller one. A down segment on the 1-hour chart is often a single down leg on the 4-hour chart. You will use this idea almost everywhere below.</p>
 </section>
 
 <section class="ch" id="zhongshu"><h2>Pivot zones</h2>
@@ -232,7 +229,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="place"><h2>Location: pricey or cheap</h2>
-<div class="note"><p><b>Extra reading.</b> The four steps use only the “Gaps” part of this lesson. The rest is one more way to look at a chart.</p></div>
+<div class="note"><p><b>A side note.</b> The four steps use only “Gaps” from this part. The rest is one more way to look at a chart.</p></div>
 <p class="lead">You can be right about direction and still lose from a poor location. Start with which half price is in.</p>
 <figure class="fig" data-w="prem"><figcaption>Measure from the low of the move to the high and draw a line halfway. The upper half is pricey, so look for sells. The lower half is cheap, so look for buys.</figcaption></figure>
 <p>Some traders insist that a reversal buy sits in the cheap half. The four steps do not use that rule. They check <a href="#netr">net R</a> to see if the target is far enough. It is still a useful reminder: when you buy where it is pricey, there is usually less room left above.</p>
@@ -340,7 +337,7 @@ var LANG = (function () {
 <p>It can sit above or below Buy 2, and there can be several. Above is better, since it means the lows are rising.</p>
 <h3>Case one: the zone keeps extending</h3>
 <figure class="fig" data-w="l21" data-flip="A zone forms after Sell 2 and price swings back and forth. Any top fractal near the upper edge could be a Quasi Sell 2."><figcaption>A zone forms after Buy 2 and price swings back and forth. Any bottom fractal near the lower edge could be a Quasi Buy 2.</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>This is the move from the previous lesson, zoomed in. After Buy 2, price came back near the bottom of the zone. That is where a quasi Buy 2 sits.</figcaption></figure>
+<figure class="fig" data-r="like2"><figcaption>This is the same real move as just above, zoomed in. After Buy 2, price came back near the bottom of the zone. That is where a quasi Buy 2 sits.</figcaption></figure>
 <p><b>Choose a direction first.</b> In an up zone, look for Quasi Buy 2. In a down zone, look for Quasi Sell 2. To go the other way, you need a reason from a larger level.</p>
 <p><b>Then wait for all three:</b></p>
 <ol><li>A fractal on this level: a bottom to go long, a top to go short.</li><li>Divergence one level down.</li><li>A price near the edge: low in the zone for longs, high in the zone for shorts.</li></ol>
@@ -418,7 +415,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="entry"><h2>Pullback, then signal candle</h2>
-<div class="note"><p><b>Extra reading.</b> This is another way to enter, and the four steps do not use it. Do not mix it with the three views, or you will not be able to tell later which one worked.</p></div>
+<div class="note"><p><b>A side note.</b> This is another way to enter, and the four steps do not use it. Do not mix it with the three views, or you will not be able to tell later which one worked.</p></div>
 <p class="lead">Wait for a strong side to show itself, for the reply to be feeble, then join the strong side.</p>
 <figure class="fig" data-c="abc" data-flip="A is a strong fall and b is a feeble bounce. After the signal candle, place an order at its low that fills only if price breaks it."><figcaption>A is a strong rise and b is a feeble pullback. After the signal candle, place an order at its high that fills only if price breaks it.</figcaption></figure>
 <h3>A: a real push</h3>
@@ -693,7 +690,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="terms"><h2>Glossary</h2>
-<p class="lead">Look up any term, or tap it to go back to its lesson.</p>
+<p class="lead">Look up any term, or tap it to jump to where it is explained.</p>
 <label for="q">Search terms</label><input id="q" type="search" placeholder="Try: pivot" autocomplete="off">
 <table class="stack"><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody id="gl"></tbody></table><p id="none" hidden>No match. Try another word.</p>
 </section>
@@ -730,24 +727,21 @@ var LANG = (function () {
 <header class="top">
 <a class="back" href="/" aria-label="回 dssass.com 首頁"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></a>
 <a class="hand brand" href="#home">纏論走勢教室</a>
-<nav aria-label="主選單"><a href="#home">課程</a><a href="#practice">練習場</a><a href="#terms">術語表</a></nav>
+<nav aria-label="主選單"><a href="#practice">練習場</a><a href="#terms">術語表</a></nav>
 <div class="lang" role="group" aria-label="語言"><button data-lang="en" lang="en" aria-pressed="true">EN</button><button data-lang="zh" lang="zh-TW" aria-pressed="false">中</button></div>
 <button id="menu" aria-expanded="false" aria-controls="toc">目錄</button>
 </header>
 
-<div id="homeview">
-<section class="hero"><div>
+<section class="hero" id="home"><div>
 <div class="head"><h1>一張走勢圖，<br>從頭讀到尾</h1>
-<p>看圖只要四步：先看方向，等進場，算價格，照計畫出場。一章只學一件事，還有真實的比特幣和以太幣走勢可以對照。學完你就看得懂下面這張圖。</p></div>
+<p>看圖只要四步：先看方向，等進場，算價格，照計畫出場。往下滑，一次看懂一件事，還有真實的比特幣和以太幣走勢可以對照。學完你就看得懂下面這張圖。</p></div>
 <svg id="heroSvg" role="img" aria-label="一筆完整的三買：價格往上離開中樞，回調守在中樞外面，收盤越過理由線時進場，最後到達第一目標"></svg>
 <div class="tell"><p id="heroText" aria-live="polite"></p>
-<div><button class="btn alt" id="heroBack">上一步</button><button class="btn alt" id="heroNext">從頭看一次</button><a class="btn" href="#system" id="start">開始第一章</a></div></div>
+<div><button class="btn alt" id="heroBack">上一步</button><button class="btn alt" id="heroNext">從頭看一次</button><a class="btn" href="#system" id="start">從這裡開始</a></div></div>
 </div></section>
-<div class="home" id="units"></div>
-</div>
 
 <div class="shell" id="shell">
-<nav class="toc" id="toc" aria-label="章節目錄"></nav>
+<nav class="toc" id="toc" aria-label="目錄"></nav>
 <main>
 
 <section class="ch" id="system"><h2>看圖就照這四步</h2>
@@ -793,7 +787,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="candle"><h2>一根 K 線在說什麼</h2>
-<div class="note"><p><b>延伸閱讀：</b>四步沒有用到這章，但學了可以看懂單獨一根 K 線在說什麼。</p></div>
+<div class="note"><p><b>補充：</b>四步沒有用到這個，但學了可以看懂單獨一根 K 線在說什麼。</p></div>
 <p class="lead">一根 K 線就像一場小比賽。先看誰贏，再看贏多少。</p>
 <figure class="fig" data-c="body" data-flip><figcaption>左邊實體大、影線短，買方贏得很清楚。右邊實體小、影線長，還沒分出勝負。</figcaption></figure>
 <ul><li><b>趨勢K</b>：實體大、影線短，有一邊贏得很明顯。</li><li><b>非趨勢K</b>：實體小、影線長，兩邊還在拉鋸。</li></ul>
@@ -815,7 +809,7 @@ var LANG = (function () {
 <figure class="fig" data-c="fx" data-flip><figcaption>虛線是 K1 的中線。左邊的第三根收盤有越過中線，右邊沒有。</figcaption></figure>
 <p>弱的分型常常只是喘口氣，等等又往原本的方向走。這種叫<b>中繼分型</b>。</p>
 <h3>這個分型能不能信，看三件事</h3>
-<ol><li>它自己夠不夠力。</li><li>放到小一級的圖看，裡面有沒有越走越沒力（<a href="#beichi">背馳</a>那章會教）。</li><li>旁邊有沒有大圖上的重要支撐或壓力。</li></ol>
+<ol><li>它自己夠不夠力。</li><li>放到小一級的圖看，裡面有沒有越走越沒力（後面講<a href="#beichi">背馳</a>時會教）。</li><li>旁邊有沒有大圖上的重要支撐或壓力。</li></ol>
 </section>
 
 <section class="ch" id="move"><h2>一段漲跌</h2>
@@ -927,7 +921,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="place"><h2>現在算貴還是便宜</h2>
-<div class="note"><p><b>延伸閱讀：</b>四步只用到這章的「缺口」，其他的當成多一種看法就好。</p></div>
+<div class="note"><p><b>補充：</b>四步只用到這裡的「缺口」，其他的當成多一種看法就好。</p></div>
 <p class="lead">方向對了，買在不好的位置還是會賠。先看價格在整段的上半還是下半。</p>
 <figure class="fig" data-w="prem"><figcaption>從這段的低點量到高點，中間畫一條線。上半部偏貴，適合找賣點。下半部偏便宜，適合找買點。</figcaption></figure>
 <p>有些人規定，要做反轉就一定要買在便宜的那一半。四步沒有用這條，改用<a href="#netr">淨 R</a> 看離目標夠不夠遠。不過它還是很好的提醒：買在偏貴的地方，上面通常沒剩多少可以漲。</p>
@@ -1035,7 +1029,7 @@ var LANG = (function () {
 <p>它可以比二買高，也可以比二買低，而且可以有好幾個。比二買高的話，表示底部越墊越高，比較理想。</p>
 <h3>第一種：中樞一直拉長</h3>
 <figure class="fig" data-w="l21" data-flip><figcaption>二買之後走出中樞，價格來回跑。靠近下邊的底分型，都可能是類二買。</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>跟上一章是同一段走勢，放大來看。二買之後，價格在中樞裡又回到下邊附近，這就是類二買的位置。</figcaption></figure>
+<figure class="fig" data-r="like2"><figcaption>跟上面那張真實走勢是同一段，放大來看。二買之後，價格在中樞裡又回到下邊附近，這就是類二買的位置。</figcaption></figure>
 <p><b>先選邊。</b>上漲中樞先找類二買，下跌中樞先找類二賣。想反著做，要有更大的圖給你理由。</p>
 <p><b>再等三件事都到齊：</b></p>
 <ol><li>這張圖出現分型：做多看底分型，做空看頂分型。</li><li>小一級的圖出現背馳。</li><li>位置要靠邊：做多要夠低，做空要夠高。</li></ol>
@@ -1113,7 +1107,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="entry"><h2>等回調，再等訊號K</h2>
-<div class="note"><p><b>延伸閱讀：</b>這是另一種進場方法，四步沒有用到。不要跟三派的進場混著用，不然事後分不出是哪一種有用。</p></div>
+<div class="note"><p><b>補充：</b>這是另一種進場方法，四步沒有用到。不要跟三派的進場混著用，不然事後分不出是哪一種有用。</p></div>
 <p class="lead">先看誰比較強，等另一邊反擊得軟軟的，再跟著強的那邊進場。</p>
 <figure class="fig" data-c="abc" data-flip><figcaption>A 是有力的上漲，b 是沒力的回調。出現訊號K後，在它的高點掛條件單，突破才成交。</figcaption></figure>
 <h3>A：先要有人用力推</h3>
@@ -1276,7 +1270,7 @@ var LANG = (function () {
 <h3>再等可以進的那一刻</h3>
 <ol class="steps"><li>換到進場層，從最高點先跌一段。</li><li>反彈出一個高點。這個高點就是<b>理由線</b>。</li><li>再跌一段。看看有沒有比第一段短，記下來就好，不會因此不進場。</li><li>收盤超過理由線，就是觸發。止損放在這次回調最低點的外面。</li></ol>
 <p>這次放掉了，就要等新的反彈高點出來，再被收盤超過，才算下一次機會。</p>
-<div class="note"><p>這裡有刻意簡化，讓你每次都能照著做。<a href="#third">這個三買好不好</a>那章講的小一級背馳，在這裡記下來就好，沒有也能進。二買會叫「候選」，是因為它的起點可能只是一次比較深的回調。</p></div>
+<div class="note"><p>這裡有刻意簡化，讓你每次都能照著做。前面<a href="#third">這個三買好不好</a>講的小一級背馳，在這裡記下來就好，沒有也能進。二買會叫「候選」，是因為它的起點可能只是一次比較深的回調。</p></div>
 </section>
 
 <section class="ch" id="smc-entry"><h2>SMC 派怎麼進場</h2>
@@ -1392,7 +1386,7 @@ var LANG = (function () {
 </section>
 
 <section class="ch" id="terms"><h2>術語表</h2>
-<p class="lead">忘記意思就來這裡查。點一下術語，會跳到教它的那一章。</p>
+<p class="lead">忘記意思就來這裡查。點一下術語，會跳到教它的地方。</p>
 <label for="q">搜尋術語</label><input id="q" type="search" placeholder="例如：中樞" autocomplete="off">
 <table class="stack"><thead><tr><th>術語</th><th>意思</th></tr></thead><tbody id="gl"></tbody></table><p id="none" hidden>找不到這個詞，換個字試試。</p>
 </section>
@@ -1428,10 +1422,10 @@ var LANG = (function () {
 <script>
 if (LANG === 'zh') { document.documentElement.lang = 'zh-TW'; document.getElementById('app').replaceChildren(document.getElementById('zh').content); }
 </script>
-<script src="text.js?v=5"></script>
+<script src="text.js?v=6"></script>
 <script src="figs.js?v=5"></script>
 <script src="real-data.js?v=5"></script>
 <script src="real.js?v=5"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

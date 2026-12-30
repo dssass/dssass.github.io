@@ -2,7 +2,7 @@
 const TEXT = {};
 TEXT.zh = {
   title: '纏論走勢教室',
-  desc: '給新手的看圖課。把走勢結構（纏論）、SMC 和形態學合成四個步驟，36 章都有圖，還有真實的比特幣和以太幣走勢、進場檢查表、淨 R 計算器和練習題。',
+  desc: '給新手的看圖課。把走勢結構（纏論）、SMC 和形態學合成四個步驟，一頁從頭讀到尾，有真實的比特幣和以太幣走勢、進場檢查表、淨 R 計算器和練習題。',
   units: [
     ['整套方法', '先知道整套在做什麼，再一步一步學。', [['system','看圖就照這四步','從看方向到出場'],['same','同一件事，三種說法','名詞不用背三套'],['frames','五張圖，各看一件事','先選好一組週期']]],
     ['看懂 K 線', '把一堆 K 線變成簡單的線條。', [['kline','先把 K 線整理乾淨','分不出高低的先合併'],['fractal','分型','三根 K 線看轉彎'],['move','一段漲跌','把頂和底連起來'],['segment','線段','三段合成更大一段'],['swing','轉折點：抓高低','真的看盤時用的畫法']]],
@@ -13,7 +13,7 @@ TEXT.zh = {
     ['② 進場', '三派裡，有一派說可以就行。', [['chan-entry','結構派怎麼進場','三買和二買候選'],['liquidity','止損堆與掃','假突破怎麼來的'],['shift','轉向線','掃完之後先等它'],['smc-entry','SMC 派怎麼進場','掃低、缺口、掛單'],['pattern','形態學派怎麼進場','三推和 W 底'],['hound','獵犬模型','兩派不同邊時的例外'],['conflict','三派一起喊進場','先講好聽誰的']]],
     ['③ 算價格　④ 出場', '下單前，先知道看錯會賠多少。', [['netr','先扣手續費','看這筆划不划算'],['trade','買多少、怎麼出場','每筆最多賠 1%'],['guard','什麼時候該停手','不要在同一個地方一直賠']]],
     ['自己動手', '從頭走一次、做練習、查名詞。', [['run','從頭到尾走一次','有真實的賺，也有真實的賠'],['practice','走勢練習場','二十二題，六題是真實走勢'],['journal','每一筆都記下來','有沒有用，看紀錄就知道'],['terms','術語表','忘記意思就來查'],['limits','這套做不到什麼','還有跟原文的差別']]],
-    ['延伸閱讀', '四步沒有用到，但多學一點也不錯。', [['candle','一根 K 線在說什麼','實體、影線和重疊'],['place','現在算貴還是便宜','一半、缺口、重要位置'],['entry','等回調，再等訊號K','另一種進場方法']]],
+    ['補充', '四步沒有用到，但多學一點也不錯。', [['candle','一根 K 線在說什麼','實體、影線和重疊'],['place','現在算貴還是便宜','一半、缺口、重要位置'],['entry','等回調，再等訊號K','另一種進場方法']]],
   ],
   at: {bias:'用在第 ① 步：方向', lean:'用在第 ① 步：方向', agree:'用在第 ① 步：方向', 'chan-entry':'用在第 ② 步：進場', liquidity:'用在第 ② 步：進場', shift:'用在第 ② 步：進場', 'smc-entry':'用在第 ② 步：進場', pattern:'用在第 ② 步：進場', hound:'用在第 ② 步：進場', conflict:'用在第 ② 步：進場', netr:'用在第 ③ 步：算價格', trade:'用在第 ④ 步：出場'},
   ask: {
@@ -99,7 +99,7 @@ TEXT.zh = {
       steps: ['1. 開圖前就選好甲組或乙組',['2. SMC 派有方向了（看背景層剛收完的那根）','2. 兩派的方向我都看過了'],['3. 結構派也偏同一邊','3. 兩派沒有一起反對這筆'],'4. 不是剛轉彎就急著做回去',['5. 有一派的進場條件都到齊了，而且 K 線收完了','5. 收盤超過反彈高點，也回到中樞裡（做空反過來）'],'6. 還沒碰到停手線：今天虧不到 2R，本週不到 4R，手上不到 2 筆','7. 這一段還能做：沒有虧到兩筆，也沒有單到過第一目標','8. 理由線、止損、第一目標都寫好了','9. 扣掉手續費後，淨 R 大於 1','10. 買多少算好了，看錯最多賠 1%'],
       wait: ['現在：先選好一組，再開圖。',['現在：看背景層剛收完的那根。看不出方向就等下一根。','現在：先看 SMC 派和結構派各自偏哪一邊。'],['現在：兩派不同邊，先不做。可以按「獵犬」看看。','現在：兩派一起反對這筆，獵犬也不能做。'],'現在：等方向層出現新的轉折點。',['現在：方向可以了，等三派裡有一派條件到齊。','現在：等收盤超過反彈高點，也回到中樞裡。'],'現在：已經到停手線，今天先休息。','現在：這一段先停手，等結構層出現新的轉折點。','現在：先把三個價格寫下來。','現在：算達標價。做多時它比理由線高，就掛單等，不然就放掉（做空反過來）。','現在：用淨 R 計算器算買多少。'],
       ok: ['都過了，照計畫下單。淨 R 不到 2，到第一目標全部出場；2 以上先出一半。','都過了，照計畫下單。獵犬到第一目標就全部出場。'], skip: ' 後面有些已經打勾了，但不能跳著做。'},
-   done:'　讀過', colon:'：', go:'繼續：', right:'答對了。', wrong:'再想一下。', think:'想一想', prev:'上一章：', next:'下一章：', back:'回到課程', chart:'示意圖：', flip:'上下顛倒', replay:'從頭看一次', step:'下一步', mean:'意思', real: (s, tf, d) => `真實走勢　${{BTC:'比特幣',ETH:'以太幣'}[s]} ${{'15m':'15 分','1h':'1 小時','4h':'4 小時','1d':'日線'}[tf]}圖，${d}`,
+   colon:'：', go:'繼續：', right:'答對了。', wrong:'再想一下。', think:'想一想', chart:'示意圖：', flip:'上下顛倒', replay:'從頭看一次', step:'下一步', mean:'意思', real: (s, tf, d) => `真實走勢　${{BTC:'比特幣',ETH:'以太幣'}[s]} ${{'15m':'15 分','1h':'1 小時','4h':'4 小時','1d':'日線'}[tf]}圖，${d}`,
     bc: ['還沒創新低，不用看背馳。','創了新低，而且明顯比較短：這是背馳。','創了新低，但長度差不多：還不能說背馳，再比斜率和 MACD。','後一段更長：沒有背馳，可能還會繼續跌。'],
     zs: ['第一段高點','第一段低點','第二段高點','第二段低點','第三段高點','第三段低點','離開後的回調低點'], mid: '中軸',
     zsay: ['請填完三段的高點和低點。','有一段的高點沒有比低點高，請檢查一下。','三段沒有疊在一起，不算中樞。','這是中樞。再填回調低點，看看是不是三買。'],
@@ -110,7 +110,7 @@ TEXT.zh = {
 };
 TEXT.en = {
   title: 'ChanLab: read one chart, start to finish',
-  desc: 'A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, with 36 short lessons, real Bitcoin and Ethereum charts, a net R calculator and practice.',
+  desc: 'A beginner’s chart-reading course. Structure (Chan theory), SMC and chart patterns joined into one four-step routine, all on one page, with real Bitcoin and Ethereum charts, a net R calculator and practice.',
   units: [
     ['The whole method', 'See the full picture first, then learn each step.', [['system','One routine, four steps','From direction to exit'],['same','One event, three names','Match up the vocabulary'],['frames','Five charts, one job each','Pick a set of timeframes']]],
     ['Read the candles', 'Turn messy candles into clean lines.', [['kline','Merging candles','When two candles can’t be ranked'],['fractal','Fractals','Spot a turn in three candles'],['move','Legs','Connect the tops and bottoms'],['segment','Segments','Three legs make a bigger layer'],['swing','Turning points','The one rule the routine uses']]],
@@ -121,7 +121,7 @@ TEXT.en = {
     ['② Entry', 'Any one of the three views is enough.', [['chan-entry','Structure entries','Buy 3 and Buy 2 candidate'],['liquidity','Stop pools and sweeps','Where false breaks come from'],['shift','The turn line','Confirmation after a sweep'],['smc-entry','SMC entries','Sweep, gap, order'],['pattern','Pattern entries','Three pushes and the W'],['hound','The Hound setup','The exception when views disagree'],['conflict','Several signals at once','Decide who wins in advance']]],
     ['③ Price and ④ exit', 'Know what being wrong costs before you act.', [['netr','Take off fees first','Reason line, net R, qualifying price'],['trade','Size, exits, moving stops','Risk 1% at most'],['guard','Stop limits, no-trade list','Do not keep losing in one place']]],
     ['Put it to use', 'Walk through it, practise, and look things up.', [['run','A full run-through','With one real win and one real loss'],['practice','Practice charts','22 charts, six of them real'],['journal','Write every trade down','Only records show what works'],['terms','Glossary','What each word means'],['limits','Limits and differences','What this method can’t do']]],
-    ['Extra reading', 'Not part of the four steps, but another way to look.', [['candle','Strong and weak candles','Bodies, wicks and overlap'],['place','Pricey or cheap','Halfway line, gaps, key areas'],['entry','Pullback, then signal candle','Another way to enter']]],
+    ['Side notes', 'Not part of the four steps, but another way to look.', [['candle','Strong and weak candles','Bodies, wicks and overlap'],['place','Pricey or cheap','Halfway line, gaps, key areas'],['entry','Pullback, then signal candle','Another way to enter']]],
   ],
   at: {bias:'Step ①: direction', lean:'Step ①: direction', agree:'Step ①: direction', 'chan-entry':'Step ②: entry', liquidity:'Step ②: entry', shift:'Step ②: entry', 'smc-entry':'Step ②: entry', pattern:'Step ②: entry', hound:'Step ②: entry', conflict:'Step ②: entry', netr:'Step ③: price', trade:'Step ④: exit'},
   ask: {
@@ -212,7 +212,7 @@ TEXT.en = {
       steps: ['1. I picked Set A or Set B before opening the chart',['2. SMC has a direction, from the last closed background candle','2. I have checked the direction of both views'],['3. Structure leans the same way','3. The two views do not both lean against this trade'],'4. “Just turned, do not trade the other way” does not block me',['5. One of the three views has completed its entry, and the candle has closed','5. Price closed past the bounce high and back inside the zone (reverse for shorts)'],'6. No stop limit reached: under 2R lost today, under 4R this week, fewer than 2 open trades','7. This move is still open: no two losses in it, and no trade has reached its first target','8. Reason line, stop and first target are written down','9. Net R after fees is above 1','10. I worked out the size from 1% risk'],
       wait: ['Now: pick a set of timeframes before opening a chart.',['Now: check the last closed background candle. If neutral, wait for the next.','Now: see which way SMC and Structure each lean.'],['Now: the views do not agree, so no normal trades. You can switch to “Hound”.','Now: both views are against this trade, so even a Hound is off.'],'Now: wait for the direction layer to confirm a new turning point.',['Now: direction is fine. Wait for any one of the three views to complete.','Now: wait for a close past both the bounce high and the zone edge.'],'Now: you have reached a stop limit. Rest for today.','Now: this move is closed. Wait for a new turning point on the structure layer.','Now: write the three prices down first.','Now: find the qualifying price. If it is on the good side of the reason line, place an order there. If not, let it go.','Now: use the net R calculator to get the size.'],
       ok: ['Everything passed. Order as planned. Net R below 2: everything out at the first target. At 2 or more: half.','Everything passed. Order as planned. A Hound takes everything out at the first target.'], skip: ' Some later items are ticked, but the order still matters.'},
-   done:'  Read', colon:': ', go:'Continue: ', right:'Correct. ', wrong:'Not quite. ', think:'Quick check', prev:'Previous: ', next:'Next: ', back:'Back to lessons', chart:'Chart: ', flip:'Flip upside down', replay:'Replay', step:'Next step', mean:'Meaning', real: (s, tf, d) => `Real chart: ${{BTC:'Bitcoin',ETH:'Ethereum'}[s]}, ${{'15m':'15 minutes','1h':'1 hour','4h':'4 hours','1d':'daily'}[tf]}, ${d}`,
+   colon:': ', go:'Continue: ', right:'Correct. ', wrong:'Not quite. ', think:'Quick check', chart:'Chart: ', flip:'Flip upside down', replay:'Replay', step:'Next step', mean:'Meaning', real: (s, tf, d) => `Real chart: ${{BTC:'Bitcoin',ETH:'Ethereum'}[s]}, ${{'15m':'15 minutes','1h':'1 hour','4h':'4 hours','1d':'daily'}[tf]}, ${d}`,
     bc: ['No new low yet, so divergence does not apply.', 'A new low, and clearly shorter. This is divergence.', 'A new low, but about the same length. Not enough to call divergence. Compare slope and MACD.', 'The second drop is longer. No divergence, and price may keep falling.'],
     zs: ['Leg 1 high','Leg 1 low','Leg 2 high','Leg 2 low','Leg 3 high','Leg 3 low','Pullback low'], mid: 'Midline',
     zsay: ['Fill in the high and low of all three legs.', 'One leg has a high that is not above its low. Please check it.', 'The three legs share no common range, so there is no pivot zone.', 'The zone is valid. Add the pullback low to check for a Buy 3.'],
