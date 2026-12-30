@@ -2,22 +2,18 @@
 const $ = id => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('chanlab-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('chanlab-' + k, JSON.stringify(v)); } catch {} } };
 
-/* ---------- 課程目錄 ---------- */
+/* ---------- 順序與目錄 ---------- */
 const X = TEXT[LANG], U = X.ui;
 const UNITS = X.units;
 const LIST = UNITS.flatMap(u => u[2]);
-const done = new Set(store.get('done', []));
-$('units').innerHTML = UNITS.map(u => `<section class="unit"><div><h3>${u[0]}</h3><p>${u[1]}</p></div><ol>${u[2].map(c => `<li><a href="#${c[0]}" data-id="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></a></li>`).join('')}</ol></section>`).join('');
-$('toc').innerHTML = UNITS.map(u => `<b>${u[0]}</b>` + u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')).join('');
-const paintDone = () => {
-  document.querySelectorAll('[data-id]').forEach(a => { a.classList.toggle('done', done.has(a.dataset.id)); a.dataset.done = U.done; });
-  const next = LIST.find(c => !done.has(c[0]));
-  if (done.size && next) { $('start').href = '#' + next[0]; $('start').textContent = U.go + next[1]; }
-};
+// 一頁讀到底：補充的部分接在術語表前面
+const EXTRA = UNITS.at(-1)[2], TAIL = ['terms', 'limits'];
+const FLOW = [...LIST.filter(c => !EXTRA.includes(c) && !TAIL.includes(c[0])), ...EXTRA, ...LIST.filter(c => TAIL.includes(c[0]))].map(c => c[0]);
+document.querySelector('main').append(...FLOW.map($));
+$('toc').innerHTML = [...UNITS.slice(0, -2), UNITS.at(-1), UNITS.at(-2)].map(u => `<div><b>${u[0]}</b>${u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')}</div>`).join('');
 
-/* ---------- 每章一題 ---------- */
+/* ---------- 選擇題（練習場用） ---------- */
 // [題目, 選項, 正確答案索引, 解釋]
-const ASK = X.ask;
 function quiz(box, q, after) {
   const [t, opts, ok, why] = q;
   box.innerHTML = '';
@@ -26,20 +22,15 @@ function quiz(box, q, after) {
     after(i === ok, (i === ok ? U.right : U.wrong) + why);
   }; box.append(b); });
 }
-LIST.forEach(([id], n) => {
-  const sec = $(id);
-  if (X.at[id]) sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="at"><a href="#system">${X.at[id]}</a></p>`);
-  if (ASK[id]) {
-    const d = document.createElement('div'); d.className = 'ask';
-    d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
-    quiz(d.querySelector('.opts'), ASK[id], (_, t) => d.querySelector('.why').textContent = t);
-    sec.append(d);
-  }
-  if (id !== 'practice') { const p = LIST[n - 1], x = LIST[n + 1], nav = document.createElement('div'); nav.className = 'pn';
-    nav.innerHTML = (p ? `<a class="btn alt" href="#${p[0]}">${U.prev}${p[1]}</a>` : '') + (x ? `<a class="btn" href="#${x[0]}" data-from="${id}">${U.next}${x[1]}</a>` : `<a class="btn" href="#home">${U.back}</a>`);
-    sec.append(nav); }
+// 四步進度列：① 方向 → ② 進場 → ③ 算價格 → ④ 出場，名稱沿用 X.at
+const STEP = {};
+Object.entries(X.at).forEach(([id, t]) => { const n = t.match(/[①②③④]/)[0]; STEP[n] ??= [id, t.split(/[：:]/).pop().trim()]; });
+const rail = now => `<ol class="rail">${Object.keys(STEP).sort().map(n => `<li><a href="#${STEP[n][0]}"${n === now ? ' aria-current="step"' : ''}><i>${n}</i>${STEP[n][1]}</a></li>`).join('')}</ol>`;
+let lastStep = '';
+FLOW.forEach(id => {
+  const sec = $(id), n = X.at[id]?.match(/[①②③④]/)[0];
+  if (n && n !== lastStep) { sec.querySelector('h2').insertAdjacentHTML('beforebegin', rail(n)); lastStep = n; } // 只在換步驟時出現
 });
-document.addEventListener('click', e => { const a = e.target.closest('[data-from]'); if (a) { done.add(a.dataset.from); store.set('done', [...done]); paintDone(); } });
 
 /* ---------- 圖 ---------- */
 const redraw = new Map();
@@ -56,6 +47,20 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
   if ('flip' in fig.dataset) { const b = document.createElement('button'); b.className = 'flip'; b.textContent = U.flip; b.setAttribute('aria-pressed', 'false');
     b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); draw(); }; cap.append(b); }
   watch(svg, draw);
+});
+
+document.querySelectorAll('.fig[data-r]').forEach(fig => {
+  const S = REAL[fig.dataset.r], cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent);
+  cap.innerHTML = `<span>${cap.innerHTML}<small>${U.real(S.s, S.tf, S.date)}</small></span>`; fig.prepend(svg);
+  watch(svg, () => drawReal(svg, S));
+});
+
+// 流程、週期這類不是走勢的圖，資料在 pics.js
+document.querySelectorAll('.fig[data-p]').forEach(fig => {
+  const cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent); fig.prepend(svg);
+  watch(svg, () => drawPic(svg, PIC[fig.dataset.p]));
 });
 
 /* ---------- 首頁走勢 ---------- */
@@ -122,10 +127,11 @@ agree();
 
 /* ---------- 進場檢查表 ---------- */
 let ck = { r: 0, v: [], ...store.get('flow', {}) };
-const check = () => { const C = U.ck, n = C.steps.length;
+const check = () => { const C = U.ck, n = C.steps.length, at = C.steps.findIndex((_, i) => !ck.v[i]);
   $('ckR').innerHTML = C.routes.map((r, i) => `<button aria-pressed="${ck.r === i}" data-r="${i}">${r}</button>`).join('');
-  $('ckL').innerHTML = C.steps.map((s, i) => `<label><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
-  const at = C.steps.findIndex((_, i) => !ck.v[i]), skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
+  const yes = C.steps.filter((_, i) => ck.v[i]).length;
+  $('ckL').innerHTML = `<div class="crumb"><span>${yes} / ${n}</span><i style="--p:${yes / n}"></i></div>` + C.steps.map((s, i) => `<label${i === at ? ' class="now"' : ''}><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
+  const skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
   $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('flow', ck); };
 $('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[1] = ck.v[2] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
 $('ckL').onchange = e => { const i = +e.target.dataset.i; ck.v[i] = e.target.checked; check(); $('ckL').querySelectorAll('input')[i].focus(); };
@@ -150,11 +156,13 @@ const PR = [
   { p: [60,150,110,172,130,196,150,120], cut: 6, ok: 1 },
   { p: [92,110,100,109.5,101,109.6,103], cut: 5, line: [{v:110,a:1,b:6,t:'110',m:1},{v:104.9,a:4,b:6,t:'104.9',m:1},{v:99.9,a:4,b:6,t:'99.9',m:1}], ok: 1 },
   { p: [300,215,262,220,258,180,208,196,266], cut: 7, box: [{a:1,b:4,hi:258,lo:220}], line: [{v:258,a:4,b:8,t:'258'},{v:220,a:4,b:8,t:'220'},{v:196,a:7,b:8,t:'196',m:1}], end: [7,224], ok: 2 },
+  { r: 'q1', ok: 1 }, { r: 'q2', ok: 1 }, { r: 'q3', ok: 1 }, { r: 'q4', ok: 1 }, { r: 'q5', ok: 0 }, { r: 'q6', ok: 1 },
 ];
 PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
 let pi = 0; const ans = {};
 const prac = () => { const s = PR[pi], a = ans[pi];
-  if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
+  if (s.r) drawReal($('pSvg'), REAL[s.r], a == null ? { upto: REAL[s.r].cut } : {});
+  else if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
   else drawWave($('pSvg'), s, { upto: a == null ? s.cut : s.p.length - 1 }); };
 const showP = () => { const s = PR[pi], a = ans[pi];
   $('pInfo').textContent = s.info; $('pQ').textContent = U.q(pi + 1, s.q[0]); $('pWhy').textContent = a ? a[1] : '';
@@ -172,24 +180,33 @@ const gl = () => { const q = $('q').value.trim().toLowerCase(), r = GL.filter(g 
 $('q').oninput = gl; gl();
 document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySelectorAll('th')].map(x => x.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = h[i])); });
 
-/* ---------- 切換章節 ---------- */
-const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
-$('menu').onclick = () => { if ($('shell').hidden) { $('shell').hidden = false; $('homeview').hidden = true; } menu(!$('toc').classList.contains('open')); if (!$('toc').classList.contains('open')) route(false); };
+/* ---------- 目錄、閱讀位置 ---------- */
+const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (open) $('toc').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); };
+$('menu').onclick = () => menu(!$('toc').classList.contains('open'));
 $('toc').onclick = e => { if (e.target.closest('a')) menu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); route(false); } });
-function route(move = true) {
-  const id = location.hash.slice(1), hit = LIST.find(c => c[0] === id);
-  $('homeview').hidden = !!hit; $('shell').hidden = !hit;
-  document.querySelectorAll('.ch').forEach(s => s.classList.toggle('on', !!hit && s.id === id));
-  document.querySelectorAll('#toc a').forEach(a => a.dataset.id === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (move) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); if (hit) { const h = $(id).querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-}
-addEventListener('hashchange', () => { menu(false); route(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('toc').classList.contains('open')) { menu(false); $('menu').focus(); } });
+// 上次讀到哪裡，下次從那裡繼續
+const last = store.get('last', ''), seen = LIST.find(c => c[0] === last);
+if (seen && last !== FLOW[0]) { $('start').href = '#' + last; $('start').textContent = U.go + seen[1]; }
+const bar = document.createElement('i'); bar.className = 'read'; bar.setAttribute('aria-hidden', 'true'); document.querySelector('.top').append(bar);
+let here = '', tick = 0;
+const where = () => { tick = 0;
+  bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  let now = ''; for (const id of FLOW) { if ($(id).getBoundingClientRect().top > innerHeight * .4) break; now = id; }
+  if (now === here) return; here = now;
+  document.querySelectorAll('#toc a').forEach(a => a.dataset.id === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  if (now) store.set('last', now); };
+addEventListener('scroll', () => { tick ||= requestAnimationFrame(where); }, { passive: true });
+// 圖和題目是後來才放進去的，帶著 #段落 打開時要再對一次位置，直到使用者自己捲動
+const jump = () => { const t = location.hash.length > 1 && $(location.hash.slice(1)); if (t) t.scrollIntoView(); };
+let mine = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { mine = true; }, { once: true, passive: true }));
+const settle = new ResizeObserver(() => { if (!mine) jump(); });
+if (location.hash.length > 1) { settle.observe(document.querySelector('main')); setTimeout(() => settle.disconnect(), 4000); }
 /* ---------- 語言 ---------- */
 document.title = X.title; document.querySelector('meta[name=description]').content = X.desc;
 document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => {
   if (b.dataset.lang === LANG) return;
   store.set('lang', b.dataset.lang);
   const u = new URL(location); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u); location.reload(); }; });
-paintDone(); route();
+where();
 }
