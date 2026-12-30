@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSSASS | Side Quests</title>
+    <title>DSSASS | Side Quests 支線任務</title>
 
     <!-- 網站圖示（檔案放在 public_html/ 根目錄） -->
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -12,22 +12,22 @@
     <meta name="theme-color" content="#06070c">
 
     <!-- 分享預覽（Instagram、LINE、Messenger、Discord 都讀這些） -->
-    <meta name="description" content="主線是生活">
+    <meta name="description" content="主線是生活。旅行、打工、美食等紀錄。">
     <link rel="canonical" href="https://www.dssass.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DSSASS">
     <meta property="og:url" content="https://www.dssass.com/">
     <meta property="og:title" content="DSSASS | Side Quests 支線任務">
-    <meta property="og:description" content="主線是生活。旅行、打工、美食紀錄。">
-    <meta property="og:image" content="https://www.dssass.com/og-image.jpg">
+    <meta property="og:description" content="主線是生活。旅行、打工、美食等紀錄。">
+    <meta property="og:image" content="https://www.dssass.com/assets/og/home.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="DSSASS Side Quests：金色太陽與環繞的行星">
     <meta property="og:locale" content="zh_TW">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="DSSASS | Side Quests 支線任務">
-    <meta name="twitter:description" content="旅行、打工、美食紀錄。">
-    <meta name="twitter:image" content="https://www.dssass.com/og-image.jpg">
+    <meta name="twitter:description" content="主線是生活。旅行、打工、美食等紀錄。">
+    <meta name="twitter:image" content="https://www.dssass.com/assets/og/home.jpg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
             --bg: #06070c;
             --text: #efe9dd;                       /* 暖象牙白，取代冷白 */
             --dim: rgba(239, 233, 221, 0.62);
-            --faint: rgba(239, 233, 221, 0.38);
+            --faint: rgba(239, 233, 221, 0.56);
             --line: rgba(239, 233, 221, 0.1);
             --gold: #e2b86b;                       /* 主色：香檳金 */
             --gold-hi: #f6e0b0;
@@ -92,9 +92,12 @@
         /* ================= 導覽列 ================= */
         nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 32px)); padding: 12px 14px 12px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 100; border-radius: 999px; border: 1px solid transparent; transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s; }
         nav.scrolled { background: rgba(8, 9, 15, 0.62); border-color: var(--line); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
-        .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+        .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; min-height: 44px; }
         .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--gold) 45%, var(--ember)); box-shadow: 0 0 14px rgba(226, 184, 107, 0.8); animation: corePulseSm 4s ease-in-out infinite; }
         @keyframes corePulseSm { 50% { box-shadow: 0 0 22px rgba(240, 179, 92, 1); } }
+        .nav-links { display: flex; align-items: center; gap: 6px; }
+        .nav-a { font-size: 14px; font-weight: 600; color: var(--dim); padding: 12px 14px; border-radius: 999px; transition: color 0.3s; }
+        .nav-a:hover { color: var(--gold-hi); }
         .nav-cta { font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 999px; background: rgba(239, 233, 221, 0.06); border: 1px solid rgba(239, 233, 221, 0.12); transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.5s var(--ease-out); }
         .nav-cta:hover { background: rgba(226, 184, 107, 0.14); border-color: rgba(226, 184, 107, 0.5); color: var(--gold-hi); }
 
@@ -127,7 +130,7 @@
         .fade-up { transition: opacity 0.9s ease var(--d, 0s), translate 1.1s var(--ease-out) var(--d, 0s); }
         .loaded .fade-up { opacity: 1; translate: 0 0; }
 
-        .subtitle { font-size: 19px; line-height: 1.75; color: var(--dim); margin-bottom: 40px; }
+        .subtitle { font-size: 19px; line-height: 1.75; color: var(--dim); margin-bottom: 40px; max-width: 25em; text-wrap: pretty; }
         .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
         .magnetic { transition: transform 0.5s var(--ease-out); }
         .btn-primary { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 9px 9px 9px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; color: var(--ink); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #c8843c); box-shadow: 0 14px 40px rgba(226, 184, 107, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6); overflow: hidden; transition: transform 0.5s var(--ease-out), box-shadow 0.3s; }
@@ -215,7 +218,7 @@
         .section-subtitle { color: var(--dim); font-size: 16px; max-width: 22em; text-align: right; }
 
         /* ================= Bento 網站列表 ================= */
-        .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 18px; perspective: 1400px; }
+        .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 270px; gap: 18px; perspective: 1400px; }
         .tile { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; position: relative; border-radius: 28px; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; border: 1px solid var(--line); background: #0b0c14; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.25s ease-out, border-color 0.4s, box-shadow 0.4s; }
         .tile.wide { grid-column: span 2; }
         .tile.big { grid-column: span 2; grid-row: span 2; }
@@ -254,11 +257,22 @@
         .tile:hover .tile-orb { transform: scale(1.12) rotate(-8deg); }
         .tile:hover .tile-orb::after { transform: rotate(-4deg) scaleX(1.08); }
 
+        /* 作品實際畫面：從卡片右上角探出來，讓人先看到成品 */
+        .shot { position: absolute; z-index: -1; top: 30px; right: -40px; width: 54%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; transform: rotate(-4deg); transform-origin: 100% 0; border: 1px solid rgba(239, 233, 221, 0.22); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); transition: transform 0.7s var(--ease-out); -webkit-mask: linear-gradient(#000 55%, rgba(0, 0, 0, 0.25)); mask: linear-gradient(#000 55%, rgba(0, 0, 0, 0.25)); }
+        .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
+        .tile.big .shot { top: 44px; right: -44px; width: min(88%, 540px); }
+        .tile:not(.wide):not(.big) .shot { width: min(82%, 240px); top: 24px; right: -24px; box-shadow: none; -webkit-mask: linear-gradient(#000 40%, transparent 68%); mask: linear-gradient(#000 40%, transparent 68%); }
+        .tile:not(.wide):not(.big) .tile-tag { display: none; }
+        .tile:hover .shot { transform: rotate(-1.5deg) translate(-10px, 4px) scale(1.02); }
+        .tile.wide .tile-title, .tile.wide .tile-text { max-width: 47%; padding-right: 0; text-wrap: pretty; }
+        .tile.wide .tile-text { -webkit-line-clamp: 3; }
+
         .tile-tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; padding: 6px 12px; border-radius: 999px; background: rgba(20, 20, 26, 0.42); border: 1px solid rgba(255, 255, 255, 0.18); margin-bottom: 14px; }
         .tile-title { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; max-width: calc(100% - 60px); transition: translate 0.5s var(--ease-out); }
         .tile:hover .tile-title { translate: 0 -3px; }
         .tile.big .tile-title { font-family: var(--display); font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
-        .tile-text { color: rgba(239, 233, 221, 0.72); font-size: 14.5px; line-height: 1.7; max-width: 32em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: 60px; }
+        .tile-title { text-wrap: balance; }
+        .tile-text { text-wrap: pretty; color: rgba(239, 233, 221, 0.78); font-size: 14.5px; line-height: 1.7; max-width: 32em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: 60px; }
         .tile.big .tile-text { font-size: 16px; -webkit-line-clamp: 4; }
         .tile-go { position: absolute; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: #12100b; font-size: 20px; transform: rotate(-45deg); transition: transform 0.45s var(--spring), background 0.3s; }
         .tile:hover .tile-go { transform: rotate(0deg) scale(1.08); background: var(--gold-hi); }
@@ -327,6 +341,11 @@
         .tile.reveal { transition: opacity 0.9s ease, translate 1s var(--ease-out), scale 1s var(--ease-out), transform 0.25s ease-out, border-color 0.4s, box-shadow 0.4s; }
 
         /* ================= Footer ================= */
+        /* ================= 聯絡 ================= */
+        .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 16px 60px; }
+        .contact .btn-ghost { gap: 10px; padding: 0 24px; min-height: 52px; }
+        .contact .i { color: var(--gold); font-size: 18px; }
+
         footer { padding: 40px 24px 36px; overflow: hidden; text-align: center; }
         .footer-big { font-family: var(--display); font-weight: 700; font-size: clamp(80px, 21vw, 300px); line-height: 0.85; letter-spacing: -0.04em; user-select: none; white-space: nowrap; }
         .footer-big span { display: inline-block; color: transparent; -webkit-text-stroke: 1px rgba(226, 184, 107, 0.3); transition: transform 1.3s var(--ease-out) calc(var(--i) * 0.07s), opacity 1s ease calc(var(--i) * 0.07s), color 0.5s, -webkit-text-stroke-color 0.5s; }
@@ -334,7 +353,8 @@
         footer.in .footer-big span { transform: none; opacity: 1; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.5s); }
         .footer-big span:hover { color: rgba(226, 184, 107, 0.85); -webkit-text-stroke-color: var(--gold-hi); transition-delay: 0s; }
         @keyframes float { 50% { translate: 0 -4%; } }
-        .footer-text { margin-top: 26px; color: var(--faint); font-size: 14px; }
+        .footer-text { margin-top: 26px; color: var(--dim); font-size: 14px; }
+        .footer-text a { text-decoration: underline; text-underline-offset: 4px; }
 
         /* ================= 平板 ================= */
         @media (max-width: 1024px) {
@@ -351,7 +371,9 @@
         @media (max-width: 640px) {
             nav { top: 10px; padding: 10px 10px 10px 18px; }
             .logo { font-size: 19px; }
-            .nav-cta { padding: 8px 14px; font-size: 13px; }
+            .nav-links { gap: 0; }
+            .nav-a { padding: 12px 10px; font-size: 13px; }
+            .nav-cta { padding: 11px 15px; font-size: 13px; margin-left: 4px; }
 
             .hero { width: calc(100% - 32px); min-height: auto; padding: 110px 0 30px; }
             h1 { margin-bottom: 20px; }
@@ -374,22 +396,28 @@
             .section-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
             .section-subtitle { text-align: left; font-size: 14px; }
 
-            .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 190px; gap: 12px; }
+            .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; gap: 12px; }
             .tile { padding: 16px; border-radius: 22px; }
             .tile.wide, .tile.big { grid-column: span 2; }
             .tile.big { grid-row: span 2; }
             .tile-orb { width: 120px; height: 120px; top: -34px; right: -34px; }
             .tile.big .tile-orb { width: 220px; height: 220px; top: -50px; right: -50px; }
-            .tile-tag { font-size: 10px; padding: 4px 9px; margin-bottom: 10px; }
+            .tile:not(.wide):not(.big) .shot { top: 16px; right: -22px; width: 92%; }
+            .tile.wide .shot { top: 18px; right: -30px; width: 56%; }
+            .tile.wide .tile-title, .tile.wide .tile-text { max-width: 50%; }
+            .tile.big .shot { top: 24px; right: -26px; }
+            .tile-tag { font-size: 12px; padding: 4px 10px; margin-bottom: 10px; }
             .tile-title { font-size: 16px; max-width: 100%; }
             .tile.big .tile-title { font-size: 28px; }
             .tile-text { font-size: 12.5px; padding-right: 0; }
             .tile:not(.wide):not(.big) .tile-text { display: none; }
             .tile-go { width: 36px; height: 36px; font-size: 16px; right: 14px; bottom: 14px; }
-            .tile.wide .tile-text, .tile.big .tile-text { padding-right: 44px; }
-            .tile:not(.wide):not(.big) .tile-title { padding-right: 40px; }
+            .tile.big .tile-text { padding-right: 44px; }
+            .tile:not(.wide):not(.big) .tile-title { padding-right: 40px; text-wrap: balance; }
 
             .more { width: calc(100% - 32px); padding-bottom: 70px; }
+            .contact .btn-ghost { flex: 1 1 40%; justify-content: center; padding: 0 16px; }
+            .contact .btn-ghost:first-child { flex-basis: 100%; }
             .finder { gap: 8px; margin-bottom: 14px; }
             .finder-box, .finder-dice { height: 48px; }
             .finder-box { padding: 0 14px; gap: 9px; }
@@ -426,6 +454,9 @@
         <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
         <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
         <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.2 17.8 11.4 24 12 17.8 12.6 12.6 17.8 12 24 11.4 17.8 6.2 12.6 0 12 6.2 11.4 11.4 6.2 12 0Z" fill="currentColor"/></symbol>
     </svg>
 
@@ -435,7 +466,7 @@
 
     <nav id="nav">
         <a href="#" class="logo"><span class="logo-dot"></span>DSSASS</a>
-        <a href="#more" class="nav-cta magnetic">分類找</a>
+        <div class="nav-links"><a href="#projects" class="nav-a">作品</a><a href="#more" class="nav-cta magnetic">分類找</a></div>
     </nav>
 
     <main>
@@ -540,6 +571,7 @@
                 <a class="tile big t-travel reveal" href="https://www.dssass.com/Travel" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/travel.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">Travel</span>
                     <h3 class="tile-title">世界旅遊</h3>
                     <p class="tile-text">全球自由行攻略。亞洲、歐洲、美洲與世界奇觀的景點、互動地圖和行程規劃。</p>
@@ -549,6 +581,7 @@
                 <a class="tile wide t-wat reveal" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/wat.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">J-1 Guide</span>
                     <h3 class="tile-title">Work and Travel USA Guide</h3>
                     <p class="tile-text">美國打工度假（J-1）完整指南。出發前、到美國、回台灣三階段待辦清單，附進度蓋章、App 與銀行整理、工作地點比較。</p>
@@ -558,6 +591,7 @@
                 <a class="tile t-ki reveal" href="https://www.dssass.com/Kingsisland" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/ki.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">J-1 Guide</span>
                     <h3 class="tile-title">Kings Island 美打生存指南</h3>
                     <p class="tile-text">寫給來俄亥俄州 Kings Island 打工的 J-1 學生。交通、宿舍、薪水真相、找二工、放假去哪，全部做成可以點、可以玩的互動指南。</p>
@@ -567,6 +601,7 @@
                 <a class="tile t-food reveal" href="https://www.dssass.com/tainanfood" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/food.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">Food &amp; Life</span>
                     <h3 class="tile-title">台南美食</h3>
                     <p class="tile-text">在地整理的一百多間口袋名單：國華街小吃、溫體牛肉湯、深夜咖啡廳和成大周邊。</p>
@@ -576,6 +611,7 @@
                 <a class="tile wide t-stock reveal" href="https://www.dssass.com/stock/" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/stock.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">Investment</span>
                     <h3 class="tile-title">Stock Analysis</h3>
                     <p class="tile-text">Alpha-Sim 股票量化分析工作台：個股圖表與 SMC、籌碼判讀、比較、投資組合、估值與情境模擬。</p>
@@ -585,6 +621,7 @@
                 <a class="tile wide t-games reveal" href="https://www.dssass.com/Games/" target="_blank" rel="noopener">
                     <div class="bg"></div><span class="edge" aria-hidden="true"></span>
                     <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="shot" aria-hidden="true"><img src="/assets/home/games.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">每日遊戲</span>
                     <h3 class="tile-title">遊戲廳</h3>
                     <p class="tile-text">關燈、1A2B、美國 50 州、手指碰碰、腦力測驗，每天各一關，過關就點亮一盞燈。</p>
@@ -609,11 +646,17 @@
             <div class="cats" id="cats"></div>
             <p class="finder-empty" hidden>找不到符合的支線，換個關鍵字試試。</p>
         </section>
+        <!-- ===== 聯絡 ===== -->
+        <div class="contact reveal">
+            <a href="mailto:dss4129889@gmail.com" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>寫信給我</a>
+            <a href="https://www.instagram.com/wayne7ft/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+            <a href="https://www.facebook.com/zhu.zhen.jun.917365/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+        </div>
     </main>
 
     <footer id="footer">
         <div class="footer-big" aria-hidden="true">DSSASS</div>
-        <p class="footer-text">© <span id="year">2026</span> DSSASS. All rights reserved.</p>
+        <p class="footer-text">© <span id="year">2026</span> DSSASS　<a href="/privacy/">隱私權</a></p>
     </footer>
 
     <script>
@@ -627,7 +670,7 @@
             { cat: 'learn', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
             { cat: 'travel', href: '/TravelKit/', title: '旅行準備', text: '時差、插頭、小費、打包清單、旅伴分帳', c1: '#e0a800', c2: '#556b2f', kw: '選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費、打包清單，旅伴分帳也在這裡。' },
             { cat: 'travel', href: '/SunTimes/', title: '世界日出日落', text: '各城市的日出日落和日照長短', c1: '#f2a541', c2: '#1b2340', kw: '看各城市的日出日落時間，以及一年裡日照長短怎麼變。' },
-            { cat: 'food', href: '/GongguanEat/', title: '公館吃什麼', text: '公館到大安三百多家店，抽一家就出發', c1: '#feca57', c2: '#e8603c', kw: '公館到大安三百多家店，選時段、類別和距離，抽一家就出發。' },
+            { cat: 'food', href: '/GongguanEat/', title: '公館吃什麼', text: '公館到大安 412 家店，抽一家就出發', c1: '#feca57', c2: '#e8603c', kw: '公館到大安 412 家店，選時段、類別和距離，抽一家就出發。' },
             { cat: 'food', href: '/BobaOrder/', title: '珍奶點餐助手', text: '選好甜度冰塊，組出一句中文點餐', c1: '#f6d6a8', c2: '#8b5a2b', kw: '選飲料、甜度、冰塊和配料，組出一句完整的中文點餐。' },
             { cat: 'life', href: '/LifeKit/', title: '生活小幫手', text: '買菜比價、坪數換算、洗衣標籤、煮蛋計時', c1: '#ffd84d', c2: '#3a6ea5', kw: '買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤、煮蛋計時。' },
             { cat: 'rhythm', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },

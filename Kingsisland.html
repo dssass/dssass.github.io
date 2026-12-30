@@ -76,6 +76,7 @@ a{color:var(--blue)}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{border:0;background:transparent;padding:0.5rem 0.875rem;border-radius:62.4375rem;white-space:nowrap;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.ic{width:1.1em;height:1.1em;margin-right:0.375rem;vertical-align:-0.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab.seen:not([aria-selected="true"])::after{content:"";display:inline-block;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--green);margin-left:0.375rem;vertical-align:middle}
 .panel{display:none;padding:1.75rem 0 5.625rem}
 .panel.active{display:block;animation:fadeUp .35s ease}
@@ -575,9 +576,9 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-top"><a class="lang-switch" href="https://www.dssass.com/">← DSSASS 主頁</a><div class="hero-top-r"><a class="lang-switch" href="https://www.dssass.com/WorkAndTravelUSA">📘 美打總指南 →</a><a class="lang-switch" href="Kingsisland-en.html" hreflang="en" lang="en">🌐 English</a></div></div>
+    <div class="hero-top"><a class="lang-switch" href="https://www.dssass.com/">← DSSASS 主頁</a><div class="hero-top-r"><a class="lang-switch" href="https://www.dssass.com/WorkAndTravelUSA">美打總指南 →</a><a class="lang-switch" href="Kingsisland-en.html" hreflang="en" lang="en">English</a></div></div>
     <h1>Kings Island 美打生存指南</h1>
-    <p>寫給來俄亥俄州 Kings Island 美打的參考・想直接看缺點點 <button class="hero-link" id="toJob">🍔 工作頁面</button></p>
+    <p>寫給來俄亥俄州 Kings Island 美打的參考・想直接看缺點點 <button class="hero-link" id="toJob">工作頁面</button></p>
     <div class="warn">
       首先第一件事：不要來。建議美打選厲害的國家公園，不然就選非常大的都市(但要注意房租)；都選不到就找二工多、小費多的地方吧(KI二工數量算還可以)。
       <div class="hero-btns">
@@ -592,16 +593,16 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
 <nav class="tabs" aria-label="章節">
   <div class="wrap" role="tablist">
-    <button class="tab" role="tab" data-t="arrive" aria-selected="true">✈️ 交通</button>
-    <button class="tab" role="tab" data-t="pack">🧳 行李</button>
-    <button class="tab" role="tab" data-t="dorm">🏠 宿舍</button>
-    <button class="tab" role="tab" data-t="onboard">📝 入職</button>
-    <button class="tab" role="tab" data-t="job">🍔 工作</button>
-    <button class="tab" role="tab" data-t="side">💼 二工</button>
-    <button class="tab" role="tab" data-t="bank">💰 銀行</button>
-    <button class="tab" role="tab" data-t="park">🎢 樂園攻略</button>
-    <button class="tab" role="tab" data-t="fun">🗺️ 放假</button>
-    <button class="tab" role="tab" data-t="leave">🛫 離開美國</button>
+    <button class="tab" role="tab" data-t="arrive" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-6a2 2 0 0 1 2-1.500h8A2 2 0 0 1 18 7l2 6v5H4zM4 13h16M7.500 18v2M16.500 18v2"/></svg>交通</button>
+    <button class="tab" role="tab" data-t="pack"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 12v4M15 12v4"/></svg>行李</button>
+    <button class="tab" role="tab" data-t="dorm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg>宿舍</button>
+    <button class="tab" role="tab" data-t="onboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>入職</button>
+    <button class="tab" role="tab" data-t="job"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0zM4 15h16M6 19h12a2 2 0 0 0 2-1H4a2 2 0 0 0 2 1"/></svg>工作</button>
+    <button class="tab" role="tab" data-t="side"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>二工</button>
+    <button class="tab" role="tab" data-t="bank"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/></svg>銀行</button>
+    <button class="tab" role="tab" data-t="park"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19c3 0 3-12 6-12s3 8 6 8 3-6 6-6M9 7v12M15 15v4M21 9v10"/></svg>樂園攻略</button>
+    <button class="tab" role="tab" data-t="fun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>放假</button>
+    <button class="tab" role="tab" data-t="leave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 13l16-6-3 7-9 2zM8 11 6 7"/></svg>離開美國</button>
   </div>
 </nav>
 
@@ -613,20 +614,20 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <p class="lead">飛到 Cincinnati/Northern Kentucky 機場（CVG）<br>機場在<b>肯塔基州</b>，Kings Island 也不在辛辛那提，是在俄亥俄州的 <b>Mason</b>，有點小遠。</p>
 
   <div class="card">
-    <h3>💸 從機場過去</h3>
-    <div class="cmp-row"><span>🚗 叫車</span><div class="cmp-bar"><i style="--w:100%;background:var(--red)"></i></div><b>$70</b></div>
-    <div class="cmp-row"><span>🚌 公車</span><div class="cmp-bar"><i style="--w:8%;background:var(--green)"></i></div><b>$5.5</b></div>
-    <p style="margin:0.375rem 0 0">搭公車大約省下 <b style="color:var(--green)">$64.5</b>，代價是要轉車、要算好班次，而且<b>公車不會直達宿舍</b>。<br><b>💡 第一次來還是建議搭 Uber</b></p>
+    <h3>從機場過去</h3>
+    <div class="cmp-row"><span>叫車</span><div class="cmp-bar"><i style="--w:100%;background:var(--red)"></i></div><b>$70</b></div>
+    <div class="cmp-row"><span>公車</span><div class="cmp-bar"><i style="--w:8%;background:var(--green)"></i></div><b>$5.5</b></div>
+    <p style="margin:0.375rem 0 0">搭公車大約省下 <b style="color:var(--green)">$64.5</b>，代價是要轉車、要算好班次，而且<b>公車不會直達宿舍</b>。<br><b>第一次來還是建議搭 Uber</b></p>
   </div>
 
   <div class="card">
     <div class="seg" role="group" aria-label="交通方式">
-      <button id="modeCar" aria-pressed="true">🚗 叫車</button>
-      <button id="modeBus" aria-pressed="false">🚌 公車 (省錢版)</button>
+      <button id="modeCar" aria-pressed="true">叫車</button>
+      <button id="modeBus" aria-pressed="false">公車 (省錢版)</button>
     </div>
 
     <div id="carBox">
-      <span class="job-tag t-best">✅ 第一次來推薦這個</span>
+      <span class="job-tag t-best">第一次來推薦這個</span>
       <div class="price">約 $70</div>
       <p>直接叫 Uber/Lyft 過去(可以都用看哪個便宜)。叫車不用硬給 tips 沒關係。</p>
       <p class="note">※ 在美國給小費還是滿普遍的習慣，給不給看你自己。</p>
@@ -643,7 +644,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
         <li><span class="step-num"></span><br><b>【搭車付款小撇步】</b>打開 App 底下應該會有個 <b>Ride now</b> 按鈕可以按，有時候跑出 QR code 跟你的 funds，如果可以直接掃就給他掃。</li>
         <li><span class="step-num"></span><br><b>【正常買票流程】</b>如果上一步不行掃，正常是要點底下的 <b>Buy tickets</b> ➔ 選擇 <b>TANK</b> (肯塔基的，比較便宜) 或 <b>Metro</b> (辛辛那提的) ➔ 點金額付款。</li>
         <li><span class="step-num"></span><br><b>【機場轉車路線】</b>在機場搭乘 <b>2X</b> 路線到市區公車總站（Government Square）下車，接著用 App 轉搭神車 <b>71X</b> (Kings Island Express)，在 <b><a href="https://maps.app.goo.gl/JhvMgeZpsTGb9ae8A?g_st=ic" target="_blank" rel="noopener">Taco Bell／麥當勞</a></b>那邊下車，再走大概 15 分鐘到宿舍。</li>
-        <li><span class="step-num"></span><br><b>🚨 致命重點：</b>71X 班次極少！不管去程還是放假去市區玩，<b>務必用 App 看好時刻表</b>，錯過末班車你只能噴 $70 叫 Uber。</li>
+        <li><span class="step-num"></span><br><b>致命重點：</b>71X 班次極少！不管去程還是放假去市區玩，<b>務必用 App 看好時刻表</b>，錯過末班車你只能噴 $70 叫 Uber。</li>
       </ol>
       <div class="step-nav">
         <button class="btn" id="prev">上一步</button>
@@ -656,7 +657,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <div class="card">
     <div class="card-head">
-      <h3>🗺️ 公車路線圖（點站牌看說明）</h3>
+      <h3>公車路線圖（點站牌看說明）</h3>
       <button class="btn primary" id="routePlay">▶ 模擬搭車</button>
     </div>
     <div id="route"></div>
@@ -664,13 +665,13 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </div>
 
   <div class="alert">
-    <b>🚨 導航請設：Kings Island Associate Housing</b><br>
+    <b>導航請設：Kings Island Associate Housing</b><br>
     在 Great Wolf Lodge 飯店後面，到這裡辦入住。不要設成 Kings Island 樂園，不然要推著行李走一大段路。<br>喔對我們到的時候，剛好有人在那邊幫我開大門，如果你們遇到沒人可能要按一下大門的對講機，我也不確定...。
-    <div style="margin-top:0.625rem"><a href="https://www.google.com/maps/search/?api=1&query=Kings+Island+Associate+Housing+Mason+OH" target="_blank" rel="noopener">📍 在 Google Maps 開啟</a></div>
+    <div style="margin-top:0.625rem"><a href="https://www.google.com/maps/search/?api=1&query=Kings+Island+Associate+Housing+Mason+OH" target="_blank" rel="noopener">在 Google Maps 開啟</a></div>
   </div>
 
   <div class="card" style="border: 0.125rem solid var(--blue); background: var(--blue-soft);">
-    <h3 style="margin-top:0; color: var(--blue);">💡 搭公車去其他地方(唯一的辦法是搭71X到市區)</h3>
+    <h3 style="margin-top:0; color: var(--blue);">搭公車去其他地方(唯一的辦法是搭71X到市區)</h3>
     <ul style="margin:0; padding-left:1.25rem; font-size:.93rem; color: var(--ink);">
       <li style="margin-bottom:0.5rem"><b>宿舍 ➔ 市區搭車：</b>放假想搭 71X 去市區玩，從宿舍走過去最近的公車站牌就在 <b><a href="https://maps.app.goo.gl/JhvMgeZpsTGb9ae8A?g_st=ic" target="_blank" rel="noopener">Taco Bell 旁邊</a></b></li>
       <li><b>園區 ➔ 水樂園/搭公車：</b>如果在樂園（KI）裡面走到腳痠，可以去 <b>Potato Works旁邊搭小火車</b>，直接爽搭到水樂園（Soak City）。<b>水樂園外面也有一個公車站牌</b>可以搭公車去市區</li>
@@ -702,8 +703,8 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <p class="lead">一個房間滿擠的，先有心理準備。</p>
 
   <div class="card">
-    <h3>🛏️ 房間長這樣（點家具看說明）</h3>
-    <a href="https://www.instagram.com/reel/DZrTDB0uS8x/" target="_blank" rel="noopener" class="ig-link" style="margin-bottom:0.75rem;">🎬 看看實際的 Room Tour 影片</a>
+    <h3>房間長這樣（點家具看說明）</h3>
+    <a href="https://www.instagram.com/reel/DZrTDB0uS8x/" target="_blank" rel="noopener" class="ig-link" style="margin-bottom:0.75rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>看看實際的 Room Tour 影片</a>
     <div class="room" id="room">
       <button style="grid-area:b1" data-i="上下舖：房間裡有兩組上下舖，這是其中一組。只有床墊，床單、枕頭、棉被都要自己準備。"><span>🛏️</span><small>上下舖</small></button>
       <button style="grid-area:sh" data-i="小 shelf：夾在兩組上下舖中間，可以放一些小東西。"><span>📚</span><small>小 shelf</small></button>
@@ -716,11 +717,11 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
       </div>
       <button style="grid-area:l2" data-i="櫃子：一人一個，另外兩個在這一邊。"><span>🗄️🗄️</span><small>櫃子 ×2</small></button>
     </div>
-    <div class="info-box" id="roomInfo" aria-live="polite">👆 點上面的家具看說明。</div>
+    <div class="info-box" id="roomInfo" aria-live="polite">點上面的家具看說明。</div>
   </div>
 
   <div class="card">
-    <h3>💵 宿舍房租（2026 年價格）</h3>
+    <h3>宿舍房租（2026 年價格）</h3>
     <p style="margin-top:0">房租是按天算，每次發薪直接從薪水扣。點時段看價格：</p>
     <div class="rent-bar" id="rentBar"></div>
     <div class="info-box" id="rentInfo" aria-live="polite"></div>
@@ -729,36 +730,36 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </div>
 
   <div class="card">
-    <h3>🎱 娛樂中心（大家簡稱 Rec）</h3>
+    <h3>娛樂中心（大家簡稱 Rec）</h3>
     <p style="margin-top:0">點點看 Rec 裡面有什麼：</p>
     <div class="chips" id="rec" style="margin-bottom:0">
-      <button class="chip" aria-pressed="false" data-i="可以煮飯，但整個宿舍園區幾十個人，只能共用 Rec 裡面的那幾個電磁爐。晚餐尖峰時段去煮飯，光排隊等爐子、等微波爐就可以耗掉半小時，有時候還會遇到別人煮完不清理的慘況。">🍳 廚房</button>
-      <button class="chip" aria-pressed="false" data-i="可以打桌球。">🏓 桌球</button>
-      <button class="chip" aria-pressed="false" data-i="可以打撞球。">🎱 撞球</button>
-      <button class="chip" aria-pressed="false" data-i="可以打籃球。">🏀 籃球</button>
-      <button class="chip" aria-pressed="false" data-i="可以打桌上曲棍球。">🏒 桌上曲棍球</button>
-      <button class="chip" aria-pressed="false" data-i="有一個小商店，賣飲料跟微波食品。">🛒 小商店</button>
+      <button class="chip" aria-pressed="false" data-i="可以煮飯，但整個宿舍園區幾十個人，只能共用 Rec 裡面的那幾個電磁爐。晚餐尖峰時段去煮飯，光排隊等爐子、等微波爐就可以耗掉半小時，有時候還會遇到別人煮完不清理的慘況。">廚房</button>
+      <button class="chip" aria-pressed="false" data-i="可以打桌球。">桌球</button>
+      <button class="chip" aria-pressed="false" data-i="可以打撞球。">撞球</button>
+      <button class="chip" aria-pressed="false" data-i="可以打籃球。">籃球</button>
+      <button class="chip" aria-pressed="false" data-i="可以打桌上曲棍球。">桌上曲棍球</button>
+      <button class="chip" aria-pressed="false" data-i="有一個小商店，賣飲料跟微波食品。">小商店</button>
     </div>
-    <div class="info-box" id="recInfo" aria-live="polite">👆 點一個看看。</div>
+    <div class="info-box" id="recInfo" aria-live="polite">點一個看看。</div>
   </div>
 
   <div class="card">
-    <h3>🧺 洗衣房</h3>
+    <h3>洗衣房</h3>
     <p style="margin-top:0">宿舍有洗衣機跟烘衣機，都是要付錢的：</p>
     <div class="versus">
-      <div class="vs"><small>🫧 洗衣一次</small><b>$1.90</b></div>
-      <div class="vs"><small>🌀 烘衣一次</small><b>$1.85</b></div>
+      <div class="vs"><small>洗衣一次</small><b>$1.90</b></div>
+      <div class="vs"><small>烘衣一次</small><b>$1.85</b></div>
     </div>
     <p style="margin:0.625rem 0 0">洗加烘一輪大約 <b>$3.75</b>。</p>
     <div class="alert" style="margin-bottom:0">
-      <b>💡 用 Paze 付款：存 $10 還你 $10</b><br>
+      <b>用 Paze 付款：存 $10 還你 $10</b><br>
       2026 年有這個活動，用 <b>Paze</b> 付款(類似 Apple Pay，但要先有美國銀行帳戶(chase)且有交ssn才能綁)。<br>等於洗衣錢免費，活動不一定每年都有，到了記得先看看那年還有沒有。<br>
       <a href="#" class="go" data-go="bank">還沒開美國銀行？看銀行頁 →</a>
     </div>
   </div>
 
   <div class="card shower">
-    <h3>🚿 浴室水溫盲盒</h3>
+    <h3>浴室水溫盲盒</h3>
     <p>浴室水都不太熱，進去之前要先開水試一下溫度看哪間可以，就像抽盲盒。來抽抽看今天的運氣：</p>
     <span class="big" id="showerIcon" aria-hidden="true">🎁</span>
     <p id="showerResult" aria-live="polite"><b>還沒抽</b></p>
@@ -772,11 +773,11 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 <section class="panel" id="onboard" role="tabpanel">
   <h2>入職流程</h2>
   <p class="lead">到 <b>Kings Island Human Resources</b> 辦理（Google Maps 查得到，第一次走大概 20 分鐘）。會有專人帶你，全程大約 3 小時。</p>
-  <div class="alert"><b>📄 記得帶 DS-2019！</b></div>
+  <div class="alert"><b>記得帶 DS-2019！</b></div>
 
   <details class="card fold">
     <summary>
-      <span>🗓️ 入職當天（點每一站）</span>
+      <span>入職當天（點每一站）</span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="fold-body">
@@ -787,7 +788,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <details class="card fold">
     <summary>
-      <span>🎽 你會拿到的裝備（點一下領取）</span>
+      <span>你會拿到的裝備（點一下領取）</span>
       <span class="note" id="gearCount"></span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
@@ -805,7 +806,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <details class="card fold" id="payCard">
     <summary>
-      <span>🧮 雙週薪模擬器</span>
+      <span>雙週薪模擬器</span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="fold-body">
@@ -829,7 +830,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
           <button id="rentHalf" aria-pressed="false">8/18 後 $84/兩週</button>
         </div>
       </div>
-      <button class="btn" id="thunder">⚡ 模擬龍捲風打雷一次</button>
+      <button class="btn" id="thunder">模擬龍捲風打雷一次</button>
       <div class="pay-out">
         <div class="note">這次 paycheck（兩週）預估實拿</div>
         <div class="price" id="payOut" style="color:var(--green)">$0</div>
@@ -845,13 +846,13 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <details class="card fold">
     <summary>
-      <span>📭 沒有人會通知你，凡事都要自己問</span>
+      <span>沒有人會通知你，凡事都要自己問</span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="fold-body">
       <p style="margin-top:0">HR 寄的很多 email 都收不到，重要的事情都要自己去問。<br>連辦 SSN 也是，問<b>同一時間一起報到的人</b>他們可能有收到信才知道。</p>
       <p>「這時候要去領 paycheck」、「這時候要去辦 SSN」、「你有包裹到了」，都不會有人通知你，不然就是信根本沒收到。</p>
-      <div style="display:flex;justify-content:space-between;margin-top:0.375rem"><b>❓ 記得自己去問（勾起來提醒自己）</b><span id="askCount"></span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:0.375rem"><b>記得自己去問（勾起來提醒自己）</b><span id="askCount"></span></div>
       <div class="progress"><div id="askBar"></div></div>
       <div id="askList"></div>
     </div>
@@ -865,7 +866,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <details class="cons" id="cons">
     <summary>
-      <span>⚠️ KI 的五大缺點</span>
+      <span>KI 的五大缺點</span>
       <span class="cons-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="cons-body">
@@ -896,30 +897,30 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </details>
 
   <div class="card" style="border-left:0.3125rem solid var(--ink)">
-    <h3>💭 我的真心話</h3>
+    <h3>我的真心話</h3>
     <p style="margin:0">我自己感覺下來，有點像是去那邊當最勞動力基層的員工，如果真的要賺錢那不如在台灣打工就好，不過當然還是很難得的經驗，KI 沒有真的到真的很差，因為有看過更鳥的，就是有點比上不足比下有餘，能選更好的，就去更好的。</p>
   </div>
 
-  <div class="swipe-hint" style="text-align: right; margin: 0 0 0.375rem 0;">👉 向右滑動查看更多職位</div>
+  <div class="swipe-hint" style="text-align: right; margin: 0 0 0.375rem 0;">向右滑動查看更多職位</div>
   <div class="jobs jobs-row no-swipe">
-    <div class="job"><span class="tag t-best">最推薦</span><h3>👨‍🍳 Line Cook</h3><p>薪水最高，有些餐廳的廚師可以直接吃東西。要自己主動去 resale 講，有其他國家的人轉成功。</p></div>
-    <div class="job"><span class="tag t-mid">我的職位</span><h3>🍟 Food</h3><p>不能吃東西，只能偷偷吃。選到好餐廳差很多。</p></div>
-    <div class="job"><span class="tag t-mid">水樂園</span><h3>⛑️ Lifeguard</h3><p>水樂園救生員，需受訓考照。太陽很大會變很黑<a href="https://www.instagram.com/reel/DbDnTkHu93o/" target="_blank" rel="noopener" class="ig-link">🎬 介紹影片</a></p></div>
-    <div class="job"><span class="tag t-mid">巡邏檢查</span><h3>👮 Security</h3><p>負責檢查包包與園區巡邏。<a href="https://www.instagram.com/reel/DcJJQyRuce4/" target="_blank" rel="noopener" class="ig-link">🎬 介紹影片</a></p></div>
-    <div class="job"><span class="tag t-mid">紀念品店</span><h3>🛍️ Merchandise Sales Associate</h3><p>在園區的紀念品店賣周邊商品。</p></div>
-    <div class="job"><span class="tag t-bad">我覺得更差</span><h3>🧹 Park Services / 🎢 Operator</h3><p>我覺得最鳥。</p></div>
+    <div class="job"><span class="tag t-best">最推薦</span><h3>Line Cook</h3><p>薪水最高，有些餐廳的廚師可以直接吃東西。要自己主動去 resale 講，有其他國家的人轉成功。</p></div>
+    <div class="job"><span class="tag t-mid">我的職位</span><h3>Food</h3><p>不能吃東西，只能偷偷吃。選到好餐廳差很多。</p></div>
+    <div class="job"><span class="tag t-mid">水樂園</span><h3>Lifeguard</h3><p>水樂園救生員，需受訓考照。太陽很大會變很黑<a href="https://www.instagram.com/reel/DbDnTkHu93o/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>介紹影片</a></p></div>
+    <div class="job"><span class="tag t-mid">巡邏檢查</span><h3>Security</h3><p>負責檢查包包與園區巡邏。<a href="https://www.instagram.com/reel/DcJJQyRuce4/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>介紹影片</a></p></div>
+    <div class="job"><span class="tag t-mid">紀念品店</span><h3>Merchandise Sales Associate</h3><p>在園區的紀念品店賣周邊商品。</p></div>
+    <div class="job"><span class="tag t-bad">我覺得更差</span><h3>Park Services / Operator</h3><p>我覺得最鳥。</p></div>
   </div>
 
   <details class="card fold" style="margin-top:1rem">
     <summary>
-      <span>🏆 2026 餐廳排名</span>
+      <span>2026 餐廳排名</span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="fold-body">
     <p class="note" style="margin-top:0">選餐廳看三件事：有沒有冷氣、忙不忙、有沒有洗碗機。點名稱展開。</p>
     <div class="rank" id="rank">
       <button aria-expanded="false" data-d="d1"><span class="pos">1</span><b>Festhaus (frontline以外的)</b></button>
-      <div class="rank-detail" id="d1">樂園裡最大的餐廳，員工很多很好偷懶。最好的是要偷吃東西很好偷吃<div class="danger" style="margin-bottom:0; margin-top:0.5rem;">⚠️ 風險自負：這違反公司規定，被抓到可能會被開除，要小心。</div></div>
+      <div class="rank-detail" id="d1">樂園裡最大的餐廳，員工很多很好偷懶。最好的是要偷吃東西很好偷吃<div class="danger" style="margin-bottom:0; margin-top:0.5rem;">風險自負：這違反公司規定，被抓到可能會被開除，要小心。</div></div>
       <button aria-expanded="false" data-d="d2"><span class="pos">2</span><b>Cinnabon</b></button>
       <div class="rank-detail" id="d2">很輕鬆但工時都很短。有自己的衣服跟帽子可以做一些只有遊客才能做的活動。</div>
       <button aria-expanded="false" data-d="d3"><span class="pos">3</span><b>ICE cream zone的dipping dot</b></button>
@@ -942,7 +943,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <details class="card fold fold-red" id="ptsCard">
     <summary>
-      <span>⚠️ 考勤與「扣點」生存遊戲</span>
+      <span>考勤與「扣點」生存遊戲</span>
       <span class="fold-hint"><span class="s-open">點開看</span><span class="s-close">收起</span></span>
     </summary>
     <div class="fold-body">
@@ -953,18 +954,18 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
       <li><b>無薪休息：</b> 每天的休息時間是<b>不算在工時裡的</b>（也就是這段時間沒錢拿，不要傻傻以為在園區待幾小時就有幾小時的錢）。</li>
     </ul>
 
-    <div class="hp-head"><b>🎮 模擬一下：剩餘點數</b><span><b id="ptsV">12</b> / 12</span></div>
+    <div class="hp-head"><b>模擬一下：剩餘點數</b><span><b id="ptsV">12</b> / 12</span></div>
     <div class="hp" id="hp" aria-hidden="true"></div>
     <p class="pts-msg" id="ptsMsg" aria-live="polite"></p>
     <div class="btn-row">
-      <button class="btn" id="bTardy">😴 遲到 −0.5</button>
-      <button class="btn" id="bCall">📵 Call off −1</button>
+      <button class="btn" id="bTardy">遲到 −0.5</button>
+      <button class="btn" id="bCall">Call off −1</button>
       <button class="btn" id="bReset">↺ 重來</button>
     </div>
     <ol class="pts-log" id="ptsLog"></ol>
 
     <div class="alert" style="margin-bottom:0;">
-      <b>💡 遲到 Bug</b>
+      <b>遲到 Bug</b>
       <div class="field" style="margin-bottom:0.375rem">
         <label for="late">你睡過頭，已經遲到 <b id="lateV">5 分鐘</b></label>
         <input type="range" id="late" min="0" max="9" value="0">
@@ -984,7 +985,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <div class="card">
     <h3>準備好迎接美國奧客</h3>
     <p style="margin-bottom:0.75rem">遊樂園裡有很多買「季票 (Season Pass)」的。在這裡工作，你需要極高的情緒勞動。做 Food <b>每次結帳都要 upsell</b>（推紀念水壺 souvenir bottle）。用英文模擬看看：</p>
-    <p style="margin:0 0 0.75rem"><a href="https://www.instagram.com/reel/Db-xc57skWT/" target="_blank" rel="noopener">🎬 upsell 實際長怎樣？</a></p>
+    <p style="margin:0 0 0.75rem"><a href="https://www.instagram.com/reel/Db-xc57skWT/" target="_blank" rel="noopener">upsell 實際長怎樣？</a></p>
     <div class="quiz" id="karenQuiz"></div>
     <details class="more">
       <summary>直接看生存建議</summary>
@@ -1000,56 +1001,56 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
 <!-- 二工 -->
 <section class="panel" id="side" role="tabpanel">
-  <h2>🔥 真正的攻略：找二工</h2>
+  <h2>真正的攻略：找二工</h2>
   <p class="lead">前面都是暖身，這邊才是重點。，找到二工、三工的大多是講西語的，之前沒人分享。</p>
 
   <div class="alert">
-    <b>💡 我的建議：上班一週後，直接把 Kings Island 的班砍到最低。</b><br>
+    <b>我的建議：上班一週後，直接把 Kings Island 的班砍到最低。</b><br>
     ki真的很鳥，不能吃東西、拿不到小費，而且<b>沒有加班費</b>。直接去附近找二工。
   </div>
 
   <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>🗝️ 二工解鎖路線</b><span id="sideCount">0 / 5</span></div>
+    <div style="display:flex;justify-content:space-between"><b>二工解鎖路線</b><span id="sideCount">0 / 5</span></div>
     <div class="progress"><div id="sideBar"></div></div>
     <div id="sideList"></div>
   </div>
 
   <div class="card">
-    <h3>📍 二工地圖（點分類看看）</h3>
+    <h3>二工地圖（點分類看看）</h3>
     <div class="chips" id="sideChips">
       <button class="chip" data-s="all" aria-pressed="true">全部</button>
-      <button class="chip" data-s="near" aria-pressed="false">🏃 最近</button>
-      <button class="chip" data-s="eat" aria-pressed="false">🍽️ 可以吃東西</button>
-      <button class="chip" data-s="chain" aria-pressed="false">🍔 連鎖店</button>
+      <button class="chip" data-s="near" aria-pressed="false">最近</button>
+      <button class="chip" data-s="eat" aria-pressed="false">可以吃東西</button>
+      <button class="chip" data-s="chain" aria-pressed="false">連鎖店</button>
     </div>
     <div class="places">
       <div class="card place side" data-s="near">
-        <h3>🐺 Great Wolf Lodge</h3>
+        <h3>Great Wolf Lodge</h3>
         <p>離宿舍最近的選擇，就在宿舍旁邊。入職的時候會藥檢，有抽大麻要小心</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Great+Wolf+Lodge+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
       </div>
       <div class="card place side" data-s="eat">
-        <h3>🎾⛳ 對面的網球場、高爾夫球場</h3>
+        <h3>對面的網球場、高爾夫球場</h3>
         <p><b>薪水很高，也可以吃東西。</b>我覺得是最值得去問的。但滿遠的路要自己找出來</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Lindner+Family+Tennis+Center+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
       </div>
       <div class="card place side" data-s="eat">
-        <h3>🍣 Tokyo Grill（吃到飽）</h3>
+        <h3>Tokyo Grill（吃到飽）</h3>
         <p>附近的一家吃到飽餐廳。</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Grill+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
       </div>
       <div class="card place side" data-s="chain eat">
-        <h3>🌯 Chipotle</h3>
+        <h3>Chipotle</h3>
         <p>附近的連鎖速食店，可以直接走進去問有沒有缺人。</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Chipotle+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 搜尋</a>
       </div>
       <div class="card place side" data-s="chain eat">
-        <h3>🍔 Wendy's </h3>
+        <h3>Wendy's </h3>
         <p>附近其他知名的美式連鎖餐廳，想找二工可以多投遞看看。</p>
         <a href="https://maps.app.goo.gl/pe87wSTC1pFwvpXUA" target="_blank" rel="noopener">開啟 Google Maps 搜尋</a>
       </div>
       <div class="card place side" data-s="chain eat">
-        <h3>🍗 Wings and Rings </h3>
+        <h3>Wings and Rings </h3>
         <p>炸雞餐廳，想找二工可以多投遞看看。</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Wings+and+Rings+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 搜尋</a>
       </div>
@@ -1057,7 +1058,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </div>
 
   <div class="card">
-    <h3>🚶 應徵方法</h3>
+    <h3>應徵方法</h3>
     <div class="jobs">
       <div class="job"><span class="tag t-best">有效</span><h3>直接走進去</h3><p>走進店裡問「有沒有缺人」就好，最快。</p></div>
       <div class="job"><span class="tag t-bad">不太有用</span><h3>用 App 線上應徵</h3><p>網路上投的基本上都不太回覆。</p></div>
@@ -1072,9 +1073,9 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </div>
 
   <div class="card">
-    <h3>🤝 二工也是交朋友的好方法</h3>
+    <h3>二工也是交朋友的好方法</h3>
     <p>如果你單純想交朋友，在二工、三工也可以認識到人。其他 J-1 的話，本來就算沒找二工，基本上也都是回宿舍才會交流到。</p>
-    <p style="margin:0"><b>🍱 小祕訣：</b>從二工那邊帶食物回宿舍，大家應該會超感謝你，更容易認識新朋友。</p>
+    <p style="margin:0"><b>小祕訣：</b>從二工那邊帶食物回宿舍，大家應該會超感謝你，更容易認識新朋友。</p>
   </div>
 </section>
 
@@ -1084,7 +1085,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <p class="lead">開戶可以拿到很多免費獎金，超級重要。點銀行卡片標記「已開戶」，會存在你這台裝置上。</p>
 
   <div class="card">
-    <h3>📋 要帶什麼</h3>
+    <h3>要帶什麼</h3>
     <label class="check"><input type="checkbox" data-k="bk-ds"><span>DS-2019</span></label>
     <label class="check"><input type="checkbox" data-k="bk-phone"><span>美國手機號碼</span></label>
     <p class="note">還沒有 SSN 也可以先辦，之後再補交就好。</p>
@@ -1096,12 +1097,12 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
     <div class="phr" id="bankPhrases"></div>
   </div>
   <div class="card">
-    <h3>🏦 當地推薦銀行 <span class="note" id="bankCount"></span></h3>
+    <h3>當地推薦銀行 <span class="note" id="bankCount"></span></h3>
     <div class="banks" id="banks">
-      <button class="bank" data-b="chase"><b>Chase</b><small>📍 去 Walmart Trip 的時候順便辦，就在旁邊而已referral；或自己去 downtown，referral code群族會有一堆</small><small class="st"></small></button>
-      <button class="bank" data-b="hunt"><b>Huntington</b><small>📍 最方便是去 downtown，跟行員說要 open a bank account，記得問有沒有 annual fee 跟 direct deposit bonus</small><small class="st"></small></button>
-      <button class="bank" data-b="53"><b>Fifth Third（53）</b><small>📍 最方便是去 downtown，跟行員說要 open a bank account，記得問有沒有 annual fee 跟 direct deposit bonus</small><small>🔎 推薦碼可以自己 Google，輸入信箱拿，要自己找獎金最高的</small><small class="st"></small></button>
-      <button class="bank" data-b="cap" data-cycle="1"><b>Capital One</b><small>💻 全部線上辦</small><small>⚠️ 需要 SSN，第一次通常不會過，等一兩個禮拜再辦一次</small><small class="st"></small></button>
+      <button class="bank" data-b="chase"><b>Chase</b><small>去 Walmart Trip 的時候順便辦，就在旁邊而已referral；或自己去 downtown，referral code群族會有一堆</small><small class="st"></small></button>
+      <button class="bank" data-b="hunt"><b>Huntington</b><small>最方便是去 downtown，跟行員說要 open a bank account，記得問有沒有 annual fee 跟 direct deposit bonus</small><small class="st"></small></button>
+      <button class="bank" data-b="53"><b>Fifth Third（53）</b><small>最方便是去 downtown，跟行員說要 open a bank account，記得問有沒有 annual fee 跟 direct deposit bonus</small><small>推薦碼可以自己 Google，輸入信箱拿，要自己找獎金最高的</small><small class="st"></small></button>
+      <button class="bank" data-b="cap" data-cycle="1"><b>Capital One</b><small>全部線上辦</small><small>需要 SSN，第一次通常不會過，等一兩個禮拜再辦一次</small><small class="st"></small></button>
     </div>
   <div class="alert">
     <b>行員不會跟你說要填 W-8，你要主動跟他說你要填這個！</b>
@@ -1109,7 +1110,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   </div>
   </div>
     <div class="alert">
-    <b>⚡ 開完戶馬上去 Dayforce 改 direct deposit！</b><br>
+    <b>開完戶馬上去 Dayforce 改 direct deposit！</b><br>
     不然 KI 要等兩個禮拜，才會幫你從領支票改成直接匯到銀行。
     <label class="check" style="margin-top:0.375rem"><input type="checkbox" data-k="bk-dayforce"><span>我已經在 Dayforce 改好 direct deposit</span></label>
   </div>
@@ -1117,25 +1118,25 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
 <!-- 樂園攻略 -->
 <section class="panel" id="park" role="tabpanel">
-  <h2>🎢 Kings Island 樂園生存與玩樂</h2>
+  <h2>Kings Island 樂園生存與玩樂</h2>
   <p class="lead">身為員工的最大福利就是休假可以免費入園(six flag相關的)玩。這裡整理一些樂園內的攻略跟必玩項目。</p>
 
   <div class="alert">
-    <b>🎟️ 員工免費入園與福利</b><br>
+    <b>員工免費入園與福利</b><br>
     只要憑員工證（ID）就可以免費進入 Kings Island 跟隔壁的 Soak City 水樂園。<br>偶爾還會有 Employee Ride Nights（日期會寫在HR外面的牆上)<br>
     <ul style="margin:0.5rem 0 0; padding-left:1.25rem; font-size:.93rem;">
-      <li style="margin-bottom:0.25rem"><b>🍔 買食物打 7.5 折：</b>在園區裡面買食物，有員工證可以打 7.5 折。</li>
-      <li><b>🥤 飲料：</b>拿杯子刷員工證（ID）就可以拿了。</li>
+      <li style="margin-bottom:0.25rem"><b>買食物打 7.5 折：</b>在園區裡面買食物，有員工證可以打 7.5 折。</li>
+      <li><b>飲料：</b>拿杯子刷員工證（ID）就可以拿了。</li>
     </ul>
   </div>
 
   <div class="card">
-    <h3>🚶 宿舍附近可以去哪</h3>
+    <h3>宿舍附近可以去哪</h3>
     <div class="near-tier">
       <div class="near-label">走路就到</div>
       <ul class="near-list">
-        <li><span>🏪 Speedway(加油站便利超商)</span> <a class="near-map" href="https://maps.app.goo.gl/9bDUD9ZoBQ7c6gxV8" target="_blank" rel="noopener">地圖</a></li>
-        <li class="has-order"><button type="button" class="order-toggle" aria-expanded="false" aria-controls="chipotleOrder">🌯 Chipotle Mexican Grill <span class="order-hint">👆 我都點什麼？</span></button> <a class="near-map" href="https://maps.app.goo.gl/wDZbyNyQtQi9xK2j7" target="_blank" rel="noopener">地圖</a>
+        <li><span>Speedway(加油站便利超商)</span> <a class="near-map" href="https://maps.app.goo.gl/9bDUD9ZoBQ7c6gxV8" target="_blank" rel="noopener">地圖</a></li>
+        <li class="has-order"><button type="button" class="order-toggle" aria-expanded="false" aria-controls="chipotleOrder">Chipotle Mexican Grill <span class="order-hint">我都點什麼？</span></button> <a class="near-map" href="https://maps.app.goo.gl/wDZbyNyQtQi9xK2j7" target="_blank" rel="noopener">地圖</a>
           <div class="order-box" id="chipotleOrder" hidden>
             <b>我都點：</b>
             <ol class="order-steps">
@@ -1151,14 +1152,14 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
             </ol>
           </div>
         </li>
-        <li class="has-order"><button type="button" class="order-toggle" aria-expanded="false" aria-controls="wingsOrder">🍗 Wings and Rings <span class="order-hint">👆 推薦點什麼？</span></button> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Wings+and+Rings+Mason+OH" target="_blank" rel="noopener">地圖</a>
+        <li class="has-order"><button type="button" class="order-toggle" aria-expanded="false" aria-controls="wingsOrder">Wings and Rings <span class="order-hint">推薦點什麼？</span></button> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Wings+and+Rings+Mason+OH" target="_blank" rel="noopener">地圖</a>
           <div class="order-box" id="wingsOrder" hidden>
-            <span class="order-sub">🍗 推薦：</span>
+            <span class="order-sub">推薦：</span>
             <ul class="order-steps no-arrow">
               <li>Fried Boneless Wings</li>
               <li>Smoked Wings</li>
             </ul>
-            <span class="order-sub">🍯 醬料推薦：</span>
+            <span class="order-sub">醬料推薦：</span>
             <ul class="order-steps no-arrow">
               <li>Honey</li>
               <li>Hot Honey</li>
@@ -1166,33 +1167,33 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
               <li>Buffalo</li>
               <li>Garlic Parmesan</li>
             </ul>
-            <p class="order-tip">💡 禮拜二去吃好像都有優惠，去之前可以先問一下店家。</p>
+            <p class="order-tip">禮拜二去吃好像都有優惠，去之前可以先問一下店家。</p>
           </div>
         </li>
-        <li><span>🍣 Tokyo Grill</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Grill+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
-        <li><span>🏫 附近的高中跟體育場</span><a class="near-map" href="https://maps.app.goo.gl/M3UQsdhQfyketjRt9" target="_blank" rel="noopener">地圖</a></li>
-        <li><span>🍔 Wendy's</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Wendy's+Kings+Island+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
-        <li><span>🐺 Great Wolf Lodge 的 buffet</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Great+Wolf+Lodge+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Tokyo Grill</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Grill+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>附近的高中跟體育場</span><a class="near-map" href="https://maps.app.goo.gl/M3UQsdhQfyketjRt9" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Wendy's</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Wendy's+Kings+Island+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Great Wolf Lodge 的 buffet</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Great+Wolf+Lodge+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
       </ul>
     </div>
     <div class="near-tier">
       <div class="near-label">慢慢走過高速公路交流道，或叫計程車</div>
       <ul class="near-list">
-        <li><span>🌭 Skyline Chili</span> <a class="near-map" href="https://maps.app.goo.gl/Vzi7X9ZMZ7kY6SP58" target="_blank" rel="noopener">地圖</a></li>
-        <li><span>🧇 Waffle House</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Waffle+House+Kings+Mills+Rd+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Skyline Chili</span> <a class="near-map" href="https://maps.app.goo.gl/Vzi7X9ZMZ7kY6SP58" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Waffle House</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Waffle+House+Kings+Mills+Rd+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
       </ul>
     </div>
     <div class="near-tier">
       <div class="near-label">再更過去(要叫車的程度了)</div>
       <ul class="near-list">
-        <li><span>🛒 Kroger</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Kroger+Kings+Mills+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
-        <li><span>☕ Starbucks</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Starbucks+Kings+Mills+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Kroger</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Kroger+Kings+Mills+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
+        <li><span>Starbucks</span> <a class="near-map" href="https://www.google.com/maps/search/?api=1&query=Starbucks+Kings+Mills+Mason+OH" target="_blank" rel="noopener">地圖</a></li>
       </ul>
     </div>
   </div>
 
   <div class="card">
-    <h3>💡 園區走跳小撇步</h3>
+    <h3>園區走跳小撇步</h3>
     <ul style="margin:0; padding-left:1.25rem; font-size:.93rem; color:var(--ink);">
       <li style="margin-bottom:0.5rem"><b>飲食省錢：</b> 樂園裡的食物超級貴。有員工證在樂園消費可以打 7.5折，但還是很貴。建議可以去corner stone(cafeteria)或去蹭其他J1朋友的店。</li>
       <li><b>隨身物品：</b> 玩 <b>Orion</b> 跟 <b>Banshee</b> 要租置物櫃（Locker），不能帶包包排隊。如果休假去玩，建議兩手空空，把手機和員工證塞進有拉鍊的口袋就好，省下置物櫃的錢。</li>
@@ -1206,13 +1207,13 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <p class="lead">用分類篩選最適合 KI 員工的好去處，按 🤍 收藏想去的，點按鈕直接導航。</p>
 
   <div class="alert" style="border-left-color: var(--red); background: var(--red-soft);">
-    <b style="color: var(--red);">🚗 強烈建議換發「國際駕照」！</b><br>
+    <b style="color: var(--red);">強烈建議換發「國際駕照」！</b><br>
     想要放假去遠一點的城市（如芝加哥、哥倫布）玩，或者放假要去比較遠的商場採買，租車絕對是最方便的。在台灣出發前<b>一定要去監理所辦國際駕照</b>（記得連台灣駕照正本也要一起帶出國）。<br>
     🚌 <b>不想開車的話：</b>去芝加哥或印第安納也可以搭灰狗巴士（Greyhound）。
   </div>
 
   <div class="card" style="text-align:center">
-    <h3>🎲 放假不知道去哪？</h3>
+    <h3>放假不知道去哪？</h3>
     <p class="note" style="margin:0">會從下面目前選的分類裡抽一個。</p>
     <div class="pick-out" id="pickOut" aria-live="polite">？</div>
     <div class="btn-row" style="justify-content:center">
@@ -1223,18 +1224,18 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
   <div class="chips" id="chips">
     <button class="chip" data-f="all" aria-pressed="true">全部</button>
-    <button class="chip" data-f="fav" aria-pressed="false">❤️ 想去 <span id="favCount"></span></button>
-    <button class="chip" data-f="local" aria-pressed="false">🛒 採買娛樂</button>
-    <button class="chip" data-f="shop" aria-pressed="false">🛍️ 購物</button>
-    <button class="chip" data-f="food" aria-pressed="false">🍗 美食</button>
-    <button class="chip" data-f="sight" aria-pressed="false">🌉 景點</button>
-    <button class="chip" data-f="city" aria-pressed="false">🏙️ 市區</button>
-    <button class="chip" data-f="weed" aria-pressed="false">🌿 大麻</button>
+    <button class="chip" data-f="fav" aria-pressed="false">想去 <span id="favCount"></span></button>
+    <button class="chip" data-f="local" aria-pressed="false">採買娛樂</button>
+    <button class="chip" data-f="shop" aria-pressed="false">購物</button>
+    <button class="chip" data-f="food" aria-pressed="false">美食</button>
+    <button class="chip" data-f="sight" aria-pressed="false">景點</button>
+    <button class="chip" data-f="city" aria-pressed="false">市區</button>
+    <button class="chip" data-f="weed" aria-pressed="false">大麻</button>
   </div>
   <div class="places">
     <!-- 日常補給區 -->
     <div class="card place" data-c="local shop food" style="border: 0.125rem solid var(--ticket); background: var(--ticket-soft);">
-      <h3 style="margin-top:0;">🎯 Deerfield Towne Center</h3>
+      <h3 style="margin-top:0;">Deerfield Towne Center</h3>
       <p style="margin-bottom:0.5rem;">日常採買、吃飯的好去處。</p>
       <ul style="margin:0 0 0.75rem; padding-left:1.25rem; font-size:.93rem;">
         <li><b>補給：</b><b>Walmart Supercenter</b><br>(7-8月初dorm每天都有免費的 Walmart Trip！)</li>
@@ -1244,20 +1245,20 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🎬 Regal Deerfield Town Center(Movie)</h3>
-      <p>就在 Deerfield 購物中心裡，影廳座位是舒服的躺椅，放假看電影首選。<br><a href="https://www.instagram.com/reel/Da-aiMZONJh/" target="_blank" rel="noopener" class="ig-link">🎬 看影城開箱</a></p>
+      <h3>Regal Deerfield Town Center(Movie)</h3>
+      <p>就在 Deerfield 購物中心裡，影廳座位是舒服的躺椅，放假看電影首選。<br><a href="https://www.instagram.com/reel/Da-aiMZONJh/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>看影城開箱</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Regal+Deerfield+Town+Center+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
     
     <div class="card place" data-c="shop city">
-      <h3>🛍️ Kenwood Towne Centre</h3>
+      <h3>Kenwood Towne Centre</h3>
       <p>辛辛那提地區最受歡迎的室內大型購物中心，品牌齊全，還有很多高級精品店跟獨特的零售商，放假逛街必去。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Kenwood+Towne+Centre+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="shop local">
-      <h3>🥫 Mason Food Pantry</h3>
-      <p>很多免費食物跟生活用品，但拿的時候要記得看 expired date（有效期限）。推薦可以揪一車朋友一起去那邊補給！<br><a href="https://www.instagram.com/reel/DaApPnWuxvY/" target="_blank" rel="noopener" class="ig-link">🎬 介紹影片</a></p>
+      <h3>Mason Food Pantry</h3>
+      <p>很多免費食物跟生活用品，但拿的時候要記得看 expired date（有效期限）。推薦可以揪一車朋友一起去那邊補給！<br><a href="https://www.instagram.com/reel/DaApPnWuxvY/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>介紹影片</a></p>
       <a href="https://maps.app.goo.gl/CpRzxSL9gbr8XZuw9" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
@@ -1265,113 +1266,113 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
     <!-- 食物區 -->
     <div class="card place" data-c="food ">
-      <h3>🍝 Skyline Chili</h3>
+      <h3>Skyline Chili</h3>
       <p>來辛辛那提絕對必吃的特色美食，沒吃過等於沒來過俄亥俄州！Cincinnati最有名的就是skyline chili，可以嚐嚐看，我個人覺得bruitto最好吃。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Skyline+Chili+Mason+OH" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food city">
-      <h3>🍣 Lotus Thai and Sushi</h3>
+      <h3>Lotus Thai and Sushi</h3>
       <p>泰式料理與壽司，downtown的選擇之一</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Lotus+Thai+and+Sushi+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🍰 The Cheesecake Factory</h3>
+      <h3>The Cheesecake Factory</h3>
       <p>經典美式連鎖餐廳，菜單像字典一樣厚，份量超大，起司蛋糕必吃。（位於 Liberty Center 內）</p>
       <a href="https://www.google.com/maps/search/?api=1&query=The+Cheesecake+Factory+Liberty+Center" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🍕 Old Scratch Pizza</h3>
+      <h3>Old Scratch Pizza</h3>
       <p>Mason 附近評價極高的窯烤披薩店</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Old+Scratch+Pizza+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🥩 Outback / Eli's Sports Bar</h3>
+      <h3>Outback / Eli's Sports Bar</h3>
       <p>美式牛排館與在地運動酒吧。發薪水想吃頓好的犒賞自己、或者想體驗美國人在酒吧看球賽的氛圍可以來。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Outback+Steakhouse+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <!-- 景點與娛樂 -->
     <div class="card place" data-c="sight city">
-      <h3>⚾ 大美國球場 (Great American Ball Park)</h3>
+      <h3>大美國球場 (Great American Ball Park)</h3>
       <p>辛辛那提紅人隊 (Reds) 的主場。體驗一下大聯盟 MLB</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Great+American+Ball+Park+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🦛 辛辛那提動植物園</h3>
-      <p>全美最古老的動物園之一，網紅明星河馬 Fiona 就在這裡！<br><a href="https://www.instagram.com/reel/DdtpwByOhEI/" target="_blank" rel="noopener" class="ig-link">🎬 動物園一日遊影片</a></p>
+      <h3>辛辛那提動植物園</h3>
+      <p>全美最古老的動物園之一，網紅明星河馬 Fiona 就在這裡！<br><a href="https://www.instagram.com/reel/DdtpwByOhEI/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>動物園一日遊影片</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Zoo+and+Botanical+Garden" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
 
     <div class="card place" data-c="shop food local">
-      <h3>🛍️ Liberty Center</h3>
+      <h3>Liberty Center</h3>
       <p>離 Mason 很近的大型戶外綜合購物中心，環境很漂亮。有很多服飾店、餐廳，放假想逛街吃好料的好去處。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Liberty+Center+OH" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="local shop  sight">
-      <h3>🛒 Jungle Jim's International Market</h3>
+      <h3>Jungle Jim's International Market</h3>
       <p>裡面有各國食物（包含一區亞洲/台灣食物可以補給解鄉愁），本身佈景也像遊樂園一樣，超級大。<br>
-      <a href="https://www.instagram.com/reel/Dc05rU5sgqw/" target="_blank" rel="noopener" class="ig-link">🎬 逛超市影片一</a>&nbsp;&nbsp;<a href="https://www.instagram.com/reel/Dc3cFycO6GT/" target="_blank" rel="noopener" class="ig-link">🎬 影片二</a></p>
+      <a href="https://www.instagram.com/reel/Dc05rU5sgqw/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>逛超市影片一</a>&nbsp;&nbsp;<a href="https://www.instagram.com/reel/Dc3cFycO6GT/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>影片二</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Jungle+Jim's+International+Market+Fairfield" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
 
     <div class="card place" data-c="local city">
-      <h3>⛳ Five Iron Golf</h3>
+      <h3>Five Iron Golf</h3>
       <p>downtown室內高爾夫，結合酒吧與餐飲，放假休閒跟朋友去玩的好地方。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Five+Iron+Golf+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
      <div class="card place" data-c="sight">
-      <h3>🏰 Loveland Castle Museum</h3>
+      <h3>Loveland Castle Museum</h3>
       <p>隱藏在郊區河畔的歐洲風中古世紀小城堡，但沒有公車到的了。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Loveland+Castle+Museum" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
    
     <div class="card place" data-c="food ">
-      <h3>🥘 Seoul Korean BBQ & Hotpot</h3>
-      <p>懷念亞洲食物推薦，韓式烤肉與火鍋，walmart附近。<br><a href="https://www.instagram.com/reel/DcBW3JpsxtT/" target="_blank" rel="noopener" class="ig-link">🎬 餐廳實際長怎樣</a></p>
+      <h3>Seoul Korean BBQ & Hotpot</h3>
+      <p>懷念亞洲食物推薦，韓式烤肉與火鍋，walmart附近。<br><a href="https://www.instagram.com/reel/DcBW3JpsxtT/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>餐廳實際長怎樣</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Seoul+Korean+BBQ+%26+Hotpot" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="shop local">
-      <h3>🛍️ Cincinnati Premium Outlets</h3>
-      <p>離 Mason 比較近。暑假俄亥俄州會有免稅期，可以省下銷售稅（大約 7% 左右），再疊加 Outlet 本身的折扣更划算。日期每年不同，可以自己查一下。<br><a href="https://www.instagram.com/reel/DZ7gr6DuWG9/" target="_blank" rel="noopener" class="ig-link">🎬 Outlet 逛街影片</a></p>
+      <h3>Cincinnati Premium Outlets</h3>
+      <p>離 Mason 比較近。暑假俄亥俄州會有免稅期，可以省下銷售稅（大約 7% 左右），再疊加 Outlet 本身的折扣更划算。日期每年不同，可以自己查一下。<br><a href="https://www.instagram.com/reel/DZ7gr6DuWG9/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Outlet 逛街影片</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Premium+Outlets" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food sight city">
-      <h3>🎰 Hard Rock Casino Cincinnati</h3>
+      <h3>Hard Rock Casino Cincinnati</h3>
       <p>裡面的東西滿好吃的。放假搭 71X 到市區可以去體驗一下氛圍，賭博區要滿 21 歲，記得帶護照/證件。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Hard+Rock+Casino+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="shop city weed">
-      <h3>🌿 Ascend Cannabis Dispensary</h3>
+      <h3>Ascend Cannabis Dispensary</h3>
       <p>就在 Casino 旁邊！俄亥俄州娛樂用大麻已合法，放假到市區可以去逛逛。<b>注意：必須年滿 21 歲才能購買，務必攜帶護照前往。</b><br></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Ascend+Cannabis+Dispensary+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food sight local city">
-      <h3>🍗 Findlay Market</h3>
+      <h3>Findlay Market</h3>
       <p>市區 OTR 區，俄亥俄州最古老的公有市場，週末很熱鬧，有很多在地美食跟小吃攤。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Findlay+Market+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🌉 Roebling Suspension Bridge</h3>
+      <h3>Roebling Suspension Bridge</h3>
       <p>可以走過橋到對岸的肯塔基，再沿著 Smale Riverfront Park 散步看天際線。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Roebling+Suspension+Bridge+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🖼️ Cincinnati Art Museum</h3>
+      <h3>Cincinnati Art Museum</h3>
       <p>常設展免費入場，有冷氣又安靜，旁邊的 Eden Park 可以順便走走。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Art+Museum" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
@@ -1379,109 +1380,109 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
 
     <!-- === 使用者新增 === -->
     <div class="card place" data-c="food ">
-      <h3>🍦 Jeni's Splendid Ice Creams</h3>
+      <h3>Jeni's Splendid Ice Creams</h3>
       <p>非常好吃的知名連鎖冰淇淋店。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Jeni's+Splendid+Ice+Creams" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🦋 Krohn Conservatory</h3>
+      <h3>Krohn Conservatory</h3>
       <p>蝴蝶園，植物園景觀很漂亮。</p>
       <a href="https://maps.app.goo.gl/x96fpiitNFNFcz7W7" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🏃 Activate</h3>
+      <h3>Activate</h3>
       <p>沒去過看起來還行吧</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Activate+Cincinnati" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🥘 KTOWN BBQ & HOTPOT</h3>
+      <h3>KTOWN BBQ & HOTPOT</h3>
       <p>如果想念火鍋，這家算比較好吃的（跟其他這裏的火鍋店相比）。</p>
       <a href="https://maps.app.goo.gl/EDpEy6Jtr6ThBVS87" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🥐 Boosalis Baking</h3>
+      <h3>Boosalis Baking</h3>
       <p>好吃可頌、烘焙坊。</p>
       <a href="https://maps.app.goo.gl/iJ8xFAJac2SY23a99" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🍜 Pho Kimmy</h3>
+      <h3>Pho Kimmy</h3>
       <p>好吃的越南河粉。</p>
       <a href="https://maps.app.goo.gl/Jb8X2Tp1NtWR4eJh8" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🌮 Acapulco Mexican Restaurant</h3>
+      <h3>Acapulco Mexican Restaurant</h3>
       <p>評價很高的墨西哥餐廳。</p>
       <a href="https://maps.app.goo.gl/9joVqjERA8aSpCg87" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food city">
-      <h3>🍸 Wiseguy Lounge - Pleasant Ridge</h3>
+      <h3>Wiseguy Lounge - Pleasant Ridge</h3>
       <p>好喝的酒吧，樓下的 pizza 還不錯。</p>
       <a href="https://maps.app.goo.gl/9Mtfw51m4RM95M2Z7" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food city sight">
-      <h3>🍹 Somerset Bar</h3>
+      <h3>Somerset Bar</h3>
       <p>氣氛極佳的特色酒吧。</p>
       <a href="https://maps.app.goo.gl/q3TqgVqbRpAVgqZYA" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🍕 Trophy Pizza - Evendale</h3>
+      <h3>Trophy Pizza - Evendale</h3>
       <p>超好吃 pizza。</p>
       <a href="https://maps.app.goo.gl/QdQWb4bu4faciTpx6" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🥟 Corner Dumpling House</h3>
+      <h3>Corner Dumpling House</h3>
       <p>想念亞洲食物的話，這家的小籠包很好吃。</p>
       <a href="https://maps.app.goo.gl/VLiiynBEpCAxoRzPA" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🥙 Brassica at Harpers Station</h3>
+      <h3>Brassica at Harpers Station</h3>
       <p>地中海料理 (Mediterranean food) 。</p>
       <a href="https://maps.app.goo.gl/8RGymtAxvsKvevAd9" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food city">
-      <h3>🍛 Adeep India</h3>
+      <h3>Adeep India</h3>
       <p>印度咖哩</p>
       <a href="https://maps.app.goo.gl/UQCNexy2yY9EkDU69" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food ">
-      <h3>🍜 Banh Lao & Thai Cuisine</h3>
+      <h3>Banh Lao & Thai Cuisine</h3>
       <p>dynamic wings 好吃，河粉也不錯。</p>
       <a href="https://maps.app.goo.gl/uicFeceGtUgm1EXY8" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🕹️ Arcade Legacy Sharonville</h3>
+      <h3>Arcade Legacy Sharonville</h3>
       <p>酒普，但有很多 arcade 可以玩。</p>
       <a href="https://maps.app.goo.gl/U3Nw755cijvbx35QA" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="food">
-      <h3>🍜 Kung Fu Noodle North America</h3>
+      <h3>Kung Fu Noodle North America</h3>
       <p>手打麵好吃。</p>
       <a href="https://maps.app.goo.gl/yMQHzbJoYaRHsZNo9" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
     
     <div class="card place" data-c="shop local">
-      <h3>💊 Dollar Tree & Walgreens</h3>
+      <h3>Dollar Tree & Walgreens</h3>
       <p>Dollar Tree 全部東西都超便宜；Walgreens 則是買常備藥品、應急日用品的便利好所在。</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Dollar+Tree+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
 
     <div class="card place" data-c="local shop">
-      <h3>🃏 Mavericks Mason</h3>
+      <h3>Mavericks Mason</h3>
       <p>在地的集換式卡牌店，如果你喜歡寶可夢卡牌、魔法風雲會等，放假可以來這裡逛逛跟外國人交流。但只能叫車</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Mavericks+Mason" target="_blank" rel="noopener">開啟 Google Maps 導航</a>
     </div>
@@ -1494,7 +1495,7 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
   <h2>離開美國</h2>
   <p class="lead">要回台灣前記得處理這些，做完就打勾，會存在你這台裝置上。</p>
   <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>🛫 回國前待辦</b><span id="leaveCount"></span></div>
+    <div style="display:flex;justify-content:space-between"><b>回國前待辦</b><span id="leaveCount"></span></div>
     <div class="progress"><div id="leaveBar"></div></div>
     <div id="leaveList"></div>
   </div>
@@ -1514,10 +1515,10 @@ a{text-underline-offset:.16em;text-decoration-thickness:.07em}
     <p style="margin-top:0.75rem"><a href="https://www.dssass.com/">← 回到 DSSASS 主頁</a></p>
 </footer>
 
-<button class="fab" id="fab" aria-label="查看生存成就">🏅 <span id="fabCount">0</span></button>
+<button class="fab" id="fab" aria-label="查看生存成就"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12v6"/></svg><span id="fabCount">0</span></button>
 <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet">
-    <div class="card-head"><h3 id="sheetTitle">🏅 生存成就</h3><button class="btn" id="sheetClose">關閉</button></div>
+    <div class="card-head"><h3 id="sheetTitle">生存成就</h3><button class="btn" id="sheetClose">關閉</button></div>
     <p class="note" style="margin-top:0">在指南裡到處點點玩玩就會解鎖，進度存在你這台裝置上。</p>
     <div class="ach-grid" id="achGrid"></div>
     <div style="margin-top:0.875rem;text-align:right"><button class="btn" id="achReset">重設成就</button></div>
@@ -2241,7 +2242,7 @@ bankEls.forEach(b => b.onclick = () => {
 renderBanks();
 
 // ===== fun =====
-let fav = store.get('ki-fav', []), funFilter = 'all';
+let fav = store.get('ki-fav', []).map(n => String(n).replace(/^[^\p{L}\p{N}]+/u, '')), funFilter = 'all';
 const funPlaces = $$('#fun .place');
 funPlaces.forEach(p => {
   const n = $('h3', p).textContent.trim(); p._name = n;

@@ -619,12 +619,12 @@
 
 
 
-  <nav class="feature-nav" aria-label="工具導覽"><a href="#compare">🌐 時區比較</a><a href="#smart">✨ 智慧找時間</a><a href="#convert">🔄 時間換算</a><a href="#meeting">📅 建立會議</a><a href="#favorites">⭐ 收藏組合</a></nav>
+  <nav class="feature-nav" aria-label="工具導覽"><a href="#compare">時區比較</a><a href="#smart">智慧找時間</a><a href="#convert">時間換算</a><a href="#meeting">建立會議</a><a href="#favorites">收藏組合</a></nav>
   <section class="clocks" id="clocks" aria-label="各城市現在時間"></section>
 
 
 
-  <div class="feature-section" id="compare"><div class="feature-head"><h2>🌐 跨城市時間對照</h2><p>點選任一時段，即可建立跨國會議</p></div></div>
+  <div class="feature-section" id="compare"><div class="feature-head"><h2>跨城市時間對照</h2><p>點選任一時段，即可建立跨國會議</p></div></div>
   <div class="controls">
 
     <section class="panel">
@@ -696,7 +696,7 @@
 
 
 <section class="feature-section" id="profiles">
- <div class="feature-head"><h2>🛌 每個人的生活作息</h2><p>每位參與者只設定一種時間：上班或清醒，系統只依選擇的時段排會議。</p></div>
+ <div class="feature-head"><h2>每個人的生活作息</h2><p>每位參與者只設定一種時間：上班或清醒，系統只依選擇的時段排會議。</p></div>
  <div class="panel">
  <div class="profile-toolbar"><button class="btn" id="resetProfiles" type="button">恢復所有預設作息</button><span class="status">修改後自動儲存在本機，並同步更新時區表與會議推薦。</span></div>
  <div id="profilesList" class="profiles-list"></div>
@@ -735,7 +735,7 @@
 
 
 <section class="feature-section" id="smart">
-  <div class="feature-head"><h2>✨ 智慧推薦開會時間</h2><p>自動比較未來數日各地時間，挑出對所有人較友善的時段</p></div>
+  <div class="feature-head"><h2>智慧推薦開會時間</h2><p>自動比較未來數日各地時間，挑出對所有人較友善的時段</p></div>
   <div class="panel">
     <div class="form-grid">
       <label class="field">會議長度<select id="duration"><option value="30">30 分鐘</option><option value="60" selected>60 分鐘</option><option value="90">90 分鐘</option><option value="120">120 分鐘</option></select></label>
@@ -743,13 +743,13 @@
 
       <label class="field check"><input type="checkbox" id="skipWeekends" checked> 排除當地週末</label>
     </div>
-    <div class="action-row"><button class="btn primary" id="findTimes" type="button">✨ 尋找最佳時間</button><span class="status" id="recommendStatus" role="status"></span></div>
+    <div class="action-row"><button class="btn primary" id="findTimes" type="button">尋找最佳時間</button><span class="status" id="recommendStatus" role="status"></span></div>
     <div class="recommendations" id="recommendations"></div>
     <p class="small-note">每個人可獨立選擇以上班或清醒時間參與排程；會檢查完整會議長度，不代表實際行事曆有空。</p>
   </div>
 </section>
 <section class="feature-section" id="convert">
-  <div class="feature-head"><h2>🔄 即時時間換算器</h2><p>海外航班、線上直播、遠端面試，時間不用心算</p></div>
+  <div class="feature-head"><h2>即時時間換算器</h2><p>海外航班、線上直播、遠端面試，時間不用心算</p></div>
   <div class="panel">
     <div class="form-grid">
       <label class="field">原始城市<select id="convertFrom"></select></label>
@@ -760,7 +760,7 @@
   </div>
 </section>
 <section class="feature-section" id="meeting">
-  <div class="feature-head"><h2>📅 會議規劃與行事曆</h2><p>填好會議資訊後，匯出行事曆或開啟 Google Calendar</p></div>
+  <div class="feature-head"><h2>會議規劃與行事曆</h2><p>填好會議資訊後，匯出行事曆或開啟 Google Calendar</p></div>
   <div class="panel">
     <div class="form-grid">
       <label class="field">會議名稱<input id="eventTitle" maxlength="100" value="跨國線上會議" placeholder="例如：每週產品同步會"></label>
@@ -775,7 +775,7 @@
   </div>
 </section>
 <section class="feature-section" id="favorites">
-  <div class="feature-head"><h2>⭐ 我的常用城市組合</h2><p>一鍵切換不同朋友、客戶或團隊的時區配置</p></div>
+  <div class="feature-head"><h2>我的常用城市組合</h2><p>一鍵切換不同朋友、客戶或團隊的時區配置</p></div>
   <div class="panel">
     <div class="form-grid"><label class="field">為目前城市組合取名<input id="presetName" maxlength="40" placeholder="例如：台美團隊、海外朋友"></label><div class="field"><span>&nbsp;</span><button class="btn primary" id="savePreset">儲存目前組合</button></div></div>
     <div class="saved-list" id="savedPresets"></div><p class="small-note">收藏與偏好儲存在此瀏覽器的本機儲存空間。</p>
@@ -1142,7 +1142,7 @@
       if(p.mode!=='awake')fields.push(['workStart','上班開始'],['workEnd','上班結束']);
       return '<div class="profile-card"><div class="profile-head"><span>'+esc(c.name)+'</span><button class="btn" type="button" data-profile-reset="'+id+'">重設</button></div>'+
         '<div class="profile-mode" role="group" aria-label="'+esc(c.name)+'作息模式">'+
-        [['awake','☀️ 清醒'],['work','💼 上班'],['both','兩種都選']].map(function(m){return '<button type="button" data-mode="'+m[0]+'" data-person="'+id+'" class="'+(p.mode===m[0]?'on':'')+'" aria-pressed="'+(p.mode===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>'+
+        [['awake','清醒'],['work','上班'],['both','兩種都選']].map(function(m){return '<button type="button" data-mode="'+m[0]+'" data-person="'+id+'" class="'+(p.mode===m[0]?'on':'')+'" aria-pressed="'+(p.mode===m[0])+'">'+m[1]+'</button>';}).join('')+'</div>'+
         '<div class="profile-grid">'+fields.map(function(x){return '<label>'+x[1]+'<select data-profile="'+id+'" data-field="'+x[0]+'" aria-label="'+esc(c.name)+x[1]+'">'+hourOptions(p[x[0]])+'</select></label>';}).join('')+'</div>'+
         '<p class="profile-tip">'+(p.mode==='both'?'會議必須同時落在清醒及上班時間內。':'只依目前選擇的時間範圍推薦。')+' 支援跨午夜。</p></div>';
     }).join('');
@@ -1760,7 +1760,7 @@
     $('recommendStatus').textContent='搜尋 '+days+' 天，共找到 '+results.length+' 個符合個人所選時段的候選時間';
     $('recommendations').innerHTML=chosen.length?chosen.map(function(r,i){
       var sub=state.cities.map(function(id){var c=BY_ID[id];return esc(c.name)+' '+esc(niceLocal(c.tz,r.ms));}).join('<br>');
-      return '<div class="reco'+(i===0?' best':'')+'"><div class="reco-head"><span class="reco-rank">'+(i===0?'🏆 最推薦':'推薦 #'+(i+1))+'</span><span style="font-size:11px;color:var(--muted)">'+(r.allWork?'全員依上班時間':'符合各自偏好')+'</span></div><div class="reco-time">'+esc(niceLocal(base().tz,r.ms))+'</div><div class="reco-sub">'+sub+'</div><button type="button" class="btn primary" data-reco="'+r.ms+'">使用這個時間 →</button></div>';
+      return '<div class="reco'+(i===0?' best':'')+'"><div class="reco-head"><span class="reco-rank">'+(i===0?'最推薦':'推薦 #'+(i+1))+'</span><span style="font-size:11px;color:var(--muted)">'+(r.allWork?'全員依上班時間':'符合各自偏好')+'</span></div><div class="reco-time">'+esc(niceLocal(base().tz,r.ms))+'</div><div class="reco-sub">'+sub+'</div><button type="button" class="btn primary" data-reco="'+r.ms+'">使用這個時間 →</button></div>';
     }).join(''):'<p class="status">這個日期範圍沒有符合每個人選擇的時間與週末條件的時段。試試取消「排除當地週末」、增加搜尋天數或調整城市。</p>';
   }
   function renderSaved(){var items=getSaved();$('savedPresets').innerHTML=items.length?items.map(function(x,i){return '<div class="saved-item"><button type="button" data-load="'+i+'">⭐ '+esc(x.name)+' · '+x.cities.map(function(id){return esc(BY_ID[id]?.name||'');}).join(' / ')+'</button><button type="button" class="del" data-delete="'+i+'" aria-label="刪除此組合">×</button></div>';}).join(''):'<p class="status">還沒有儲存的組合。新增常用城市後點「儲存目前組合」。</p>';}
