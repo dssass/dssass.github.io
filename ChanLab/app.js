@@ -59,7 +59,7 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
 });
 
 /* ---------- 首頁走勢 ---------- */
-const TELL = [4,5,7,8,9,10,12].map((n, i) => [n, X.tell[i]]);
+const TELL = [4,5,6,8,9,9,9].map((n, i) => [n, X.tell[i]]);
 let step = TELL.length - 1;
 const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = TELL[step][1]; $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
 $('heroNext').onclick = () => { step = (step + 1) % TELL.length; hero(); };
@@ -89,13 +89,17 @@ fields('calcIn', [['g1',200],['d1',140],['g2',210],['d2',140],['g3',210],['d3',1
   if (!Number.isFinite(pb)) return say(U.zsay[3]);
   say(U.zpb(num(pb), num(zg), num(zd), pb > zg ? 1 : pb >= zd ? 0 : -1));
 });
-fields('rrIn', [['en',100],['sl',97],['tp',109]].map((d, i) => [d[0], U.rr[i], d[1]]), 'rr', () => {
-  const e = val('en'), s = val('sl'), t = val('tp'), say = x => $('rrSay').textContent = x; out('rrOut', []);
-  if (![e, s, t].every(Number.isFinite)) return say(U.rsay[0]);
-  if (e === s || (e > s) !== (t > e) || t === e) return say(U.rsay[1]);
-  const r = Math.abs(e - s), w = Math.abs(t - e), k = w / r;
-  out('rrOut', [[U.rout[0], t > e ? U.rout[1] : U.rout[2]],[U.rout[3], num(r)],[U.rout[4], num(w)],[U.rout[5], k.toFixed(2)]]);
-  say(k < 1 ? U.rsay[2] : U.rwin(k.toFixed(2), Math.round(100 / (1 + k))));
+// 淨 R：扣掉來回手續費後，目標距離是止損距離的幾倍
+fields('rrIn', [['en',236],['sl',209],['tp',300],['rl',''],['fe',0.03],['ac','']].map((d, i) => [d[0], U.rr[i], d[1]]), 'rr', () => {
+  const p = val('en'), s = val('sl'), t = val('tp'), rl = val('rl'), f = val('fe') / 100, ac = val('ac'), say = x => $('rrSay').textContent = x, S = U.rsay; out('rrOut', []);
+  if (![p, s, t, f].every(Number.isFinite) || f < 0) return say(S[0]);
+  if (p <= 0 || p === s || (p > s) !== (t > p) || t === p) return say(S[1]);
+  const long = t > p, d = Math.abs(p - s), R = Math.abs(t - p) / d, c = 2 * f * p / d, net = (R - c) / (1 + c), pass = (t + s) / (long ? 2 + 4 * f : 2 - 4 * f), has = Number.isFinite(rl);
+  const beyond = (a, b) => long ? a >= b : a <= b; // a 還在 b 的有利那一側
+  out('rrOut', [[U.rout[0], long ? U.rout[1] : U.rout[2]],[U.rout[3], R.toFixed(2)],[U.rout[4], net.toFixed(2)],[U.rout[5], num(pass)], ...(ac > 0 ? [[U.rout[6], num(ac * .01 / (d + 2 * f * p))]] : [])]);
+  if (has && !beyond(p, rl)) return say(S[2]);
+  if (net > 1) return say(S[net >= 2 ? 4 : 3]);
+  say(!has ? S[5](num(pass)) : beyond(pass, rl) ? S[6](num(pass)) : S[7](num(pass)));
 });
 
 // 方向：比較兩根已收盤的大 K 線
@@ -103,20 +107,27 @@ fields('bsIn', [['bh1',120],['bl1',100],['bh2',124],['bl2',108],['bc2',116]].map
   const [h1, l1, h2, l2, c2] = ['bh1','bl1','bh2','bl2','bc2'].map(val), say = n => $('bsSay').textContent = U.bsay[n]; out('bsOut', []);
   if (![h1, l1, h2, l2, c2].every(Number.isFinite)) return say(0);
   if (h1 <= l1 || h2 <= l2 || c2 > h2 || c2 < l2) return say(1);
-  const up = h2 > h1, dn = l2 < l1, k = c2 > h1 ? 5 : c2 < l1 ? 6 : up && dn ? 2 : up ? 3 : dn ? 4 : 7;
+  const up = h2 > h1, dn = l2 < l1, k = c2 === h1 || c2 === l1 ? 8 : c2 > h1 ? 5 : c2 < l1 ? 6 : up && dn ? 2 : up ? 3 : dn ? 4 : 7;
   const bull = k === 4 || k === 5, bear = k === 3 || k === 6;
-  out('bsOut', [[U.bout[0], bull ? U.bout[1] : bear ? U.bout[2] : U.bout[3]], ...(bull || bear ? [[U.bout[4], num(bull ? h2 : l2)]] : []), ...(k === 3 || k === 4 ? [[U.bout[5], num(k === 3 ? h2 : l2)]] : [])]);
+  out('bsOut', [[U.bout[0], bull ? U.bout[1] : bear ? U.bout[2] : U.bout[3]], ...(bull || bear ? [[U.bout[4], num(bull ? h2 : l2)]] : [])]);
   say(k);
 });
 
-/* ---------- 進場檢查器 ---------- */
-let ck = { r: 0, v: [], ...store.get('check', {}) };
+/* ---------- 兩派合起來看 ---------- */
+const ag = [0, 0];
+const agree = () => { ['agA', 'agB'].forEach((id, n) => { $(id).innerHTML = U.lean.map((t, i) => `<button aria-pressed="${ag[n] === i}" data-i="${i}">${t}</button>`).join(''); });
+  const [a, b] = ag; $('agSay').textContent = U.agree[a === b ? a : a === 2 || b === 2 ? 3 : 4]; };
+['agA', 'agB'].forEach((id, n) => $(id).onclick = e => { const b = e.target.closest('button'); if (b) { ag[n] = +b.dataset.i; agree(); $(id).children[ag[n]].focus(); } });
+agree();
+
+/* ---------- 進場檢查表 ---------- */
+let ck = { r: 0, v: [], ...store.get('flow', {}) };
 const check = () => { const C = U.ck, n = C.steps.length;
   $('ckR').innerHTML = C.routes.map((r, i) => `<button aria-pressed="${ck.r === i}" data-r="${i}">${r}</button>`).join('');
   $('ckL').innerHTML = C.steps.map((s, i) => `<label><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
   const at = C.steps.findIndex((_, i) => !ck.v[i]), skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
-  $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('check', ck); };
-$('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[2] = ck.v[3] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
+  $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('flow', ck); };
+$('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[1] = ck.v[2] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
 $('ckL').onchange = e => { const i = +e.target.dataset.i; ck.v[i] = e.target.checked; check(); $('ckL').querySelectorAll('input')[i].focus(); };
 $('ckX').onclick = () => { ck.v = []; check(); };
 check();
@@ -132,9 +143,13 @@ const PR = [
   { p: [90,40,70,48,76,56,75,55,80], cut: 7, box: [{a:4,b:7,hi:75,lo:56}], line: [{v:75,a:4,b:8,t:'75'},{v:56,a:4,b:8,t:'56'}], mark: [{i:1,t:'一買'},{i:3,t:'二買'}], ok: 1 },
   { p: [100,74,84,46,66,58,70,38], cut: 6, hot: [[0,1],[2,3]], line: [{v:46,a:3,b:7,t:'前低 46',m:1}], ok: 0 },
   { p: [60,90,70,100,78,104,84,70], cut: 5, line: [{v:100,a:3,b:7,t:'100'}], end: [5,98], ok: 1 },
-  { p: [300,215,262,222,258,190,228,180,240,196,262,244,300], cut: 9, box: [{a:1,b:4,hi:258,lo:222}], line: [{v:258,a:4,b:12,t:'258'},{v:180,a:7,b:12,t:'180',m:1}], ok: 0 },
+  { p: [120,205,165,200,170,300,222,234,210,330], cut: 8, box: [{a:1,b:4,hi:200,lo:170}], line: [{v:300,a:5,b:9,t:'300',m:1},{v:234,a:7,b:9,t:'234'},{v:200,a:4,b:9,t:'ZG 200'}], end: [8,238], ok: 0 },
   { p: [100,60,84,68,92,70,80], cut: 3, ok: 1 },
   { p: [120,205,165,200,170,280,222,330], cut: 6, box: [{a:1,b:4,hi:200,lo:170}], line: [{v:200,a:4,b:7,t:'ZG 200'},{v:280,a:5,b:7,t:'280',m:1}], ok: 1 },
+  { p: [60,200,120,196,136,198,152,240], cut: 6, line: [{v:200,a:1,b:7,t:'200'},{v:152,a:6,b:7,t:'152',m:1}], end: [6,208], ok: 0 },
+  { p: [60,150,110,172,130,196,150,120], cut: 6, ok: 1 },
+  { p: [92,110,100,109.5,101,109.6,103], cut: 5, line: [{v:110,a:1,b:6,t:'110',m:1},{v:104.9,a:4,b:6,t:'104.9',m:1},{v:99.9,a:4,b:6,t:'99.9',m:1}], ok: 1 },
+  { p: [300,215,262,220,258,180,208,196,266], cut: 7, box: [{a:1,b:4,hi:258,lo:220}], line: [{v:258,a:4,b:8,t:'258'},{v:220,a:4,b:8,t:'220'},{v:196,a:7,b:8,t:'196',m:1}], end: [7,224], ok: 2 },
 ];
 PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
 let pi = 0; const ans = {};
