@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="公館、汀州、水源、師大・大安周邊 412 家店，依時段和類別篩選，隨機抽一家吃。">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>公館吃什麼｜抽一家就出發｜DSSASS</title>
+<link rel="canonical" href="https://www.dssass.com/GongguanEat/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="公館吃什麼｜抽一家就出發">
+<meta property="og:description" content="公館、汀州、水源、師大・大安周邊三百多家店，依時段和類別篩選，隨機抽一家吃。">
+<meta property="og:url" content="https://www.dssass.com/GongguanEat/">
+<meta property="og:image" content="https://www.dssass.com/GongguanEat/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: 籤筒 draw panel (sticky on desktop) beside a filter + roster panel; one column on phones */
+:root{
+  /* Claude 配色：暖米白底、陶土橘主色、深炭字、黃色籤紙 */
+  --bg:#f5f4ed; --surface:#faf9f5; --ink:#141413; --muted:#6b6a63; --line:#e3e0d3;
+  --teal:#bf5a37; --teal-ink:#ffffff; --teal-soft:#f2e2d8;
+  --slip:#efc56a; --slip-deep:#d4a03c; --slip-ink:#33240a;
+  --ok:#3d7a4c; --warn:#a85d10; --off:#9a978d;
+  --f-display:"LXGW WenKai TC","Kaiti TC","STKaiti","DFKai-SB",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#262624; --surface:#30302e; --ink:#f0eee6; --muted:#a6a39a; --line:#403f3b;
+  --teal:#d97757; --teal-ink:#1f1e1d; --teal-soft:#47322a;
+  --slip:#e0b55c; --slip-deep:#b98a2f; --slip-ink:#2a1d05;
+  --ok:#7cc48f; --warn:#e9a54a; --off:#6f6d66; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#262624; --surface:#30302e; --ink:#f0eee6; --muted:#a6a39a; --line:#403f3b;
+  --teal:#d97757; --teal-ink:#1f1e1d; --teal-soft:#47322a;
+  --slip:#e0b55c; --slip-deep:#b98a2f; --slip-ink:#2a1d05;
+  --ok:#7cc48f; --warn:#e9a54a; --off:#6f6d66; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+svg{flex:none}
+
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 2px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0;color:var(--teal);text-wrap:balance}
+.clock{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+.clock b{color:var(--ink);font-weight:500}
+
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media (min-width:880px){.grid{grid-template-columns:380px 1fr;align-items:start}.draw{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}}
+.draw,.panel{min-width:0;display:flex;flex-direction:column;gap:14px}
+
+/* 籤 slip */
+.slip{background:var(--slip);color:var(--slip-ink);border-radius:4px;display:grid;grid-template-columns:52px 1fr;min-height:236px;
+  box-shadow:0 1px 0 var(--slip-deep),0 10px 24px -14px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.slip::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(58,41,6,.06) 23px 24px);pointer-events:none}
+.slip-no{border-right:1.5px dashed rgba(58,41,6,.35);display:flex;align-items:center;justify-content:center;padding-block:14px}
+.slip-no span{writing-mode:vertical-rl;font-family:var(--f-display);font-size:19px;letter-spacing:.25em;font-weight:700}
+.slip-body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;position:relative;z-index:1}
+.slip-cat{font-size:12px;letter-spacing:.14em;opacity:.8}
+.slip-name{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,5.5vw,2.2rem);line-height:1.15;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+.slip-hours{font-family:var(--f-mono);font-size:13px;font-variant-numeric:tabular-nums}
+.slip-note{font-size:13px;opacity:.85}
+.slip-acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.slip-acts a,.slip-acts button{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 11px;border-radius:999px;
+  border:1px solid rgba(58,41,6,.4);background:transparent;color:var(--slip-ink);text-decoration:none}
+.slip-acts a:hover,.slip-acts button:hover{background:rgba(58,41,6,.08)}
+.slip.idle .slip-name{font-size:1.5rem}
+.slip.rolling{animation:shake .12s linear infinite alternate}
+.slip.rolling .slip-name{opacity:.75}
+@keyframes shake{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@keyframes land{0%{transform:translateY(-6px) scale(1.02)}100%{transform:none}}
+.slip.landed{animation:land .35s ease-out}
+.slip .pill{border-color:rgba(58,41,6,.45);color:var(--slip-ink);background:rgba(255,255,255,.28)}
+
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border:0;border-radius:10px;
+  background:var(--teal);color:var(--teal-ink);font-family:var(--f-display);font-size:1.35rem;font-weight:700;letter-spacing:.08em}
+.go:hover{filter:brightness(1.07)}
+.go:disabled{opacity:.55;cursor:default}
+.pool{font-size:13px;color:var(--muted);text-align:center;margin:-4px 0 0}
+.pool b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+.recent{display:flex;flex-direction:column;gap:6px}
+.recent h3,.block h2{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500;margin:0}
+.recent ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.recent li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+
+/* filters */
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.block-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.links{display:flex;gap:4px}
+.links button{border:0;background:none;color:var(--teal);font-size:13px;padding:2px 6px;border-radius:4px}
+.links button:hover{background:var(--teal-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:14px;display:inline-flex;gap:6px;align-items:baseline}
+.chip small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--teal-soft);border-color:var(--teal);color:var(--ink)}
+.chip[aria-pressed="true"] small{color:var(--teal)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:6px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:8px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:0;font-size:14px}
+.seg button small{font-family:var(--f-mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--teal-ink)}
+.seg button[aria-pressed="true"] small{color:var(--teal-ink);opacity:.85}
+
+/* roster */
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg)}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:9px 0;font:inherit;color:var(--ink);outline:none}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-child{border-top:0}
+.row-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.row-name{font-weight:500;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row-name a{color:inherit;text-decoration:none}
+.row-name a:hover{color:var(--teal);text-decoration:underline}
+.row-meta{font-size:12.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row-meta .t{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.row.closed .row-name{color:var(--muted)}
+.row.out .row-name{text-decoration:line-through;color:var(--off)}
+.x{border:1px solid var(--line);background:transparent;border-radius:6px;padding:4px 9px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.x:hover{border-color:var(--teal);color:var(--teal)}
+.row.out .x{color:var(--teal);border-color:var(--teal)}
+.pill{font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;line-height:1.6}
+.st-unk{color:var(--muted);border-style:dashed}
+.unkopt{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);cursor:pointer}
+.unkopt input{width:16px;height:16px;accent-color:var(--teal);margin:0}
+.st-open{color:var(--ok)} .st-soon{color:var(--warn)} .st-closed,.st-off{color:var(--off)} .st-any{color:var(--muted)}
+.approx{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:0 5px}
+.sep{font-size:12px;letter-spacing:.14em;color:var(--muted);padding:14px 0 4px;border-top:1px solid var(--line)}
+.empty{color:var(--muted);font-size:14px;padding:12px 0}
+.mapblock{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mapblock h2{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500;margin:0}
+.mapframe{position:relative;width:100%;max-width:100%;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+@media (min-width:880px){.mapframe{aspect-ratio:16/9}}
+.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.maplink{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-size:13px;text-decoration:none;padding:2px 6px;border-radius:4px}
+.maplink:hover{background:var(--teal-soft)}
+.camp{font-size:11.5px;padding:0 7px;border-radius:4px;background:var(--teal-soft);color:var(--teal);line-height:1.7;white-space:nowrap}
+.head-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tomap{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);text-decoration:none;font-size:14px;font-weight:500;background:var(--surface)}
+.tomap:hover{background:var(--teal-soft)}
+.mapblock{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 12px)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:520px){.head-right{flex-direction:row;align-items:center;justify-content:space-between;width:100%}}
+.fold-h{margin:0}
+.fold{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 4px 2px 0;font:inherit;font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:500;border-radius:4px}
+.fold:hover{color:var(--ink)}
+.fold .chev{color:var(--teal);transition:transform .18s ease}
+.fold[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.list-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (prefers-reduced-motion:reduce){.fold .chev{transition:none}}
+.week{display:flex;gap:4px;margin-top:2px}
+.week span{width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;font-size:12px;border:1px solid rgba(51,36,10,.35)}
+.week .wk-on{background:rgba(255,255,255,.35)}
+.week .wk-off{opacity:.45;text-decoration:line-through}
+.week .wk-today{outline:2px solid var(--slip-ink);outline-offset:1px;font-weight:700}
+.near-status{font-size:12.5px;color:var(--muted)}
+.near-status.err{color:var(--warn)}
+.chip.gps{gap:6px;align-items:center}
+.chip.gps svg{color:var(--teal)}
+.chip.gps[aria-pressed="true"] svg{color:var(--teal)}
+.seg button:disabled{opacity:.45;cursor:default}
+.row-meta .d{font-family:var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.slip-dist{font-size:13px;display:flex;align-items:center;gap:6px}
+.foot{font-size:12.5px;color:var(--muted);max-width:65ch}
+@media (prefers-reduced-motion:reduce){.slip.rolling,.slip.landed{animation:none}}
+.homelink{display:inline-flex;align-items:center;gap:4px;margin-bottom:8px;padding:4px 11px 4px 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:13px;font-weight:700;text-decoration:none}
+.homelink:hover{color:var(--teal);border-color:var(--teal)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div>
+      <a class="homelink" href="/" aria-label="回 dssass.com 首頁"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+      <p class="eyebrow">台大公館商圈 · 汀州 · 水源 · 師大 · 大安</p>
+      <h1>公館吃什麼</h1>
+    </div>
+    <div class="head-right">
+      <a class="tomap" href="#map"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>店家地圖<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <div class="clock" id="clock"></div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="draw" aria-label="抽籤">
+      <div class="slip idle" id="slip" aria-live="polite">
+        <div class="slip-no"><span id="slipNo">公館籤筒</span></div>
+        <div class="slip-body">
+          <div class="slip-cat" id="slipCat">尚未抽籤</div>
+          <p class="slip-name" id="slipName">選好時段和類別，按下面的按鈕</p>
+          <div class="slip-hours" id="slipHours"></div>
+          <div class="slip-note" id="slipNote"></div>
+          <div class="slip-acts" id="slipActs"></div>
+        </div>
+      </div>
+      <button class="go" id="go" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h10l1-11H6z"/><path d="M9 10V3M12 10V2M15 10V4"/></svg>
+        <span id="goLabel">抽一家</span>
+      </button>
+      <p class="pool" id="pool"></p>
+      <div class="recent" id="recentWrap" hidden>
+        <h3>最近抽過（下次會避開）</h3>
+        <ol id="recent"></ol>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="block">
+        <div class="block-head"><h2>什麼時候吃</h2></div>
+        <div class="seg" id="modes"></div>
+        <label class="unkopt" for="unk"><input type="checkbox" id="unk"><span id="unkLabel">營業時間還沒確認的店也抽</span></label>
+      </div>
+      <div class="block">
+        <div class="block-head"><h2>離哪裡近</h2><span class="near-status" id="nearStatus"></span></div>
+        <div class="chips" id="places"></div>
+        <div class="seg" id="rads"></div>
+      </div>
+      <div class="block">
+        <div class="block-head"><h2>想吃哪類</h2>
+          <div class="links"><button type="button" id="allCats">全選</button><button type="button" id="foodCats">只要正餐</button><button type="button" id="noCats">清除</button></div>
+        </div>
+        <div class="chips" id="cats"></div>
+      </div>
+      <div class="block">
+        <div class="block-head"><h2 class="fold-h"><button type="button" class="fold" id="fold" aria-expanded="false" aria-controls="listBody"><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span id="listTitle">店家名單</span></button></h2>
+          <div class="links"><button type="button" id="restore" hidden>恢復全部排除</button></div>
+        </div>
+        <div class="list-body" id="listBody" hidden>
+        <label class="search" for="q">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="搜尋店名，例如 拉麵、燒臘、台科" autocomplete="off">
+        </label>
+        <ul class="list" id="list"></ul>
+        </div>
+      </div>
+      <p class="foot">台科大校內餐廳的時間依台科大總務處 2026 年 9 月公告，寒暑假和連假可能調整。</p>
+    </section>
+  </div>
+  <section class="mapblock" id="map" aria-label="店家地圖">
+    <div class="block-head"><h2>店家地圖</h2>
+      <a class="maplink" href="https://www.google.com/maps/d/viewer?mid=1X4xOqZnbPhh9PcnOpdCxmM3rCs6D3vk" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>在 Google 地圖開啟</a>
+    </div>
+    <div class="mapframe">
+      <iframe src="https://www.google.com/maps/d/embed?mid=1X4xOqZnbPhh9PcnOpdCxmM3rCs6D3vk&amp;ehbc=C2361C" title="公館美食 Google 我的地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+</div>
+
+<script>
+const RAW=[
+["武吉蛋包飯","武吉蛋包飯","rice","11:30-14:00,17:00-20:30",{ll:[25.015189,121.532320],n:"週末時間微調，偶有公休"}],
+["沙嗲士多","沙嗲士多","sea","11:00-15:00,17:00-21:00",{ll:[25.015634,121.532050],off:[3],n:"港式茶餐廳，週三公休"}],
+["JJ's POKE & CAFE","JJ's POKE & CAFE 鮮魚沙拉飯","west","11:00-20:00",{ll:[25.013409,121.534261],n:"鮮魚沙拉飯"}],
+["五九麵館 公館店","五九麵館（公館店）","noodle","11:30-14:00,17:00-21:00",{ll:[25.015891,121.531931]}],
+["池記燒臘 公館店","池記燒臘","rice","11:00-14:00,17:00-20:00",{ll:[25.015992,121.532301]}],
+["一沐日 公館羅斯福店","一沐日 公館羅斯福店","drink","10:30-21:00",{ll:[25.015760,121.532996],we:"10:30-22:00"}],
+["築本屋 公館店","築本屋公館店","jp","11:00-21:00",{ll:[25.014778,121.533693],n:"全日無休，最後點餐20:30"}],
+["藍家割包 / 四神湯","藍家割包/四神湯","snack","11:00-22:00",{ll:[25.015741,121.532581],off:[1]}],
+["福二漢堡製造所","福二漢堡製造所","brunch","07:30-15:30",{ll:[25.014014,121.534026],we:"08:00-15:30"}],
+["八方雲集 台大店","八方雲集-台大店","noodle","10:30-21:00",{ll:[25.017551,121.532797]}],
+["大茗本位製茶堂","大茗本位製茶堂-台北公館店","drink","10:00-22:00",{ll:[25.013489,121.534339]}],
+["青山 青茶專業製作","青山-青茶專業製作 台大公館店","drink","10:30-22:00",{ll:[25.015384,121.532888]}],
+["池上木片便當 汀州店","池上木片便當汀州店","rice","10:30-20:30",{ll:[25.016004,121.530676]}],
+["50嵐 公館店","50嵐 公館店","drink","10:30-22:00",{ll:[25.014168,121.533403]}],
+["九品川","九品川","drink","10:30-17:20",{ll:[25.020351,121.533744],a:1,n:"二四營業至20:00，週末至15:30"}],
+["轉轉發現義大利麵","轉轉發現義大利麵","west","11:00-21:30",{ll:[25.013728,121.534048]}],
+["粥大福 中正汀州店","粥大福-中正汀州店","noodle","11:00-23:00",{ll:[25.016630,121.530232]}],
+["海山雞肉飯","海山雞肉飯","rice","11:00-21:00",{ll:[25.015895,121.531309]}],
+["Sydney 餐盒&咖啡","Sydney 餐盒&咖啡專門（公館外帶門市）","rice","11:30-14:30,17:30-20:00",{ll:[25.016016,121.532098],a:1,n:"假日部分時段休息"}],
+["TacoJoe 美墨塔可","TacoJoe美墨塔可-公館店","west","11:30-14:00,17:00-21:30",{ll:[25.015620,121.532511]}],
+["麻古茶坊","麻古茶坊 台北公館店","drink","10:00-22:00",{ll:[25.015693,121.532276]}],
+["龜記茗品","龜記茗品 公館店","drink","11:00-22:00",{ll:[25.013198,121.534673]}],
+["正騰和脆皮炸雞","正騰和脆皮炸雞-公館店","fast","15:00-23:30",{ll:[25.014731,121.532849]}],
+["胖老爹美式炸雞","胖老爹美式炸雞 公館台大店","fast","11:00-23:00",{ll:[25.015215,121.532235]}],
+["岡山炒羊肉麵","岡山炒羊肉麵","noodle","15:00-25:00",{ll:[25.014731,121.532849],u:"https://www.google.com/maps/place/%E5%B2%A1%E5%B1%B1%E7%82%92%E7%BE%8A%E8%82%89%E9%BA%B5/@25.0147314,121.5328485,17z/data=!4m6!3m5!1s0x3442a90059234751:0xd113befd9d0372e!8m2!3d25.0147314!4d121.5328485",n:"水源市場旁巷弄夜市攤・每天營業至凌晨 1 點"}],
+["鍋in 百元風味火鍋","鍋in百元風味火鍋","pot","11:00-23:45",{ll:[25.012362,121.535281]}],
+["饗soul 健康餐盒","饗soul健康餐盒","rice","11:00-14:00,17:00-20:00",{ll:[25.001719,121.539306]}],
+["阿里媽媽南洋料理","阿里媽媽南洋料理","sea","11:30-14:30,17:00-20:45",{ll:[25.012828,121.535523]}],
+["豪香熱炒","豪香熱炒","cn","11:00-14:00,17:00-21:00",{ll:[25.017332,121.532767]}],
+["來來滷肉飯","來來滷肉飯（水源市場16-17攤）","rice","11:00-20:00",{ll:[25.013519,121.534971],off:[1],n:"水源市場 16–17 攤"}],
+["發發 公館牧場","發發 公館牧場","drink","10:30-21:00",{ll:[25.013380,121.534466]}],
+["祥記炒燴","祥記炒燴","cn","11:00-15:00,17:00-20:00",{ll:[25.013651,121.534973],off:[0,1,6],n:"水源市場 62 號攤"}],
+["龍記炒燴","龍記炒燴","cn","12:00-15:00,17:00-20:00",{ll:[25.013478,121.534949],off:[0,1,2,6],n:"水源市場 32 號攤"}],
+["八方雲集 台科大店","八方雲集(台科大店)","noodle","11:00-19:30",{ll:[25.014180,121.543224],n:"學校放假時會調整"}],
+["阿龍師放山雞","阿龍師放山雞","rice","15:00-27:00",{ll:[25.015620,121.532511],off:[3],n:"深夜有開"}],
+["Rice & Roux","Rice & Roux（濃湯飯＆飯盒）台大公館店","west","11:30-20:30",{ll:[25.016830,121.532602]}],
+["すき家 Sukiya","すき家公館","jp","00:00-24:00",{ll:[25.017403,121.531960]}],
+["深夜未歸","深夜未歸-公館店","snack","17:00-25:00",{ll:[25.016436,121.530542],a:1,n:"以傍晚到深夜為主"}],
+["韓天閣","韓天閣","kr","11:30-14:30,17:00-21:30",{ll:[25.014157,121.534182]}],
+["靜壽司","靜壽司","jp","11:00-14:00,17:00-21:00",{ll:[25.015653,121.532227]}],
+["烏弄原生茶飲","烏弄原生茶飲(台北公館店)","drink","10:30-21:30",{ll:[25.013848,121.534696]}],
+["十杯","十杯 Spade Tea - 公館店","drink","11:00-23:00",{ll:[25.012390,121.535453]}],
+["迷客夏 Milksha","迷客夏Milksha 臺北公館店","drink","10:00-22:30",{ll:[25.015569,121.532307]}],
+["峨嵋川菜餐廳","峨嵋川菜餐廳","cn","11:30-14:00,17:00-21:00",{ll:[25.015404,121.532549]}],
+["重順川菜餐廳","重順川菜餐廳","cn","11:30-14:00,17:00-21:00",{ll:[25.015632,121.532595]}],
+["椰林燒臘","椰林燒臘","rice","10:30-14:30,16:10-18:10",{ll:[25.014896,121.535073],off:[0,6],cp:"台大校內"}],
+["溏老鴨平價小火鍋","溏老鴨平價小火鍋","pot","11:30-22:00",{ll:[25.019571,121.533366]}],
+["赤神日式豬排","赤神日式豬排公館店","jp","11:30-14:30,17:00-21:00",{ll:[25.015794,121.531811],we:"11:30-21:30"}],
+["神燈搓一下","神燈搓一下","snack","16:00-23:00",{ll:[25.018838,121.531711],a:1,n:"依店家公告"}],
+["溫州大餛飩","溫州大餛飩 台科大","noodle","11:00-14:00,15:30-20:00",{ll:[25.013824,121.542616],off:[0],cp:"台科大 活一餐廳 B1",n:"週六隔週休"}],
+["魯山人和風壽喜鍋物","魯山人和風壽喜鍋物-台大店","pot","11:00-25:00",{ll:[25.012971,121.536381]}],
+["早茶panini","早茶panini — 帕尼尼&茶飲專賣","brunch","07:00-18:00",{ll:[25.016776,121.532552],a:1}],
+["雞肉本家 臺大店","雞肉本家 臺大店 (雞肉飯專賣店/健康餐)","rice","11:00-14:30,17:00-21:00",{ll:[25.017130,121.532233]}],
+["清華軒","清華軒","cn","11:30-14:00,17:30-20:00",{ll:[25.013550,121.534650],off:[1],a:1,n:"水源市場攤位"}],
+["雪川町","雪川町","jp","11:30-14:00,17:30-20:30",{ll:[25.015214,121.532601],a:1}],
+["太郎製菓","太郎製菓","sweet","13:00-21:00",{ll:[25.019695,121.531841],a:1,n:"下午到晚上，甜點賣完為止"}],
+["好想煎餃","好想煎餃","snack","11:00-21:30",{ll:[25.013987,121.534041],a:1}],
+["丘森茶室","丘森茶室台大公館店","drink","11:00-21:30",{ll:[25.015963,121.532762],a:1}],
+["蓋厚茶","蓋厚茶-台大公館店","drink","11:00-21:30",{ll:[25.015682,121.532263],a:1}],
+["費斯達香草洋食館","費斯達香草洋食館","west","11:30-22:00",{ll:[25.015214,121.532601]}],
+["肉香香飯麵小館","肉香香飯麵小館","rice","11:00-14:00,17:00-21:00",{ll:[25.014750,121.533006]}],
+["七品食堂 越式","七品食堂丨越式美食專門店","sea","11:00-14:00,17:00-21:00",{ll:[25.014675,121.532676]}],
+["Quichez 派出所","Quichez派出所","west","10:00-20:00",{ll:[25.019836,121.531829]}],
+["Tea's 原味","Tea's原味（公館店）","drink","10:00-21:00",{ll:[25.012877,121.535909],a:1}],
+["春泉茶食","春泉茶食","drink","10:00-21:00",{ll:[25.012036,121.535527],a:1}],
+["涼麵自由吧","涼麵自由吧 台科大","noodle","11:00-14:00,17:00-19:00",{ll:[25.013783,121.542785],off:[6],cp:"台科大 活一餐廳 B1"}],
+["雞小滿","雞小滿 鹽焗滷味店","snack","11:00-21:30",{ll:[25.012506,121.535069],off:[0],dd:{1:"12:00-21:30"},n:"汀州路三段 194 號，金石堂與全家旁・熱門品項容易提早賣完"}],
+["安好食 新生店","安好食 新生店","brunch","07:00-14:00",{ll:[25.018738,121.532600],we:"08:00-14:30"}],
+["泰好吃泰國船麵","泰好吃泰國船麵","sea","11:30-13:30,17:00-21:00",{ll:[25.013888,121.533409],off:[1]}],
+["泰風味小吃","泰風味小吃店","sea","11:00-14:00,17:00-20:30",{ll:[25.013266,121.535230],a:1}],
+["巷口泰式涼拌","巷口泰式涼拌青木瓜 ส้มตำปากซอย","sea","16:30-24:00",{ll:[25.014855,121.533811],a:1,n:"傍晚開到深夜"}],
+["小蔬杭 台大二活店","小蔬杭 絕對蔬食(台大二活店）","rice","11:30-14:30,17:30-21:00",{ll:[25.012790,121.536788]}],
+["鐵三中螺螄粉","鐵三中螺螄粉 台北公館店","noodle","11:00-21:30",{ll:[25.014743,121.533428]}],
+["小螺波","小螺波 公館店 - 台灣螺螄粉領導品牌","noodle","11:00-21:30",{ll:[25.016112,121.531705]}],
+["天津蔥抓餅","天津蔥抓餅 台科大","snack","08:00-19:30",{ll:[25.012069,121.540943],off:[6],cp:"台科大 二教餐廳 B1"}],
+["小飯館兒","小飯館兒","kr","11:00-15:00,16:30-22:00",{ll:[25.012198,121.535414]}],
+["蠶居生活美食","蠶居生活美食","rice","10:30-20:00",{ll:[25.018520,121.531433],a:1,n:"假日多公休或僅至下午"}],
+["17食堂","17食堂","rice","11:00-14:30,17:00-21:00",{ll:[25.015454,121.532362],a:1}],
+["北回木瓜牛奶","北回木瓜牛奶-台北公館店","drink","10:00-22:30",{ll:[25.015963,121.532762],a:1}],
+["馬辣 公館店","馬辣頂級麻辣鍋 台北公館店","pot","11:30-26:00",{ll:[25.014498,121.532819]}],
+["公館胡椒餅","台北公館胡椒餅","snack","11:30-20:30",{ll:[25.014867,121.532738],off:[0],a:1,n:"賣完提早收"}],
+["日船章魚小丸子","日船章魚小丸子","snack","15:30-23:30",{ll:[25.013602,121.534493],a:1,n:"天候不佳可能休息"}],
+["全素地瓜球","全素地瓜球","snack","15:30-23:30",{ll:[25.013067,121.535122],a:1,n:"天候不佳可能休息"}],
+["YoYo 韓式飯捲","YoYo韓式飯捲","kr","11:00-14:00,17:00-21:00",{ll:[25.013039,121.535433],a:1}],
+["璽御堂","璽御堂 mabuxi tasty","jp","11:30-15:00,17:00-21:00",{ll:[25.014399,121.533845],a:1}],
+["瑞安豆漿大王","瑞安豆漿大王","brunch","00:00-24:00",{ll:[25.028543,121.541386],n:"位於瑞安街，不在公館商圈"}],
+["麻辣巴蕾","麻辣巴蕾","pot","11:30-14:00,17:00-21:00",{ll:[25.014811,121.532746],a:1}],
+["曉鹿鳴樓","曉鹿鳴樓 台灣永續功夫菜","cn","11:30-14:00,17:00-21:00",{ll:[25.012703,121.536701],a:1}],
+["umai 我賣車輪餅","umai我賣車輪餅","sweet","12:00-19:00",{ll:[25.013868,121.534762],a:1,n:"中午過後營業至賣完"}],
+["牛洞 萬隆店","牛洞 台北萬隆店","rice","11:30-14:30,17:30-21:00",{ll:[25.003412,121.538425]}],
+["少點鹽專賣 萬隆店","少點鹽健康餐盒專賣萬隆店","rice","11:30-14:30,17:30-21:00",{ll:[25.003934,121.538437]}],
+["學七舍小吃店","學七社小吃店","rice","10:30-14:30",{ll:[25.006893,121.534237],off:[0,6],a:1,n:"位於師大公館分部，僅平日中午營業"}],
+["京都日式料理","京都日式料理 台科大","jp","11:00-20:00",{ll:[25.011965,121.540869],off:[0,6],cp:"台科大 二教餐廳 B1",n:"日式快餐"}],
+["Mimi's Cafe 米米咖啡","Mimi's Cafe米米咖啡","drink","12:00-21:00",{ll:[25.015971,121.531454]}],
+["綠蓋茶‧館","綠蓋茶‧館","drink","13:00-22:00",{ll:[25.016998,121.532926],a:1}],
+["豬ㄟ早午餐","豬ㄟ早午餐","brunch","06:30-14:00",{ll:[25.019487,121.533526],a:1}],
+["CoCo 壱番屋","CURRY HOUSE CoCo 壱番屋 公館台大店","jp","11:00-21:30",{ll:[25.014581,121.535085]}],
+["嵐迪義大利麵館","嵐迪義大利麵館","west","11:00-21:00",{ll:[25.015659,121.532655]}],
+["YOGU 鮮果優格飲","YOGU 鮮果優格飲","drink","11:00-21:00",{ll:[25.015159,121.532646],a:1}],
+["韓國時間","韓國時間","kr","11:00-22:30",{ll:[25.017261,121.533151],a:1,n:"位於復興南路二段"}],
+["Pasta 2 Go","Pasta 2 Go","west","17:30-20:30",{ll:[25.019336,121.533567],a:1,n:"僅晚間營業"}],
+["銅板Pizza","銅板Pizza","west","08:00-20:00",{ll:[25.015129,121.536683],off:[0,6],nomap:1,n:"台大鹿鳴廣場・披薩、焗烤、義大利麵・寒暑假 10:00 才開・台大師生、校友、退休人員憑證 9 折・電話 02-2369-0085"}],
+["幸福村潤餅","幸福村潤餅","snack","12:00-20:30",{ll:[25.015926,121.532798],a:1}],
+["老铁沒毛病 酸菜魚","老铁沒毛病酸菜魚","cn","11:30-21:00",{ll:[25.014850,121.532696],n:"汀州路三段 179 號・每天營業"}],
+["Shahi Darbaar 清真餐廳","Shahi Darbaar (HALAL) 皇家御膳坊(清真)","west","11:00-14:30,17:00-21:30",{ll:[25.015651,121.532501],n:"羅斯福路三段 316 巷 8 弄 2-2 號 1 樓，每天營業"}],
+["太學口糯米腸包香腸","太學口糯米腸包香腸","snack","11:00-20:00",{ll:[25.015873,121.532389],off:[1]}],
+["小木屋鬆餅 台大店","小木屋鬆餅(台大店)","sweet","10:00-18:00",{ll:[25.015567,121.537553]}],
+["阿鸞手工法國麵包","阿鸞手工法國麵包","sea","11:00-23:30",{ll:[25.013890,121.534776]}],
+["喫尤平價鐵板燒","喫尤平價鐵板燒 - 公館店","cn","11:00-23:00",{ll:[25.013804,121.534262]}],
+["泰讚了","泰讚了 thai like tea 公館店","drink","10:00-23:00",{ll:[25.015772,121.532387],a:1}],
+["快樂檸檬","快樂檸檬HappyLemon 公館店","drink","10:00-23:00",{ll:[25.015009,121.532728],a:1}],
+["可不可熟成紅茶","可不可熟成茶行 台北公館店","drink","10:00-23:00",{ll:[25.013193,121.534651],a:1}],
+["柳狀元螺螄粉","柳狀元螺螄粉特色鍋物","noodle","11:30-21:30",{ll:[25.015673,121.531925],a:1}],
+["bb.q CHICKEN","bb.q CHICKEN公館店","kr","11:30-21:30",{ll:[25.015839,121.531316],a:1}],
+["十二巷拉麵","十二巷拉麵","jp","11:30-14:00,17:00-21:00",{ll:[25.015695,121.532812],a:1}],
+["好呷拉麵","好呷拉麵 甜品吃到飽(公館)","jp","11:30-14:00,17:00-21:00",{ll:[25.013987,121.533635],a:1}],
+["小高拉麵","小高拉麵 公館","jp","17:00-22:00",{ll:[25.015070,121.532577],a:1,n:"以晚上時段為主"}],
+["大山東餅舖","大山東餅舖","brunch","06:30-18:00",{ll:[25.013444,121.534787],off:[0]}],
+["Furger 芙格漢堡","公館必吃的素食漢堡Furger芙格漢堡(素食漢堡)","fast","07:30-20:30",{ll:[25.014855,121.533811],a:1,n:"素食漢堡專賣"}],
+["厚食均衡飲食專賣","厚食均衡飲食專賣店","rice","11:00-14:00,17:00-21:00",{ll:[25.018261,121.531646],a:1}],
+["米米村韓式拌飯","米米村 韓式拌飯專門店 外送便當 豆腐煲 公館美食","kr","11:00-14:00,17:00-21:00",{ll:[25.013651,121.534973],a:1}],
+["公館阿姨滷味","公館阿姨滷味","snack","17:00-23:00",{ll:[25.016294,121.532315],a:1}],
+["龍哥無骨雞腿排","龍哥無骨雞腿排","snack","17:00-23:00",{ll:[25.013093,121.535049],a:1}],
+["NoName 無名咖哩","NoName無名咖哩 台大店","jp","11:00-14:00,16:00-20:00",{ll:[25.019693,121.533437]}],
+["朕點麻小麵 汀州店","朕點麻小麵 汀州店","noodle","11:30-21:00",{ll:[25.017776,121.528605],a:1}],
+["燕窩北投紅茶","燕窩北投紅茶-公館店","drink","10:00-22:00",{ll:[25.013687,121.534548],a:1}],
+["YU POKÉ 夏威夷生魚飯","YU POKÉ-夏威夷生魚飯","west","11:30-20:30",{ll:[25.015002,121.532837],n:"備料賣完可能提早打烊"}],
+["大學麻辣臭豆腐","大學麻辣臭豆腐","snack","14:00-24:00",{ll:[25.015171,121.532613],a:1,n:"推車攤，下午到深夜"}],
+["得記麻辣脆皮臭豆腐","得記麻辣脆皮臭豆腐","snack","12:00-24:00",{ll:[25.014422,121.533727],a:1,n:"中午起不休息，依季節調整"}],
+["汀州路臭豆腐麵線","汀州路臭豆腐麵線","snack","14:00-24:00",{ll:[25.016424,121.530558],a:1}],
+["雲香亭","雲香亭","cn","11:30-14:30,17:00-20:00",{ll:[25.016868,121.532937]}],
+["鴉片粉圓","鴉片粉圓","sweet","13:00-22:30",{ll:[25.014451,121.533696],a:1}],
+["Mr. 雪腐","Mr. 雪腐 公館店","sweet","13:00-22:30",{ll:[25.016654,121.530457],a:1}],
+["師大第一腿 壹森泰食堂","壹森泰食堂~師大第一腿(公館店）","rice","11:00-22:30",{ll:[25.012269,121.535606]}],
+["源士林粥品","源士林粥品-台大公館店","noodle","11:00-23:00",{ll:[25.013868,121.533792],a:1}],
+["公館臭臭鍋","公館臭臭鍋(台北)","pot","11:00-14:00,16:30-21:40",{ll:[25.012160,121.535461],n:"汀州路三段 206 號，每天營業"}],
+["泰國小館","泰國小館","sea","11:30-21:30",{ll:[25.014113,121.533806],n:"週末中午不休息"}],
+["麵屋長樂","麵屋長樂 台灣本店","jp","11:00-14:00,17:00-21:00",{ll:[25.018898,121.532964],a:1}],
+["越南清化河粉","越南清化河粉","sea","11:00-14:00,17:00-21:00",{ll:[25.018708,121.532487],a:1}],
+["好想見麵","好想見麵-公館店","noodle","11:00-14:00,17:00-21:00",{ll:[25.015604,121.532349],a:1}],
+["萬隆原汁牛肉麵","萬隆原汁牛肉麵","noodle","11:00-14:00,17:00-21:00",{ll:[25.002185,121.539124],a:1}],
+["貳樓 Second Floor 公館店","Second Floor 貳樓公館店","brunch","10:00-21:30",{ll:[25.015715,121.531578],we:"08:00-21:30"}],
+["阿郎鹽酥雞","阿郎鹽酥雞","snack","17:00-25:00",{ll:[25.013600,121.534667],a:1,n:"消夜時段，常開到凌晨"}],
+["阿文牛肉麵","阿文牛肉麵","noodle","17:00-21:00",{ll:[25.024201,121.525469],off:[0,6],n:"非消夜店"}],
+["Grandpa 老爺爺葡式蛋撻","Grandpa老爺爺葡式蛋撻-公館店","sweet","15:00-21:00",{ll:[25.015014,121.533758],a:1,n:"傍晚到晚上，賣完為止"}],
+["鳳城燒臘粵菜","鳳城燒臘粵菜","rice","11:00-20:30",{ll:[25.020279,121.533818]}],
+["刁四麻辣燙","刁四麻辣燙（公館店）","pot","11:00-23:30",{ll:[25.012032,121.535741]}],
+["燈籠滷味 創始總店","燈籠滷味 創始總店","snack","16:00-25:00",{ll:[25.024573,121.528676],a:1,n:"位於師大夜市，常開到凌晨"}],
+["師園鹽酥雞 本店","師園鹽酥雞 本店","snack","11:00-24:00",{ll:[25.024536,121.529021]}],
+["狗一下","狗一下居酒食堂-公館店","jp","11:30-14:30,17:00-01:30",{ll:[25.012500,121.535445]}],
+["鼎泰豐 信義店","鼎泰豐 信義店","cn","11:00-21:00",{ll:[25.033503,121.530118],a:1,n:"不在公館商圈，需搭車"}],
+["小李子清粥小菜","小李子清粥小菜","cn","17:00-30:00",{ll:[25.023129,121.543243],a:1,n:"位於復興南路二段，傍晚營業到清晨"}],
+["早點到","早點到早餐店","brunch","06:30-13:30",{ll:[25.018505,121.531701],a:1}],
+["秋奶奶","秋奶奶早餐店","brunch","06:30-13:30",{ll:[25.021002,121.528319],a:1}],
+["何太守","何太守港式菠蘿包專賣店","sweet","11:30-21:30",{ll:[25.015213,121.532253],a:1,n:"港式菠蘿油與茶飲"}],
+["大福利排骨大王","大福利排骨大王 公館店","rice","11:00-14:30,17:00-21:00",{ll:[25.015991,121.532310],n:"假日常客滿"}],
+["阿薄郎薄皮餃子","阿薄郎薄皮餃子－公館店","snack","11:30-14:00,17:30-22:00",{ll:[25.014496,121.532866],dd:{0:"11:30-14:30,17:30-22:00",5:"11:30-14:00,17:30-22:30",6:"11:30-14:30,17:30-22:30"},n:"汀州路三段 96 號・公館觀光夜市內"}],
+["Q Burger 汀州","Q Burger 中正汀州店","brunch","06:00-13:30",{ll:[25.016838,121.529974],we:"06:00-14:00"}],
+["雙月食品社 森林公園店","雙月食品社 森林公園店","cn","11:00-14:00,17:00-20:00",{ll:[25.025364,121.538334],n:"有固定公休日"}],
+["麥當勞 公館店","麥當勞-台北公館店","fast","06:00-24:00",{ll:[25.014231,121.534606]}],
+["麥當勞 新生店","麥當勞-台北新生餐廳","fast","05:00-28:00",{ll:[25.018210,121.533344],a:1,n:"營業至隔日凌晨04:00，週一營業至24:00"}],
+["肯德基 復興南","肯德基- 台北復興南餐廳","fast","09:00-23:00",{ll:[25.026808,121.543717],a:1,n:"不在公館商圈，需搭車"}],
+["頂呱呱 公館店","頂呱呱 公館店","fast","11:00-21:00",{ll:[25.012954,121.535857]}],
+["達美樂","達美樂披薩 台大辛亥店","fast","10:00-22:30",{ll:[25.020340,121.530600],a:1}],
+["SUBWAY","SUBWAY 台電店","fast","08:00-22:00",{ll:[25.019403,121.529876],a:1}],
+["摩斯漢堡","摩斯漢堡台大公館店","fast","06:30-22:00",{ll:[25.016196,121.532496],a:1}],
+["2派克","2派克脆皮雞排 台大公館店","fast","15:00-22:30",{ll:[25.015918,121.532687],a:1,n:"下午開始營業"}],
+["得正","得正#台北公館計劃","drink","10:00-21:00",{ll:[25.015597,121.532379],a:1}],
+["清心福全","清心福全 公館店","drink","10:00-21:00",{ll:[25.015890,121.532506],a:1}],
+["COMEBUY","COMEBUY_台北公館店","drink","10:00-21:00",{ll:[25.014584,121.533206],a:1}],
+["西雅圖極品咖啡","西雅圖極品咖啡 台大店","drink","07:00-21:00",{ll:[25.018256,121.533368],a:1}],
+["CAMA 咖啡","CAMA CAFE 台大新生南店","drink","07:30-21:00",{ll:[25.019126,121.533547],a:1,n:"通常很早開"}],
+["臺一牛奶大王","臺一牛奶大王","sweet","11:00-24:00",{ll:[25.018984,121.533514],a:1}],
+["壽司郎 公館店","壽司郎 台北公館店","jp","11:00-22:00",{ll:[25.014575,121.534199],n:"人多，建議先用 App 預約"}],
+["光一肆號","光一肆號","west","09:00-18:00",{ll:[25.019248,121.533551],we:"09:00-19:00",n:"早午餐咖啡廳，傍晚打烊"}],
+["好處餐酒","好處餐酒館","west","11:30-22:00",{ll:[25.018409,121.532858],off:[1],a:1,n:"適合聊天小酌"}],
+["ALL DAY ROASTING COMPANY","ALL DAY ROASTING COMPANY 師大店","drink","07:30-22:30",{ll:[25.020670,121.526735],a:1,n:"位於師大路，不限時"}],
+["JODO 飯糰咖啡","JODO 飯糰咖啡手作專門店 台北汀州店","brunch","",{ll:[25.016305,121.530724]}],
+["山摺山甜點","山摺山甜點","sweet","",{ll:[25.016838,121.532478]}],
+["雞同鴨講燒臘","雞同鴨講 台科大","rice","11:00-20:00",{ll:[25.012055,121.541098],off:[0,6],cp:"台科大 二教餐廳 B1",n:"中式快餐"}],
+["小綠炸雞炸物・烤甜甜圈","小綠炸雞炸物、烤甜甜圈","fast","",{ll:[25.012664,121.535667]}],
+["貳拾貳日甜","貳拾貳日甜","sweet","",{ll:[25.021676,121.527844]}],
+["璞田 PureTime 家庭料理","璞田PureTime家庭料理","rice","",{ll:[25.020155,121.533483]}],
+["邱記10元碳烤","邱記10元碳烤","snack","",{ll:[25.013857,121.534775]}],
+["姜蔬菜大蛋餅","姜蔬菜大蛋餅","brunch","",{ll:[25.013652,121.534726]}],
+["七里亭","七里亭","cn","",{ll:[25.017334,121.532586]}],
+["Curly mama's 捲髮奶奶","Curly mama’s 捲髮奶奶","sweet","",{ll:[25.015777,121.532979]}],
+["上賀海南雞","上賀海南雞","rice","",{ll:[25.017150,121.532544]}],
+["珍記豬血糕","珍記豬血糕","snack","",{ll:[25.014750,121.533006]}],
+["念念泡沫紅茶","念念泡沫紅茶公館店","drink","",{ll:[25.014468,121.534272]}],
+["泰杯杯泰式料理","泰杯杯泰式料理","sea","",{ll:[25.013519,121.534971]}],
+["麥魚鯛魚燒","麥魚鯛魚燒","sweet","",{ll:[25.014731,121.532849]}],
+["TWO SHOTS 台電大樓店","TWO SHOTS 台電大樓店","drink","",{ll:[25.019117,121.530116]}],
+["回味麵煎餅","回味麵煎餅","snack","",{ll:[25.013950,121.534985]}],
+["雄記蔥抓餅","雄記蔥抓餅","snack","",{ll:[25.013444,121.535340]}],
+["拉亞漢堡 汀州三總","拉亞漢堡 北市汀州三總","brunch","",{ll:[25.016643,121.530422]}],
+["義樂麵屋","義樂麵屋","noodle","",{ll:[25.016213,121.531834]}],
+["尚家香雲南美味麵食館","尚家香雲南美味麵食館","noodle","",{ll:[25.016155,121.530950]}],
+["協力香雞排","協力香雞排公館店","snack","",{ll:[25.015640,121.532494]}],
+["潮味決 湯滷專門店","潮味決‧湯滷專門店 台北公館分社","snack","",{ll:[25.016080,121.531905]}],
+["大狗麵線 公館店","大狗麵線（公館店）","snack","",{ll:[25.014231,121.534535]}],
+["大狗麵線 師大店","大狗麵線（師大店）","snack","",{ll:[25.021508,121.528102]}],
+["翠薪越南餐廳","翠薪越南餐廳 MadameJill's Vietnamese Cuisine","sea","",{ll:[25.015159,121.532646]}],
+["El Sabroso Mexican Food","El Sabroso Mexican Food","west","",{ll:[25.016962,121.529800]}],
+["祝您行運","祝您行運","cn","",{ll:[25.019647,121.531601]}],
+["烤式雞蛋仔","烤式雞蛋仔","sweet","",{ll:[25.013654,121.534535]}],
+["Go ba 自然湉","Go ba 自然湉 - 公館飲料","drink","",{ll:[25.015596,121.532395]}],
+["海波食堂","海波食堂","rice","",{ll:[25.012647,121.535381]}],
+["公館晴光紅豆餅","公館晴光紅豆餅","sweet","",{ll:[25.012995,121.535137]}],
+["Mr.Smile 好吃雞排 復興店","Mr.Smile 好吃雞排 復興店","snack","",{ll:[25.023263,121.543572]}],
+["敘方 Xufang","敘方Xufang台北公館店","cn","",{ll:[25.013889,121.533763]}],
+["小原田日本料理","小原田日本料理 公館店","jp","",{ll:[25.018243,121.531101]}],
+["麵必吃過涼麵專賣店","麵必吃過涼麵專賣店","noodle","",{ll:[25.019465,121.529899]}],
+["莊家班麻油雞","莊家班麻油雞-公館店","rice","",{ll:[25.014110,121.533858]}],
+["丼丼GO","丼丼GO-公館店","jp","",{ll:[25.014327,121.533511]}],
+["龍潭豆花","龍潭豆花","sweet","",{ll:[25.013920,121.534102]}],
+["站食可以","站食可以","snack","",{ll:[25.015369,121.532565]}],
+["我家涼麵","我家涼麵","noodle","",{ll:[25.013896,121.534135]}],
+["李記正客家魷魚羹","李記正客家魷魚羹","noodle","",{ll:[25.012112,121.535681]}],
+["醉紅小酌","醉紅小酌","cn","",{ll:[25.015931,121.532329]}],
+["曼谷燒 泰式主菜餐盒","曼谷燒(泰式主菜餐盒)","sea","",{ll:[25.013651,121.534973]}],
+["巴伯Q奶 黑糖珍珠牛奶","巴伯Q奶 Bubble tea 黑糖珍珠牛奶專賣店","drink","",{ll:[25.015926,121.532798]}],
+["SHALLOT 紅蔥二號店","SHALLOT 紅蔥二號店","sea","",{ll:[25.009326,121.537386]}],
+["怪咖屋 THE WACKO HOUSE","怪咖屋THE WACKO HOUSE Brunch & Bar","brunch","",{ll:[25.021105,121.525820]}],
+["黛黛茶 DailyDae 公館秀泰店","黛黛茶 DailyDae公館秀泰店","drink","",{ll:[25.012721,121.535457]}],
+["進發家","進發家 台北公館店","rice","",{ll:[25.014162,121.533390]}],
+["樂富冰室 港式茶餐廳","樂富冰室-港式茶餐廳","cn","",{ll:[25.012967,121.535805]}],
+["蚵仔麵線臭豆腐","蚵仔麵線臭豆腐","snack","",{ll:[25.013806,121.534728]}],
+["山西刀削麵","山西刀削麵","noodle","",{ll:[25.014851,121.532921]}],
+["提拉米蘇精緻蛋糕","提拉米蘇精緻蛋糕","sweet","",{ll:[25.027756,121.543246]}],
+["嘎逼 GABI COFFEE","嘎逼GABI COFFEE-公館店","drink","",{ll:[25.014553,121.533242]}],
+["每日韓式飯捲","每日韓式飯捲","kr","",{ll:[25.019240,121.530082]}],
+["公館米粉湯","公館米粉湯","noodle","",{ll:[25.013588,121.535006]}],
+["劉家水煎包","劉家水煎包","snack","",{ll:[25.014573,121.533118]}],
+["可可園","可可園","snack","",{ll:[25.019187,121.530136]}],
+["墾丁蛋蛋ㄉㄨㄞ奶","墾丁蛋蛋ㄉㄨㄞ奶","drink","",{ll:[25.015300,121.532129]}],
+["ト乘輕食滷味 新生南店","ト乘輕食滷味 新生南店","snack","",{ll:[25.017576,121.533237]}],
+["泰街頭","泰街頭（不接受訂位）","sea","",{ll:[25.019732,121.532185],n:"不接受訂位"}],
+["台大水果吧","台大水果吧","sweet","",{ll:[25.019565,121.529745]}],
+["玉欣珍美食坊","玉欣珍美食坊","snack","",{ll:[25.025072,121.543667]}],
+["龍角 Dragon Horn 台電大樓店","龍角 Dragon Horn 台電大樓店","drink","",{ll:[25.019413,121.529901]}],
+["公館VEGAN素食麻辣臭豆腐","公館VEGAN素食麻辣臭豆腐-No.54號攤","snack","",{ll:[25.013259,121.535235],n:"夜市 54 號攤，素食"}],
+["大埔鐵板燒","大埔鐵板燒 公館店","cn","",{ll:[25.012191,121.535654]}],
+["鱷吐司 A Toast","鱷吐司 A Toast","brunch","",{ll:[25.015456,121.532675]}],
+["南城泰式料理","南城泰式料理(公館店)","sea","",{ll:[25.015080,121.532369]}],
+["甘蔗の媽媽","甘蔗の媽媽-台北公館店","drink","",{ll:[25.013917,121.533721]}],
+["金磚鴨莊 汀州店","金磚鴨莊汀州店","rice","",{ll:[25.021167,121.525099]}],
+["巴生仔大馬料理店","巴生仔大馬料理店","sea","",{ll:[25.016074,121.531653]}],
+["Popeyes 台大公館店","Popeyes Chicken 台大公館店","fast","",{ll:[25.017055,121.532359]}],
+["雪球咖啡","雪球咖啡 (公館店)","drink","",{ll:[25.014041,121.533943]}],
+["威宇牛排","威宇牛排 - 公館店","west","",{ll:[25.012979,121.535181]}],
+["維綸麵食館","維綸麵食館","noodle","",{ll:[25.012366,121.535523]}],
+["呈信鵝肉 科技大樓店","呈信鵝肉 科技大樓店","rice","10:30-20:30",{ll:[25.024895,121.541613],a:1,off:[0]}],
+["阿諾可麗餅","阿諾可麗餅","sweet","",{ll:[25.024846,121.528927]}],
+["老王炸烤","老王炸烤-公館店","snack","",{ll:[25.012574,121.535404]}],
+["鼎豐加熱滷味","鼎豐加熱滷味公館店","snack","",{ll:[25.012048,121.535523]}],
+["米澤製麵 YoUdon","米澤製麵YoUdon(台北公館店)-讚岐烏龍麵專門店","jp","",{ll:[25.012967,121.535805],n:"讚岐烏龍麵"}],
+["好雞匯鹹水雞","好雞匯鹹水雞-公館旗艦店","snack","",{ll:[25.014468,121.534272]}],
+["母女的店","母女的店","rice","",{ll:[25.015890,121.531974]}],
+["味自慢岩燒原塊牛排","味自慢岩燒原塊牛排","west","",{ll:[25.012446,121.535526]}],
+["炎弟炒飯鐵板燒","炎弟炒飯鐵板燒 - 公館店","cn","",{ll:[25.012103,121.535495]}],
+["刁先生台式脆皮車輪餅 古亭店","刁先生台式脆皮車輪餅","sweet","",{ll:[25.021226,121.527207],n:"純素／蛋奶素"}],
+["丼壽司","丼壽司","jp","",{ll:[25.015261,121.532145]}],
+["韓庭州韓國料理","韓庭州韓國料理","kr","",{ll:[25.019137,121.532940]}],
+["我們的家 우리집밥","我們的家- 우리집밥","kr","",{ll:[25.019816,121.532130]}],
+["餵Way! 商務便當","餵Way!-中正商務便當","rice","",{ll:[25.018783,121.527513]}],
+["順園小館","順園小館","cn","",{ll:[25.012306,121.535557]}],
+["熊大牛肉麵","熊大牛肉麵","noodle","",{ll:[25.018215,121.531650]}],
+["滇味小館 台電大樓店","滇味小館(台電大樓店)","cn","",{ll:[25.018216,121.531648]}],
+["埃及沙威瑪王","埃及沙威瑪王","west","",{ll:[25.017150,121.532131]}],
+["師大健康餐","師大健康餐","rice","",{ll:[25.025624,121.528600]}],
+["鍾式鍋燒麵","鍾式鍋燒麵","noodle","",{ll:[25.021379,121.525160]}],
+["龍泉深海鮮魚湯","龍泉深海鮮魚湯","cn","",{ll:[25.021936,121.528865]}],
+["麥子磨麵 台大店","麥子磨麵台大店","noodle","",{ll:[25.018655,121.531699]}],
+["延三溫體牛 黃記","延三溫體牛-黃記","pot","",{ll:[25.016776,121.530622]}],
+["黑丸關東煮","黑丸關東煮","snack","",{ll:[25.015858,121.532379]}],
+["白帝城川式滷味","白帝城川式滷味(公館店）","snack","",{ll:[25.012616,121.535426]}],
+["朝日食堂","朝日食堂 台科大","brunch","07:00-14:00",{ll:[25.011911,121.541030],off:[0,6],cp:"台科大 二教餐廳 B1",n:"早餐店"}],
+["擱再來海鮮快炒店","擱再來海鮮快炒店","cn","",{ll:[25.016612,121.530690]}],
+["花漾薇漫餐廳","花漾薇漫餐廳","west","",{ll:[25.016115,121.531526]}],
+["池先生 kopitiam premium","池先生 kopitiam premium (公館店)","sea","",{ll:[25.015976,121.531786]}],
+["小方塊韓式可頌鬆餅","小方塊韓式可頌鬆餅甜點食驗室","sweet","",{ll:[25.014843,121.532952]}],
+["瑪莉珍比薩 台大店","瑪莉珍比薩 台大店","west","",{ll:[25.019024,121.532940]}],
+["通哥日式串燒","通哥日式串燒","jp","",{ll:[25.013115,121.534960]}],
+["優卡輕食 捲餅專賣","優卡輕食 公館店","brunch","",{ll:[25.015975,121.532751]}],
+["首嚐嚼腸","首嚐嚼腸","snack","",{ll:[25.013865,121.534680]}],
+["艾茉蕾披薩店","艾茉蕾披薩店","west","",{ll:[25.012509,121.535740]}],
+["GUAVA 珍珠芭樂","GUAVA珍珠芭樂（公館夜市44號攤）","drink","",{ll:[25.013254,121.535089],n:"公館夜市 44 號攤"}],
+["莫宰羊 大安台大店","莫宰羊-大安台大店","pot","",{ll:[25.023889,121.534444]}],
+["Felicitas Pâtissérie","Felicitas Pâtissérie 精品蛋糕-法式甜點店","sweet","",{ll:[25.020386,121.533498]}],
+["La Soto 印尼料理","La Soto restoran indonesia, rumah makan indonesia","sea","",{ll:[25.017371,121.532751]}],
+["雞泰 鹹水雞・泰式雞","雞泰 鹹水雞","snack","",{ll:[25.014731,121.532849]}],
+["麥味登 北市台大店","麥味登 北市台大店","brunch","",{ll:[25.013249,121.535554]}],
+["達人手作 食飯食麵","達人手作 食飯食麵","rice","",{ll:[25.013937,121.534476]}],
+["阿二麻辣鹹水雞","阿二麻辣鹹水雞","snack","",{ll:[25.013654,121.534535]}],
+["芋芋甜點舖","芋芋甜點舖","sweet","",{ll:[25.019111,121.533306]}],
+["小飯廳","小飯廳","rice","",{ll:[25.017223,121.532565]}],
+["炸雞大獅 北市公館店","炸雞大獅 北市公館店","fast","",{ll:[25.014922,121.532748]}],
+["Miss Energy 能量小姐","Miss Energy 能量小姐 台北公館","rice","",{ll:[25.014759,121.533710],n:"低卡健身餐盒"}],
+["水療系 台北公館樂園","水療系-台北公館樂園","drink","",{ll:[25.016499,121.532105]}],
+["小旺號","小旺號 - 公館店","snack","",{ll:[25.013887,121.534323]}],
+["一品香魚丸米粉湯","一品香魚丸米粉湯","noodle","",{ll:[25.021169,121.528307]}],
+["Chillken","Chillken","fast","",{ll:[25.017348,121.532916]}],
+["菠蘿麵包 BOLO PAN","菠蘿麵包 ぼろパン BOLO PAN 公館店","sweet","",{ll:[25.014101,121.534664]}],
+["晨間廚房早午餐","晨間廚房早午餐","brunch","",{ll:[25.016538,121.530651]}],
+["霞飛驛歐法西餐","霞飛驛歐法西餐","west","",{ll:[25.020028,121.533469]}],
+["胖老爹美式炸雞 師大店","胖老爹美式炸雞 師大店","fast","",{ll:[25.019257,121.528158]}],
+["永豐盛 手工包子饅頭","永豐盛 手工包子饅頭專賣店","brunch","",{ll:[25.022377,121.528499]}],
+["亮亮餐盒","亮亮餐盒","rice","",{ll:[25.015858,121.532379]}],
+["劉記川味牛肉麵","劉記川味牛肉麵","noodle","",{ll:[25.015494,121.532532]}],
+["美而美早午餐","美而美早午餐","brunch","",{ll:[25.025888,121.528840]}],
+["Mr.WISH 公館水源店","Mr.WISH 希望好茶 公館水源店","drink","",{ll:[25.013863,121.530354]}],
+["酷瑪鐵板燒快餐","酷瑪鐵板燒快餐 - 公館店","cn","",{ll:[25.014166,121.534144]}],
+["小川西堂 北方清燉牛肉麵","小川西堂 - 北方清燉牛肉麵 泡饃","noodle","11:00-15:00,17:00-21:00",{ll:[25.016698,121.530655],a:1,u:"https://share.google/FvzmCP8ProO6yWrEZ",n:"羅斯福路三段 244 巷 13 號・北方清燉牛肉麵、泡饃、沾餅・電話 02-2367-8615"}],
+["炸物三兄弟 台大八舍店","炸物三兄弟（台大八舍店）","snack","17:30-00:30",{ll:[25.016970,121.544975],off:[6],a:1,u:"https://share.google/WkbPPgX5IptPHJhoL",n:"長興街 31 號，台大男八舍 1 樓福利社・鹹酥雞、炸物，價格便宜・週六公休・電話 0987-270-990"}],
+["轉角哥深夜食堂","轉角哥深夜食堂","snack","19:00-01:00",{ll:[25.015822,121.544731],off:[0],a:1,u:"https://share.google/KMI1ivcbgHawTGQKC",n:"長興街 50 號，台大男一舍旁學餐・炸物、炒飯炒麵宵夜，現場點餐・週日公休"}],
+["台大牛莊","台大牛莊","rice","11:00-14:00,17:00-20:30",{ll:[25.016047,121.532111],off:[6],a:1,u:"https://share.google/FcZ87ObFwkMERrGrH",n:"台式便當快餐・滷肉飯、排骨、雞腿、炒飯炒麵、牛肉麵・週六公休・電話 02-2367-7325"}],
+["CHICKEN RICE ONLY","CHICKEN RICE ONLY","rice","",{ll:[25.019417,121.531899],n:"海南雞飯"}],
+["Q Burger 文山萬和店","Q Burger 文山萬和店","brunch","06:00-13:30",{ll:[25.002040,121.538461],a:1,we:"06:00-14:00"}],
+["鳳城燒臘粵菜 百合店","鳳城燒臘粵菜 (百合店)","rice","11:00-20:30",{ll:[25.018187,121.531678],a:1}],
+["老胡記米粉湯","老胡記米粉湯","noodle","11:00-00:00",{ll:[25.0245,121.5442],a:1,n:"大安・60年老店，粗米粉吸滿大骨高湯，各種黑白切小菜隨便點都不踩雷。",dd:{"5":"11:00-01:00","6":"11:00-01:00"}}],
+["麵屋雞金 科技大樓店","麵屋雞金 (科技大樓店)","jp","11:30-03:00",{ll:[25.026,121.5428],a:1,n:"大安・濃厚醇香的雞白湯拉麵，還可以免費加麵或肉增量，宵夜救星！"}],
+["陸角蛋包飯 The Six","陸角蛋包飯 The Six","jp","11:30-14:00,17:00-20:30",{ll:[25.0238,121.545],a:1,n:"大安・招牌雙醬（咖哩+番茄肉醬）配上滑嫩歐姆蛋包，視覺味覺雙重享受。"}],
+["永和樓 韓式中華料理","永和樓 韓式中華料理","kr","11:30-14:00,17:00-21:00",{ll:[25.0271,121.546],a:1,n:"大安・韓劇標配！濃郁黑色的韓式炸醬麵，一定要配外酥內軟的糖醋肉。",off:[1]}],
+["來賓 印度餐廳","來賓 印度餐廳","west","11:30-14:30,17:30-21:30",{ll:[25.0258,121.5475],a:1,n:"大安・香料層次豐富的濃郁咖哩，現烤的蒜味烤餅沾著吃超級過癮。"}],
+["樂子 the Diner","樂子 the Diner","west","09:00-20:30",{ll:[25.029,121.542],a:1,n:"大安・台北經典美式早午餐，手工漢堡排多汁厚實，班尼迪克蛋也是必點。",dd:{"0":"09:00-21:00","5":"09:00-21:00","6":"09:00-21:00"}}],
+["I'm Pasta 和平店","I’m Pasta (和平店)","west","11:30-14:30,17:00-20:30",{ll:[25.0252,121.5415],a:1,n:"大安・學生最愛！平價且口味多樣的高 CP 值義大利麵，蒜香白酒蛤蜊很推。"}],
+["便當人 I'M BENTO","便當人 I'M BENTO","rice","11:00-14:00,17:00-20:00",{ll:[25.0268,121.548],a:1,n:"大安・包裝有質感的網美便當，主餐選項豐富且配菜乾淨不油膩。",off:[0]}],
+["七飯 SEVEN RICE","七飯 SEVEN RICE","rice","11:00-14:00,17:00-19:30",{ll:[25.0285,121.5455],a:1,n:"大安・想吃得無負擔選這間！舒肥肉品配上大量鮮蔬與藜麥飯，週末公休喔。",off:[0,6]}],
+["龍鹽酥雞 大安店","龍鹽酥雞 (大安店)","snack","16:00-00:30",{ll:[25.024,121.5422],a:1,n:"大安・深夜追劇必備！招牌無骨鹹酥雞配上滿滿九層塔與蒜碎，香氣逼人。",dd:{"5":"16:00-01:30","6":"16:00-01:30"}}],
+["維縈家鄉碳烤雞排","維縈家鄉碳烤雞排","snack","15:30-23:30",{ll:[25.023,121.5465],a:1,n:"大安・先炸過鎖住肉汁，再塗上獨門微甜醬汁碳烤，皮脆肉厚超罪惡。"}],
+["肉骨潘 巴生肉骨茶專賣","肉骨潘 台大公館店","sea","11:30-14:00,17:00-20:30",{ll:[25.0156951,121.5328123],we:"11:00-20:30",u:"https://maps.app.goo.gl/gfBcwrcjZ7z1mGiy6",n:"羅斯福路四段 12 巷 1 號・馬來西亞肉骨茶，也有豬腳、豬肚、麵線、油蔥飯、涼茶・電話 02-2365-6675"}],
+["稻盛咖哩","稻盛咖哩 羅斯福路三段302號","jp","11:00-21:30",{ll:[25.0162688,121.5324164],a:1,n:"羅斯福路三段 302 號・日式咖哩、炙燒、拉麵、豬排、炸物・價位偏高・電話 02-2365-0285"}],
+["華築麵館","華築麵館（麵食）","noodle","10:30-14:00,16:30-19:30",{ll:[25.0193372,121.5529879],off:[1],a:1,u:"https://share.google/qAgBtuP1u0EhSKPVB",n:"安居街 88 號，六張犁，離公館約 2 公里・炸醬麵、餛飩、小菜・週一公休・電話 02-2732-7907・Google 地圖目前標示暫時關閉，出發前先確認"}],
+["李記水餃","李記水餃","noodle","11:10-14:00,17:00-19:40",{ll:[25.0222021,121.5427889],off:[6],dd:{0:"11:30-14:00,17:15-19:40"},a:1,u:"https://share.google/uHWVKyoPCPfR4Uhs3",n:"和平東路二段 118 巷 54 弄 1 號・水餃、湯餃、酸辣湯・只收現金・週六公休・電話 02-2736-7202"}],
+["孫東寶牛排 大安羅斯福店","孫東寶牛排大安羅斯福店 羅斯福路三段277號","west","11:30-21:00",{ll:[25.0182539,121.531046],a:1,n:"羅斯福路三段277號・電話 02-2366-1799"}],
+["好吃好吃牛排","好吃好吃 羅斯福路三段316巷16號2樓","west","11:30-14:00,17:30-20:00",{ll:[25.0154479,121.5323482],we:"11:30-14:30,17:30-21:00",dd:{"1":"18:00-21:00"},a:1,n:"羅斯福路三段316巷16號2樓・電話 02-2362-9538"}],
+["塊雞師食務所","塊雞師食務所 Achicken Firm 羅斯福路四段146號","sea","11:30-15:00,16:30-22:00",{ll:[25.0127434,121.53599],a:1,n:"羅斯福路四段146號・電話 02-2365-0300"}],
+["道楽製麵所","道楽製麵所 汀州路三段160巷4-1號","jp","12:00-14:00,17:00-21:00",{ll:[25.0132988,121.5340903],a:1,n:"汀州路三段160巷4-1號・電話 02-2368-3258"}],
+["隱家拉麵","隱家拉麵 公館店 羅斯福路四段52巷1之1號","jp","11:30-14:00,16:30-22:00",{ll:[25.0146655,121.5334],a:1,n:"羅斯福路四段52巷1之1號・電話 02-2368-4555"}],
+["墨洋拉麵","墨洋拉麵 羅斯福路四段136巷4號10號","jp","11:00-21:00",{ll:[25.0126444,121.5354345],dd:{"5":"11:00-22:00","6":"11:00-22:00"},a:1,n:"羅斯福路四段136巷4號10號"}],
+["鷹流東京醬油拉麵 極匠 公館店","鷹流東京醬油拉麵-極匠(公館店) 汀州路三段104巷4號","jp","15:00-21:00",{ll:[25.0141758,121.5331762],we:"11:30-21:00",a:1,n:"汀州路三段104巷4號"}],
+["Mr. 拉麵 公館店","Mr. 拉麵公館店 羅斯福路三段316巷9弄2號1樓","jp","11:30-21:00",{ll:[25.0155988,121.5320582],a:1,n:"羅斯福路三段316巷9弄2號1樓・電話 02-2367-9060"}],
+["一川鍋燒麵","一川鍋燒麵 羅斯福路四段136巷4號1之4號","noodle","11:30-14:00,17:30-22:30",{ll:[25.0128656,121.535685],we:"17:30-22:30",a:1,n:"羅斯福路四段136巷4號1之4號"}],
+["燒肉政宗 中正店","中正 燒肉政宗 YAKINIKU MASAMUNE 羅斯福路四段50-1號1樓","jp","12:00-21:30",{ll:[25.0149029,121.53364],off:[1,2],a:1,n:"羅斯福路四段50-1號1樓・電話 02-2367-2759"}],
+["無鍋不樂","無鍋不樂 羅斯福路四段78巷1弄3號","pot","11:30-22:00",{ll:[25.0140624,121.5343411],a:1,n:"羅斯福路四段78巷1弄3號・電話 02-2368-1330"}],
+["法點法食","法點法食 汀州路三段210號1樓","sweet","11:00-19:00",{ll:[25.0120498,121.5355277],a:1,n:"汀州路三段210號1樓・電話 02-2368-9590"}],
+["金雞園","金雞園 羅斯福路三段316巷8弄3之1號","cn","11:00-22:00",{ll:[25.0157159,121.5326235],off:[2],a:1,n:"羅斯福路三段316巷8弄3之1號・電話 02-2368-0698"}],
+["潭鮮台南虱目魚","潭鮮台南虱目魚 羅斯福路三段282號1樓","cn","11:00-15:30,16:30-21:30",{ll:[25.0164986,121.5321045],a:1,n:"羅斯福路三段282號1樓・電話 02-2365-5999"}],
+["大水元","大水元 羅斯福路四段92號","rice","10:00-19:00",{ll:[25.0134438,121.534787],off:[0,1],a:1,n:"羅斯福路四段92號・電話 0978-512-566"}],
+["Este día 古巴三明治","Este día 這一天異國廚房 古巴三明治 羅斯福路三段244巷15號","west","11:00-14:00,17:00-21:00",{ll:[25.0167308,121.5305679],we:"11:00-21:30",off:[1],dd:{"5":"11:00-14:00,17:00-21:30"},a:1,n:"羅斯福路三段244巷15號・電話 02-2365-0651"}],
+["卡帛素食烘焙","卡帛素食烘培 總店 復興南路二段308巷5號","brunch","08:00-21:30",{ll:[25.0236612,121.542976],a:1,n:"復興南路二段308巷5號・電話 02-2733-6819"}],
+["樂和牛排館","樂和牛排館 和平東路二段118巷4弄2號之一","west","11:30-22:00",{ll:[25.0241977,121.5427926],a:1,n:"和平東路二段118巷4弄2號之一・電話 02-2737-0600"}],
+["瀧厚炙燒熟成牛排 大安店","瀧厚炙燒熟成牛排 臺北.大安店 和平東路二段183號","west","11:30-14:30,17:00-22:00",{ll:[25.0252936,121.5419408],a:1,n:"和平東路二段183號・電話 02-2701-5885"}],
+["阿孟石碗燒河粉","阿孟石碗燒河粉 和平東路二段118巷69號","sea","11:00-14:00,17:00-20:00",{ll:[25.0218586,121.5429563],off:[6],a:1,n:"和平東路二段118巷69號・電話 02-2738-0286"}],
+["憶馬當鮮 馬來西亞料理","憶馬當鮮 馬來西亞風味料理 和平東路二段118巷61號","sea","11:30-14:00,17:00-20:00",{ll:[25.022337,121.5429193],off:[5,6],a:1,n:"和平東路二段118巷61號・電話 02-2377-3899"}],
+["林記海南雞飯 和平店","林記海南雞飯 和平店 和平東路二段118巷65號1樓","sea","11:00-21:00",{ll:[25.0220747,121.5429661],a:1,n:"和平東路二段118巷65號1樓・電話 02-2377-1155"}],
+["池先生 大安店","池先生(大安店） 復興南路二段385號","sea","11:30-20:30",{ll:[25.0221749,121.5435367],a:1,n:"復興南路二段385號・電話 02-2738-9255"}],
+["壹之穴沾麵專門店","壹之穴沾麵專門店 復興南路二段350號","jp","12:00-14:00,17:00-20:00",{ll:[25.0221516,121.5431571],off:[1],a:1,n:"復興南路二段350號・電話 02-2377-6326"}],
+["文哥 巷仔口米粉湯","文哥 巷仔口米粉湯 和平東路二段118巷48號","noodle","10:30-14:00,16:00-20:00",{ll:[25.0226197,121.5427975],off:[0,6],a:1,n:"和平東路二段118巷48號・電話 02-2737-0523"}],
+["四面八方","四面八方 復興南路二段340巷10號","noodle","11:00-20:30",{ll:[25.0226164,121.5426419],a:1,n:"復興南路二段340巷10號・電話 02-2378-8708"}],
+["二八麵堂","二八麵堂 和平東路二段118巷65-4號","noodle","11:00-14:00,17:00-20:00",{ll:[25.0219934,121.542907],off:[0],a:1,n:"和平東路二段118巷65-4號・電話 02-2738-5035"}],
+["五九麵館 和平店","五九麵館 和平東路二段118巷59號","noodle","11:00-14:00,17:00-20:00",{ll:[25.0224574,121.5429147],off:[0],a:1,n:"和平東路二段118巷59號・電話 02-2736-6759"}],
+["馬祖麵館 台大118巷店","馬祖麵館（台大118巷店） 和平東路二段118巷49號","noodle","09:30-21:00",{ll:[25.0227965,121.5429519],a:1,n:"和平東路二段118巷49號・電話 02-2735-1862"}],
+["芝鄉涼麵","芝鄉涼麵 和平東路二段311巷26號","noodle","06:30-19:30",{ll:[25.0255244,121.5450476],dd:{"0":"06:30-14:00","1":"06:30-14:00"},a:1,n:"和平東路二段311巷26號・電話 02-2700-3080"}],
+["蘇草salvia","蘇草salvia 辛亥路二段209號1樓","brunch","10:00-20:30",{ll:[25.0216421,121.5424404],off:[0,5,6],a:1,n:"辛亥路二段209號1樓・電話 02-2377-2289"}],
+["耍性子 Xai Xing Dé","耍性子 Xai Xing Dé 和平東路二段118巷54弄21號","brunch","12:00-14:00,18:00-20:00",{ll:[25.0221515,121.5419529],off:[0,6],a:1,n:"和平東路二段118巷54弄21號・電話 02-2709-0104"}],
+["餃子酒場晴屋","餃子酒場 晴屋 和平東路二段118巷38號","jp","11:30-14:30,16:30-21:00",{ll:[25.023034,121.542796],a:1,n:"和平東路二段118巷38號・電話 02-2736-9193"}],
+["笑嘻嘻港式現炒飯麵","笑嘻嘻港式現炒飯麵 和平東路二段118巷59號","cn","11:00-14:00,17:00-20:00",{ll:[25.0224172,121.5429075],off:[0,4],a:1,n:"和平東路二段118巷59號・電話 02-2738-6850"}],
+["香港三民燒臘 復興店","香港三民燒臘復興店 復興南路二段346號","rice","10:30-19:40",{ll:[25.022279,121.5431995],off:[6],a:1,n:"復興南路二段346號・電話 02-2377-0708"}],
+["願有記 台大店","願有記台大店 復興南路二段340巷7號","cn","11:30-20:00",{ll:[25.0227754,121.5426263],off:[0],a:1,n:"復興南路二段340巷7號・電話 02-8732-8282"}],
+["西藏廚房","西藏廚房 和平東路二段217號","cn","11:30-14:00,17:00-21:00",{ll:[25.0251746,121.5425602],off:[1],a:1,n:"和平東路二段217號・電話 02-2705-4770"}],
+["搗飛豆花","搗飛豆花 和平東路二段118巷47號","sweet","12:00-22:30",{ll:[25.0228962,121.5429263],dd:{"0":"13:00-21:00","6":"13:30-21:30"},a:1,n:"和平東路二段118巷47號・電話 02-2735-4570"}],
+["唯雞館","唯雞館 和平東路二段118巷39號1樓","rice","11:30-13:30,17:00-19:30",{ll:[25.0232525,121.5429819],off:[0,6],a:1,n:"和平東路二段118巷39號1樓・電話 0963-493-131"}],
+["金鳳大飯店 和平科技","金鳳大飯店-和平科技 和平東路二段118巷44號","cn","11:00-14:00,17:00-20:00",{ll:[25.0229352,121.5427545],off:[0,6],a:1,n:"和平東路二段118巷44號"}],
+["潭莊小卷米粉","潭莊小卷米粉 復興南路二段336號","noodle","10:00-21:30",{ll:[25.0227887,121.5432014],a:1,n:"復興南路二段336號・電話 02-2738-2676"}],
+["泔 米食堂","泔 米食堂 和平東路二段175巷12號","rice","11:30-14:00,17:30-20:00",{ll:[25.0255567,121.5417385],off:[4],a:1,n:"和平東路二段175巷12號・電話 0905-244-754"}],
+["1212小食堂","1212小食堂 和平東路二段118巷54弄9號","rice","11:30-14:00,17:00-20:00",{ll:[25.0221114,121.5424558],off:[0,6],a:1,n:"和平東路二段118巷54弄9號・電話 02-2736-2099"}],
+["Stoppage Time 補時","Stoppage Time 補時 和平東路二段96巷15弄30號","brunch","11:00-22:00",{ll:[25.0232708,121.542277],a:1,n:"和平東路二段96巷15弄30號・電話 02-2736-6506"}],
+["BeansLab coffee 豆研咖啡館","BeansLab coffee 豆研咖啡館 辛亥路二段171巷6弄6號","drink","08:30-18:00",{ll:[25.0219185,121.5408509],dd:{"0":"09:00-17:00"},a:1,n:"辛亥路二段171巷6弄6號・電話 02-2739-6600"}],
+["八分目珈琲","八分目珈琲 辛亥路二段171巷27號","drink","07:30-16:00",{ll:[25.0228425,121.5411731],off:[0],dd:{"6":"08:00-16:00"},a:1,n:"辛亥路二段171巷27號"}],
+["點亮咖啡","點亮咖啡 和平東路二段96巷17弄6號1樓","drink","13:00-18:30",{ll:[25.0230213,121.5414238],we:"12:30-18:30",dd:{"4":"12:30-18:30","5":"12:30-18:30"},a:1,n:"和平東路二段96巷17弄6號1樓・電話 02-2732-3848"}],
+["安好食 和平店","安好食 和平店 辛亥路二段201號1樓","brunch","07:00-13:50",{ll:[25.021664,121.5421349],we:"08:00-14:30",a:1,n:"辛亥路二段201號1樓・電話 02-2738-4185"}],
+["老哥雞肉飯乾拌麵","老哥雞肉飯乾拌麵 和平東路二段118巷36號","rice","11:00-14:30,16:30-20:30",{ll:[25.0231887,121.5427861],off:[0],a:1,n:"和平東路二段118巷36號・電話 02-2737-5859"}],
+["話一隻雞 大安店","話一隻雞大安店 復興南路二段358號1樓","rice","11:30-14:00,17:00-20:00",{ll:[25.0219157,121.5431927],a:1,n:"復興南路二段358號1樓・電話 02-2737-5427"}],
+["鑫吉野烤肉飯 大安和平店","鑫吉野烤肉飯-大安和平店 和平東路二段118巷61-1號","rice","09:00-20:30",{ll:[25.022235,121.5429257],off:[0],dd:{"1":"09:00-20:00"},a:1,n:"和平東路二段118巷61-1號・電話 02-2737-2227"}],
+["台灣第一腿 泰式碳烤","台灣第一腿 和平東路二段118巷73號","rice","10:00-20:00",{ll:[25.0217859,121.5429219],a:1,n:"和平東路二段118巷73號・電話 02-8732-7713"}],
+["小圓村","小圓村 和平東路二段118巷41號","rice","11:00-14:00,17:00-20:00",{ll:[25.0230909,121.5429215],off:[0,6],a:1,n:"和平東路二段118巷41號・電話 02-2737-5951"}],
+["邦食堂","邦食堂 和平東路二段96巷17弄28號","rice","11:30-14:00,17:30-20:00",{ll:[25.0229376,121.542613],off:[0,6],a:1,n:"和平東路二段96巷17弄28號・電話 02-2736-1316"}],
+["叮叮食堂","叮叮食堂 和平東路二段118巷71號","rice","11:30-14:00,17:00-19:30",{ll:[25.0218305,121.5429159],off:[6],a:1,n:"和平東路二段118巷71號・電話 02-2738-0620"}],
+["親來食堂","親來食堂 和平東路二段118巷52弄14號","rice","11:30-14:00",{ll:[25.0222386,121.5422961],off:[0,5,6],a:1,n:"和平東路二段118巷52弄14號・電話 02-2738-0100"}],
+["滇味小廚","滇味小廚 復興南路二段340巷5號","cn","11:00-14:00,17:00-21:00",{ll:[25.0228271,121.5428091],we:"11:00-14:30,17:00-21:00",a:1,n:"復興南路二段340巷5號・電話 02-2736-4269"}],
+["Barkers","Barkers 和平東路二段118巷41號","west","11:00-14:30,16:30-20:30",{ll:[25.0231059,121.5429397],off:[0],a:1,n:"和平東路二段118巷41號・電話 02-2377-3238"}],
+["芝加哥比薩","芝加哥比薩 復興南路二段379號","west","11:00-20:00",{ll:[25.0222665,121.5435347],off:[0],a:1,n:"復興南路二段379號・電話 02-2707-2121"}],
+["藝素佳素食","藝素佳素食 基隆路四段43號","rice","11:00-13:00,17:00-19:30",{ll:[25.0120205,121.5408688],off:[0,6],a:1,cp:"台科大 第三餐廳 B1",n:"基隆路四段43號，台科大第三餐廳穿過管理學院左轉至 B1"}],
+["食香園素食館","食香園素食館 羅斯福路四段1號第一學生活動中心","rice","11:00-14:00,16:30-19:00",{ll:[25.0180576,121.540306],off:[0,6],a:1,cp:"台大 第一活動中心",n:"羅斯福路四段1號第一學生活動中心・電話 02-2368-7839"}],
+["龐德羅莎 台大店","龐德羅莎(台大店) 羅斯福路四段85號管理學院第二活動中心二樓","west","11:30-15:00,17:30-21:00",{ll:[25.013051,121.5367739],we:"11:00-21:00",a:1,cp:"台大 管院二活",n:"羅斯福路四段85號管理學院第二活動中心二樓・電話 02-2366-0046"}],
+["SUBWAY 台大店","SUBWAY 台大店 羅斯福路四段85號","fast","08:00-22:00",{ll:[25.0130656,121.5365379],a:1,cp:"台大 管院",n:"羅斯福路四段85號・電話 02-3365-2629"}],
+["麥當勞 台大餐廳","麥當勞-台北台大餐廳 羅斯福路四段1號第一學生活動中心","fast","07:00-22:00",{ll:[25.0182998,121.5401944],a:1,cp:"台大 第一活動中心",n:"羅斯福路四段1號第一學生活動中心・電話 02-2362-1290"}],
+["御喜自助餐","御喜自助餐 台大 羅斯福路四段1號","rice","10:30-14:30,16:30-20:00",{ll:[25.0181743,121.5401937],a:1,cp:"台大 第一活動中心",n:"羅斯福路四段1號・電話 02-2367-0387"}],
+["男一快餐 我家廚房","男一快餐（我家廚房） 羅斯福路四段1號","rice","11:00-14:00,16:30-19:30",{ll:[25.0159743,121.544724],off:[6],a:1,cp:"台大 男一舍",n:"羅斯福路四段1號"}],
+["女九餐廳","女九餐廳 台大 羅斯福路四段1號","rice","10:40-13:55,16:40-19:30",{ll:[25.0195299,121.5394752],off:[0,6],a:1,cp:"台大 女九舍",n:"羅斯福路四段1號・電話 02-2366-0622"}],
+["祥賀魯肉飯","祥賀魯肉飯 長興街50號","rice","11:00-13:30,17:00-20:00",{ll:[25.0159844,121.5447159],off:[0],a:1,n:"長興街50號・電話 0928-623-852"}],
+["好呷拉麵 師大店","好呷拉麵 師大 師大路49巷12-1號","jp","11:30-14:30,17:00-22:30",{ll:[25.0241628,121.5292501],a:1,n:"師大路49巷12-1號"}],
+["欒樹下書房咖啡","欒樹下書房/咖啡 溫州街24號","brunch","10:30-22:30",{ll:[25.023319,121.533193],dd:{"0":"10:30-21:00","1":"10:30-21:00"},a:1,n:"溫州街24號・電話 02-2369-3333"}],
+["難吃 2019","難吃 2019 師大路 師大路125號1樓","rice","11:20-21:00",{ll:[25.0218531,121.528307],off:[0],a:1,n:"師大路125號1樓・電話 02-2363-7861"}],
+["稻咖哩","稻咖哩 溫州街79號 溫州街79號","jp","11:30-14:30,17:00-21:00",{ll:[25.0199922,121.5330537],dd:{"1":"17:00-21:00"},a:1,n:"溫州街79號（不是稻盛咖哩）・電話 02-2363-7439"}],
+["爭鮮迴轉壽司 台大店","爭鮮迴轉壽司 新生南路三段88-4號 新生南路三段88-4號","jp","11:00-21:30",{ll:[25.018011,121.5333137],a:1,n:"新生南路三段88-4號・電話 02-2364-0633"}],
+["蘇活義大利麵坊","蘇活義大利麵坊 新生南路三段60巷3號","west","11:30-14:30,17:00-20:30",{ll:[25.0201304,121.5335261],off:[4],a:1,n:"新生南路三段60巷3號・電話 02-3365-3208"}],
+["金晶雞","金晶雞 GINGIN CHICKEN 忠孝東路一段166號1樓","sea","12:00-15:30,17:00-21:00",{ll:[25.043902,121.5261477],a:1,n:"忠孝東路一段166號1樓，台大醫院附近，離公館約 3 公里・電話 02-2356-8990"}],
+["大一女美食餐廳","大一女美食餐廳 舟山路280巷","rice","07:00-14:30,16:30-19:30",{ll:[25.0150576,121.5350676],off:[0,6],a:1,cp:"台大 大一女舍",n:"舟山路280巷・電話 02-8369-5637"}],
+["阿英滷肉飯","阿英滷肉飯 溫州街74巷5弄1號","rice","11:30-13:00,17:00-19:00",{ll:[25.0195447,121.531992],off:[6],a:1,n:"溫州街74巷5弄1號・電話 02-2368-9927"}]
+];
+
+const CATS=[["rice","飯・便當"],["noodle","麵・餃・粥"],["cn","中式・熱炒"],["jp","日式"],["kr","韓式"],["sea","南洋・越泰"],["pot","火鍋・麻辣"],["west","西式・異國"],["fast","速食・炸雞"],["brunch","早餐・早午餐"],["snack","小吃・宵夜"],["sweet","甜點"],["drink","飲料・咖啡"]];
+const CATL=Object.fromEntries(CATS);
+const MEALS=["rice","noodle","cn","jp","kr","sea","pot","west","fast","brunch","snack"];
+const MODES=[["now","現在",null],["bf","早餐","08:00"],["lunch","午餐","12:00"],["tea","下午","15:00"],["dinner","晚餐","18:30"],["late","宵夜","23:30"],["any","不限",null]];
+const DOW="日一二三四五六";
+
+const toMin=s=>{const [h,m]=s.split(":").map(Number);return h*60+m};
+const parse=s=>!s?null:s.split(",").map(p=>{let [a,b]=p.split("-").map(toMin);if(b<=a)b+=1440;return[a,b]});
+const STORES=RAW.map((r,i)=>{const o=r[4]||{};return{id:i,name:r[0],q:r[1],u:(r[4]||{}).u||null,cat:r[2],lat:o.ll?o.ll[0]:null,lng:o.ll?o.ll[1]:null,h:parse(r[3]),we:o.we?parse(o.we):null,dd:o.dd?Object.fromEntries(Object.entries(o.dd).map(([d,v])=>[d,parse(v)])):null,off:o.off||[],a:!!o.a,n:o.n||"",cp:o.cp||"",nomap:!!o.nomap}});
+
+/* state */
+const LS="gg-eat-v2";
+let st={cats:MEALS.slice(),mode:"now",out:[],hist:[],unk:false,near:null,rad:0,listOpen:false,v:0};
+const PLACES=[["gongguan","公館站",25.01467,121.53436],["ntu","台大正門",25.01739,121.53395],["lib","台大總圖",25.01741,121.54034],["shuiyuan","水源市場",25.01350,121.53490],["taipower","台電大樓站",25.02082,121.52826],["ntust","台科大",25.01341,121.54152],["ntnu","師大分部",25.00750,121.53740],["techbldg","科技大樓站",25.02613,121.54343]];
+const RADS=[0,300,500,800,1200];
+let gps=null,locating=false,nearMsg="",nearErr=false;
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s)st=Object.assign(st,s)}catch(e){}
+if(!st.v){const fix=a=>(a||[]).filter(n=>n!==121).map(n=>n>121?n-1:n);st.out=fix(st.out);st.hist=fix(st.hist);st.v=1}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+let query="";
+
+function taipeiNow(){
+  const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",weekday:"short",hourCycle:"h23"}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value;
+  const wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  return{dow:wd,t:Number(g("hour"))*60+Number(g("minute"))};
+}
+function when(){
+  const n=taipeiNow();const m=MODES.find(x=>x[0]===st.mode);
+  if(st.mode==="any")return{any:true,dow:n.dow,t:n.t};
+  if(m[2])return{dow:n.dow,t:toMin(m[2]),preset:true};
+  return n;
+}
+const slots=(s,d)=>s.off.includes(d)?null:(s.dd&&s.dd[d]?s.dd[d]:((d===0||d===6)&&s.we?s.we:s.h));
+function openInfo(s,d,t){
+  const sl=slots(s,d);
+  if(sl)for(const [a,b] of sl){if(t>=a&&t<b)return{open:true,left:b-t}}
+  const pd=(d+6)%7,ps=slots(s,pd);
+  if(ps)for(const [a,b] of ps){if(b>1440&&t+1440>=a&&t+1440<b)return{open:true,left:b-t-1440}}
+  return{open:false,dayOff:!sl};
+}
+function status(s,w){
+  if(!s.h)return{k:"unk",txt:"時間未確認",ok:w.any||st.unk};
+  if(w.any)return{k:"any",txt:"",ok:true};
+  const o=openInfo(s,w.dow,w.t);
+  if(o.open){
+    if(!w.preset&&o.left<=40)return{k:"soon",txt:`${o.left} 分後打烊`,ok:true};
+    return{k:"open",txt:w.preset?"該時段有開":"營業中",ok:true};
+  }
+  return{k:o.dayOff?"off":"closed",txt:o.dayOff?"今天公休":(w.preset?"該時段沒開":"休息中"),ok:false};
+}
+const hm=m=>{m=m%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const fmt=sl=>sl.map(([a,b])=>(a===0&&b>=1440)?"24 小時":`${hm(a)}–${b===1440?"24:00":hm(b)}`).join("  ·  ");
+const offText=s=>{if(!s.off.length)return"";const o=[1,2,3,4,5,6,0].filter(d=>s.off.includes(d));
+  if(o.length===2&&o[0]===6&&o[1]===0)return"週末公休";return"週"+o.map(d=>DOW[d]).join("、")+"公休"};
+function hoursText(s,d){
+  if(!s.h)return"營業時間未確認";
+  const off=offText(s);
+  let t=s.we?`平日 ${fmt(s.h)}　假日 ${fmt(s.we)}`:fmt(s.h);
+  if(s.dd)t+=Object.entries(s.dd).map(([d,v])=>`・週${DOW[d]} ${fmt(v)}`).join("");
+  return off?`${t}・${off}`:t;
+}
+function weekHTML(s,w){
+  if(!s.h)return"";
+  return`<div class="week" aria-label="每週營業日">${[1,2,3,4,5,6,0].map(d=>`<span class="${s.off.includes(d)?"wk-off":"wk-on"}${d===w.dow?" wk-today":""}" title="週${DOW[d]}${s.off.includes(d)?"公休":"有開"}">${DOW[d]}</span>`).join("")}</div>`;
+}
+const mapURL=s=>s.u||"https://maps.google.com/?q="+encodeURIComponent(s.q);
+const cnNum=n=>{const d="〇一二三四五六七八九";if(n<10)return d[n];if(n<20)return"十"+(n%10?d[n%10]:"");if(n<100)return d[Math.floor(n/10)]+"十"+(n%10?d[n%10]:"");const h=Math.floor(n/100),r=n%100;return d[h]+"百"+(r===0?"":r<10?"〇"+d[r]:(r<20?"一":"")+cnNum(r))};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function origin(){
+  if(st.near==="gps")return gps?{lat:gps.lat,lng:gps.lng,label:"你的位置"}:null;
+  const p=PLACES.find(x=>x[0]===st.near);return p?{lat:p[2],lng:p[3],label:p[1]}:null;
+}
+function dist(s,o){
+  if(!o||s.lat==null)return null;
+  const R=6371000,r=Math.PI/180,dl=(s.lat-o.lat)*r,dn=(s.lng-o.lng)*r;
+  const a=Math.sin(dl/2)**2+Math.cos(o.lat*r)*Math.cos(s.lat*r)*Math.sin(dn/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+const walk=d=>Math.max(1,Math.round(d*1.3/75));
+const fmtD=d=>d<1000?`${Math.round(d/10)*10} m`:`${(d/1000).toFixed(1)} km`;
+function near(s,o){
+  if(!o||!st.rad)return true;
+  const d=dist(s,o);return d!=null&&d<=st.rad;
+}
+const $=id=>document.getElementById(id);
+const ICON_PIN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const ICON_X='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const ICON_RE='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>';
+
+function pool(){
+  const w=when(),o=origin();
+  return STORES.filter(s=>st.cats.includes(s.cat)&&!st.out.includes(s.id)&&status(s,w).ok&&near(s,o));
+}
+const ICON_GPS='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
+function renderNear(){
+  const gpsLabel=locating?"定位中…":(st.near==="gps"&&gps?"你的位置":"用我的位置");
+  $("places").innerHTML=`<button type="button" class="chip gps" data-p="gps" aria-pressed="${st.near==="gps"}">${ICON_GPS}${gpsLabel}</button>`+
+    PLACES.map(([k,l])=>`<button type="button" class="chip" data-p="${k}" aria-pressed="${st.near===k}">${l}</button>`).join("");
+  const o=origin();
+  $("rads").innerHTML=RADS.map(r=>`<button type="button" data-r="${r}" aria-pressed="${st.rad===r}" ${!o&&r?"disabled":""}>${r?fmtD(r):"不限"}<small>${r?`走 ${walk(r)} 分內`:"距離"}</small></button>`).join("");
+  const el=$("nearStatus");el.classList.toggle("err",nearErr);
+  el.textContent=nearMsg||(o?(st.near==="gps"&&gps?`定位誤差約 ${fmtD(gps.acc)}`:"以地標為起點"):"先選起點，再選範圍");
+}
+
+function renderModes(){
+  $("modes").innerHTML=MODES.map(([k,l,t])=>{
+    const sub=k==="now"?hm(taipeiNow().t):k==="any"?"全部":t;
+    return`<button type="button" data-m="${k}" aria-pressed="${st.mode===k}">${l}<small>${sub}</small></button>`}).join("");
+}
+function renderCats(){
+  const w=when(),o=origin();
+  $("cats").innerHTML=CATS.map(([k,l])=>{
+    const c=STORES.filter(s=>s.cat===k&&!st.out.includes(s.id)&&status(s,w).ok&&near(s,o)).length;
+    return`<button type="button" class="chip" data-c="${k}" aria-pressed="${st.cats.includes(k)}">${l}<small>${c}</small></button>`}).join("");
+}
+function rowHTML(s,w,o){
+  let x=status(s,w);const out=st.out.includes(s.id),d=dist(s,o);
+  if(x.ok&&!near(s,o))x={k:"off",txt:"超出範圍",ok:false};
+  return`<li class="row ${x.ok?"":"closed"} ${out?"out":""}">
+    <div class="row-main">
+      <div class="row-name">${s.nomap?`<span>${esc(s.name)}</span>`:`<a href="${mapURL(s)}" target="_blank" rel="noopener">${esc(s.name)}</a>`}${x.txt?`<span class="pill st-${x.k}">${x.txt}</span>`:""}</div>
+      <div class="row-meta">${s.cp?`<span class="camp">${esc(s.cp)}</span>`:""}${d!=null?`<span class="d">${fmtD(d)}・走 ${walk(d)} 分</span>`:""}<span>${CATL[s.cat]}</span><span class="t">${hoursText(s,w.dow)}</span>${s.a?'<span class="approx">約</span>':""}${s.n?`<span>${esc(s.n)}</span>`:""}</div>
+    </div>
+    <button type="button" class="x" data-x="${s.id}">${out?"恢復":"排除"}</button></li>`;
+}
+function renderList(){
+  const w=when(),o=origin();
+  const qq=query.trim().toLowerCase();
+  let rows=STORES.filter(s=>st.cats.includes(s.cat)&&(!qq||s.name.toLowerCase().includes(qq)||CATL[s.cat].includes(qq)||s.n.includes(qq)||s.cp.includes(qq)));
+  if(o)rows=rows.slice().sort((a,b)=>(dist(a,o)??1e9)-(dist(b,o)??1e9));
+  const on=rows.filter(s=>status(s,w).ok&&near(s,o)&&!st.out.includes(s.id));
+  const rest=rows.filter(s=>!on.includes(s));
+  let h=on.map(s=>rowHTML(s,w,o)).join("");
+  const why=[w.any?"":"沒開",o&&st.rad?"太遠":"","已排除"].filter(Boolean).join("、");
+  if(rest.length)h+=`<li class="sep">${why} · ${rest.length}</li>`+rest.map(s=>rowHTML(s,w,o)).join("");
+  if(!rows.length)h=`<li class="empty">${st.cats.length?"找不到符合的店名。":"還沒選任何類別，先在上面點幾個。"}</li>`;
+  $("list").innerHTML=h;
+  $("listTitle").textContent=`店家名單 · ${rows.length} 家${on.length!==rows.length?`，可抽 ${on.length}`:""}`;
+  $("fold").setAttribute("aria-expanded",String(!!st.listOpen));$("listBody").hidden=!st.listOpen;
+  $("restore").hidden=!st.out.length;
+  $("restore").textContent=`恢復排除的 ${st.out.length} 家`;
+}
+function renderPool(){
+  const n=pool().length,m=MODES.find(x=>x[0]===st.mode)[1];
+  const u=STORES.filter(s=>!s.h&&st.cats.includes(s.cat)&&!st.out.includes(s.id)).length;
+  $("unk").checked=st.unk;$("unk").disabled=st.mode==="any";
+  $("unkLabel").textContent=st.mode==="any"?`不限時段時，時間未確認的 ${u} 家也會抽到`:`營業時間還沒確認的 ${u} 家也抽`;
+  const o=origin(),nr=o&&st.rad?`・${o.label} ${fmtD(st.rad)} 內`:"";
+  $("pool").innerHTML=n?`${m==="不限"?"不限時段":m}${nr}・符合條件 <b>${n}</b> 家`:`${m}${nr}沒有符合的店，放寬距離、多選幾個類別或換個時段`;
+  $("go").disabled=!n;
+}
+function renderRecent(){
+  const names=st.hist.map(id=>STORES[id]).filter(Boolean);
+  $("recentWrap").hidden=!names.length;
+  $("recent").innerHTML=names.map(s=>`<li>${esc(s.name)}</li>`).join("");
+}
+function renderClock(){
+  const n=taipeiNow();
+  $("clock").innerHTML=`台北時間 <b>週${DOW[n.dow]} ${hm(n.t)}</b>`;
+}
+function renderAll(){renderClock();renderNear();renderModes();renderCats();renderList();renderPool();renderRecent()}
+
+/* slip */
+let current=null,rolling=false;
+function showSlip(s,final){
+  const w=when(),x=status(s,w);
+  $("slipNo").textContent=`公館第${cnNum(s.id+1)}籤`;
+  $("slipCat").textContent=CATL[s.cat]+(s.cp?"・"+s.cp:"");
+  $("slipName").textContent=s.name;
+  if(!final){$("slipHours").textContent="";$("slipNote").innerHTML="";$("slipActs").innerHTML="";return}
+  $("slipHours").innerHTML=`${hoursText(s,w.dow)}${s.a?"（約）":""}`+(x.txt?` <span class="pill">${x.txt}</span>`:"")+weekHTML(s,w);
+  const o=origin(),d=dist(s,o);
+  $("slipNote").innerHTML=(d!=null?`<div class="slip-dist">${ICON_PIN}離${esc(o.label)} ${fmtD(d)}・步行約 ${walk(d)} 分</div>`:"")+esc(s.n);
+  $("slipActs").innerHTML=`${s.nomap?"":`<a href="${mapURL(s)}" target="_blank" rel="noopener">${ICON_PIN}開地圖</a>`}<button type="button" id="nope">${ICON_X}不要這家</button>`;
+  $("nope").onclick=()=>{if(!st.out.includes(s.id))st.out.push(s.id);save();renderAll();draw()};
+}
+function pick(){
+  const p=pool();if(!p.length)return null;
+  const avoid=st.hist.slice(0,Math.min(5,p.length-1));
+  const c=p.filter(s=>!avoid.includes(s.id)&&(!current||p.length===1||s.id!==current.id));
+  const from=c.length?c:p;
+  return from[Math.floor(Math.random()*from.length)];
+}
+function draw(){
+  if(rolling)return;
+  const target=pick();
+  const slip=$("slip");
+  if(!target){renderPool();return}
+  slip.classList.remove("idle","landed");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finish=()=>{
+    rolling=false;current=target;slip.classList.remove("rolling");void slip.offsetWidth;slip.classList.add("landed");
+    showSlip(target,true);
+    st.hist=[target.id,...st.hist.filter(i=>i!==target.id)].slice(0,6);save();renderRecent();
+    $("goLabel").textContent="換一家";$("go").disabled=false;
+  };
+  if(reduce){finish();return}
+  rolling=true;$("go").disabled=true;slip.classList.add("rolling");
+  const p=pool();let i=0;const steps=14;
+  const tick=()=>{
+    if(i>=steps){finish();return}
+    showSlip(p[Math.floor(Math.random()*p.length)],false);
+    i++;setTimeout(tick,40+i*i*2.2);
+  };
+  tick();
+}
+
+/* events */
+$("go").onclick=draw;
+$("modes").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;st.mode=b.dataset.m;save();renderAll()};
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const k=b.dataset.c;
+  st.cats=st.cats.includes(k)?st.cats.filter(x=>x!==k):[...st.cats,k];save();renderAll()};
+$("allCats").onclick=()=>{st.cats=CATS.map(c=>c[0]);save();renderAll()};
+$("foodCats").onclick=()=>{st.cats=MEALS.slice();save();renderAll()};
+$("noCats").onclick=()=>{st.cats=[];save();renderAll()};
+$("fold").onclick=()=>{st.listOpen=!st.listOpen;save();renderList()};
+$("restore").onclick=()=>{st.out=[];save();renderAll()};
+$("list").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;const id=Number(b.dataset.x);
+  st.out=st.out.includes(id)?st.out.filter(x=>x!==id):[...st.out,id];save();renderAll()};
+function locate(silent){
+  if(!navigator.geolocation){nearMsg="這個瀏覽器不支援定位，改選一個地標";nearErr=true;st.near=null;save();renderAll();return}
+  locating=true;nearMsg="";nearErr=false;renderNear();
+  navigator.geolocation.getCurrentPosition(p=>{
+    locating=false;gps={lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy||0};
+    st.near="gps";if(!st.rad)st.rad=500;
+    const far=dist({lat:PLACES[0][2],lng:PLACES[0][3]},gps);
+    nearMsg=far>3000?`你離公館約 ${fmtD(far)}，名單都在公館一帶`:"";nearErr=far>3000;
+    save();renderAll();
+  },e=>{
+    locating=false;gps=null;st.near=null;save();
+    nearMsg=silent?"":(e.code===1?"沒有定位權限，改選一個地標，或到瀏覽器設定允許定位":"定位失敗，改選一個地標");nearErr=!silent;
+    renderAll();
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+$("places").onclick=e=>{const b=e.target.closest("[data-p]");if(!b||locating)return;const k=b.dataset.p;
+  if(st.near===k){st.near=null;st.rad=0;nearMsg="";nearErr=false;save();renderAll();return}
+  if(k==="gps"){locate(false);return}
+  st.near=k;if(!st.rad)st.rad=500;nearMsg="";nearErr=false;save();renderAll()};
+$("rads").onclick=e=>{const b=e.target.closest("[data-r]");if(!b||b.disabled)return;st.rad=Number(b.dataset.r);save();renderAll()};
+$("unk").onchange=e=>{st.unk=e.target.checked;save();renderAll()};
+$("q").oninput=e=>{query=e.target.value;renderList()};
+
+if(st.near==="gps")locate(true);
+renderAll();
+setInterval(()=>{renderClock();if(st.mode==="now"&&!rolling){renderModes();renderCats();renderList();renderPool()}},30000);
+</script>
+
+</body>
+</html>

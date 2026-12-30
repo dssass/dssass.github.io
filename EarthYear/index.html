@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earth Year: 4.54 Billion Years Squeezed Into One Calendar Year | dssass.com</title>
+<meta name="description" content="If Earth formed at midnight on January 1, dinosaurs vanish on December 26 and humans show up 35 minutes before New Year. Scrub through the whole history of Earth as a single calendar year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Earth Year: All of Earth's History in One Calendar Year">
+<meta property="og:description" content="Dinosaurs: gone by December 26. Humans: 11:25 pm on December 31. Your whole life: half a second.">
+<meta property="og:image" content="https://www.dssass.com/EarthYear/og.png">
+<meta property="og:url" content="https://www.dssass.com/EarthYear/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#f4ecdc; --paper2:#ebdfc7; --ink:#2b2118; --muted:#7a6a58; --line:#d5c4a5; --rust:#b8471f; --moss:#4f6b3a; --sea:#2f6f7e; --gold:#c8922c; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; min-height:100vh; overflow-x:hidden; background:var(--paper); color:var(--ink);
+    font:16px/1.55 "Fraunces","Noto Serif TC",Georgia,serif;
+    background-image: radial-gradient(rgba(43,33,24,.05) 1px, transparent 1px); background-size:5px 5px; }
+  html[lang="zh-TW"] body { font-family:"Noto Serif TC","Fraunces",Georgia,serif; }
+  .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 16px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0 4px; }
+  .home { display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+  .home:hover { color:var(--rust); }
+  .home svg { width:16px; height:16px; }
+  .lang { display:inline-flex; border:1.5px solid var(--ink); border-radius:4px; overflow:hidden; }
+  .lang button { border:0; background:transparent; color:var(--ink); font:600 13px/1 "IBM Plex Mono","Noto Serif TC",monospace; padding:7px 11px; cursor:pointer; }
+  .lang button.on { background:var(--ink); color:var(--paper); }
+  .kicker { font:600 12px/1.2 "IBM Plex Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--rust); margin:14px 0 4px; }
+  html[lang="zh-TW"] .kicker { letter-spacing:.2em; }
+  h1 { margin:0; font-size:clamp(30px,8vw,56px); line-height:1.02; font-weight:800; letter-spacing:-.015em; }
+  h1 em { font-style:italic; color:var(--rust); font-weight:600; }
+  .sub { color:var(--muted); max-width:620px; margin:8px 0 16px; }
+
+  .clock { background:var(--ink); color:var(--paper); border-radius:6px; padding:16px; display:grid; gap:4px; box-shadow:6px 6px 0 var(--rust); }
+  .clock .d { font:600 clamp(26px,7.5vw,44px)/1.1 "IBM Plex Mono",monospace; }
+  .clock .d span { color:var(--gold); }
+  .clock .ago { font-size:15px; opacity:.85; }
+  .clock .ev { font-size:clamp(19px,5vw,24px); font-weight:600; margin-top:4px; }
+  .clock .ev small { display:block; font-size:14px; font-weight:400; opacity:.75; margin-top:2px; }
+  .scrub { margin:16px 0 4px; }
+  .scrub input { width:100%; accent-color:var(--rust); height:28px; }
+  .months { display:grid; grid-template-columns:repeat(12,1fr); font:500 10.5px/1 "IBM Plex Mono",monospace; color:var(--muted); }
+  .months span { text-align:center; overflow:hidden; }
+  .jump { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .jump button { border:1.5px solid var(--ink); background:var(--paper); color:var(--ink); font:600 13px/1 "Fraunces","Noto Serif TC",serif; padding:8px 11px; border-radius:999px; cursor:pointer; }
+  .jump button:hover, .jump button:focus-visible { background:var(--ink); color:var(--paper); }
+
+  section { margin-top:28px; }
+  h2 { font-size:clamp(21px,5vw,28px); margin:0 0 4px; line-height:1.15; }
+  .lead { color:var(--muted); margin:0 0 14px; max-width:640px; }
+  .cal { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  @media (min-width:640px){ .cal { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; } }
+  @media (min-width:900px){ .cal { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+  .m { background:var(--paper2); border:1px solid var(--line); border-radius:5px; padding:7px; min-width:0; cursor:pointer; text-align:left; font:inherit; color:inherit; }
+  .m:hover { border-color:var(--ink); }
+  .m h3 { margin:0 0 6px; font:600 12px/1 "IBM Plex Mono",monospace; letter-spacing:.06em; text-transform:uppercase; display:flex; justify-content:space-between; }
+  .m .days { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+  .m .days i { aspect-ratio:1; border-radius:2px; background:rgba(43,33,24,.08); }
+  .m .days i.lit { background:var(--rust); }
+  .m .days i.now { outline:2px solid var(--ink); outline-offset:0; }
+  .m .note { font-size:11.5px; overflow-wrap:anywhere; color:var(--muted); margin-top:6px; line-height:1.3; min-height:2.6em; }
+
+  .zoom { display:grid; gap:12px; }
+  @media (min-width:820px){ .zoom { grid-template-columns:1fr 1fr; } }
+  .panel { background:#fffaf0; border:1.5px solid var(--ink); border-radius:6px; padding:14px; min-width:0; }
+  .panel h3 { margin:0 0 10px; font-size:17px; }
+  .tl { position:relative; margin-left:8px; border-left:2px solid var(--ink); padding-left:14px; }
+  .tl .it { position:relative; padding:6px 0; cursor:pointer; }
+  .tl .it::before { content:""; position:absolute; left:-21px; top:12px; width:10px; height:10px; border-radius:50%; background:var(--paper); border:2px solid var(--ink); }
+  .tl .it.on::before { background:var(--rust); border-color:var(--rust); }
+  .tl .t { font:600 13px/1.2 "IBM Plex Mono",monospace; color:var(--rust); }
+  .tl .n { font-weight:600; }
+  .tl .a { font-size:13px; color:var(--muted); }
+
+  .you { display:grid; gap:12px; }
+  @media (min-width:820px){ .you { grid-template-columns:320px 1fr; } }
+  .you label { display:block; font-weight:600; margin-bottom:6px; }
+  .you input[type=number] { width:120px; font:600 26px/1 "IBM Plex Mono",monospace; padding:8px 10px; border:1.5px solid var(--ink); border-radius:5px; background:#fffaf0; color:var(--ink); }
+  .stat { font-size:clamp(28px,8vw,40px); font-weight:800; color:var(--rust); line-height:1.1; }
+  .rates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .rate { border:1px dashed var(--muted); border-radius:5px; padding:10px; min-width:0; }
+  .rate .v { font:600 18px/1.2 "IBM Plex Mono",monospace; }
+  .rate .k { font-size:13px; color:var(--muted); }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); font:600 14px/1 inherit; font-family:inherit; padding:10px 14px; border-radius:5px; cursor:pointer; }
+  .btn.alt { background:transparent; color:var(--ink); }
+  .btn svg { width:16px; height:16px; }
+  footer { margin-top:30px; padding-top:12px; border-top:1.5px solid var(--ink); font-size:13px; color:var(--muted); }
+  footer a { color:var(--muted); }
+  footer ol { padding-left:18px; margin:6px 0; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--paper); padding:10px 16px; border-radius:5px; opacity:0; transition:.25s; pointer-events:none; z-index:9; max-width:90vw; text-align:center; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+  </header>
+
+  <p class="kicker" data-i="kicker">4.54 billion years · 1 calendar year</p>
+  <h1 id="h1">Earth <em>Year</em></h1>
+  <p class="sub" data-i="sub">Squeeze the whole history of Earth into one year. It forms at midnight on January 1, and today is the stroke of midnight on December 31. Drag the slider and see what was happening.</p>
+
+  <div class="clock" aria-live="polite">
+    <div class="d mono" id="cDate">Jan 1 <span>00:00</span></div>
+    <div class="ago" id="cAgo"></div>
+    <div class="ev" id="cEv"></div>
+  </div>
+  <div class="scrub">
+    <input id="scrub" type="range" min="0" max="10000" step="1" value="0" aria-label="Moment in the Earth year">
+    <div class="months" id="monthsRow"></div>
+  </div>
+  <div class="jump" id="jump"></div>
+
+  <section>
+    <h2 data-i="calH">The year at a glance</h2>
+    <p class="lead" data-i="calL">Each square is one day, about 12.4 million real years. Red days have a milestone. Notice how empty most of the year is.</p>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section>
+    <h2 data-i="zH">Zoom into the last day</h2>
+    <p class="lead" data-i="zL">Almost everything you'd recognize happens in December, and all of human history fits in the final minutes.</p>
+    <div class="zoom">
+      <div class="panel"><h3 data-i="dec">December</h3><div class="tl" id="tlDec"></div></div>
+      <div class="panel"><h3 data-i="d31">December 31</h3><div class="tl" id="tl31"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="yH">Where do you fit?</h2>
+    <div class="you">
+      <div class="panel">
+        <label for="age" data-i="ageL">Your age</label>
+        <input id="age" type="number" inputmode="numeric" min="1" max="120" value="30">
+        <p style="margin:12px 0 2px" data-i="lifeK">Your life so far, in the Earth year:</p>
+        <div class="stat mono" id="lifeV">0.21 s</div>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:14px" id="lifeR"></p>
+        <div class="acts">
+          <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span data-i="share">Share</span></button>
+          <button type="button" class="btn alt" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i="copy">Copy link</span></button>
+        </div>
+      </div>
+      <div class="rates">
+        <div class="rate"><div class="v" id="r1">12.4 M</div><div class="k" data-i="r1k">real years per Earth-year day</div></div>
+        <div class="rate"><div class="v" id="r2">518,000</div><div class="k" data-i="r2k">real years per Earth-year hour</div></div>
+        <div class="rate"><div class="v" id="r3">8,600</div><div class="k" data-i="r3k">real years per Earth-year minute</div></div>
+        <div class="rate"><div class="v" id="r4">144</div><div class="k" data-i="r4k">real years per Earth-year second</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div data-i="srcH">Sources</div>
+    <ol>
+      <li><a href="https://en.wikipedia.org/wiki/History_of_Earth" target="_blank" rel="noopener" data-i="s1">Wikipedia: History of Earth (formation, oldest zircons, life, Cambrian, extinctions and more)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Great_Oxidation_Event" target="_blank" rel="noopener" data-i="s2">Wikipedia: Great Oxidation Event</a></li>
+      <li><a href="https://www.eva.mpg.de/press/news/article/the-first-of-our-kind/" target="_blank" rel="noopener" data-i="s3">Max Planck Institute for Evolutionary Anthropology: oldest Homo sapiens fossils, about 300,000 years old</a></li>
+      <li><a href="https://www.nationalgeographic.com/culture/article/neolithic-agricultural-revolution" target="_blank" rel="noopener" data-i="s4">National Geographic: the Neolithic agricultural revolution</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Industrial_Revolution" target="_blank" rel="noopener" data-i="s5">Wikipedia: Industrial Revolution</a></li>
+    </ol>
+    <p data-i="note">Dates are rounded scientific estimates and some are still debated. Earth's age is taken as 4.54 billion years, and the year has 365 days.</p>
+    <p data-i="priv">No sign-up, nothing sent anywhere. Only your language choice is saved in this browser.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var AGE = 4.54e9, YEAR_S = 365 * 86400, YRS_PER_S = AGE / YEAR_S;
+  // ago in years
+  var EV = [
+    { id: "earth", ago: 4.54e9, en: ["Earth forms", "A ball of molten rock pulls itself together."], zh: ["地球誕生", "一顆熔岩球聚合成形。"] },
+    { id: "moon", ago: 4.5e9, en: ["The Moon forms", "Likely from a giant collision with a Mars-sized body."], zh: ["月球形成", "可能來自與火星大小天體的大碰撞。"] },
+    { id: "zircon", ago: 4.4e9, en: ["Oldest known crystals", "Tiny zircons from this time still survive in Australia."], zh: ["已知最古老的晶體", "這時期的鋯石至今仍留在澳洲。"] },
+    { id: "life", ago: 3.5e9, en: ["Life is here", "The oldest solid evidence of microbes."], zh: ["出現生命", "最早有可靠證據的微生物。"] },
+    { id: "oxygen", ago: 2.4e9, en: ["Oxygen fills the air", "Microbes doing photosynthesis change the atmosphere for good."], zh: ["空氣中開始有氧", "行光合作用的微生物永久改變了大氣。"] },
+    { id: "euk", ago: 2.0e9, en: ["Complex cells", "Cells with a nucleus, the ancestors of plants and animals."], zh: ["複雜細胞出現", "有細胞核的細胞，是動植物的祖先。"] },
+    { id: "snow", ago: 7.165e8, en: ["Snowball Earth", "Ice may have reached all the way to the equator."], zh: ["雪球地球", "冰層可能一路延伸到赤道。"] },
+    { id: "edia", ago: 5.8e8, en: ["First large animals", "Soft, strange creatures of the Ediacaran sea floor."], zh: ["第一批大型生物", "埃迪卡拉紀海底柔軟又奇特的生物。"] },
+    { id: "camb", ago: 5.388e8, en: ["Cambrian explosion", "Eyes, shells and most animal groups appear fast."], zh: ["寒武紀大爆發", "眼睛、外殼和大多數動物類群快速出現。"] },
+    { id: "vert", ago: 5.3e8, en: ["First fish", "The first animals with backbones."], zh: ["第一批魚", "最早有脊椎的動物。"] },
+    { id: "plants", ago: 4.7e8, en: ["Plants reach land", "Moss-like plants start greening the continents."], zh: ["植物登陸", "類似苔蘚的植物開始覆蓋大陸。"] },
+    { id: "tetra", ago: 3.75e8, en: ["Fish walk onto land", "The first four-legged animals."], zh: ["魚走上陸地", "最早的四足動物。"] },
+    { id: "perm", ago: 2.52e8, en: ["The Great Dying", "The worst mass extinction wipes out most species."], zh: ["二疊紀大滅絕", "史上最嚴重的大滅絕，大多數物種消失。"] },
+    { id: "dino", ago: 2.3e8, en: ["Dinosaurs arrive", "They will rule for over 160 million years."], zh: ["恐龍登場", "接下來統治地球超過 1.6 億年。"] },
+    { id: "pangaea", ago: 1.8e8, en: ["Pangaea breaks apart", "The supercontinent starts drifting into today's continents."], zh: ["盤古大陸分裂", "超大陸開始漂移成今天的各大洲。"] },
+    { id: "flower", ago: 1.32e8, en: ["First flowers", "Flowering plants show up."], zh: ["第一朵花", "開花植物出現。"] },
+    { id: "kpg", ago: 6.6e7, en: ["The asteroid hits", "Non-bird dinosaurs are gone; mammals get their chance."], zh: ["小行星撞地球", "非鳥恐龍滅絕，哺乳類有了機會。"] },
+    { id: "homo", ago: 2.0e6, en: ["Genus Homo", "Our early human relatives walk in Africa."], zh: ["人屬出現", "我們早期的人類親戚在非洲行走。"] },
+    { id: "sapiens", ago: 3.0e5, en: ["Homo sapiens", "Our own species, from fossils found in Morocco."], zh: ["智人出現", "我們這個物種，化石發現於摩洛哥。"] },
+    { id: "farm", ago: 1.2e4, en: ["Farming begins", "People start growing crops and settling down."], zh: ["農業開始", "人類開始種植作物、定居下來。"] },
+    { id: "indus", ago: 266, en: ["Industrial Revolution", "Steam engines and factories, around 1760."], zh: ["工業革命", "約 1760 年，蒸汽機與工廠。"] }
+  ];
+  var MON = { en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], zh: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"] };
+  var MDAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var I18N = {
+    en: {
+      title: "Earth Year: 4.54 Billion Years Squeezed Into One Calendar Year | dssass.com",
+      desc: "If Earth formed at midnight on January 1, dinosaurs vanish on December 26 and humans show up 35 minutes before New Year. Scrub through the whole history of Earth as a single calendar year.",
+      kicker: "4.54 billion years · 1 calendar year",
+      sub: "Squeeze the whole history of Earth into one year. It forms at midnight on January 1, and today is the stroke of midnight on December 31. Drag the slider and see what was happening.",
+      calH: "The year at a glance", calL: "Each square is one day, about 12.4 million real years. Red days have a milestone. Notice how empty most of the year is.",
+      zH: "Zoom into the last day", zL: "Almost everything you'd recognize happens in December, and all of human history fits in the final minutes.",
+      dec: "December", d31: "December 31",
+      yH: "Where do you fit?", ageL: "Your age", lifeK: "Your life so far, in the Earth year:",
+      r1k: "real years per Earth-year day", r2k: "real years per Earth-year hour", r3k: "real years per Earth-year minute", r4k: "real years per Earth-year second",
+      share: "Share", copy: "Copy link",
+      srcH: "Sources",
+      s1: "Wikipedia: History of Earth (formation, oldest zircons, life, Cambrian, extinctions and more)", s2: "Wikipedia: Great Oxidation Event",
+      s3: "Max Planck Institute for Evolutionary Anthropology: oldest Homo sapiens fossils, about 300,000 years old",
+      s4: "National Geographic: the Neolithic agricultural revolution", s5: "Wikipedia: Industrial Revolution",
+      note: "Dates are rounded scientific estimates and some are still debated. Earth's age is taken as 4.54 billion years, and the year has 365 days.",
+      priv: "No sign-up, nothing sent anywhere. Only your language choice is saved in this browser.",
+      agoNow: "Right now",
+      ago: function (s) { return s + " ago"; },
+      latest: "Latest milestone: ",
+      none: "Nothing big yet. Just wait.",
+      evAt: function (n) { return n; },
+      lifeR: function (a, pct) { return "If you lived " + a + " years, that's the last " + pct + " of December 31. Everything you know happened in a blink."; },
+      shareText: function (sec) { return "If Earth's history were one year, my whole life so far would be the last " + sec + " before New Year. Find yours:"; },
+      copied: "Link copied", copyFail: "Couldn't copy. Select the address bar instead.",
+      bil: " billion years", mil: " million years", yrs: " years",
+      sec: " s", fmtDate: function (m, d) { return MON.en[m] + " " + d; }
+    },
+    zh: {
+      title: "地球的一年：把 45.4 億年壓縮成一年的月曆 | dssass.com",
+      desc: "如果地球在 1 月 1 日午夜誕生，恐龍在 12 月 26 日滅絕，人類在跨年前 35 分鐘才出現。拖拉時間軸，把地球的完整歷史當成一年來看。",
+      kicker: "45.4 億年 · 壓成 1 年",
+      sub: "把地球的整段歷史壓縮成一年：1 月 1 日午夜地球誕生，12 月 31 日午夜就是現在。拖動滑桿，看看那時候發生了什麼。",
+      calH: "一眼看完整年", calL: "每一格是一天，約等於真實的 1,240 萬年。紅色是有重大事件的日子。你會發現一年大部分時間都很空。",
+      zH: "放大最後一天", zL: "你認得出來的東西幾乎都在 12 月才出現，而人類的所有歷史都擠在最後幾分鐘。",
+      dec: "12 月", d31: "12 月 31 日",
+      yH: "你在哪裡？", ageL: "你的年齡", lifeK: "你活到現在，在地球的一年裡是：",
+      r1k: "地球年的 1 天＝真實年數", r2k: "地球年的 1 小時＝真實年數", r3k: "地球年的 1 分鐘＝真實年數", r4k: "地球年的 1 秒＝真實年數",
+      share: "分享", copy: "複製連結",
+      srcH: "出處",
+      s1: "維基百科：地球歷史（形成、最古老鋯石、生命、寒武紀、大滅絕等）", s2: "維基百科：大氧化事件",
+      s3: "馬克斯普朗克演化人類學研究所：最古老的智人化石，約 30 萬年前",
+      s4: "國家地理：新石器時代農業革命", s5: "維基百科：工業革命",
+      note: "年代是四捨五入的科學估計，部分仍有爭議。地球年齡以 45.4 億年計算，一年以 365 天計。",
+      priv: "不用註冊、不傳送任何資料，只會在這個瀏覽器記住你的語言選擇。",
+      agoNow: "就是現在",
+      ago: function (s) { return s + "前"; },
+      latest: "最近的大事：",
+      none: "還沒有大事發生，再等等。",
+      evAt: function (n) { return n; },
+      lifeR: function (a, pct) { return "活了 " + a + " 年，等於 12 月 31 日的最後 " + pct + "。你知道的一切，都發生在一眨眼之間。"; },
+      shareText: function (sec) { return "如果地球歷史是一年，我活到現在只佔跨年前的最後 " + sec + "。算算你的："; },
+      copied: "已複製連結", copyFail: "無法複製，請直接複製網址列。",
+      bil: " 億年", mil: " 萬年", yrs: " 年",
+      sec: " 秒", fmtDate: function (m, d) { return (m + 1) + " 月 " + d + " 日"; }
+    }
+  };
+  var LKEY = "dssass-earthyear-lang";
+  var lang = "en", pos = 0, age = 30;
+  var $ = function (s) { return document.querySelector(s); };
+  function T() { return I18N[lang]; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+
+  function secOf(ago) { return (1 - ago / AGE) * YEAR_S; }
+  function dateOf(sec) {
+    var s = Math.min(Math.max(sec, 0), YEAR_S - 0.001);
+    var day = Math.floor(s / 86400), rem = s - day * 86400, m = 0;
+    while (day >= MDAYS[m]) { day -= MDAYS[m]; m++; }
+    var h = Math.floor(rem / 3600), mi = Math.floor((rem % 3600) / 60), se = Math.floor(rem % 60);
+    return { m: m, d: day + 1, h: h, mi: mi, s: se, doy: Math.floor(s / 86400) };
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtTime(dt, withSec) { return pad(dt.h) + ":" + pad(dt.mi) + (withSec ? ":" + pad(dt.s) : ""); }
+  function fmtAgo(y) {
+    var t = T();
+    if (lang === "zh") {
+      if (y >= 1e8) return (y / 1e8).toFixed(y >= 1e9 ? 1 : 2).replace(/\.?0+$/, "") + t.bil;
+      if (y >= 1e4) return (+(y / 1e4).toPrecision(3)).toLocaleString("zh-TW") + t.mil;
+      return (+y.toPrecision(3)).toLocaleString("zh-TW") + t.yrs;
+    }
+    if (y >= 1e9) return (y / 1e9).toFixed(2).replace(/\.?0+$/, "") + t.bil;
+    if (y >= 1e6) return (y / 1e6).toFixed(y >= 1e7 ? 0 : 1).replace(/\.0$/, "") + t.mil;
+    return (+y.toPrecision(3)).toLocaleString("en-US") + t.yrs;
+  }
+  function evText(e) { return e[lang]; }
+
+  // slider: non-linear so that December & Dec 31 get room. pos in [0,10000]
+  // first 70% of slider -> Jan 1..Dec 1, next 20% -> Dec 1..Dec 31 00:00, last 10% -> Dec 31 (log-ish toward midnight)
+  var DEC1 = 334 * 86400, DEC31 = 364 * 86400;
+  function secFromPos(p) {
+    var f = p / 10000;
+    if (f <= 0.6) return f / 0.6 * DEC1;
+    if (f <= 0.85) return DEC1 + (f - 0.6) / 0.25 * (DEC31 - DEC1);
+    var g = (f - 0.85) / 0.15; // 0..1 within last day; ease so final minutes get room
+    var left = 86400 * Math.pow(1 - g, 3);
+    return YEAR_S - left;
+  }
+  function posFromSec(s) {
+    if (s <= DEC1) return s / DEC1 * 0.6 * 10000;
+    if (s <= DEC31) return (0.6 + (s - DEC1) / (DEC31 - DEC1) * 0.25) * 10000;
+    var left = YEAR_S - s, g = 1 - Math.cbrt(left / 86400);
+    return (0.85 + g * 0.15) * 10000;
+  }
+
+  function renderClock() {
+    var t = T(), sec = secFromPos(pos), dt = dateOf(sec), agoY = (YEAR_S - sec) * YRS_PER_S;
+    var lastDay = dt.m === 11 && dt.d === 31;
+    $("#cDate").innerHTML = t.fmtDate(dt.m, dt.d) + " <span>" + fmtTime(dt, lastDay) + "</span>";
+    $("#cAgo").textContent = pos >= 10000 ? t.agoNow : t.ago(fmtAgo(agoY));
+    var last = null;
+    EV.forEach(function (e) { if (secOf(e.ago) <= sec + 0.5) last = e; });
+    if (!last) { $("#cEv").textContent = t.none; return; }
+    var x = evText(last), ed = dateOf(secOf(last.ago));
+    $("#cEv").innerHTML = "";
+    var strong = document.createElement("div"); strong.textContent = t.latest + x[0];
+    var sm = document.createElement("small"); sm.textContent = t.fmtDate(ed.m, ed.d) + " " + fmtTime(ed, ed.m === 11 && ed.d === 31) + " · " + x[1];
+    $("#cEv").appendChild(strong); strong.appendChild(sm);
+    document.querySelectorAll(".tl .it").forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-id") === last.id); });
+  }
+
+  function renderCal() {
+    var t = T(), html = "", doyStart = 0, nowDoy = dateOf(secFromPos(pos)).doy;
+    var byDay = {};
+    EV.forEach(function (e) { var d = dateOf(secOf(e.ago)).doy; (byDay[d] = byDay[d] || []).push(e); });
+    for (var m = 0; m < 12; m++) {
+      var cells = "", notes = [], cnt = 0;
+      for (var d = 0; d < MDAYS[m]; d++) {
+        var doy = doyStart + d, has = byDay[doy];
+        if (has) { cnt += has.length; has.forEach(function (e) { notes.push(evText(e)[0]); }); }
+        cells += '<i class="' + (has ? "lit" : "") + (doy === nowDoy ? " now" : "") + '"></i>';
+      }
+      var note = notes.length > 3 ? notes.slice(0, 2).join(" · ") + " +" + (notes.length - 2) : notes.join(" · ");
+      html += '<button type="button" class="m" data-m="' + m + '"><h3><span>' + MON[lang][m] + "</span><span>" + (cnt || "") + '</span></h3><div class="days">' + cells + '</div><div class="note">' + (note || "—") + "</div></button>";
+      doyStart += MDAYS[m];
+    }
+    $("#cal").innerHTML = html;
+    $("#cal").querySelectorAll(".m").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var m = +b.getAttribute("data-m"), s = 0; for (var i = 0; i < m; i++) s += MDAYS[i] * 86400;
+        setPos(posFromSec(s + 1)); window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  function renderTL() {
+    var t = T(), a = "", b = "";
+    EV.forEach(function (e) {
+      var s = secOf(e.ago), dt = dateOf(s), x = evText(e);
+      if (dt.m !== 11) return;
+      var row = '<div class="it" data-id="' + e.id + '" role="button" tabindex="0"><div class="t">' + t.fmtDate(dt.m, dt.d) + " " + fmtTime(dt, dt.d === 31) + '</div><div class="n">' + x[0] + '</div><div class="a">' + fmtAgo(e.ago) + " · " + x[1] + "</div></div>";
+      if (dt.d === 31) b += row; else a += row;
+    });
+    $("#tlDec").innerHTML = a; $("#tl31").innerHTML = b;
+    document.querySelectorAll(".tl .it").forEach(function (el) {
+      function go() { var e = EV.filter(function (x) { return x.id === el.getAttribute("data-id"); })[0]; setPos(posFromSec(secOf(e.ago) + 0.01)); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      el.addEventListener("click", go); el.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
+    });
+  }
+
+  function renderJump() {
+    var ids = ["life", "camb", "dino", "kpg", "sapiens", "farm"], h = "";
+    ids.forEach(function (id) { var e = EV.filter(function (x) { return x.id === id; })[0]; h += '<button type="button" data-id="' + id + '">' + evText(e)[0] + "</button>"; });
+    $("#jump").innerHTML = h;
+    $("#jump").querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { var e = EV.filter(function (x) { return x.id === b.getAttribute("data-id"); })[0]; setPos(posFromSec(secOf(e.ago) + 0.01)); });
+    });
+    $("#monthsRow").innerHTML = "";
+  }
+
+  function lifeSec() { return age / YRS_PER_S; }
+  function fmtSec(s) { return (s < 1 ? s.toFixed(2) : s.toFixed(1)) + T().sec; }
+  function renderLife() {
+    var t = T(), s = lifeSec();
+    $("#lifeV").textContent = fmtSec(s);
+    $("#lifeR").textContent = t.lifeR(age, fmtSec(s));
+    var nf = lang === "zh" ? "zh-TW" : "en-US";
+    var perDay = YRS_PER_S * 86400, perH = YRS_PER_S * 3600, perM = YRS_PER_S * 60;
+    $("#r1").textContent = lang === "zh" ? Math.round(perDay / 1e4).toLocaleString(nf) + " 萬" : (perDay / 1e6).toFixed(1) + " M";
+    $("#r2").textContent = Math.round(perH / 1000) * 1000 >= 1e4 && lang === "zh" ? Math.round(perH / 1e4).toLocaleString(nf) + " 萬" : (Math.round(perH / 1000) * 1000).toLocaleString(nf);
+    $("#r3").textContent = (Math.round(perM / 100) * 100).toLocaleString(nf);
+    $("#r4").textContent = Math.round(YRS_PER_S).toLocaleString(nf);
+  }
+
+  function setPos(p) { pos = Math.max(0, Math.min(10000, p)); $("#scrub").value = Math.round(pos); renderClock(); updateNowCell(); }
+  function updateNowCell() {
+    var nowDoy = dateOf(secFromPos(pos)).doy, i = 0;
+    $("#cal").querySelectorAll(".days i").forEach(function (c) { c.classList.toggle("now", i === nowDoy); i++; });
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var v = t[el.getAttribute("data-i")]; if (typeof v === "string") el.textContent = v; });
+    $("#h1").innerHTML = lang === "zh" ? "地球的<em>一年</em>" : "Earth <em>Year</em>";
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderJump(); renderCal(); renderTL(); renderClock(); renderLife();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  function shareURL() { var u = new URL(location.href); u.search = ""; u.hash = ""; u.searchParams.set("age", String(age)); u.searchParams.set("lang", lang); return u.toString(); }
+  var toastT;
+  function toast(msg) { var el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2000); }
+  function copyLink() {
+    var txt = T().shareText(fmtSec(lifeSec())) + " " + shareURL();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(T().copied); }, function () { toast(T().copyFail); });
+    else toast(T().copyFail);
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  $("#scrub").addEventListener("input", function () { pos = +this.value; renderClock(); updateNowCell(); });
+  $("#age").addEventListener("input", function () { var v = parseInt(this.value, 10); if (isFinite(v) && v > 0 && v <= 150) { age = v; renderLife(); } });
+  $("#share").addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: document.title, text: T().shareText(fmtSec(lifeSec())), url: shareURL() }).catch(function () { /* cancelled */ });
+    else copyLink();
+  });
+  $("#copy").addEventListener("click", copyLink);
+
+  var q = qp("lang"), saved = lsGet(LKEY);
+  if (q === "zh" || q === "en") lang = q;
+  else if (saved === "zh" || saved === "en") lang = saved;
+  else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  var qa = parseInt(qp("age"), 10); if (isFinite(qa) && qa > 0 && qa <= 150) { age = qa; $("#age").value = qa; }
+  pos = posFromSec(secOf(EV.filter(function (x) { return x.id === "kpg"; })[0].ago) + 0.01);
+  $("#scrub").value = Math.round(pos);
+  applyLang();
+  window.__EY = { secOf: secOf, dateOf: dateOf, secFromPos: secFromPos, posFromSec: posFromSec };
+})();
+</script>
+</body>
+</html>

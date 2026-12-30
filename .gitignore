@@ -1,8 +1,11 @@
-# Jekyll artifacts
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-
-# Other
+# 本機工具與備份，不進 GitHub
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+*.pem
+*.bak
 .DS_Store
+Thumbs.db
+# 使用者決定不公開的舊子站（電腦上的檔案保留）
+/todo/

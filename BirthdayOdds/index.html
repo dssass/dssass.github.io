@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birthday Odds: How Likely Is a Shared Birthday? | dssass.com</title>
+<meta name="description" content="Slide to pick a group size and see the odds that two people share a birthday. Throw virtual parties to test it, and see why just 23 people make it a coin flip.">
+<meta name="theme-color" content="#fff6ea">
+<link rel="canonical" href="https://www.dssass.com/BirthdayOdds/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Birthday Odds: How Likely Is a Shared Birthday?">
+<meta property="og:description" content="23 people, 50% chance two share a birthday. Slide the group size, throw virtual parties, and see it happen.">
+<meta property="og:image" content="https://www.dssass.com/BirthdayOdds/og.png">
+<meta property="og:url" content="https://www.dssass.com/BirthdayOdds/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Birthday Odds: How Likely Is a Shared Birthday?">
+<meta name="twitter:description" content="23 people, 50% chance two share a birthday. Slide the group size, throw virtual parties, and see it happen.">
+<meta name="twitter:image" content="https://www.dssass.com/BirthdayOdds/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff6ea; --card: #ffffff; --ink: #2b1d3a; --muted: #75697f; --line: #eedfcc;
+    --pink: #ff4f8b; --pink2: #ffd2e1; --teal: #13a3a0; --teal2: #c8efed; --sun: #ffb72b; --violet: #6f4cff; --cell: #f6ecdf;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font-family: "Bricolage Grotesque", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; min-height: 100vh;
+    background-image: radial-gradient(circle at 3% 2%, #ffd2e1 0 6px, transparent 7px), radial-gradient(circle at 97% 7%, #c8efed 0 9px, transparent 10px), radial-gradient(circle at 60% 1%, #ffe3a8 0 5px, transparent 6px);
+    background-repeat: no-repeat; background-size: 100% 900px; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Bricolage Grotesque", system-ui, sans-serif; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 10px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 0; }
+  .home:hover { color: var(--ink); }
+  .home svg { width: 18px; height: 18px; }
+  .lang { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 2px; gap: 2px; background: var(--card); }
+  .lang button { border: 0; background: transparent; color: var(--ink); font: 700 13px/1 "Bricolage Grotesque", "Noto Sans TC", sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--ink); color: #fff; }
+  h1 { margin: 12px 0 4px; font: 800 clamp(32px, 8.4vw, 58px)/1.02 "Bricolage Grotesque", "Noto Sans TC", sans-serif; letter-spacing: -.02em; }
+  html[lang="zh-TW"] h1 { font-family: "Noto Sans TC", sans-serif; font-weight: 900; letter-spacing: .02em; line-height: 1.15; }
+  h1 mark { background: linear-gradient(transparent 58%, var(--pink2) 58% 92%, transparent 92%); color: inherit; padding: 0 .06em; }
+  .sub { margin: 4px 0 14px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 640px; }
+  .card { background: var(--card); border: 2px solid var(--ink); border-radius: 20px; padding: 16px; box-shadow: 5px 5px 0 var(--ink); min-width: 0; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .top > * { min-width: 0; }
+  @media (min-width: 880px) { .top { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; } }
+  .lbl { font-weight: 700; font-size: 14px; color: var(--muted); }
+  .nrow { display: flex; align-items: center; gap: 10px; margin: 6px 0 4px; }
+  .nbig { font: 800 56px/1 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; min-width: 2.2ch; text-align: center; }
+  .rb { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .rb svg { width: 20px; height: 20px; }
+  .rb:active { transform: translateY(1px); }
+  .nunit { color: var(--muted); font-weight: 700; font-size: 15px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; background: transparent; margin: 4px 0 2px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--pink) var(--fill, 20%), var(--cell) var(--fill, 20%)); border: 2px solid var(--ink); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); margin-top: -11px; }
+  input[type=range]::-moz-range-track { height: 10px; border-radius: 6px; background: var(--cell); border: 2px solid var(--ink); }
+  input[type=range]::-moz-range-progress { height: 10px; border-radius: 6px; background: var(--pink); }
+  input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--sun); border: 2px solid var(--ink); }
+  .quick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .q { border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: 700 13px "Bricolage Grotesque", "Noto Sans TC", sans-serif; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .q.on { background: var(--teal2); }
+  .pct { margin-top: 14px; padding: 14px; border-radius: 16px; background: var(--pink2); border: 2px solid var(--ink); }
+  .pct .v { font: 800 clamp(54px, 15vw, 78px)/1 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .pct .d { font-size: 15px; line-height: 1.45; margin-top: 4px; font-weight: 500; }
+  .mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .mini > div { background: var(--bg); border: 2px solid var(--ink); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+  .mini b { display: block; font: 800 24px/1.1 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; }
+  .mini span { font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.3; display: block; }
+  .chart { width: 100%; height: auto; display: block; margin-top: 4px; touch-action: pan-y; cursor: crosshair; }
+  .chart text { font: 600 15px "Bricolage Grotesque", "Noto Sans TC", sans-serif; fill: var(--muted); }
+  .chart .lab { fill: var(--ink); font-weight: 800; font-size: 19px; }
+  .verdict.idle { color: var(--muted); font-size: 16px; font-weight: 600; }
+  h2 { font: 800 24px/1.15 "Bricolage Grotesque", "Noto Sans TC", sans-serif; margin: 0 0 4px; letter-spacing: -.01em; }
+  html[lang="zh-TW"] h2 { font-family: "Noto Sans TC", sans-serif; font-weight: 900; font-size: 21px; }
+  .note { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+  .party { margin-top: 22px; }
+  .pbtns { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .btn { flex: 1 1 150px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font: 800 15px "Bricolage Grotesque", "Noto Sans TC", sans-serif; padding: 11px 14px; border-radius: 14px; cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.pri { background: var(--sun); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .verdict { font: 800 20px/1.3 "Bricolage Grotesque", "Noto Sans TC", sans-serif; min-height: 1.3em; margin-bottom: 4px; }
+  .verdict.yes { color: var(--pink); } .verdict.no { color: var(--teal); }
+  .matches { font-size: 14px; color: var(--ink); min-height: 1.4em; line-height: 1.5; }
+  .cal { max-width: 720px; margin-left: auto !important; margin-right: auto; display: grid; grid-template-columns: 2.6em repeat(31, minmax(0, 1fr)); gap: 2px; margin-top: 10px; }
+  .cal .m { font-size: 10.5px; font-weight: 700; color: var(--muted); display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+  .cal .c { aspect-ratio: 1; border-radius: 3px; background: var(--cell); min-width: 0; }
+  .cal .c.x { background: transparent; }
+  .cal .c.h1 { background: var(--teal); }
+  .cal .c.h2 { background: var(--pink); box-shadow: 0 0 0 2px var(--ink) inset; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+  .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .tally > div { border: 2px solid var(--ink); border-radius: 12px; padding: 9px 10px; background: var(--bg); min-width: 0; }
+  .tally b { display: block; font: 800 22px/1.1 "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; }
+  .tally span { font-size: 12px; color: var(--muted); font-weight: 600; display: block; line-height: 1.3; }
+  .why { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  @media (min-width: 880px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .why .card { box-shadow: 4px 4px 0 var(--ink); }
+  .why .card p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; }
+  .why .ic { width: 38px; height: 38px; border-radius: 12px; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+  .why .ic svg { width: 22px; height: 22px; }
+  .why h3 { margin: 0; font: 800 18px/1.25 "Bricolage Grotesque", "Noto Sans TC", sans-serif; }
+  .share { margin-top: 18px; }
+  footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); line-height: 1.65; border-top: 2px dashed var(--line); padding-top: 12px; }
+  footer a { color: var(--ink); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 32px); text-align: center; z-index: 30; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </header>
+
+  <h1 data-i="h1" data-html="1"></h1>
+  <p class="sub" data-i="sub"></p>
+
+  <div class="top">
+    <section class="card">
+      <div class="lbl" data-i="groupSize"></div>
+      <div class="nrow">
+        <button type="button" class="rb" id="minus" data-a="minusA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <div class="nbig" id="nbig">23</div>
+        <button type="button" class="rb" id="plus" data-a="plusA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span class="nunit" data-i="people"></span>
+      </div>
+      <input type="range" id="n" min="2" max="100" step="1" value="23" data-a="sliderA">
+      <div class="quick" id="quick" role="group">
+        <button type="button" class="q" data-n="10" data-i="qTeam"></button>
+        <button type="button" class="q" data-n="23" data-i="q23"></button>
+        <button type="button" class="q" data-n="30" data-i="qClass"></button>
+        <button type="button" class="q" data-n="50" data-i="qWedding"></button>
+        <button type="button" class="q" data-n="70" data-i="q70"></button>
+      </div>
+      <div class="pct">
+        <div class="v" id="pv">50.7%</div>
+        <div class="d" id="pd"></div>
+      </div>
+      <div class="mini">
+        <div><b id="pairs">253</b><span data-i="pairsL"></span></div>
+        <div><b id="mine">5.9%</b><span data-i="mineL"></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i="curveH"></h2>
+      <p class="note" data-i="curveNote"></p>
+      <svg class="chart" id="chart" viewBox="0 0 520 330" role="img"></svg>
+    </section>
+  </div>
+
+  <section class="card party">
+    <h2 data-i="partyH"></h2>
+    <p class="note" id="partyNote"></p>
+    <div class="pbtns">
+      <button type="button" class="btn pri" id="throw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M12 11V7M8 11V8M16 11V8"/><path d="M12 3.5c.8.9.8 1.8 0 2.5-.8-.7-.8-1.6 0-2.5z"/></svg><span data-i="throw1"></span></button>
+      <button type="button" class="btn" id="throwMany"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-i="throwMany"></span></button>
+    </div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+    <div class="matches" id="matches"></div>
+    <div class="cal" id="cal" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--cell)"></i><span data-i="lgNone"></span></span><span><i style="background:var(--teal)"></i><span data-i="lgOne"></span></span><span><i style="background:var(--pink)"></i><span data-i="lgShared"></span></span></div>
+    <div class="tally">
+      <div><b id="tP">0</b><span data-i="tParties"></span></div>
+      <div><b id="tM">0</b><span data-i="tMatch"></span></div>
+      <div><b id="tR">--</b><span data-i="tRate"></span></div>
+    </div>
+  </section>
+
+  <div class="why">
+    <section class="card">
+      <div class="ic" style="background:var(--pink2)"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.3 7.5h7.4M7.2 9.2l3.6 6.6M16.8 9.2l-3.6 6.6"/></svg></div>
+      <h3 data-i="w1h"></h3><p data-i="w1"></p>
+    </section>
+    <section class="card">
+      <div class="ic" style="background:var(--teal2)"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M4 20c6 0 9-4 16-16"/></svg></div>
+      <h3 data-i="w2h"></h3><p data-i="w2"></p>
+    </section>
+    <section class="card">
+      <div class="ic" style="background:#ffe3a8"><svg viewBox="0 0 24 24" fill="none" stroke="#2b1d3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+      <h3 data-i="w3h"></h3><p data-i="w3"></p>
+    </section>
+  </div>
+
+  <div class="share"><button type="button" class="btn pri" id="share" style="max-width:320px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-i="share"></span></button></div>
+
+  <footer>
+    <p data-i="foot1"></p>
+    <p><span data-i="srcs"></span> <a href="https://en.wikipedia.org/wiki/Birthday_problem" target="_blank" rel="noopener">Wikipedia: Birthday problem</a> · <a href="https://www.chiefscientist.gov.au/2011/05/the-birthday-problem" target="_blank" rel="noopener">Australia's Chief Scientist: The birthday problem</a></p>
+    <p>© dssass.com · <a href="https://www.dssass.com/privacy/" data-i="privacy"></a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  var I18N = {
+    en: {
+      title: "Birthday Odds: How Likely Is a Shared Birthday? | dssass.com",
+      desc: "Slide to pick a group size and see the odds that two people share a birthday. Throw virtual parties to test it, and see why just 23 people make it a coin flip.",
+      h1: "Two people, <mark>same birthday</mark>?",
+      sub: "In a room of just 23 people, the odds that at least two share a birthday are better than a coin flip. Pick a group size, then throw some virtual parties and watch it happen.",
+      groupSize: "People in the room", people: "people", minusA: "One fewer person", plusA: "One more person", sliderA: "Number of people",
+      qTeam: "Team of 10", q23: "23: the coin flip", qClass: "Class of 30", qWedding: "Party of 50", q70: "70 people",
+      pd: function (n) { return "chance that at least two of these " + n + " people share a birthday."; },
+      pairsL: "pairs of people to compare", mineL: "chance someone shares YOUR birthday",
+      curveH: "The odds climb fast", curveNote: "Probability of at least one shared birthday, by group size. Tap or drag on the chart to move along it.",
+      axisX: "people in the room", half: "50%",
+      partyH: "Throw a party", partyNote: function (n) { return "Give " + n + " guests random birthdays and see whether any two match. Each square is one day of the year."; },
+      throw1: "Throw one party", throwMany: "Throw 1,000 parties",
+      yes: function (k) { return k === 1 ? "Match! Two guests share a birthday." : "Match! " + k + " birthdays are shared."; },
+      idle: "Tap the button to throw your first party.",
+      no: "No match this time. Everyone has their own day.",
+      onDay: function (d, c) { return d + " (" + c + " guests)"; }, sharedOn: "Shared: ",
+      lgNone: "nobody", lgOne: "one guest", lgShared: "shared birthday",
+      tParties: "parties thrown", tMatch: "had a match", tRate: function (p) { return "match rate (maths says " + p + ")"; },
+      manyToast: function (m) { return "1,000 parties done: " + m + " had a match"; },
+      w1h: "It's about pairs, not you", w1: "You're not asking whether someone matches you. Any two people can match, and 23 people make 253 different pairs. That's a lot of chances.",
+      w2h: "Then it snowballs", w2: "Each new guest has to dodge every birthday already taken. The chance everyone stays unique shrinks with each one, so the curve shoots up: about 97% at 50 people and 99.9% at 70.",
+      w3h: "What this assumes", w3: "365 equally likely birthdays, ignoring 29 February. Real births are not spread perfectly evenly, which nudges the true odds slightly higher, not lower.",
+      share: "Copy link to these odds", copied: "Link copied", copyFail: "Could not copy. Copy the address bar instead.",
+      foot1: "Odds are calculated exactly as 1 minus (365 × 364 × … × (365 − n + 1)) ÷ 365ⁿ. Party birthdays are random in your browser; nothing is sent or stored except your language choice on this device.",
+      srcs: "Sources:", privacy: "Privacy", toggle: "Language",
+      months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      dayName: function (m, d) { return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m] + " " + d; }
+    },
+    zh: {
+      title: "生日撞期機率：幾個人就會有人同一天生日？ | dssass.com",
+      desc: "拉動人數，看看至少兩個人同一天生日的機率有多高。開幾場虛擬派對親自驗證，看看為什麼只要 23 個人就有一半機會。",
+      h1: "兩個人<mark>同一天生日</mark>？",
+      sub: "只要 23 個人，至少兩人同一天生日的機率就超過一半。選個人數，再開幾場虛擬派對，親眼看它發生。",
+      groupSize: "房間裡有幾個人", people: "人", minusA: "減少一人", plusA: "增加一人", sliderA: "人數",
+      qTeam: "10 人小組", q23: "23 人：五五波", qClass: "30 人一班", qWedding: "50 人聚會", q70: "70 人",
+      pd: function (n) { return "是這 " + n + " 個人裡，至少兩人同一天生日的機率。"; },
+      pairsL: "組兩兩配對可以比", mineL: "有人跟「你」同一天生日的機率",
+      curveH: "機率爬得很快", curveNote: "不同人數下，至少有一組人同一天生日的機率。點一下或拖曳圖表可以移動人數。",
+      axisX: "房間裡的人數", half: "50%",
+      partyH: "開一場派對", partyNote: function (n) { return "幫 " + n + " 位客人隨機抽生日，看看有沒有人撞期。每一格是一年中的一天。"; },
+      throw1: "開一場派對", throwMany: "連開 1,000 場",
+      yes: function (k) { return k === 1 ? "撞期了！有兩位客人同一天生日。" : "撞期了！共有 " + k + " 個日子被重複。"; },
+      idle: "按上面的按鈕，開第一場派對。",
+      no: "這次沒撞期，每個人都有自己的一天。",
+      onDay: function (d, c) { return d + "（" + c + " 人）"; }, sharedOn: "撞期日：",
+      lgNone: "沒有人", lgOne: "一位客人", lgShared: "撞期",
+      tParties: "派對場數", tMatch: "場有人撞期", tRate: function (p) { return "撞期比例（理論值 " + p + "）"; },
+      manyToast: function (m) { return "1,000 場派對中，有 " + m + " 場有人撞期"; },
+      w1h: "重點是「配對」，不是你", w1: "不是在問有沒有人跟你同一天，而是任何兩個人撞期都算。23 個人可以組成 253 對，機會其實很多。",
+      w2h: "然後像滾雪球", w2: "每多一位客人，就得避開所有已經被占走的日子。大家都不撞期的機率一路縮小，所以曲線往上衝：50 人約 97%，70 人達 99.9%。",
+      w3h: "這裡的假設", w3: "一年 365 天、每天機率相同，不計 2 月 29 日。真實出生日期並非完全平均，這只會讓實際機率稍微更高，而不是更低。",
+      share: "複製這個機率的連結", copied: "已複製連結", copyFail: "無法複製，請直接複製網址列。",
+      foot1: "機率以精確公式計算：1 −（365 × 364 × … ×（365 − n + 1））÷ 365ⁿ。派對生日在你的瀏覽器裡隨機產生，除了在這台裝置記住你選的語言，不會上傳或儲存任何資料。",
+      srcs: "資料來源：", privacy: "隱私權政策", toggle: "語言",
+      months: ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"],
+      dayName: function (m, d) { return (m + 1) + " 月 " + d + " 日"; }
+    }
+  };
+  var LKEY = "dssass-birthdayodds-lang";
+  var lang = "en", n = 23, tally = { p: 0, m: 0 }, lastParty = null;
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function qp(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+
+  var P = [0, 0]; // P[k] = probability of at least one shared birthday among k people
+  (function () { var q = 1; for (var k = 1; k <= 100; k++) { q *= (365 - k + 1) / 365; P[k] = 1 - q; } })();
+  function pShared(k) { return P[k]; }
+  function pMine(k) { return 1 - Math.pow(364 / 365, k - 1); }
+  function fmtPct(p) {
+    var v = p * 100;
+    if (v >= 99.95 && v < 100) { var s = v.toFixed(v >= 99.9995 ? 4 : v >= 99.995 ? 3 : 2); return s.replace(/0+$/, "") + "%"; }
+    return (v < 10 ? v.toFixed(1) : v.toFixed(1)) + "%";
+  }
+  function fmtInt(x) { return x.toLocaleString(lang === "zh" ? "zh-TW" : "en-US"); }
+
+  function initLang() {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    var qn = parseInt(qp("n"), 10); if (qn >= 2 && qn <= 100) n = qn;
+  }
+
+  // chart geometry
+  var CW = 520, CH = 330, L = 52, R = 16, TP = 18, B = 54;
+  function cx(k) { return L + (k - 1) / 99 * (CW - L - R); }
+  function cy(p) { return TP + (1 - p) * (CH - TP - B); }
+  function drawChart() {
+    var t = T(), s = "";
+    [0, .25, .5, .75, 1].forEach(function (g) { s += '<line x1="' + L + '" x2="' + (CW - R) + '" y1="' + cy(g) + '" y2="' + cy(g) + '" stroke="' + (g === .5 ? "#ff4f8b" : "#eedfcc") + '" stroke-width="' + (g === .5 ? 1.5 : 1) + '"' + (g === .5 ? ' stroke-dasharray="5 4"' : '') + '/><text x="' + (L - 8) + '" y="' + (cy(g) + 4) + '" text-anchor="end">' + Math.round(g * 100) + '%</text>'; });
+    [1, 20, 40, 60, 80, 100].forEach(function (k) { s += '<text x="' + cx(k) + '" y="' + (CH - B + 22) + '" text-anchor="middle">' + k + '</text>'; });
+    s += '<text x="' + ((L + CW - R) / 2) + '" y="' + (CH - 4) + '" text-anchor="middle">' + escapeHtml(t.axisX) + '</text>';
+    var d = "M" + cx(1) + "," + cy(0), area = "M" + cx(1) + "," + cy(0);
+    for (var k = 2; k <= 100; k++) { d += " L" + cx(k).toFixed(1) + "," + cy(P[k]).toFixed(1); area += " L" + cx(k).toFixed(1) + "," + cy(P[k]).toFixed(1); }
+    area += " L" + cx(100) + "," + cy(0) + " Z";
+    s += '<path d="' + area + '" fill="#c8efed" opacity=".55"/>';
+    s += '<path d="' + d + '" fill="none" stroke="#13a3a0" stroke-width="3" stroke-linejoin="round"/>';
+    var x = cx(n), y = cy(P[n]);
+    s += '<line x1="' + x + '" x2="' + x + '" y1="' + cy(0) + '" y2="' + y + '" stroke="#2b1d3a" stroke-width="1.5" stroke-dasharray="3 3"/>';
+    s += '<circle cx="' + x + '" cy="' + y + '" r="8" fill="#ffb72b" stroke="#2b1d3a" stroke-width="2.5"/>';
+    var lab = n + " → " + fmtPct(P[n]), anchor = x > CW - 130 ? "end" : "start", lx = anchor === "end" ? x - 14 : x + 14, ly = Math.max(TP + 18, Math.min(y + (P[n] > .85 ? 30 : -12), CH - B - 10));
+    s += '<text class="lab" x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '">' + lab + '</text>';
+    $("chart").innerHTML = s;
+    $("chart").setAttribute("aria-label", t.curveH + ": " + lab);
+  }
+  function escapeHtml(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function buildCal() {
+    var t = T(), h = "";
+    for (var m = 0; m < 12; m++) {
+      h += '<div class="m">' + escapeHtml(t.months[m]) + '</div>';
+      for (var d = 1; d <= 31; d++) h += '<div class="c' + (d > MONTH_DAYS[m] ? ' x' : '') + '" data-m="' + m + '" data-d="' + d + '"></div>';
+    }
+    $("cal").innerHTML = h;
+  }
+  function dayToMD(doy) { var m = 0; while (doy >= MONTH_DAYS[m]) { doy -= MONTH_DAYS[m]; m++; } return [m, doy + 1]; }
+  function randInt(k) {
+    try { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % k; } catch (e) { return Math.floor(Math.random() * k); }
+  }
+  function party(k) { var c = new Uint8Array(365); for (var i = 0; i < k; i++) c[randInt(365)]++; return c; }
+  function hasMatch(c) { for (var i = 0; i < 365; i++) if (c[i] > 1) return true; return false; }
+
+  function showParty() {
+    var t = T(), cells = $("cal").querySelectorAll(".c");
+    cells.forEach(function (el) { el.classList.remove("h1", "h2"); });
+    if (!lastParty) { $("verdict").textContent = t.idle; $("verdict").className = "verdict idle"; $("matches").textContent = ""; return; }
+    var shared = [];
+    for (var i = 0; i < 365; i++) {
+      if (!lastParty[i]) continue;
+      var md = dayToMD(i), el = $("cal").querySelector('.c[data-m="' + md[0] + '"][data-d="' + md[1] + '"]');
+      if (el) el.classList.add(lastParty[i] > 1 ? "h2" : "h1");
+      if (lastParty[i] > 1) shared.push(t.onDay(t.dayName(md[0], md[1]), lastParty[i]));
+    }
+    var v = $("verdict");
+    if (shared.length) { v.textContent = t.yes(shared.length); v.className = "verdict yes"; $("matches").textContent = t.sharedOn + shared.join(lang === "zh" ? "、" : ", "); }
+    else { v.textContent = t.no; v.className = "verdict no"; $("matches").textContent = ""; }
+  }
+  function renderTally() {
+    var t = T();
+    $("tP").textContent = fmtInt(tally.p); $("tM").textContent = fmtInt(tally.m);
+    $("tR").textContent = tally.p ? (tally.m / tally.p * 100).toFixed(1) + "%" : "--";
+    document.querySelector('[data-i="tRate"]').textContent = t.tRate(fmtPct(P[n]));
+  }
+
+  function render() {
+    var t = T();
+    $("nbig").textContent = n; $("n").value = n;
+    $("n").style.setProperty("--fill", ((n - 2) / 98 * 100).toFixed(1) + "%");
+    $("pv").textContent = fmtPct(P[n]);
+    $("pd").textContent = t.pd(n);
+    $("pairs").textContent = fmtInt(n * (n - 1) / 2);
+    $("mine").textContent = fmtPct(pMine(n));
+    $("partyNote").textContent = t.partyNote(n);
+    document.querySelectorAll("#quick .q").forEach(function (b) { var on = +b.dataset.n === n; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("minus").disabled = n <= 2; $("plus").disabled = n >= 100;
+    drawChart(); renderTally();
+  }
+  function setN(k) {
+    k = Math.max(2, Math.min(100, Math.round(k)));
+    if (k === n) return;
+    n = k; tally = { p: 0, m: 0 }; lastParty = null; showParty(); render();
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (typeof t[k] !== "string") return; if (el.hasAttribute("data-html")) el.innerHTML = t[k]; else el.textContent = t[k]; });
+    document.querySelectorAll("[data-a]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-a")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelector(".lang").setAttribute("aria-label", t.toggle);
+    buildCal(); showParty(); render();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+  var toastTimer = null;
+  function toast(m) { var e = $("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.classList.remove("show"); }, 2400); }
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  $("n").addEventListener("input", function (e) { setN(+e.target.value); });
+  $("minus").addEventListener("click", function () { setN(n - 1); });
+  $("plus").addEventListener("click", function () { setN(n + 1); });
+  document.querySelectorAll("#quick .q").forEach(function (b) { b.addEventListener("click", function () { setN(+b.dataset.n); }); });
+  function chartPick(ev) {
+    var svg = $("chart"), r = svg.getBoundingClientRect(); if (!r.width) return;
+    var x = (ev.clientX - r.left) / r.width * CW;
+    setN(1 + (x - L) / (CW - L - R) * 99);
+  }
+  var dragging = false;
+  $("chart").addEventListener("pointerdown", function (e) { dragging = true; chartPick(e); });
+  window.addEventListener("pointermove", function (e) { if (dragging) chartPick(e); });
+  window.addEventListener("pointerup", function () { dragging = false; });
+  window.addEventListener("pointercancel", function () { dragging = false; });
+  $("throw").addEventListener("click", function () {
+    lastParty = party(n); tally.p++; if (hasMatch(lastParty)) tally.m++; showParty(); renderTally();
+  });
+  $("throwMany").addEventListener("click", function () {
+    var m = 0, c;
+    for (var i = 0; i < 1000; i++) { c = party(n); if (hasMatch(c)) m++; }
+    lastParty = c; tally.p += 1000; tally.m += m; showParty(); renderTally(); toast(T().manyToast(fmtInt(m)));
+  });
+  $("share").addEventListener("click", function () {
+    var t = T(), url = "https://www.dssass.com/BirthdayOdds/?lang=" + lang + "&n=" + n;
+    function fb() { toast(t.copyFail); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(t.copied); }, fb); else fb(); } catch (e) { fb(); }
+  });
+
+  initLang(); applyLang();
+  window.__bo = { P: P, pMine: pMine };
+})();
+</script>
+</body>
+</html>

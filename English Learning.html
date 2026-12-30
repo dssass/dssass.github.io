@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的英文學習記錄 (全英文主題版)</title>
+    <style>
+        /* CSS 完全沒有變動，此處省略以保持簡潔 */
+        .tags-container { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tag-badge { background-color: #e0e7ff; color: #4338ca; padding: 0.25rem 0.6rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500; }
+        .tag-filters { margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tag-filter-btn { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; padding: 0.25rem 0.75rem; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .tag-filter-btn:hover { background-color: #e2e8f0; border-color: #cbd5e1; }
+        .tag-filter-btn.active { background-color: #4f46e5; color: white; border-color: #4f46e5; }
+        .word-item:not(.review-card) { cursor: pointer; }
+        .word-item .details { display: none; margin-top: 0.75rem; }
+        .word-item.is-revealed .details { display: block; }
+        .example:empty { display: none; }
+        .view-toggle { display: flex; justify-content: center; margin-bottom: 1rem; background: #e2e8f0; border-radius: 10px; padding: 0.25rem; }
+        .view-toggle button { flex: 1; padding: 0.5rem 1rem; border: none; background: transparent; cursor: pointer; font-size: 1rem; font-weight: 600; color: #475569; border-radius: 8px; transition: all 0.3s; }
+        .view-toggle button.active { background: white; color: #4f46e5; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); }
+        .review-card .answer { display: none; }
+        .review-card.is-revealed .answer { display: block; }
+        .review-card.is-revealed .btn-show-answer { display: none; }
+        .review-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
+        .review-actions button { flex: 1; }
+        .btn-forgot { background: linear-gradient(135deg, #f87171, #ef4444); }
+        .btn-remembered { background: linear-gradient(135deg, #4ade80, #22c55e); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: rgba(255, 255, 255, 0.95); border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white; padding: 2rem; text-align: center; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+        .header p { font-size: 1.1rem; opacity: 0.9; }
+        .main-content { padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .input-section { background: #f8fafc; border-radius: 15px; padding: 1.5rem; border: 2px solid #e2e8f0; }
+        .input-section h2 { color: #1e293b; margin-bottom: 1rem; font-size: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; color: #374151; font-weight: 600; }
+        input, textarea, select { width: 100%; padding: 0.75rem; border: 2px solid #d1d5db; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; font-family: inherit; }
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+        textarea { resize: vertical; min-height: 80px; }
+        .btn { background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; width: 100%; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+        .btn-icon { background: none; border: none; cursor: pointer; padding: 0.25rem; }
+        .btn-delete { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.875rem; margin-left: 0.5rem; }
+        .words-list { background: white; border-radius: 15px; padding: 1.5rem; border: 2px solid #e2e8f0; max-height: 600px; overflow-y: auto; }
+        .words-list h2 { color: #1e293b; margin-bottom: 1rem; font-size: 1.5rem; }
+        .word-item { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border-left: 4px solid #4f46e5; transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s; }
+        .word-item:hover { transform: translateX(5px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .word-item.deleting { opacity: 0; transform: translateX(-20px); }
+        .word-header { display: flex; justify-content: space-between; align-items: center; }
+        .word-text-container { display: flex; align-items: center; gap: 0.5rem; }
+        .word-text { font-size: 1.25rem; font-weight: bold; color: #1e293b; }
+        .pos-badge { font-size: 0.75rem; background-color: #4f46e5; color: white; padding: 0.2em 0.6em; border-radius: 10px; font-weight: 500; }
+        .date-text { font-size: 0.875rem; color: #64748b; background: #e2e8f0; padding: 0.25rem 0.5rem; border-radius: 4px; }
+        .meaning { color: #475569; margin-bottom: 0.5rem; font-size: 1rem; }
+        .example { color: #059669; font-style: italic; background: #ecfdf5; padding: 0.5rem; border-radius: 6px; border-left: 3px solid #10b981; }
+        .stats { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; padding: 1rem; text-align: center; margin-bottom: 1rem; }
+        .stats-number { font-size: 2rem; font-weight: bold; display: block; }
+        .empty-state { text-align: center; color: #64748b; padding: 2rem; font-style: italic; }
+        .search-section { margin-bottom: 1rem; }
+        .search-input { margin-bottom: 0; }
+        @media (max-width: 768px) { .main-content { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; } .header h1 { font-size: 2rem; } .header { padding: 1.5rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header 和 Stats 區塊不變 -->
+        <div class="header">
+            <h1>📚 My English Vocabulary Log</h1>
+            <p>Record daily vocabulary and build your personal English database</p>
+        </div>
+        <div class="stats">
+            <span class="stats-number" id="wordCount">0</span>
+            <span>Words Learned</span>
+        </div>
+        <div class="main-content">
+            <section class="input-section">
+                <h2>➕ Add a New Word</h2>
+                <form id="wordForm">
+                    <!-- ... 其他表單欄位不變 ... -->
+                    <div class="form-group">
+                        <label for="word">英文單字 (Vocabulary):</label>
+                        <input type="text" id="word" required placeholder="e.g., benevolent">
+                    </div>
+                    <div class="form-group">
+                        <label for="pos">詞性 (Part of Speech):</label>
+                        <select id="pos" required>
+                            <option value="n.">Noun</option>
+                            <option value="v.">Verb</option>
+                            <option value="adj.">Adjective</option>
+                            <option value="adv.">Adverb</option>
+                            <option value="phr.">Phrase</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="meaning">中文意思 (Meaning):</label>
+                        <input type="text" id="meaning" required placeholder="e.g., 仁慈的">
+                    </div>
+                    <!-- 【HTML 修改】所有主題課程標籤改為英文 -->
+                    <div class="form-group">
+                        <label for="tag">主題課程 (Topic/Course):</label>
+                        <select id="tag">
+                            <option value="">-- No Topic --</option>
+                            <optgroup label="Personal & Social Life (個人與社交生活)">
+                                <option value="Greetings & Introductions">Greetings & Introductions (問候與介紹)</option>
+                                <option value="Appearance & Features">Appearance & Features (外表與特徵)</option>
+                                <option value="Feelings & Emotions">Feelings & Emotions (感覺與情緒)</option>
+                                <option value="Childhood Memories">Childhood Memories (童年回憶)</option>
+                                <option value="Describing Your Home">Describing Your Home (描述你的家)</option>
+                                <option value="Daily Routines">Daily Routines (每日例行公事)</option>
+                                <option value="Food & Lunch">Food & Lunch (食物與午餐)</option>
+                                <option value="Weekend Activities">Weekend Activities (週末活動)</option>
+                                <option value="Talking About Movies">Talking About Movies (討論電影)</option>
+                                <option value="Birthday Party">Birthday Party (生日派對)</option>
+                                <option value="Countries & Cities">Countries & Cities (國家與城市)</option>
+                                <option value="Talking About Weather">Talking About Weather (談論天氣)</option>
+                                <option value="My City - Transport & Shops">My City - Transport & Shops (我的城市 - 交通與商店)</option>
+                            </optgroup>
+                            <optgroup label="Life Skills & Situational Responses (生活技能與情境應對)">
+                                <option value="Grocery Shopping">Grocery Shopping (超市購物)</option>
+                                <option value="Seeing a Doctor">Seeing a Doctor (看醫生)</option>
+                                <option value="Shopping at a Mall">Shopping at a Mall (在購物中心購物)</option>
+                                <option value="Apartment Hunting">Apartment Hunting (找公寓)</option>
+                                <option value="Weekly Planner">Weekly Planner (每週計畫)</option>
+                                <option value="Vacation Plans">Vacation Plans (假期計畫)</option>
+                                <option value="Cooking Contest">Cooking Contest (烹飪比賽)</option>
+                                <option value="A Typhoon Night">A Typhoon Night (颱風夜)</option>
+                            </optgroup>
+                            <optgroup label="Professional & Academic (專業與學術)">
+                                <option value="School Activities">School Activities (學校活動)</option>
+                                <option value="Abilities (e.g., Can you swim?)">Abilities (e.g., Can you swim?) (能力)</option>
+                                <option value="Business & Travel">Business & Travel (商務與旅行)</option>
+                                <option value="Food & Dining (Business Context)">Food & Dining (Business Context) (商務餐敘)</option>
+                                <option value="Events & Conferences">Events & Conferences (活動與會議)</option>
+                                <option value="The Elevator Pitch">The Elevator Pitch (電梯簡報)</option>
+                            </optgroup>
+                            <optgroup label="Special Topics / Contemporary Issues (特殊/當代議題)">
+                                <option value="Cannabis">Cannabis (大麻)</option>
+                                <option value="Climate Change">Climate Change (氣候變遷)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="example">例句 (Example Sentence):</label>
+                        <textarea id="example" placeholder="Enter an English example sentence"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Add Word</button>
+                </form>
+            </section>
+            
+            <section class="words-list">
+                 <!-- ... words-list 區塊的 HTML 結構不變 ... -->
+                <div class="view-toggle">
+                    <button id="viewAllBtn" class="active">📚 All Words</button>
+                    <button id="viewReviewBtn">🔥 Review Today <span id="reviewCountBadge"></span></button>
+                </div>
+                <div id="tagFilters" class="tag-filters"></div>
+                <div class="search-section">
+                    <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search words or meanings...">
+                </div>
+                <div id="wordsList"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript 程式碼完全沒有變動，因為我們只是修改了 HTML 的靜態內容
+        class EnglishLearningTracker {
+            constructor() {
+                this.srsIntervals = [1, 3, 7, 14, 30, 90];
+                this.isReviewMode = false;
+                this.activeTag = null;
+                this.words = this.loadWords();
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.renderAll();
+            }
+
+            bindEvents() {
+                document.getElementById('wordForm').addEventListener('submit', (e) => { e.preventDefault(); this.addWord(); });
+                document.getElementById('searchInput').addEventListener('input', () => this.renderWords());
+                document.getElementById('viewAllBtn').addEventListener('click', () => this.toggleView(false));
+                document.getElementById('viewReviewBtn').addEventListener('click', () => this.toggleView(true));
+                document.getElementById('tagFilters').addEventListener('click', (e) => {
+                    if (e.target.matches('.tag-filter-btn')) {
+                        const tag = e.target.dataset.tag === 'all' ? null : e.target.dataset.tag;
+                        this.activeTag = this.activeTag === tag ? null : tag;
+                        this.renderTagFilters();
+                        this.renderWords();
+                    }
+                });
+                document.getElementById('wordsList').addEventListener('click', (e) => {
+                    const target = e.target;
+                    const wordItem = target.closest('.word-item');
+                    if (!wordItem) return;
+                    const id = parseInt(wordItem.dataset.itemId);
+                    if (target.matches('.btn-delete')) { this.deleteWord(id); return; }
+                    if (target.closest('.btn-speak')) { this.speak(target.closest('.btn-speak').dataset.word); return; }
+                    if (this.isReviewMode) {
+                        if (target.matches('.btn-show-answer')) wordItem.classList.add('is-revealed');
+                        if (target.matches('.btn-forgot')) this.handleReview(id, false);
+                        if (target.matches('.btn-remembered')) this.handleReview(id, true);
+                    } else {
+                        wordItem.classList.toggle('is-revealed');
+                    }
+                });
+            }
+            
+            renderAll() {
+                this.renderTagFilters();
+                this.renderWords();
+                this.updateStats();
+                this.updateReviewBadge();
+            }
+
+            addWord() {
+                const word = document.getElementById('word').value.trim();
+                const pos = document.getElementById('pos').value;
+                const meaning = document.getElementById('meaning').value.trim();
+                const tag = document.getElementById('tag').value;
+                const example = document.getElementById('example').value.trim();
+
+                if (!word || !meaning) { alert('Please fill in the "Vocabulary" and "Meaning" fields.'); return; }
+
+                const newWord = { id: Date.now(), word, pos, meaning, example, tag, date: new Date().toLocaleDateString('zh-TW'), reviewCount: 0, nextReviewDate: this.getFutureDate(1).toISOString() };
+
+                this.words.unshift(newWord);
+                this.saveWords();
+                this.renderAll();
+                this.clearForm();
+                this.showSuccessMessage();
+            }
+
+            deleteWord(id) {
+                this.words = this.words.filter(word => word.id !== id);
+                this.saveWords();
+                this.renderAll();
+            }
+            
+            renderWords() {
+                let wordsToRender = this.words;
+                if (!this.isReviewMode) {
+                    if (this.activeTag) { wordsToRender = wordsToRender.filter(word => word.tag === this.activeTag); }
+                    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                    if (searchTerm) { wordsToRender = wordsToRender.filter(word => word.word.toLowerCase().includes(searchTerm) || word.meaning.toLowerCase().includes(searchTerm) || word.example.toLowerCase().includes(searchTerm)); }
+                } else {
+                    const today = new Date(); today.setHours(23, 59, 59, 999);
+                    wordsToRender = this.words.filter(word => new Date(word.nextReviewDate) <= today);
+                }
+                const wordsList = document.getElementById('wordsList');
+                if (wordsToRender.length === 0) { wordsList.innerHTML = this.isReviewMode ? '<div class="empty-state">Great! No words to review today. 🎉</div>' : (this.words.length > 0 ? '<div class="empty-state">No matching words found.</div>' : '<div class="empty-state">No records yet. Add your first word!</div>'); return; }
+                wordsList.innerHTML = wordsToRender.map(word => this.isReviewMode ? this.createReviewCardHTML(word) : this.createWordCardHTML(word)).join('');
+            }
+            
+            renderTagFilters() {
+                const allTagsInUse = new Set(this.words.map(word => word.tag).filter(Boolean));
+                const filtersContainer = document.getElementById('tagFilters');
+                let html = `<button class="tag-filter-btn ${!this.activeTag ? 'active' : ''}" data-tag="all">All</button>`;
+                allTagsInUse.forEach(tag => { html += `<button class="tag-filter-btn ${this.activeTag === tag ? 'active' : ''}" data-tag="${tag}">${tag}</button>`; });
+                filtersContainer.innerHTML = html;
+            }
+
+            createWordCardHTML(word) {
+                const tagHTML = word.tag ? `<div class="tags-container"><span class="tag-badge">${word.tag}</span></div>` : '';
+                return `
+                    <article class="word-item" data-item-id="${word.id}">
+                        <div class="word-header">
+                            <div class="word-text-container">
+                                <button class="btn-icon btn-speak" data-word="${word.word}">🔊</button>
+                                <span class="word-text">${word.word}</span>
+                                <span class="pos-badge">${word.pos}</span>
+                            </div>
+                            <div>
+                                <span class="date-text">Review on ${new Date(word.nextReviewDate).toLocaleDateString()}</span>
+                                <button class="btn-delete" data-id="${word.id}">Delete</button>
+                            </div>
+                        </div>
+                        <div class="details">
+                            <div class="meaning">${word.meaning}</div>
+                            <div class="example">${word.example}</div>
+                            ${tagHTML} 
+                        </div>
+                    </article>`;
+            }
+            
+            loadWords() { const wordsJson = localStorage.getItem('englishLearningWords'); return wordsJson ? JSON.parse(wordsJson) : []; }
+            saveWords() { localStorage.setItem('englishLearningWords', JSON.stringify(this.words)); }
+            handleReview(id, remembered) {
+                const wordIndex = this.words.findIndex(w => w.id === id); if (wordIndex === -1) return; let word = this.words[wordIndex];
+                if (remembered) { word.reviewCount++; const intervalIndex = Math.min(word.reviewCount - 1, this.srsIntervals.length - 1); const intervalDays = this.srsIntervals[intervalIndex]; word.nextReviewDate = this.getFutureDate(intervalDays).toISOString(); }
+                else { word.reviewCount = 0; word.nextReviewDate = this.getFutureDate(1).toISOString(); }
+                this.saveWords(); this.renderWords(); this.updateReviewBadge();
+            }
+            createReviewCardHTML(word) {
+                const tagHTML = word.tag ? `<div class="tags-container"><span class="tag-badge">${word.tag}</span></div>` : '';
+                return `<article class="word-item review-card" data-item-id="${word.id}"><div class="word-header"><div class="word-text-container"><button class="btn-icon btn-speak" data-word="${word.word}">🔊</button><span class="word-text">${word.word}</span><span class="pos-badge">${word.pos}</span></div></div><button class="btn btn-show-answer">Show Answer</button><div class="answer"><div class="meaning">${word.meaning}</div><div class="example">${word.example}</div>${tagHTML}<div class="review-actions"><button class="btn btn-forgot">I forgot</button><button class="btn btn-remembered">I remembered</button></div></div></article>`;
+            }
+            toggleView(isReview) {
+                this.isReviewMode = isReview; this.activeTag = null; document.getElementById('searchInput').value = ''; document.getElementById('viewAllBtn').classList.toggle('active', !isReview); document.getElementById('viewReviewBtn').classList.toggle('active', isReview); document.getElementById('searchInput').style.display = isReview ? 'none' : 'block'; document.getElementById('tagFilters').style.display = isReview ? 'none' : 'flex'; this.renderTagFilters(); this.renderWords();
+            }
+            updateReviewBadge() { const today = new Date(); today.setHours(23, 59, 59, 999); const reviewCount = this.words.filter(word => new Date(word.nextReviewDate) <= today).length; const badge = document.getElementById('reviewCountBadge'); if (reviewCount > 0) { badge.textContent = reviewCount; badge.style.display = 'inline'; } else { badge.style.display = 'none'; } }
+            getFutureDate(days) { const date = new Date(); date.setDate(date.getDate() + days); date.setHours(0, 0, 0, 0); return date; }
+            speak(text) { const utterance = new SpeechSynthesisUtterance(text); utterance.lang = 'en-US'; window.speechSynthesis.speak(utterance); }
+            updateStats() { document.getElementById('wordCount').textContent = this.words.length; }
+            clearForm() { document.getElementById('wordForm').reset(); }
+            showSuccessMessage() { const originalButton = document.querySelector('#wordForm .btn'); const originalText = originalButton.textContent; originalButton.textContent = '✅ Added successfully!'; setTimeout(() => { originalButton.textContent = originalText; }, 2000); }
+        }
+        
+        const tracker = new EnglishLearningTracker();
+    </script>
+</body>
+</html>

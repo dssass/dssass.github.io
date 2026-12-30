@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Solar System: Shrink the Sun, See the Gaps | dssass.com</title>
+<meta name="description" content="Shrink the Sun to a golf ball or a basketball and see how big each planet would be and how far away. A true-scale model of the solar system you can actually walk.">
+<meta name="theme-color" content="#f3ecdf">
+<link rel="canonical" href="https://www.dssass.com/SolarScale/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Pocket Solar System | dssass.com">
+<meta property="og:description" content="If the Sun were a basketball, Earth would be a 2 mm speck 26 meters away. Try your own scale.">
+<meta property="og:url" content="https://www.dssass.com/SolarScale/">
+<meta property="og:image" content="https://www.dssass.com/SolarScale/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pocket Solar System | dssass.com">
+<meta name="twitter:description" content="If the Sun were a basketball, Earth would be a 2 mm speck 26 meters away.">
+<meta name="twitter:image" content="https://www.dssass.com/SolarScale/og.png">
+<link rel="icon" href="https://www.dssass.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f3ecdf; --paper2: #ebe2d1; --ink: #1d1a16; --muted: #6d655a; --line: #cfc3ad; --sun: #e8572a; --sun2: #f6a33b; --blue: #2d5bd7; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif; overflow-x: hidden;
+    background-image: linear-gradient(var(--paper2) 1px, transparent 1px), linear-gradient(90deg, var(--paper2) 1px, transparent 1px); background-size: 28px 28px; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Space Grotesk", system-ui, sans-serif; }
+  .mono { font-family: "IBM Plex Mono", "Noto Sans TC", monospace; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 14px 16px 40px; }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--ink); border: 2px solid var(--ink); border-radius: 6px; padding: 5px 11px 5px 7px; background: var(--paper); }
+  .home:hover { background: var(--ink); color: var(--paper); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--paper); }
+  .lang button { border: 0; background: transparent; color: var(--ink); font: 700 13px "Space Grotesk", "Noto Sans TC", sans-serif; padding: 6px 12px; cursor: pointer; }
+  .lang button.on { background: var(--ink); color: var(--paper); }
+  .kicker { margin: 24px 0 4px; font: 600 12px "IBM Plex Mono", monospace; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sun); }
+  html[lang="zh-TW"] .kicker { letter-spacing: 3px; font-family: "Noto Sans TC", sans-serif; font-weight: 700; }
+  h1 { font-size: clamp(30px, 7vw, 56px); line-height: 1.02; margin: 0; font-weight: 700; letter-spacing: -1px; }
+  html[lang="zh-TW"] h1 { font-weight: 900; letter-spacing: 0; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 15.5px; line-height: 1.5; margin: 10px 0 18px; max-width: 640px; }
+  .box { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 5px 5px 0 var(--ink); padding: 16px; }
+  .pick h2 { margin: 0 0 10px; font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-family: inherit; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+  .chip small { font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); }
+  .chip.on { background: var(--sun); color: #fff; }
+  .chip.on small { color: #ffe6d9; }
+  .custom { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; font-weight: 600; font-size: 14px; }
+  .custom input { width: 110px; font: 600 18px "IBM Plex Mono", monospace; border: 2px solid var(--ink); border-radius: 6px; padding: 6px 8px; background: #fffaf0; color: var(--ink); }
+  .headline { margin: 22px 0 8px; font-size: clamp(20px, 4.4vw, 30px); line-height: 1.3; font-weight: 700; }
+  .headline .hl { background: linear-gradient(transparent 58%, #f6c66b 58%); padding: 0 2px; }
+  .track { margin-top: 18px; }
+  .track-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .track-head h2 { margin: 0; font-size: 16px; }
+  .seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: var(--paper); font-family: inherit; font-weight: 700; font-size: 13px; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+  .seg button.on { background: var(--ink); color: var(--paper); }
+  .tw { position: relative; height: 160px; margin-top: 10px; }
+  #trackSvg, #trackLabels { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  #trackLabels text { font: 700 13px "Space Grotesk", "Noto Sans TC", sans-serif; fill: #1d1a16; }
+  #trackLabels text.d { font: 500 11.5px "IBM Plex Mono", monospace; fill: #6d655a; }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+  .planets { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+  @media (min-width: 640px) { .planets { grid-template-columns: 1fr 1fr; } }
+  .pl { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+  .pl svg { width: 64px; height: 64px; }
+  .pl h3 { margin: 0; font-size: 17px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .pl h3 span { font: 500 12px "IBM Plex Mono", monospace; color: var(--muted); }
+  .pl dl { margin: 6px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13.5px; }
+  .pl dt { color: var(--muted); }
+  .pl dd { margin: 0; font-family: "IBM Plex Mono", "Noto Sans TC", monospace; font-weight: 600; overflow-wrap: anywhere; }
+  .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { border: 2px solid var(--ink); background: var(--sun); color: #fff; border-radius: 8px; padding: 10px 16px; font-family: inherit; font-weight: 700; font-size: 15px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; box-shadow: 3px 3px 0 var(--ink); }
+  .btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn svg { width: 17px; height: 17px; }
+  .facts { margin-top: 22px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  .fact { border-top: 3px solid var(--ink); padding-top: 8px; font-size: 14px; line-height: 1.5; }
+  .fact b { display: block; font-size: 22px; font-family: "IBM Plex Mono", monospace; color: var(--sun); }
+  footer { margin-top: 28px; font-size: 12.5px; color: var(--muted); line-height: 1.6; border-top: 2px dashed var(--line); padding-top: 12px; }
+  footer a { color: var(--blue); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; transition: .25s; z-index: 10; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/" data-i18n-aria="home" aria-label="Back to dssass.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>dssass.com</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </header>
+
+  <p class="kicker" data-i18n="kicker"></p>
+  <h1 data-i18n="h1"></h1>
+  <p class="sub" data-i18n="sub"></p>
+
+  <section class="box pick">
+    <h2 data-i18n="pickH"></h2>
+    <div class="chips" id="chips"></div>
+    <div class="custom">
+      <label for="custom" data-i18n="custom"></label>
+      <input type="number" id="custom" min="0.1" max="10000" step="0.1" inputmode="decimal">
+      <span data-i18n="cmU"></span>
+    </div>
+  </section>
+
+  <p class="headline" id="headline"></p>
+
+  <section class="box track">
+    <div class="track-head">
+      <h2 id="trackH"></h2>
+      <div class="seg" role="group">
+        <button type="button" data-zoom="all" data-i18n="zAll"></button><button type="button" data-zoom="inner" data-i18n="zInner"></button>
+      </div>
+    </div>
+    <div class="tw"><svg id="trackSvg" viewBox="0 0 1000 150" preserveAspectRatio="none" role="img"></svg><svg id="trackLabels" aria-hidden="true"></svg></div>
+    <p class="note" id="trackNote"></p>
+  </section>
+
+  <div class="planets" id="planets"></div>
+
+  <div class="actions">
+    <button type="button" class="btn" id="shareBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      <span data-i18n="share"></span>
+    </button>
+  </div>
+
+  <div class="facts" id="facts"></div>
+
+  <footer>
+    <p data-i18n="method"></p>
+    <p><span data-i18n="src"></span>
+      <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html" target="_blank" rel="noopener">NASA NSSDCA Planetary Fact Sheet</a> ·
+      <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" target="_blank" rel="noopener">NASA NSSDCA Sun Fact Sheet</a></p>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  // NASA NSSDCA: diameter (km), mean distance from Sun (10^6 km). Sun volumetric mean radius 695,700 km.
+  var SUN_D = 1391400;
+  var P = [
+    { k: "mercury", d: 4879, a: 57.9, c: "#9a8f84" },
+    { k: "venus", d: 12104, a: 108.2, c: "#e3b56a" },
+    { k: "earth", d: 12756, a: 149.6, c: "#2d5bd7" },
+    { k: "mars", d: 6792, a: 228.0, c: "#c8502c" },
+    { k: "jupiter", d: 142984, a: 778.5, c: "#c99a6b" },
+    { k: "saturn", d: 120536, a: 1432.0, c: "#d9bd78" },
+    { k: "uranus", d: 51118, a: 2867.0, c: "#7fc8cf" },
+    { k: "neptune", d: 49528, a: 4515.0, c: "#3e63c9" }
+  ];
+  var PRESETS = [
+    { k: "marble", cm: 1.6 }, { k: "golf", cm: 4.3 }, { k: "orange", cm: 8 },
+    { k: "basketball", cm: 24 }, { k: "beach", cm: 60 }, { k: "car", cm: 450 }
+  ];
+  var STEP_M = 0.75;
+
+  var I18N = {
+    en: {
+      title: "Pocket Solar System: Shrink the Sun, See the Gaps | dssass.com",
+      desc: "Shrink the Sun to a golf ball or a basketball and see how big each planet would be and how far away. A true-scale model of the solar system you can actually walk.",
+      home: "Back to dssass.com", kicker: "True-scale model",
+      h1: "Shrink the Sun. Watch the planets drift away.",
+      sub: "Textbook pictures squeeze the planets together. Pick an everyday object for the Sun and see the real sizes and distances, all on the same scale.",
+      pickH: "Make the Sun the size of…",
+      custom: "Or type a diameter:",
+      presets: { marble: "Marble", golf: "Golf ball", orange: "Orange", basketball: "Basketball", beach: "Beach ball", car: "A car" },
+      names: { mercury: "Mercury", venus: "Venus", earth: "Earth", mars: "Mars", jupiter: "Jupiter", saturn: "Saturn", uranus: "Uranus", neptune: "Neptune" },
+      headline: "With a <span class='hl'>{sun}</span> Sun, Earth is a <span class='hl'>{ed}</span> speck about <span class='hl'>{ea}</span> away, and Neptune is <span class='hl'>{na}</span> away.",
+      trackH: "From the Sun, to scale", zAll: "All 8", zInner: "Inner 4",
+      trackNoteAll: "Distances on this line are to scale. The four rocky planets crowd into the first {pct}% of the way to Neptune.",
+      trackNoteInner: "Zoomed to Mars. Even here, the planets themselves would be far too small to see at this scale.",
+      size: "Size", dist: "From Sun", walk: "Walk",
+      steps: "{n} steps", xEarth: "{x}× Earth",
+      share: "Share this scale",
+      shareText: "If the Sun were {sun} across, Earth would be {ed} wide and {ea} away. Neptune: {na}.",
+      copied: "Link copied", shared: "Shared", copyFail: "Couldn't copy. Copy the address bar instead.",
+      f1: "of the Sun's width would fit Earth side by side", f2: "Earth-to-Sun gaps would reach Neptune", f3: "times wider than Earth is Jupiter",
+      method: "Sizes are mean diameters; distances are average orbital distances (orbits are ellipses, and planets are never lined up like this). Preset object sizes are rough everyday sizes. Steps assume 0.75 m per step.",
+      src: "Data: ",
+      bad: "Enter a size between 0.1 and 10,000 cm", cmU: "cm"
+    },
+    zh: {
+      title: "口袋太陽系：把太陽縮小，看見行星有多遠 | dssass.com",
+      desc: "把太陽縮成高爾夫球或籃球那麼大，看看每顆行星會有多大、離多遠。一個真的可以走一遍的等比例太陽系模型。",
+      home: "回 dssass.com 首頁", kicker: "等比例模型",
+      h1: "把太陽縮小，看行星飄得多遠",
+      sub: "課本上的太陽系圖都把行星擠在一起。選一個日常物品當太陽，就能用同一個比例看到真正的大小和距離。",
+      pickH: "把太陽縮成……",
+      custom: "或輸入直徑：",
+      presets: { marble: "彈珠", golf: "高爾夫球", orange: "柳丁", basketball: "籃球", beach: "海灘球", car: "一台汽車" },
+      names: { mercury: "水星", venus: "金星", earth: "地球", mars: "火星", jupiter: "木星", saturn: "土星", uranus: "天王星", neptune: "海王星" },
+      headline: "如果太陽是 <span class='hl'>{sun}</span>，地球只是 <span class='hl'>{ed}</span> 的小點，離太陽約 <span class='hl'>{ea}</span>；海王星則遠在 <span class='hl'>{na}</span> 外。",
+      trackH: "從太陽出發（等比例）", zAll: "全部 8 顆", zInner: "內側 4 顆",
+      trackNoteAll: "這條線上的距離是等比例的。四顆岩石行星全擠在到海王星路程的前 {pct}%。",
+      trackNoteInner: "放大到火星。就算這樣，用這個比例行星本身還是小到看不見。",
+      size: "大小", dist: "離太陽", walk: "走路",
+      steps: "{n} 步", xEarth: "地球的 {x} 倍",
+      share: "分享這個比例",
+      shareText: "如果太陽直徑是 {sun}，地球只有 {ed}，離太陽 {ea}；海王星在 {na} 外。",
+      copied: "已複製連結", shared: "已分享", copyFail: "無法複製，請直接複製網址列。",
+      f1: "顆地球並排，才等於太陽的寬度", f2: "個日地距離，才到得了海王星", f3: "倍：木星比地球寬這麼多",
+      method: "大小用平均直徑，距離用平均軌道距離（實際軌道是橢圓，行星也不會排成一直線）。預設物品尺寸是日常大約值。步數以每步 0.75 公尺估算。",
+      src: "資料來源：",
+      bad: "請輸入 0.1 到 10,000 公分之間的大小", cmU: "公分"
+    }
+  };
+
+  var LKEY = "dssass-solarscale-lang", lang = "en", sunCm = 24, zoom = "all";
+  (function init() {
+    var p = new URLSearchParams(location.search), q = p.get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    var s = parseFloat(p.get("sun")); if (s >= 0.1 && s <= 10000) sunCm = s;
+  })();
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (_, k) { return o[k]; }); }
+  function num(x, d) { return x.toLocaleString(lang === "zh" ? "zh-TW" : "en-US", { maximumFractionDigits: d, minimumFractionDigits: 0 }); }
+  function sig(x) { return x >= 100 ? num(x, 0) : x >= 10 ? num(x, 1) : num(x, 2); }
+
+  // length in cm → readable string
+  function len(cm) {
+    var zh = lang === "zh";
+    if (cm < 0.01) return sig(cm * 10000) + (zh ? " 微米" : " µm");
+    if (cm < 1) return sig(cm * 10) + (zh ? " 公釐" : " mm");
+    if (cm < 100) return sig(cm) + (zh ? " 公分" : " cm");
+    if (cm < 100000) return sig(cm / 100) + (zh ? " 公尺" : " m");
+    return sig(cm / 100000) + (zh ? " 公里" : " km");
+  }
+  function model(cm) {
+    var s = cm / SUN_D; // cm per km
+    return P.map(function (p) { return { k: p.k, c: p.c, dcm: p.d * s, acm: p.a * 1e6 * s, d: p.d, a: p.a }; });
+  }
+  window.__solarModel = model;
+
+  function renderChips() {
+    var L = T(), box = $("chips"); box.innerHTML = "";
+    PRESETS.forEach(function (pr) {
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "chip" + (Math.abs(pr.cm - sunCm) < 1e-9 ? " on" : "");
+      b.setAttribute("aria-pressed", Math.abs(pr.cm - sunCm) < 1e-9);
+      b.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="currentColor" opacity=".85"/></svg>' + L.presets[pr.k] + ' <small>' + len(pr.cm) + '</small>';
+      b.addEventListener("click", function () { sunCm = pr.cm; $("custom").value = pr.cm; render(); });
+      box.appendChild(b);
+    });
+  }
+
+  function render() {
+    var L = T(), m = model(sunCm), earth = m[2], nep = m[7];
+    renderChips();
+    $("headline").innerHTML = fmt(L.headline, { sun: len(sunCm), ed: len(earth.dcm), ea: len(earth.acm), na: len(nep.acm) });
+    // planets list
+    var maxD = 142984, html = "";
+    m.forEach(function (p) {
+      var r = Math.max(1.2, 28 * p.d / maxD);
+      var ring = p.k === "saturn" ? '<ellipse cx="32" cy="32" rx="' + (r * 2.1).toFixed(1) + '" ry="' + (r * 0.55).toFixed(1) + '" fill="none" stroke="#1d1a16" stroke-width="1.6"/>' : "";
+      var steps = Math.round(p.acm / 100 / STEP_M);
+      html += '<div class="pl"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="' + r.toFixed(1) + '" fill="' + p.c + '" stroke="#1d1a16" stroke-width="1.5"/>' + ring + '</svg><div><h3>' + L.names[p.k] + '<span>' + fmt(L.xEarth, { x: num(p.d / 12756, 2) }) + '</span></h3><dl>' +
+        '<dt>' + L.size + '</dt><dd>' + len(p.dcm) + '</dd>' +
+        '<dt>' + L.dist + '</dt><dd>' + len(p.acm) + '</dd>' +
+        '<dt>' + L.walk + '</dt><dd>' + fmt(L.steps, { n: num(steps, 0) }) + '</dd></dl></div></div>';
+    });
+    $("planets").innerHTML = html;
+    drawTrack(m);
+    // facts (scale independent)
+    $("facts").innerHTML =
+      '<div class="fact"><b>' + num(SUN_D / 12756, 0) + '</b>' + L.f1 + '</div>' +
+      '<div class="fact"><b>' + num(4515 / 149.6, 1) + '</b>' + L.f2 + '</div>' +
+      '<div class="fact"><b>' + num(142984 / 12756, 1) + '</b>' + L.f3 + '</div>';
+  }
+
+  function drawTrack(m) {
+    var L = T(), W = 1000, x0 = 30, x1 = 980, maxA = zoom === "all" ? 4515 : 228 * 1.05;
+    var svg = '<line x1="' + x0 + '" y1="75" x2="' + x1 + '" y2="75" stroke="#1d1a16" stroke-width="2" stroke-dasharray="6 5"/>';
+    svg += '<circle cx="' + x0 + '" cy="75" r="16" fill="#e8572a" stroke="#1d1a16" stroke-width="2"/>';
+    var list = zoom === "all" ? m : m.slice(0, 4);
+    list.forEach(function (p, i) {
+      var x = x0 + (x1 - x0) * p.a / maxA, up = zoom === "all" ? i >= 4 && i !== 6 : i % 2 === 0;
+      svg += '<line x1="' + x.toFixed(1) + '" y1="' + (up ? 40 : 75) + '" x2="' + x.toFixed(1) + '" y2="' + (up ? 75 : 110) + '" stroke="#1d1a16" stroke-width="1.5"/>';
+      svg += '<circle cx="' + x.toFixed(1) + '" cy="75" r="6" fill="' + p.c + '" stroke="#1d1a16" stroke-width="1.5"/>';
+    });
+    $("trackSvg").innerHTML = svg;
+    // labels: separate unscaled svg layer so text is not stretched
+    var labels = "", items;
+    function pos(a) { return (x0 + (x1 - x0) * a / maxA) / 10; }
+    if (zoom === "all") {
+      items = [{ name: L.names.mercury + "–" + L.names.mars, a: m[0].a, dist: "≤ " + len(m[3].acm), up: false, anchor: "start", x: 0 },
+        { name: L.names.jupiter, a: m[4].a, dist: len(m[4].acm), up: true, anchor: "end" },
+        { name: L.names.saturn, a: m[5].a, dist: len(m[5].acm), up: true, anchor: "start" },
+        { name: L.names.uranus, a: m[6].a, dist: len(m[6].acm), up: false },
+        { name: L.names.neptune, a: m[7].a, dist: len(m[7].acm), up: true, anchor: "end" }];
+    } else {
+      items = m.slice(0, 4).map(function (p, i) { return { name: L.names[p.k], a: p.a, dist: len(p.acm), up: i % 2 === 0, anchor: i === 3 ? "end" : "middle" }; });
+    }
+    items.forEach(function (it) {
+      var x = it.x != null ? it.x : pos(it.a), anchor = it.anchor || "middle";
+      labels += '<text x="' + x.toFixed(2) + '%" y="' + (it.up ? 30 : 128) + '" text-anchor="' + anchor + '">' + it.name + '</text>';
+      labels += '<text class="d" x="' + x.toFixed(2) + '%" y="' + (it.up ? 14 : 145) + '" text-anchor="' + anchor + '">' + it.dist + '</text>';
+    });
+    var lab = $("trackLabels");
+    lab.innerHTML = labels;
+    $("trackH").textContent = L.trackH;
+    var pctInner = Math.round(228 / 4515 * 100);
+    $("trackNote").textContent = zoom === "all" ? fmt(L.trackNoteAll, { pct: pctInner }) : L.trackNoteInner;
+    $("trackSvg").setAttribute("aria-label", L.trackH);
+    document.querySelectorAll(".seg button").forEach(function (b) { var on = b.getAttribute("data-zoom") === zoom; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  }
+
+  function applyLang() {
+    var L = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = L.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", L.desc);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = L[el.getAttribute("data-i18n")]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) { el.setAttribute("aria-label", L[el.getAttribute("data-i18n-aria")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    render();
+  }
+  function setLang(l) {
+    lang = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* ignore */ }
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+  var tt;
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+  function doShare() {
+    var L = T(), m = model(sunCm);
+    var u = new URL(location.origin + location.pathname); u.searchParams.set("sun", String(sunCm)); u.searchParams.set("lang", lang);
+    var text = fmt(L.shareText, { sun: len(sunCm), ed: len(m[2].dcm), ea: len(m[2].acm), na: len(m[7].acm) }), url = u.toString();
+    if (navigator.share) { navigator.share({ title: L.title, text: text, url: url }).then(function () { toast(L.shared); }).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + " " + url).then(function () { toast(L.copied); }, function () { toast(L.copyFail); });
+    else toast(L.copyFail);
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  document.querySelectorAll(".seg button").forEach(function (b) { b.addEventListener("click", function () { zoom = b.getAttribute("data-zoom"); drawTrack(model(sunCm)); }); });
+  $("custom").addEventListener("input", function () {
+    var v = parseFloat(this.value);
+    if (v >= 0.1 && v <= 10000) { sunCm = v; render(); } else if (this.value !== "") toast(T().bad);
+  });
+  $("shareBtn").addEventListener("click", doShare);
+  $("custom").value = sunCm;
+  applyLang();
+})();
+</script>
+</body>
+</html>

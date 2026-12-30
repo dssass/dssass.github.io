@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>旅行準備｜DSSASS</title>
+<meta name="description" content="選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費和打包清單，旅伴分帳也在同一頁。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="旅行準備｜DSSASS">
+<meta property="og:description" content="選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費和打包清單，旅伴分帳也在同一頁。">
+<meta property="og:url" content="https://www.dssass.com/TravelKit/">
+<meta property="og:image" content="https://www.dssass.com/TravelKit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#102338">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#dde7ee; --paper:#fff; --ink:#102338; --ink2:#4a5d70; --mute:#7d8fa0; --line:#c6d3dd; --soft:#eef3f7;
+  --sign:#ffc629; --red:#d6402f; --blue:#2457c5; --ok:#1f8a5b; --warn:#c77700; --bad:#c23b2a;
+  --disp:"Barlow Condensed","Noto Sans TC",system-ui,sans-serif;
+  --body:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC",system-ui,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.num{font-family:var(--disp);font-variant-numeric:tabular-nums}
+.wrap{width:min(1080px,calc(100% - 32px));margin:0 auto}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
+.home{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px}
+.home:hover{color:var(--ink)}
+.top h1{margin:0;font:600 15px/1 var(--body);color:var(--ink2)}
+
+/* ticket */
+.ticket{position:relative;background:var(--paper);border-radius:18px;padding:26px 28px 22px;margin-top:6px;
+  box-shadow:0 1px 0 #b9c8d4,0 18px 40px -24px rgba(16,35,56,.45);overflow:visible}
+.ticket::before{content:"";position:absolute;inset:0;border-radius:18px;padding:7px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 22px,var(--blue) 22px 36px,#fff 36px 44px);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:18px}
+.end label{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.end .code{display:block;font:700 clamp(40px,8vw,76px)/.95 var(--disp);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.end .sub{display:block;font-size:14px;color:var(--ink2);margin-top:4px;min-height:1.6em}
+.end.to{text-align:right}
+.plane{width:54px;height:54px;color:var(--ink2);margin-bottom:26px}
+.picker{position:relative;margin-top:8px}
+.picker input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--soft);font-size:15px}
+.picker input:focus{border-color:var(--blue);background:#fff;outline:none}
+.end.to .picker input{text-align:right}
+.sugg{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 32px -16px rgba(16,35,56,.5);max-height:320px;overflow:auto;text-align:left}
+.sugg li{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.sugg li small{color:var(--mute)}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--soft)}
+.dates{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin-top:20px;padding-top:18px;border-top:2px dashed var(--line)}
+.dates label{font-size:13px;color:var(--mute);font-weight:500;display:flex;flex-direction:column;gap:4px}
+.dates input{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);min-width:150px}
+.dates .len{margin-left:auto;text-align:right}
+.dates .len b{font:700 34px/1 var(--disp)}
+.dates .len span{color:var(--ink2);font-size:14px}
+
+/* departure board */
+.board{margin-top:18px;background:var(--ink);color:#fff;border-radius:var(--r);display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden}
+.board a{display:block;padding:14px 16px;color:inherit;text-decoration:none;border-right:1px solid rgba(255,255,255,.12);min-width:0}
+.board a:last-child{border-right:0}
+.board a:hover{background:rgba(255,255,255,.06)}
+.board .k{font-size:12.5px;color:rgba(255,255,255,.62)}
+.board .v{font:600 26px/1.15 var(--disp);color:var(--sign);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .s{font-size:12.5px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* section nav */
+.jump{position:sticky;top:0;z-index:20;background:rgba(221,231,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:18px;border-bottom:1px solid var(--line)}
+.jump nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+.jump nav::-webkit-scrollbar{display:none}
+.jump a{flex:none;padding:7px 14px;border-radius:999px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:14px}
+.jump a:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.jump a.on{background:var(--ink);color:#fff}
+
+/* sections */
+main{padding:20px 0 60px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sec{background:var(--paper);border-radius:var(--r);padding:22px 24px;scroll-margin-top:70px}
+.sec.wide{grid-column:1/-1}
+.sec h2{margin:0 0 4px;font:700 28px/1.1 var(--disp);letter-spacing:.01em}
+.sec .lead{margin:0 0 16px;color:var(--ink2);font-size:14.5px}
+.empty{color:var(--mute);background:var(--soft);border-radius:10px;padding:14px 16px;margin:0}
+
+/* time */
+.clocks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock{background:var(--soft);border-radius:12px;padding:12px 14px}
+.clock .c{font-size:13px;color:var(--ink2)}
+.clock .t{font:700 40px/1 var(--disp)}
+.clock .d{font-size:13px;color:var(--mute)}
+.diff{margin:14px 0 6px;font-size:16px}
+.diff b{font:700 22px/1 var(--disp)}
+.strip{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:12px;font-size:12.5px}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+.hours span{height:22px;border-radius:3px;background:#e3eaf0;position:relative}
+.hours span.awake{background:#bcd0e6}
+.hours span.both{background:var(--ok)}
+.hours span.now{outline:2px solid var(--ink);outline-offset:1px}
+.hours.lbl span{background:none;height:auto;text-align:center;color:var(--mute);font-family:var(--disp);font-size:12px}
+.callnote{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+
+/* plugs */
+.verdicts{display:grid;gap:10px}
+.verdict{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.verdict .dot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+.verdict.ok .dot{background:var(--ok)} .verdict.warn .dot{background:var(--warn)} .verdict.bad .dot{background:var(--bad)}
+.verdict b{display:block}
+.verdict p{margin:2px 0 0;font-size:14px;color:var(--ink2)}
+.sockets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sock{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px}
+.sock i{font:700 18px/1 var(--disp);font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.sock.fit i{background:var(--ok)}
+.rules{margin:14px 0 0;padding-left:20px;color:var(--ink2);font-size:14px}
+.rules li{margin:3px 0}
+
+/* sun */
+.sunrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sunrow div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.sunrow .k{font-size:12.5px;color:var(--ink2)}
+.sunrow .v{font:700 30px/1.1 var(--disp)}
+.daybar{position:relative;height:16px;border-radius:8px;background:#253b55;margin:16px 0 4px;overflow:hidden}
+.daybar i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#ffb84d,var(--sign) 50%,#ffb84d);border-radius:8px}
+.daylbl{display:flex;justify-content:space-between;font:500 12px/1 var(--disp);color:var(--mute)}
+.sundays{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.sundays th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:4px 6px;border-bottom:1px solid var(--line)}
+.sundays td{padding:5px 6px;border-bottom:1px solid #eef2f5;font-family:var(--disp);font-size:16px}
+.sundays td:first-child{font-family:var(--body);font-size:14px}
+details summary{cursor:pointer;color:var(--blue);font-size:14px;margin-top:10px}
+
+/* tips */
+.tipgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.scen{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.scen button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.scen button .r{font:600 17px/1.1 var(--disp);color:var(--ink2)}
+.scen button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.scen button.on .r{color:var(--sign)}
+.detail{margin-top:12px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.detail h3{margin:0;font-size:16px}
+.detail .big{font:700 26px/1.2 var(--disp);margin:4px 0}
+.detail ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink2)}
+.mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.calc{align-self:start;background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px}
+.calc label{display:block;font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.money{display:flex;align-items:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18);border-radius:10px;padding:0 10px}
+.money span{color:rgba(255,255,255,.6)}
+.money input{background:none;border:0;color:#fff;padding:9px 6px;width:100%;font-family:var(--disp);font-size:20px;outline:none}
+.mini .money{background:#fff;border-color:var(--line);width:90px}
+.mini .money input{color:var(--ink);font-size:18px;padding:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.pcts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.pcts button{border:1.5px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:999px;padding:6px 12px;font-family:var(--disp);font-size:17px}
+.pcts button.on{background:var(--sign);border-color:var(--sign);color:var(--ink)}
+.pcts input{width:70px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;padding:6px 12px;font-family:var(--disp);font-size:17px}
+.ppl{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ppl button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:none;color:#fff;font-size:18px}
+.ppl b{font:700 22px/1 var(--disp);min-width:24px;text-align:center}
+.calc .out{border-top:1px dashed rgba(255,255,255,.3);margin-top:10px;padding-top:10px;font-size:14px}
+.calc .out div{display:flex;justify-content:space-between}
+.calc .per{font:700 40px/1.1 var(--disp);color:var(--sign)}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+@media (max-width:560px){.phr{grid-template-columns:1fr}}
+.phr button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.phr .en{font-weight:500}
+.phr .zh{color:var(--mute);font-size:13.5px}
+
+/* pack */
+.packgrid{display:grid;grid-template-columns:280px 1fr;gap:22px}
+.setup h3,.packhead h3{margin:0 0 8px;font-size:14px;color:var(--ink2);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.days{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.days button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px}
+.days b{font:700 30px/1 var(--disp)}
+.days button:disabled{opacity:.3;cursor:default}
+.days small{color:var(--ink2)}
+.days .auto{font-size:13px;color:var(--mute)}
+.tog{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #eef2f5;font-size:14.5px}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.packhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.groups{columns:2;column-gap:16px}
+.group{break-inside:avoid;margin-bottom:14px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.group h4{margin:0 0 6px;display:flex;justify-content:space-between;font-size:14.5px;color:var(--c)}
+.group h4 span{font-family:var(--disp);color:var(--mute)}
+.item{display:flex;align-items:center;gap:10px;padding:5px 2px;cursor:pointer;border-radius:6px;font-size:14.5px}
+.item .box{width:20px;height:20px;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;flex:none;color:#fff}
+.item .box svg{width:13px;height:13px;opacity:0}
+.item.done .box{background:var(--ok);border-color:var(--ok)}
+.item.done .box svg{opacity:1}
+.item.done .name{color:var(--mute);text-decoration:line-through}
+.item .qty{margin-left:auto;font:600 16px/1 var(--disp);color:var(--ink2)}
+.item .del{border:0;background:none;color:var(--mute);padding:2px;margin-left:4px}
+.addrow{display:flex;gap:6px;margin-top:6px}
+.addrow input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px}
+.flyrules{margin-top:10px;background:#fff7dc;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#5a4a12}
+.flyrules p{margin:4px 0}
+
+/* split */
+.splitgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-size:13px;color:var(--ink2)}
+.field input,.field select{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:15px;color:var(--ink)}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.person{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;background:var(--soft);font-size:14px}
+.person button{border:0;background:none;color:var(--mute);padding:0 4px}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who label{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;color:var(--ink)}
+.who input{accent-color:var(--ink)}
+.receipt{background:var(--soft);border-radius:12px;padding:14px 16px}
+.receipt h3{margin:0;font-size:16px}
+.exlist{list-style:none;margin:10px 0;padding:0}
+.exlist li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.exlist li .a{margin-left:auto;font:600 18px/1 var(--disp)}
+.exlist li small{display:block;color:var(--mute);font-size:12.5px}
+.exlist li button{border:0;background:none;color:var(--mute)}
+.baltab{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.baltab th{text-align:left;color:var(--mute);font-weight:500;font-size:12.5px;padding:4px}
+.baltab td{padding:4px;font-family:var(--disp);font-size:16px}
+.baltab td:first-child{font-family:var(--body);font-size:14px}
+.pos{color:var(--ok)} .neg{color:var(--bad)}
+.xfer{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:14.5px}
+.xfer b{margin-left:auto;font:700 20px/1 var(--disp)}
+.err{color:var(--bad);font-size:13.5px;min-height:1.4em;margin:4px 0}
+
+.toast{position:fixed;left:50%;max-width:calc(100% - 32px);bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{padding:10px 0 40px;color:var(--mute);font-size:12.5px}
+footer p{margin:4px 0;max-width:70ch}
+
+@media (max-width:860px){
+  .grid,.tipgrid,.packgrid,.splitgrid{grid-template-columns:1fr}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .board a{border-bottom:1px solid rgba(255,255,255,.12)}
+  .board a:nth-child(2n){border-right:0}
+  .board a:last-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .ticket{padding:22px 18px 18px}
+  .route{grid-template-columns:1fr;gap:6px}
+  .end.to{text-align:left}
+  .end.to .picker input{text-align:left}
+  .plane{width:34px;height:34px;margin:0;transform:rotate(90deg)}
+  .dates .len{margin-left:0;text-align:left;width:100%}
+  .dates input{min-width:0;width:100%}
+  .dates label{flex:1 1 140px}
+  .sec{padding:18px 16px}
+  .board .v{font-size:21px}
+  .groups{columns:1}
+  .sunrow .v{font-size:24px}
+  .clock .t{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="/"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>DSSASS</a>
+    <h1>旅行準備</h1>
+  </header>
+
+  <section class="ticket" aria-label="這趟旅行">
+    <div class="route">
+      <div class="end from">
+        <label for="fromIn">出發</label>
+        <span class="code" id="fromCode">Taipei</span>
+        <span class="sub" id="fromSub"></span>
+        <div class="picker"><input id="fromIn" type="search" autocomplete="off" placeholder="換出發城市" aria-controls="fromList" aria-autocomplete="list"><ul class="sugg" id="fromList" role="listbox" hidden></ul></div>
+      </div>
+      <svg class="plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l8-1 5-8h2l-2 8 5 .5 1.5-2.5H23l-1 4 1 4h-1.5L20 15.5l-5 .5 2 8h-2l-5-8-8-1z" transform="translate(0 -2) scale(.95)"/></svg>
+      <div class="end to">
+        <label for="toIn">抵達</label>
+        <span class="code" id="toCode">要去哪裡？</span>
+        <span class="sub" id="toSub">輸入城市或國家，中英文都可以</span>
+        <div class="picker"><input id="toIn" type="search" autocomplete="off" placeholder="例如 西雅圖、東京、Paris" aria-controls="toList" aria-autocomplete="list"><ul class="sugg" id="toList" role="listbox" hidden></ul></div>
+      </div>
+    </div>
+    <div class="dates">
+      <label>去程<input type="date" id="dStart"></label>
+      <label>回程<input type="date" id="dEnd"></label>
+      <div class="len" id="tripLen"></div>
+    </div>
+  </section>
+
+  <div class="board" id="board" aria-live="polite"></div>
+</div>
+
+<div class="jump"><div class="wrap"><nav id="jump" aria-label="跳到">
+  <a href="#time">時差</a><a href="#plugs">插頭電壓</a><a href="#sun">日出日落</a><a href="#tips">小費</a><a href="#pack">打包清單</a><a href="#split">旅伴分帳</a>
+</nav></div></div>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="sec" id="time">
+      <h2>時差</h2>
+      <p class="lead">兩地現在幾點，以及什麼時候打電話回家不會吵醒人。</p>
+      <div id="timeBody"></div>
+    </section>
+
+    <section class="sec" id="plugs">
+      <h2>插頭與電壓</h2>
+      <p class="lead">家裡的插頭插不插得進去、電器吃不吃得了當地電壓。</p>
+      <div id="plugBody"></div>
+      <ul class="rules">
+        <li>轉接頭只改插頭形狀，不會改電壓。</li>
+        <li>手機、筆電、相機的充電器幾乎都標示 100–240V，帶轉接頭就好。</li>
+        <li>吹風機、離子夾、電熱水壺、電鍋常常只吃單一電壓，插錯可能幾秒就燒壞。</li>
+      </ul>
+    </section>
+
+    <section class="sec wide" id="sun">
+      <h2>日出日落</h2>
+      <p class="lead">旅行期間當地的白天有多長，排行程時抓得到天色。</p>
+      <div id="sunBody"></div>
+    </section>
+
+    <section class="sec wide" id="tips">
+      <h2>小費</h2>
+      <p class="lead" id="tipLead">美國的小費規矩與帳單計算。數字整理自 Emily Post Institute 的小費指南。</p>
+      <div id="tipBody"></div>
+    </section>
+
+    <section class="sec wide" id="pack">
+      <h2>打包清單</h2>
+      <p class="lead">天數會照你的日期自動算；天氣和行程類型選一下，清單就會跟著變。</p>
+      <div class="packgrid">
+        <div class="setup">
+          <h3>天數</h3>
+          <div class="days"><button type="button" id="dMinus" aria-label="少一天">−</button><b id="daysOut" class="num">5</b><small>天</small><button type="button" id="dPlus" aria-label="多一天">+</button></div>
+          <p class="days auto" id="daysAuto" hidden></p>
+          <h3>天氣</h3>
+          <div class="chips" id="weather"></div>
+          <h3>行程類型（可複選）</h3>
+          <div class="chips" id="kinds"></div>
+          <label class="tog">要搭飛機<input type="checkbox" id="tFly"></label>
+          <label class="tog">可以洗衣服<input type="checkbox" id="tLaundry"></label>
+          <div class="flyrules" id="flyRules">
+            <p>隨身行李的液體：每瓶 100 ml 以內，全部放進一個約 1 公升的透明夾鏈袋。</p>
+            <p>行動電源和備用鋰電池只能放隨身行李，不能託運。</p>
+          </div>
+        </div>
+        <div>
+          <div class="packhead"><h3 id="packCount">已打包 0 / 0</h3>
+            <div class="btns"><button type="button" class="btn" id="packCopy">複製清單</button><button type="button" class="btn" id="packReset">全部取消打勾</button></div></div>
+          <div class="prog"><i id="packBar"></i></div>
+          <div class="groups" id="groups"></div>
+          <form class="addrow" id="addForm"><input id="addIn" maxlength="40" placeholder="加上你自己的東西" aria-label="加上你自己的東西"><button class="btn dark" type="submit">加入</button></form>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wide" id="split">
+      <h2>旅伴分帳</h2>
+      <p class="lead">記下誰先付了多少，最後算出最少幾筆轉帳就能結清。</p>
+      <div class="splitgrid">
+        <div>
+          <div class="field"><label for="sTrip">這趟旅行</label><input id="sTrip" maxlength="40" placeholder="例如 西雅圖畢業旅行"></div>
+          <div class="field"><label for="sCur">幣別</label><select id="sCur"></select></div>
+          <div class="field"><span>旅伴</span><div class="people" id="people"></div>
+            <form class="addrow" id="pForm"><input id="pIn" maxlength="20" placeholder="輸入名字" aria-label="輸入名字"><button class="btn dark" type="submit">加入</button></form></div>
+          <form id="eForm">
+            <div class="field"><label for="eWhat">買了什麼</label><input id="eWhat" maxlength="40" placeholder="例如 晚餐"></div>
+            <div class="row2" style="grid-template-columns:1fr 1fr;display:grid;gap:10px">
+              <div class="field"><label for="eAmt">金額</label><input id="eAmt" inputmode="decimal" placeholder="0"></div>
+              <div class="field"><label for="ePaid">誰付的</label><select id="ePaid"></select></div>
+            </div>
+            <div class="field"><span>誰要分</span><div class="who" id="eWho"></div></div>
+            <p class="err" id="eErr" role="alert"></p>
+            <button class="btn dark" type="submit">記一筆</button>
+          </form>
+        </div>
+        <div class="receipt" id="receipt"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p>插座與電壓資料依 IEC World Plugs 整理，建築物之間可能不同，插之前看一下插座。日出日落用 NOAA 公式計算，地形和天氣會讓實際看到的時間差幾分鐘。城市資料來自 GeoNames（CC BY 4.0）。</p>
+  <p>你的行程、打包勾選和分帳只存在這個瀏覽器。<a href="/privacy/">隱私權政策</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script defer src="cities.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

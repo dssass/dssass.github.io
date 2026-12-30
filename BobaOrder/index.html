@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boba Order Helper | dssass.com</title>
+<meta name="description" content="Build your Taiwanese bubble tea order (drink, size, sugar, ice, toppings) and show the Chinese sentence to the staff. Includes pinyin and a sugar and ice cheat sheet.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="Boba Order Helper | dssass.com">
+<meta property="og:description" content="Build your bubble tea order and show the Chinese sentence to the staff. Sugar and ice levels explained.">
+<meta property="og:url" content="https://www.dssass.com/BobaOrder/">
+<meta property="og:image" content="https://www.dssass.com/BobaOrder/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6ecdc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6ecdc; --paper: #fffaf1; --ink: #3b2416; --muted: #85664f; --line: #e6d3b8;
+    --brown: #7a4524; --caramel: #c98a4b; --matcha: #5c8a4a; --rose: #d9625b;
+    --disp: "Fraunces", "Noto Sans TC", Georgia, serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif; line-height: 1.5; overflow-x: hidden;
+    background-image: radial-gradient(circle at 12px 12px, rgba(122,69,36,.07) 2px, transparent 2.5px); background-size: 26px 26px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; color: var(--brown); text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 10px 6px 6px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+  .home svg { width: 18px; height: 18px; }
+  .lang { display: inline-flex; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+  .lang button { border: 0; background: transparent; font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 999px; color: var(--muted); }
+  .lang button.on { background: var(--brown); color: #fff; }
+  .hero { padding: 4px 0 10px; }
+  .hero h1 { font-family: var(--disp); font-weight: 800; font-size: clamp(28px, 7vw, 46px); line-height: 1.05; margin: 0 0 6px; letter-spacing: -.01em; }
+  .hero p { margin: 0; color: var(--muted); font-size: 15px; max-width: 640px; }
+  .layout { display: grid; grid-template-columns: 1fr; gap: 14px; padding-bottom: 20px; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 1.15fr .85fr; align-items: start; } .side { position: sticky; top: 12px; } }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px; box-shadow: 0 2px 0 rgba(122,69,36,.08); }
+  .step { margin-bottom: 14px; }
+  .step:last-child { margin-bottom: 0; }
+  .step h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .step h2 .n { width: 22px; height: 22px; border-radius: 50%; background: var(--brown); color: #fff; display: inline-grid; place-items: center; font-size: 12px; letter-spacing: 0; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 560px) { .chips.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .chips.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .chips.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chip { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 10px; min-height: 52px; display: flex; flex-direction: column; justify-content: center; transition: border-color .15s, background .15s, transform .1s; min-width: 0; }
+  .chip:active { transform: scale(.98); }
+  .chip .zh { font-weight: 700; font-size: 16px; }
+  .chip .sub { font-size: 12px; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+  .chip.on { border-color: var(--brown); background: #fbefe0; box-shadow: inset 0 0 0 1px var(--brown); }
+  .chip .pct { font-family: var(--disp); font-weight: 800; color: var(--caramel); font-size: 13px; }
+  .note { font-size: 12px; color: var(--muted); margin: 6px 2px 0; }
+  .cupbox { display: flex; gap: 14px; align-items: center; }
+  .cupbox svg.cup { width: 110px; flex: 0 0 110px; height: auto; }
+  .meters { flex: 1; min-width: 0; display: grid; gap: 8px; }
+  .meter label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .bar { height: 10px; background: #f0e2cd; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; transition: width .3s; }
+  .order { margin-top: 12px; border-top: 1.5px dashed var(--line); padding-top: 12px; }
+  .order .say { font-size: 13px; color: var(--muted); margin: 0 0 4px; }
+  .order .zhline { font-size: 24px; font-weight: 900; line-height: 1.35; margin: 0 0 6px; letter-spacing: .02em; }
+  .order .py { font-size: 14px; color: var(--brown); margin: 0 0 6px; font-style: italic; overflow-wrap: anywhere; }
+  .order .en { font-size: 14px; margin: 0; }
+  .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .btn { border: 0; border-radius: 14px; padding: 11px 10px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #fff; border: 1.5px solid var(--line); min-width: 0; }
+  .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+  .btn.primary { background: var(--brown); color: #fff; border-color: var(--brown); grid-column: 1 / -1; font-size: 16px; padding: 13px; }
+  .cheat { margin: 6px 0 22px; }
+  .cheat h2 { font-family: var(--disp); font-size: 24px; margin: 0 0 10px; }
+  .cheatgrid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .cheatgrid { grid-template-columns: 1fr 1fr 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: var(--muted); font-weight: 700; }
+  td.z { font-weight: 700; white-space: nowrap; }
+  td.p { color: var(--brown); font-style: italic; }
+  .tips li { margin-bottom: 6px; font-size: 14px; }
+  .tips { padding-left: 18px; margin: 0; }
+  footer { padding: 14px 0 34px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+  footer a { color: var(--brown); }
+  /* show-to-staff overlay */
+  .show { position: fixed; inset: 0; background: var(--brown); color: #fff; z-index: 50; display: none; flex-direction: column; justify-content: center; padding: 24px; text-align: center; }
+  .show.open { display: flex; }
+  .show .big { font-size: clamp(30px, 9vw, 64px); font-weight: 900; line-height: 1.3; margin: 0 0 18px; }
+  .show .thanks { font-size: 15px; opacity: .85; margin: 0 0 24px; }
+  .show button { align-self: center; background: #fff; color: var(--brown); border: 0; border-radius: 999px; padding: 12px 26px; font-weight: 700; }
+  .mini { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--ink); color: #fff; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; transform: translateY(110%); transition: transform .25s; }
+  .mini.on { transform: none; }
+  .mini p { margin: 0; flex: 1; min-width: 0; font-weight: 700; font-size: 15px; line-height: 1.35; }
+  .mini button { flex: 0 0 auto; background: var(--caramel); color: #fff; border: 0; border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 13px; }
+  @media (min-width: 900px) { .mini { display: none; } }
+  @media (max-width: 899px) { .side { order: -1; } body { padding-bottom: 70px; } }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: .25s; pointer-events: none; z-index: 60; max-width: calc(100% - 32px); text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="home" href="https://www.dssass.com/" data-i="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-t="home">dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language / 語言"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+  </header>
+
+  <section class="hero">
+    <h1 data-t="title">Boba Order Helper</h1>
+    <p data-t="lead">Pick your drink, sugar and ice. Get the exact Chinese sentence to show the staff at any Taiwanese tea shop.</p>
+  </section>
+
+  <div class="layout">
+    <div class="card" id="builder">
+      <div class="step"><h2><span class="n">1</span><span data-t="s1">Drink</span></h2><div class="chips c2" id="drinks"></div></div>
+      <div class="step"><h2><span class="n">2</span><span data-t="s2">Size</span></h2><div class="chips c2" id="sizes"></div></div>
+      <div class="step"><h2><span class="n">3</span><span data-t="s3">Sugar</span></h2><div class="chips c3" id="sugars"></div><p class="note" data-t="sugarNote">Percentages are typical. Each shop sets its own recipe.</p></div>
+      <div class="step"><h2><span class="n">4</span><span data-t="s4">Ice / temperature</span></h2><div class="chips c3" id="ices"></div></div>
+      <div class="step"><h2><span class="n">5</span><span data-t="s5">Toppings (up to 2)</span></h2><div class="chips c3" id="tops"></div></div>
+      <div class="step"><h2><span class="n">6</span><span data-t="s6">For here or to go?</span></h2><div class="chips c2" id="ways"></div></div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <div class="cupbox">
+          <svg class="cup" viewBox="0 0 120 170" aria-hidden="true">
+            <defs><clipPath id="cupclip"><path d="M18 40 L102 40 L92 160 Q91 166 85 166 L35 166 Q29 166 28 160 Z"/></clipPath></defs>
+            <rect x="56" y="2" width="8" height="58" rx="3" fill="#d9625b" transform="rotate(8 60 30)"/>
+            <path d="M12 30 Q60 18 108 30 L108 40 L12 40 Z" fill="#e6d3b8"/>
+            <g clip-path="url(#cupclip)">
+              <rect x="0" y="40" width="120" height="130" fill="#fff"/>
+              <rect id="liquid" x="0" y="52" width="120" height="120" fill="#c98a4b"/>
+              <g id="ice"></g>
+              <g id="cupTops"></g>
+              <g id="steam"></g>
+            </g>
+            <path d="M18 40 L102 40 L92 160 Q91 166 85 166 L35 166 Q29 166 28 160 Z" fill="none" stroke="#3b2416" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+          <div class="meters">
+            <div class="meter"><label><span data-t="mSugar">Sweetness</span><b id="mSugarV"></b></label><div class="bar"><i id="mSugar" style="background:var(--caramel)"></i></div></div>
+            <div class="meter"><label><span data-t="mIce">Ice</span><b id="mIceV"></b></label><div class="bar"><i id="mIce" style="background:#7fb3d5"></i></div></div>
+          </div>
+        </div>
+        <div class="order" aria-live="polite">
+          <p class="say" data-t="say">Show or say this:</p>
+          <p class="zhline" id="zhline" lang="zh-TW"></p>
+          <p class="py" id="py"></p>
+          <p class="en" id="enline"></p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="btnShow" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span data-t="bShow">Show to staff</span></button>
+          <button class="btn" id="btnSpeak" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span data-t="bSpeak">Play audio</span></button>
+          <button class="btn" id="btnShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="bShare">Share order</span></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="cheat">
+    <h2 data-t="cheatH">Cheat sheet</h2>
+    <div class="cheatgrid">
+      <div class="card"><table><thead><tr><th data-t="thSugar">Sugar</th><th data-t="thSay">Say</th><th data-t="thMean">Meaning</th></tr></thead><tbody id="tSugar"></tbody></table></div>
+      <div class="card"><table><thead><tr><th data-t="thIce">Ice</th><th data-t="thSay">Say</th><th data-t="thMean">Meaning</th></tr></thead><tbody id="tIce"></tbody></table></div>
+      <div class="card"><ul class="tips" id="tips"></ul></div>
+    </div>
+  </section>
+
+  <footer><p data-t="foot">Sources: Manager Today, Taiwan News.</p>
+  <p><a href="https://www.managertoday.com.tw/english/view/56092" target="_blank" rel="noopener">Manager Today</a> · <a href="https://www.taiwannews.com.tw/news/4158352" target="_blank" rel="noopener">Taiwan News</a> · <a href="https://www.dssass.com/">dssass.com</a></p></footer>
+</div>
+
+<div class="show" id="show" role="dialog" aria-modal="true"><p class="big" id="showBig" lang="zh-TW"></p><p class="thanks" id="showSub"></p><button type="button" id="btnClose" data-t="bClose">Close</button></div>
+<div class="mini" id="mini"><p id="miniTxt" lang="zh-TW"></p><button type="button" id="btnMini" data-t="bView">View</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var DRINKS = [
+    { id: "pmt", zh: "珍珠奶茶", py: "zhēnzhū nǎichá", en: "Bubble milk tea", zhd: "台灣經典", color: "#c98a4b", pearls: true },
+    { id: "btl", zh: "紅茶拿鐵", py: "hóngchá nátiě", en: "Black tea latte", zhd: "紅茶加鮮奶", color: "#b98053" },
+    { id: "ssc", zh: "四季春茶", py: "sìjìchūn chá", en: "Four Seasons oolong", enl: "Four Seasons oolong", zhd: "清爽烏龍", color: "#d8b450" },
+    { id: "jgt", zh: "茉莉綠茶", py: "mòlì lǜchá", en: "Jasmine green tea", zhd: "花香綠茶", color: "#c9c76a" },
+    { id: "wmt", zh: "冬瓜茶", py: "dōngguā chá", en: "Winter melon tea", zhd: "古早味", color: "#a8672e" },
+    { id: "ygt", zh: "多多綠茶", py: "duōduō lǜchá", en: "Yakult green tea", zhd: "養樂多＋綠茶", color: "#e3d98a" },
+    { id: "lbt", zh: "檸檬紅茶", py: "níngméng hóngchá", en: "Lemon black tea", zhd: "酸甜解渴", color: "#c1622c" },
+    { id: "bsm", zh: "黑糖鮮奶", py: "hēitáng xiānnǎi", en: "Brown sugar fresh milk", zhd: "沒有茶", color: "#e9d6bd", streaks: true }
+  ];
+  var SIZES = [
+    { id: "L", zh: "大杯", py: "dàbēi", en: "Large", zhd: "最常見" },
+    { id: "M", zh: "中杯", py: "zhōngbēi", en: "Medium", zhd: "小一點" }
+  ];
+  var SUGARS = [
+    { id: "100", zh: "正常甜", py: "zhèngcháng tián", en: "Regular sweet", pct: 100 },
+    { id: "70", zh: "少糖", py: "shǎo táng", en: "Less sugar", pct: 70 },
+    { id: "50", zh: "半糖", py: "bàn táng", en: "Half sugar", pct: 50 },
+    { id: "30", zh: "微糖", py: "wéi táng", en: "Light sugar", pct: 30 },
+    { id: "0", zh: "無糖", py: "wú táng", en: "No sugar", pct: 0 }
+  ];
+  var ICES = [
+    { id: "n", zh: "正常冰", py: "zhèngcháng bīng", en: "Regular ice", lvl: 100, sh: "Regular" },
+    { id: "l", zh: "少冰", py: "shǎo bīng", en: "Less ice", lvl: 66, sh: "Less" },
+    { id: "m", zh: "微冰", py: "wéi bīng", en: "Light ice", lvl: 33, sh: "Light" },
+    { id: "0", zh: "去冰", py: "qù bīng", en: "No ice (still cold)", es: "no ice", lvl: 0, sh: "None" },
+    { id: "r", zh: "常溫", py: "chángwēn", en: "Room temperature", lvl: 0, sh: "Room temp" },
+    { id: "h", zh: "熱", py: "rè", en: "Hot", lvl: 0, hot: true, sh: "Hot" }
+  ];
+  var TOPS = [
+    { id: "pe", zh: "珍珠", py: "zhēnzhū", en: "Tapioca pearls", c: "#3b2416" },
+    { id: "co", zh: "椰果", py: "yēguǒ", en: "Nata de coco", c: "#f4f1e6" },
+    { id: "pu", zh: "布丁", py: "bùdīng", en: "Pudding", c: "#f2c14e" },
+    { id: "gj", zh: "仙草", py: "xiāncǎo", en: "Grass jelly", c: "#2b2320" },
+    { id: "tb", zh: "芋圓", py: "yùyuán", en: "Taro balls", c: "#b49ad6" },
+    { id: "al", zh: "蘆薈", py: "lúhuì", en: "Aloe", c: "#d9ead3" }
+  ];
+  var WAYS = [
+    { id: "go", zh: "外帶", py: "wàidài", en: "To go" },
+    { id: "here", zh: "內用", py: "nèiyòng", en: "For here" }
+  ];
+
+  var I18N = {
+    en: {
+      docTitle: "Boba Order Helper | dssass.com",
+      desc: "Build your Taiwanese bubble tea order (drink, size, sugar, ice, toppings) and show the Chinese sentence to the staff. Includes pinyin and a sugar and ice cheat sheet.",
+      home: "dssass.com", title: "Boba Order Helper",
+      lead: "Pick your drink, sugar and ice. Get the exact Chinese sentence to show the staff at any Taiwanese tea shop.",
+      s1: "Drink", s2: "Size", s3: "Sugar", s4: "Ice / temperature", s5: "Toppings (up to 2)", s6: "For here or to go?",
+      sugarNote: "Percentages are typical. Each shop sets its own recipe.",
+      mSugar: "Sweetness", mIce: "Ice", say: "Show or say this:",
+      bView: "View", bShow: "Show to staff", bSpeak: "Play audio", bShare: "Share order", bClose: "Close",
+      cheatH: "Cheat sheet", thSugar: "Sugar", thIce: "Ice", thSay: "Say", thMean: "Meaning",
+      hot: "Hot", none: "None",
+      tips: [
+        "Most shops ask two questions after you name the drink: sugar ({甜度} tiándù) and ice ({冰塊} bīngkuài). Have both ready.",
+        "{去冰} (no ice) still comes cold: the tea is chilled, just without ice cubes.",
+        "Many shops let you add a topping for a small extra charge. Say {加} (jiā, \"add\") + the topping.",
+        "A full-sugar large milk tea can carry around 600 to 700 kcal, so half or light sugar is a popular choice."
+      ],
+      foot: "Sources: sugar levels (no sugar, light 30%, half 50%, less 70%, regular) and ice levels (no ice, light, less, regular, room temperature) per Manager Today; calorie note per Taiwan News. Actual sweetness varies by shop. Audio uses your device's built-in voice; nothing is sent anywhere.",
+      showSub: "Thank you!", noVoice: "No Chinese voice found on this device. Use \"Show to staff\" instead.",
+      copied: "Link copied", shareText: "My bubble tea order in Chinese:", maxTops: "Up to 2 toppings",
+      enOrder: function (o) {
+        var s = o.way.en + ": one " + o.size.en.toLowerCase() + " " + (o.drink.enl || o.drink.en.toLowerCase());
+        if (o.tops.length) s += " with " + o.tops.map(function (t) { return t.en.toLowerCase(); }).join(" and ");
+        s += ", " + o.sugar.en.toLowerCase();
+        s += o.ice.hot ? ", hot" : ", " + (o.ice.es || o.ice.en.toLowerCase());
+        return s + ". Thank you.";
+      }
+    },
+    zh: {
+      docTitle: "珍奶點餐小幫手 | dssass.com",
+      desc: "選好飲料、大小、甜度、冰塊、配料，自動產生點餐中文句子，可直接給店員看。附拼音和甜度冰塊對照表，帶外國朋友買手搖必備。",
+      home: "dssass.com", title: "珍奶點餐小幫手",
+      lead: "選飲料、甜度、冰塊，自動產生點餐句子。帶外國朋友買手搖飲，直接把手機給店員看就好。",
+      s1: "飲料", s2: "大小", s3: "甜度", s4: "冰塊／溫度", s5: "加料（最多 2 種）", s6: "內用還是外帶？",
+      sugarNote: "百分比是一般參考，每家店的配方不同。",
+      mSugar: "甜度", mIce: "冰塊", say: "給店員看或唸出來：",
+      bView: "查看", bShow: "全螢幕給店員看", bSpeak: "播放發音", bShare: "分享這杯", bClose: "關閉",
+      cheatH: "甜度冰塊對照表", thSugar: "甜度", thIce: "冰塊", thSay: "唸法", thMean: "英文",
+      hot: "熱", none: "無",
+      tips: [
+        "說完飲料，店員通常會問兩件事：甜度和冰塊。先想好就不會卡住。",
+        "去冰還是冷的，只是不加冰塊；想要不冰要說「常溫」。",
+        "很多店加料要另外加錢，說「加」＋配料名稱就可以。",
+        "全糖大杯奶茶熱量大約 600～700 大卡，所以半糖、微糖很受歡迎。"
+      ],
+      foot: "資料來源：甜度（無糖、微糖 30%、半糖 50%、少糖 70%、正常甜）與冰塊（去冰、微冰、少冰、正常冰、常溫）參考經理人；熱量參考 Taiwan News。實際甜度依各店而異。發音使用你裝置內建的語音，不會傳送任何資料。",
+      showSub: "謝謝！", noVoice: "這台裝置沒有中文語音，請改用「全螢幕給店員看」。",
+      copied: "已複製連結", shareText: "我的手搖飲點法：", maxTops: "最多選 2 種配料",
+      enOrder: function (o) { return I18N.en.enOrder(o); }
+    }
+  };
+
+  var LKEY = "dssass-boba-lang", SKEY = "dssass-boba-order", lang = "en";
+  var S = { drink: "pmt", size: "L", sugar: "50", ice: "l", tops: [], way: "go" };
+  function byId(a, id) { for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return a[0]; }
+  function $(id) { return document.getElementById(id); }
+
+  (function initLang() {
+    var q = new URLSearchParams(location.search).get("lang"), saved = null;
+    try { saved = localStorage.getItem(LKEY); } catch (e) { saved = null; }
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  (function initOrder() {
+    var p = new URLSearchParams(location.search), saved = null;
+    try { saved = JSON.parse(localStorage.getItem(SKEY) || "null"); } catch (e) { saved = null; }
+    if (saved && typeof saved === "object") { ["drink", "size", "sugar", "ice", "way"].forEach(function (k) { if (typeof saved[k] === "string") S[k] = saved[k]; }); if (Array.isArray(saved.tops)) S.tops = saved.tops.slice(0, 2); }
+    if (p.get("d")) S.drink = p.get("d"); if (p.get("s")) S.size = p.get("s"); if (p.get("g")) S.sugar = p.get("g");
+    if (p.get("i")) S.ice = p.get("i"); if (p.get("w")) S.way = p.get("w"); if (p.has("t")) S.tops = (p.get("t") || "").split(",").filter(Boolean).slice(0, 2);
+    S.drink = byId(DRINKS, S.drink).id; S.size = byId(SIZES, S.size).id; S.sugar = byId(SUGARS, S.sugar).id; S.ice = byId(ICES, S.ice).id; S.way = byId(WAYS, S.way).id;
+    S.tops = S.tops.filter(function (t) { return TOPS.some(function (x) { return x.id === t; }); });
+  })();
+  function T() { return I18N[lang]; }
+  function save() { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+  function order() {
+    var o = { drink: byId(DRINKS, S.drink), size: byId(SIZES, S.size), sugar: byId(SUGARS, S.sugar), ice: byId(ICES, S.ice), way: byId(WAYS, S.way), tops: [] };
+    S.tops.forEach(function (id) { var t = byId(TOPS, id); if (!(o.drink.pearls && t.id === "pe")) o.tops.push(t); });
+    return o;
+  }
+  function sentence(o) {
+    var zh = o.way.zh + "，一杯" + o.size.zh + o.drink.zh;
+    var py = o.way.py + ", yì bēi " + o.size.py + " " + o.drink.py;
+    if (o.tops.length) { zh += "加" + o.tops.map(function (t) { return t.zh; }).join("、"); py += " jiā " + o.tops.map(function (t) { return t.py; }).join(", "); }
+    zh += "，" + o.sugar.zh + "、" + (o.ice.hot ? "熱的" : o.ice.zh) + "，謝謝。";
+    py += ", " + o.sugar.py + ", " + (o.ice.hot ? "rè de" : o.ice.py) + ", xièxie.";
+    return { zh: zh, py: py.charAt(0).toUpperCase() + py.slice(1) };
+  }
+
+  function chip(item, group, on, sub) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip" + (on ? " on" : ""); b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.dataset.group = group; b.dataset.id = item.id;
+    var z = document.createElement("span"); z.className = "zh"; z.lang = "zh-TW"; z.textContent = item.zh;
+    var s = document.createElement("span"); s.className = "sub"; s.innerHTML = sub;
+    b.appendChild(z); b.appendChild(s); return b;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function renderChips() {
+    var en = lang === "en";
+    function fill(el, arr, group, isOn, subFn) { el.innerHTML = ""; arr.forEach(function (it) { el.appendChild(chip(it, group, isOn(it), subFn(it))); }); }
+    fill($("drinks"), DRINKS, "drink", function (d) { return d.id === S.drink; }, function (d) { return esc(en ? d.en : d.zhd); });
+    fill($("sizes"), SIZES, "size", function (d) { return d.id === S.size; }, function (d) { return esc(en ? d.en : d.zhd); });
+    fill($("sugars"), SUGARS, "sugar", function (d) { return d.id === S.sugar; }, function (d) { return '<span class="pct">' + d.pct + "%</span> " + (en ? esc(d.en) : ""); });
+    fill($("ices"), ICES, "ice", function (d) { return d.id === S.ice; }, function (d) { return esc(en ? d.en : d.py); });
+    fill($("tops"), TOPS, "tops", function (d) { return S.tops.indexOf(d.id) >= 0; }, function (d) { return esc(en ? d.en : d.py); });
+    fill($("ways"), WAYS, "way", function (d) { return d.id === S.way; }, function (d) { return esc(en ? d.en : d.py); });
+  }
+
+  function drawCup(o) {
+    var ns = "http://www.w3.org/2000/svg";
+    $("liquid").setAttribute("fill", o.drink.color);
+    var ice = $("ice"); ice.innerHTML = "";
+    var n = Math.round(o.ice.lvl / 100 * 6);
+    var spots = [[30, 60], [62, 58], [44, 78], [74, 80], [34, 98], [62, 100]];
+    for (var i = 0; i < n; i++) {
+      var r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", spots[i][0]); r.setAttribute("y", spots[i][1]); r.setAttribute("width", 20); r.setAttribute("height", 18); r.setAttribute("rx", 4);
+      r.setAttribute("fill", "rgba(255,255,255,.55)"); r.setAttribute("stroke", "rgba(255,255,255,.9)"); r.setAttribute("stroke-width", 1.5);
+      r.setAttribute("transform", "rotate(" + (i * 23 % 30 - 15) + " " + (spots[i][0] + 10) + " " + (spots[i][1] + 9) + ")");
+      ice.appendChild(r);
+    }
+    var tg = $("cupTops"); tg.innerHTML = "";
+    var layers = o.tops.slice(); if (o.drink.pearls) layers.unshift(byId(TOPS, "pe"));
+    layers.forEach(function (t, li) {
+      var baseY = 156 - li * 14;
+      for (var k = 0; k < 9; k++) {
+        var x = 34 + k * 7 + (li % 2) * 3, y = baseY - (k % 2) * 5;
+        var el;
+        if (t.id === "co" || t.id === "gj" || t.id === "al") { el = document.createElementNS(ns, "rect"); el.setAttribute("x", x - 4); el.setAttribute("y", y - 4); el.setAttribute("width", 8); el.setAttribute("height", 8); el.setAttribute("rx", 1.5); }
+        else { el = document.createElementNS(ns, "circle"); el.setAttribute("cx", x); el.setAttribute("cy", y); el.setAttribute("r", t.id === "pu" ? 5 : 4.5); }
+        el.setAttribute("fill", t.c); el.setAttribute("stroke", "rgba(0,0,0,.25)"); el.setAttribute("stroke-width", 0.8);
+        tg.appendChild(el);
+      }
+    });
+    if (o.drink.streaks) {
+      for (var s = 0; s < 3; s++) { var p = document.createElementNS(ns, "path"); p.setAttribute("d", "M" + (30 + s * 22) + " 60 q 12 30 -2 60 t 6 40"); p.setAttribute("stroke", "#7a4524"); p.setAttribute("stroke-width", 4); p.setAttribute("fill", "none"); p.setAttribute("opacity", ".55"); tg.appendChild(p); }
+    }
+    var st = $("steam"); st.innerHTML = "";
+    if (o.ice.hot) { for (var h = 0; h < 3; h++) { var q = document.createElementNS(ns, "path"); q.setAttribute("d", "M" + (40 + h * 18) + " 76 q -6 -8 0 -16 t 0 -16"); q.setAttribute("stroke", "rgba(255,255,255,.85)"); q.setAttribute("stroke-width", 3); q.setAttribute("fill", "none"); q.setAttribute("stroke-linecap", "round"); st.appendChild(q); } }
+    $("mSugar").style.width = o.sugar.pct + "%"; $("mSugarV").textContent = o.sugar.pct + "%";
+    $("mIce").style.width = o.ice.lvl + "%"; $("mIceV").textContent = lang === "en" ? o.ice.sh : o.ice.zh;
+  }
+
+  function renderOrder() {
+    var o = order(), s = sentence(o);
+    $("zhline").textContent = s.zh; $("py").textContent = s.py; $("miniTxt").textContent = s.zh;
+    $("enline").textContent = T().enOrder(o);
+    $("enline").style.display = lang === "en" ? "" : "none";
+    drawCup(o);
+  }
+  function renderCheat() {
+    var t = T(), en = lang === "en";
+    $("tSugar").innerHTML = SUGARS.map(function (x) { return '<tr><td class="z" lang="zh-TW">' + x.zh + '</td><td class="p">' + x.py + "</td><td>" + (en ? esc(x.en) + " (" + x.pct + "%)" : x.pct + "%") + "</td></tr>"; }).join("");
+    $("tIce").innerHTML = ICES.map(function (x) { return '<tr><td class="z" lang="zh-TW">' + x.zh + '</td><td class="p">' + x.py + "</td><td>" + esc(x.en) + "</td></tr>"; }).join("");
+    $("tips").innerHTML = t.tips.map(function (x) { return "<li>" + esc(x).replace(/\{([^}]+)\}/g, '<span lang="zh-TW">$1</span>') + "</li>"; }).join("");
+  }
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.docTitle;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-t]").forEach(function (el) { var k = el.getAttribute("data-t"); if (typeof t[k] === "string") el.textContent = t[k]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderChips(); renderOrder(); renderCheat();
+  }
+  function setLang(l) {
+    lang = l; try { localStorage.setItem(LKEY, l); } catch (e) { /* ignore */ }
+    var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); try { history.replaceState(null, "", u); } catch (e) { /* ignore */ } }
+    applyLang();
+  }
+  var tt;
+  function toast(m) { var el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 2200); }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".chip") : null; if (!b) return;
+    var g = b.dataset.group, id = b.dataset.id;
+    if (g === "tops") {
+      var i = S.tops.indexOf(id);
+      if (i >= 0) S.tops.splice(i, 1);
+      else { if (S.tops.length >= 2) { toast(T().maxTops); return; } S.tops.push(id); }
+    } else S[g] = id;
+    save(); renderChips(); renderOrder();
+  });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+
+  $("btnShow").addEventListener("click", function () { var s = sentence(order()); $("showBig").textContent = s.zh; $("showSub").textContent = s.py; $("show").classList.add("open"); });
+  $("btnClose").addEventListener("click", function () { $("show").classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $("show").classList.remove("open"); });
+
+  $("btnSpeak").addEventListener("click", function () {
+    var ss = window.speechSynthesis; if (!ss || typeof SpeechSynthesisUtterance === "undefined") { toast(T().noVoice); return; }
+    var voices = ss.getVoices() || [];
+    var v = voices.filter(function (x) { return /zh[-_]TW/i.test(x.lang); })[0] || voices.filter(function (x) { return /^zh/i.test(x.lang); })[0];
+    if (!v && voices.length) { toast(T().noVoice); return; }
+    try { ss.cancel(); var u = new SpeechSynthesisUtterance(sentence(order()).zh); u.lang = "zh-TW"; if (v) u.voice = v; u.rate = 0.9; ss.speak(u); } catch (err) { toast(T().noVoice); }
+  });
+
+  function shareUrl() {
+    var u = new URL("https://www.dssass.com/BobaOrder/");
+    u.searchParams.set("d", S.drink); u.searchParams.set("s", S.size); u.searchParams.set("g", S.sugar); u.searchParams.set("i", S.ice); u.searchParams.set("w", S.way);
+    if (S.tops.length) u.searchParams.set("t", S.tops.join(","));
+    u.searchParams.set("lang", lang); return u.toString();
+  }
+  $("btnShare").addEventListener("click", function () {
+    var url = shareUrl(), text = T().shareText + " " + sentence(order()).zh;
+    if (navigator.share) { navigator.share({ title: T().docTitle, text: text, url: url }).catch(function () { /* cancelled */ }); return; }
+    var done = function () { toast(T().copied); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text + "\n" + url).then(done, function () { toast(url); });
+    else toast(url);
+  });
+
+  $("btnMini").addEventListener("click", function () { document.querySelector(".side").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (en) { $("mini").classList.toggle("on", !en[0].isIntersecting); });
+    io.observe(document.querySelector(".order"));
+  }
+  applyLang();
+  window.__boba = { S: S, sentence: function () { return sentence(order()); } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPR Beat: Hands-Only CPR Metronome &amp; Steps | dssass.com</title>
+<meta name="description" content="A 100–120 beat-per-minute CPR metronome with a compression counter, a tap test to check your own rhythm, and the four steps of hands-only CPR on one card.">
+<meta name="theme-color" content="#c8102e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CPR Beat: Hands-Only CPR Metronome &amp; Steps">
+<meta property="og:description" content="Push hard, push fast: 100–120 a minute. A metronome, a tap test and the four steps of hands-only CPR.">
+<meta property="og:image" content="https://www.dssass.com/CPRBeat/og.png">
+<meta property="og:url" content="https://www.dssass.com/CPRBeat/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CPR Beat: Hands-Only CPR Metronome &amp; Steps">
+<meta name="twitter:description" content="Push hard, push fast: 100–120 a minute. A metronome, a tap test and the four steps of hands-only CPR.">
+<meta name="twitter:image" content="https://www.dssass.com/CPRBeat/og.png">
+<link rel="icon" href="https://www.dssass.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #c8102e; --red2: #e3354b; --deep: #5c0716; --ink: #1d1012; --mut: #6f5a5e;
+    --bg: #fff6f3; --card: #ffffff; --line: #f0d9d6; --ok: #0f7b4f; --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Archivo", "Noto Sans TC", system-ui, sans-serif; overflow-x: hidden; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Archivo", system-ui, sans-serif; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 14px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { display: inline-flex; align-items: center; gap: 4px; color: var(--deep); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .home svg { width: 18px; height: 18px; }
+  .lang { display: inline-flex; border: 2px solid var(--deep); border-radius: 999px; padding: 2px; gap: 2px; background: #fff; }
+  .lang button { border: 0; background: transparent; color: var(--deep); font: 800 13px/1 "Archivo", "Noto Sans TC", sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--deep); color: #fff; }
+
+  .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 14px 0 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font: 900 clamp(34px, 9vw, 60px)/.95 "Archivo", "Noto Sans TC", sans-serif; font-stretch: 78%; letter-spacing: -.01em; text-transform: uppercase; color: var(--red); }
+  html[lang="zh-TW"] h1 { font-family: "Noto Sans TC", sans-serif; text-transform: none; letter-spacing: .02em; font-size: clamp(32px, 8.5vw, 54px); }
+  .sub { margin: 6px 0 0; color: var(--mut); max-width: 560px; font-size: 15px; }
+  .emerg { display: inline-flex; align-items: center; gap: 8px; background: var(--deep); color: #fff; border-radius: 12px; padding: 8px 12px; font-size: 13px; font-weight: 700; max-width: 100%; }
+  .emerg svg { width: 18px; height: 18px; flex: none; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1.15fr 1fr; align-items: start; } }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; box-shadow: 0 10px 30px -18px rgba(92,7,22,.35); min-width: 0; }
+  .lbl { font: 800 12px/1.2 "Archivo", "Noto Sans TC", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+  html[lang="zh-TW"] .lbl { letter-spacing: .08em; }
+
+  /* metronome */
+  .metro { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 420px) { .metro { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+  .beat { position: relative; width: 190px; height: 190px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+  .beat svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+  .beat .core { position: absolute; inset: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--red2), var(--red) 55%, var(--deep)); display: grid; place-items: center; color: #fff; box-shadow: 0 12px 28px -10px rgba(200,16,46,.7); transition: transform .06s ease-out; }
+  .beat.pulse .core { transform: scale(.9); }
+  .beat .core b { display: block; font: 900 46px/1 "Archivo", sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+  .beat .core span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .9; margin-top: 2px; }
+  html[lang="zh-TW"] .beat .core span { text-transform: none; font-size: 13px; }
+  .beat .core .pl { width: 54px; height: 54px; }
+  .stats { display: grid; gap: 10px; min-width: 0; width: 100%; }
+  .stat { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+  .stat .k { color: var(--mut); font-size: 13px; }
+  .stat .v { font: 800 22px/1 "Archivo", sans-serif; font-variant-numeric: tabular-nums; }
+  .cue { font-weight: 700; color: var(--deep); font-size: 14px; min-height: 2.6em; text-align: left; }
+  @media (max-width: 420px) { .cue { text-align: center; } }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+  .seg { display: inline-flex; background: #fbeceb; border-radius: 12px; padding: 3px; gap: 2px; }
+  .seg button { border: 0; background: transparent; padding: 8px 12px; border-radius: 9px; font-weight: 800; cursor: pointer; font-variant-numeric: tabular-nums; color: var(--deep); }
+  .seg button.on { background: #fff; box-shadow: 0 2px 6px rgba(92,7,22,.15); color: var(--red); }
+  .tg { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 7px 11px; cursor: pointer; font-size: 14px; font-weight: 700; color: var(--deep); }
+  .tg svg { width: 18px; height: 18px; }
+  .tg[aria-pressed="false"] { color: var(--mut); }
+  .tg[aria-pressed="false"] .on-i, .tg[aria-pressed="true"] .off-i { display: none; }
+  .btn { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 800; cursor: pointer; background: var(--ink); color: #fff; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.ghost { background: transparent; color: var(--deep); border: 1.5px solid var(--line); }
+  .btn svg { width: 18px; height: 18px; }
+  .hint { font-size: 13px; color: var(--mut); margin: 10px 0 0; }
+
+  /* tap test */
+  .tap { margin-top: 12px; width: 100%; min-height: 150px; border-radius: 18px; border: 2px dashed #e7b9b6; background: repeating-linear-gradient(-45deg, #fff, #fff 12px, #fff4f2 12px, #fff4f2 24px); cursor: pointer; display: grid; place-items: center; text-align: center; padding: 14px; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .tap.hit { background: #ffe3df; border-color: var(--red); }
+  .tap b { display: block; font: 900 54px/1 "Archivo", sans-serif; font-stretch: 80%; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .tap small { display: block; color: var(--mut); font-size: 13px; margin-top: 4px; }
+  .gauge { position: relative; height: 14px; border-radius: 99px; margin: 16px 0 6px; background: linear-gradient(90deg, #f5d0b5 0 40%, #bfe8d2 40% 80%, #f5d0b5 80% 100%); }
+  .gauge i { position: absolute; top: -5px; width: 4px; height: 24px; border-radius: 3px; background: var(--ink); left: 50%; transform: translateX(-2px); transition: left .25s; }
+  .gauge-l { position: relative; height: 16px; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .gauge-l span { position: absolute; top: 0; transform: translateX(-50%); }
+  .gauge-l span:first-child { transform: none; } .gauge-l span:last-child { transform: translateX(-100%); }
+  .verdict { font-weight: 800; margin-top: 8px; min-height: 1.5em; }
+  .verdict.good { color: var(--ok); } .verdict.bad { color: var(--warn); }
+
+  /* steps */
+  h2 { margin: 26px 0 10px; font: 900 26px/1.1 "Archivo", "Noto Sans TC", sans-serif; font-stretch: 85%; text-transform: uppercase; }
+  html[lang="zh-TW"] h2 { font-family: "Noto Sans TC", sans-serif; text-transform: none; font-size: 22px; }
+  .steps { display: grid; grid-template-columns: 1fr; gap: 12px; counter-reset: s; }
+  @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 14px 14px 16px; min-width: 0; }
+  .step .ic { width: 52px; height: 52px; border-radius: 14px; background: #fde4e1; display: grid; place-items: center; color: var(--red); margin-bottom: 10px; }
+  .step .ic svg { width: 30px; height: 30px; }
+  .step .n { position: absolute; right: 14px; top: 10px; font: 900 40px/1 "Archivo", sans-serif; font-stretch: 75%; color: #f6d4d0; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.2; }
+  .step ul { margin: 0; padding-left: 18px; font-size: 14px; color: #3d2a2d; }
+  .step li { margin: 3px 0; }
+  .note { margin-top: 12px; background: #fff; border-left: 4px solid var(--red); border-radius: 0 14px 14px 0; padding: 10px 14px; font-size: 14px; color: #3d2a2d; }
+  footer { margin-top: 26px; font-size: 13px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--deep); }
+  footer ol { padding-left: 18px; margin: 6px 0; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) { .beat .core, .gauge i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1 data-i="h1"></h1>
+      <p class="sub" data-i="sub"></p>
+    </div>
+    <div class="emerg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span data-i="emerg"></span></div>
+  </div>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="mLbl">
+      <div class="lbl" id="mLbl" data-i="metroLbl"></div>
+      <div class="metro" style="margin-top:12px">
+        <button type="button" class="beat" id="beat" data-a="beatA">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#f6dcd8" stroke-width="6"/>
+            <circle id="arc" cx="50" cy="50" r="46" fill="none" stroke="#5c0716" stroke-width="6" stroke-linecap="round" stroke-dasharray="289.03" stroke-dashoffset="289.03"/>
+          </svg>
+          <span class="core" id="core"></span>
+        </button>
+        <div class="stats">
+          <div class="stat"><span class="k" data-i="kCount"></span><span class="v" id="count">0</span></div>
+          <div class="stat"><span class="k" data-i="kTime"></span><span class="v" id="time">0:00</span></div>
+          <div class="stat"><span class="k" data-i="kCycle"></span><span class="v" id="cycle">2:00</span></div>
+          <div class="cue" id="cue" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" id="bpmSeg" data-a="bpmA">
+          <button type="button" data-bpm="100">100</button><button type="button" data-bpm="110">110</button><button type="button" data-bpm="120">120</button>
+        </div>
+        <button type="button" class="tg" id="snd" aria-pressed="true">
+          <svg class="on-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+          <svg class="off-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+          <span data-i="sound"></span>
+        </button>
+        <button type="button" class="tg" id="vib" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg>
+          <span data-i="vibrate"></span>
+        </button>
+        <button type="button" class="btn ghost" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i="reset"></span></button>
+      </div>
+      <p class="hint" data-i="metroHint"></p>
+    </section>
+
+    <section class="card" aria-labelledby="tLbl">
+      <div class="lbl" id="tLbl" data-i="tapLbl"></div>
+      <p class="hint" style="margin-top:6px" data-i="tapHint"></p>
+      <div class="tap" id="tap" role="button" tabindex="0" data-a="tapA">
+        <div><b id="tapBpm">—</b><small id="tapSub"></small></div>
+      </div>
+      <div class="gauge" aria-hidden="true"><i id="needle"></i></div>
+      <div class="gauge-l" aria-hidden="true"><span style="left:0">80</span><span style="left:40%">100</span><span style="left:80%">120</span><span style="left:100%">130</span></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="tapReset"><span data-i="tapReset"></span></button></div>
+    </section>
+  </div>
+
+  <h2 data-i="stepsH"></h2>
+  <div class="steps">
+    <article class="step"><span class="n">1</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="M19 3l2-2M21 7h2"/></svg></div>
+      <h3 data-i="s1h"></h3><ul data-i="s1" data-html="1"></ul></article>
+    <article class="step"><span class="n">2</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      <h3 data-i="s2h"></h3><ul data-i="s2" data-html="1"></ul></article>
+    <article class="step"><span class="n">3</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10M8 9l4 4 4-4"/><rect x="4" y="15" width="16" height="6" rx="3"/></svg></div>
+      <h3 data-i="s3h"></h3><ul data-i="s3" data-html="1"></ul></article>
+    <article class="step"><span class="n">4</span>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+      <h3 data-i="s4h"></h3><ul data-i="s4" data-html="1"></ul></article>
+  </div>
+  <div class="note" data-i="breaths"></div>
+
+  <div class="row" style="margin-top:16px">
+    <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i="share"></span></button>
+  </div>
+
+  <footer>
+    <p data-i="disc"></p>
+    <div data-i="srcs"></div>
+    <ol>
+      <li><a href="https://www.vumc.org/resuscitation-program/sites/default/files/public_files/BLS/Heartsaver/Heartsaver-CPR-AED-Summary-High-Quality-CPR%20Components-2025-Guidelines.pdf" target="_blank" rel="noopener" data-i="src1"></a></li>
+      <li><a href="https://www.heart.org/-/media/Files/Nation-of-Lifesavers/How-to-Perform-CPR-Infographic.pdf?sc_lang=en" target="_blank" rel="noopener" data-i="src2"></a></li>
+      <li><a href="https://news.heart.org/%ef%bb%bfnew-resuscitation-guidelines-update-cpr-chest-pushes/" target="_blank" rel="noopener" data-i="src3"></a></li>
+      <li><a href="https://health.tvbs.com.tw/review/353221" target="_blank" rel="noopener" data-i="src4"></a></li>
+    </ol>
+    <p data-i="priv"></p>
+    <p><a href="https://www.dssass.com/privacy/" data-i="privacy"></a> · <a href="https://www.dssass.com/">dssass.com</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var PLAY = '<svg class="pl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var I18N = {
+    en: {
+      title: "CPR Beat: Hands-Only CPR Metronome & Steps | dssass.com",
+      desc: "A 100–120 beat-per-minute CPR metronome with a compression counter, a tap test to check your own rhythm, and the four steps of hands-only CPR on one card.",
+      h1: "CPR Beat",
+      sub: "A metronome for chest compressions and the four steps of hands-only CPR. Practise the rhythm on a pillow now, so your hands already know it if you ever need it.",
+      emerg: "Real emergency? Call your local emergency number first (911 in the US, 119 in Taiwan).",
+      metroLbl: "Compression metronome", beatA: "Start or stop the metronome",
+      start: "Start", stop: "Tap to stop", perMin: "per min",
+      kCount: "Compressions", kTime: "Elapsed", kCycle: "Next AED check",
+      cueIdle: "Press start, then push on every beat.",
+      cueRun: ["Push hard, push fast.", "Let the chest come all the way back up.", "Keep going until help or the AED takes over.", "Elbows straight, shoulders over hands."],
+      cueCycle: "2 minutes: the AED re-checks the rhythm about now. Follow its voice, then keep pushing.",
+      bpmA: "Beats per minute", sound: "Sound", vibrate: "Vibrate", reset: "Reset",
+      metroHint: "Any rate between 100 and 120 a minute is right. 110 sits in the middle. The screen stays awake while it runs (where supported).",
+      noVib: "This device can't vibrate from a web page.",
+      tapLbl: "Tap test: find your natural speed", tapA: "Tap pad. Tap repeatedly to measure your rhythm",
+      tapHint: "Turn the metronome off and tap this pad steadily, the way you would push. After a few taps you'll see your rate.",
+      tapIdle: "Tap here", tapMore: function (n) { return "tap " + n + " more time" + (n === 1 ? "" : "s"); },
+      tapRate: function (n) { return "per minute · " + n + " taps"; },
+      slow: function (d) { return "Too slow by about " + d + ". Speed up."; },
+      fast: function (d) { return "Too fast by about " + d + ". Ease off a little so each push stays deep."; },
+      good: "In range. That's the rhythm to keep.", tapReset: "Start over",
+      stepsH: "Hands-only CPR in 4 steps",
+      s1h: "Check",
+      s1: "<li>Make sure the area is safe for you.</li><li>Tap their shoulders and shout. No response, and not breathing normally (or only gasping)? Act now.</li>",
+      s2h: "Call",
+      s2: "<li>Call the emergency number (911 in the US, 119 in Taiwan) or point at one person and tell them to call.</li><li>Put the phone on speaker and follow the dispatcher.</li><li>Send someone to bring an AED.</li>",
+      s3h: "Push",
+      s3: "<li>Heel of one hand on the lower half of the breastbone, other hand on top.</li><li>Arms straight, push straight down at least 5 cm (2 in), but not past 6 cm (2.4 in).</li><li>100–120 pushes a minute; let the chest fully rise between pushes.</li><li>Don't stop for more than 10 seconds.</li>",
+      s4h: "Shock",
+      s4: "<li>Use the AED as soon as it arrives: turn it on and follow the voice.</li><li>Pads go on the upper right chest and lower left chest.</li><li>Stand clear when it says so; restart pushing right after a shock.</li><li>It re-analyses about every 2 minutes. Keep going until help takes over.</li>",
+      breaths: "Trained in CPR with breaths? Do 30 compressions to 2 breaths. Breaths matter most for children and infants, drowning and drug overdose.",
+      share: "Share this page",
+      shareText: "Hands-only CPR in 4 steps, plus a 100–120/min metronome to practise the beat:",
+      copied: "Link copied", copyFail: "Couldn't copy. Long-press the address bar instead.",
+      disc: "This page is a practice aid and a reminder, not a substitute for a CPR class or for the instructions an emergency dispatcher gives you.",
+      srcs: "Sources:",
+      src1: "AHA Heartsaver CPR AED summary, High-Quality CPR components (2025 Guidelines), via VUMC",
+      src2: "American Heart Association: How to Perform CPR (infographic)",
+      src3: "American Heart Association News: guideline update on chest-push rate and depth limits",
+      src4: "TVBS Health (Taiwan): the four-step Taiwanese CPR sequence, AED pad placement and 2-minute re-analysis (in Chinese)",
+      priv: "Nothing you do here is sent anywhere. Only your language choice is saved on this device.",
+      privacy: "Privacy", toggle: "Language"
+    },
+    zh: {
+      title: "CPR 節拍器：按壓節奏與四個步驟 | dssass.com",
+      desc: "每分鐘 100–120 下的 CPR 節拍器，附按壓次數計算、測試自己節奏的點擊練習，以及只做胸外按壓（Hands-only CPR）的四個步驟。",
+      h1: "CPR 節拍器",
+      sub: "胸外按壓的節拍器，加上只按壓 CPR 的四個步驟。現在先拿枕頭練一次節奏，真的遇到時手才會記得。",
+      emerg: "真的發生了？先打 119。",
+      metroLbl: "按壓節拍器", beatA: "開始或停止節拍器",
+      start: "開始", stop: "點一下停止", perMin: "下／分鐘",
+      kCount: "已按壓", kTime: "經過時間", kCycle: "下次 AED 分析",
+      cueIdle: "按開始，每一拍壓一下。",
+      cueRun: ["用力壓、快快壓。", "每一下都讓胸口完全回彈。", "持續到救護人員或 AED 接手。", "手肘打直，肩膀在手的正上方。"],
+      cueCycle: "滿 2 分鐘：AED 大約這時會再分析一次，照語音指示，然後繼續壓。",
+      bpmA: "每分鐘拍數", sound: "聲音", vibrate: "震動", reset: "重設",
+      metroHint: "每分鐘 100 到 120 下都正確，110 是中間值。運作時會盡量讓螢幕保持不關（視瀏覽器支援）。",
+      noVib: "這台裝置無法從網頁震動。",
+      tapLbl: "點擊測驗：你自然的速度", tapA: "點擊區，連續點擊來量節奏",
+      tapHint: "先關掉節拍器，像按壓一樣穩定地點這一塊，點幾下就會顯示你的速度。",
+      tapIdle: "點這裡", tapMore: function (n) { return "再點 " + n + " 下"; },
+      tapRate: function (n) { return "下／分鐘・已點 " + n + " 下"; },
+      slow: function (d) { return "太慢了，大約差 " + d + " 下，加快一點。"; },
+      fast: function (d) { return "太快了，大約多 " + d + " 下，稍微放慢，才壓得夠深。"; },
+      good: "在範圍內，就是這個節奏。", tapReset: "重新開始",
+      stepsH: "只按壓 CPR 四步驟",
+      s1h: "叫：確認反應",
+      s1: "<li>先確認環境對你是安全的。</li><li>拍肩膀大聲叫他。沒反應、沒有正常呼吸（或只有喘息）就立刻行動。</li>",
+      s2h: "叫：求救",
+      s2: "<li>撥 119，或指定一個人：「你，幫我打 119」。</li><li>手機開擴音，照救護人員指示做。</li><li>請人去拿 AED。</li>",
+      s3h: "壓：胸外按壓",
+      s3: "<li>一手掌根放在胸骨下半部（兩乳頭連線中點），另一手疊上。</li><li>手肘打直、垂直往下壓，至少 5 公分，但不超過 6 公分。</li><li>每分鐘 100–120 下，每一下讓胸口完全回彈。</li><li>中斷不要超過 10 秒。</li>",
+      s4h: "電：使用 AED",
+      s4: "<li>AED 一到就用：打開電源，照語音指示。</li><li>貼片貼在右上胸和左下胸。</li><li>機器說離開時不要碰病人；電擊後立刻繼續壓。</li><li>大約每 2 分鐘會再分析一次，持續到救護人員接手。</li>",
+      breaths: "受過訓練、會做人工呼吸？按壓 30 下、吹氣 2 次。兒童與嬰兒、溺水、藥物過量的情況，人工呼吸特別重要。",
+      share: "分享這頁",
+      shareText: "只按壓 CPR 四步驟，附每分鐘 100–120 下的節拍器可以練節奏：",
+      copied: "已複製連結", copyFail: "沒辦法複製，請長按網址列。",
+      disc: "這頁是練習工具和提醒，不能取代 CPR 課程，也不能取代 119 線上指導。",
+      srcs: "資料來源：",
+      src1: "美國心臟協會 Heartsaver CPR AED 高品質 CPR 重點（2025 指引），VUMC 提供（英文）",
+      src2: "美國心臟協會：如何做 CPR 圖解（英文）",
+      src3: "美國心臟協會新聞：按壓速率與深度上限的指引更新（英文）",
+      src4: "TVBS 健康：叫叫壓電步驟、AED 貼片位置與每 2 分鐘分析",
+      priv: "你在這裡做的事不會傳到任何地方，只有語言選擇會存在這台裝置上。",
+      privacy: "隱私權", toggle: "語言"
+    }
+  };
+
+  var LKEY = "dssass-cprbeat-lang";
+  var lang = "en";
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+
+  function initLang() {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  }
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) {
+      var v = t[el.getAttribute("data-i")]; if (typeof v !== "string") return;
+      if (el.getAttribute("data-html")) el.innerHTML = v; else el.textContent = v;
+    });
+    document.querySelectorAll("[data-a]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-a")]); });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelector(".lang").setAttribute("aria-label", t.toggle);
+    renderCore(); renderCue(); renderTap();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+
+  var toastT;
+  function toast(msg) { var el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2200); }
+
+  /* ---------- metronome ---------- */
+  var bpm = 110, running = false, sound = true, vib = false;
+  var ctx = null, nextTime = 0, timer = null, startAt = 0, count = 0, pending = [], raf = 0, cycleFlag = false, cueIdx = 0, wake = null;
+  var CYCLE = 120;
+
+  function renderCore() {
+    var t = T(), c = $("core");
+    if (!running) c.innerHTML = '<div>' + PLAY + '<span>' + t.start + '</span></div>';
+    else c.innerHTML = '<div><b>' + bpm + '</b><span>' + t.perMin + '</span><span style="opacity:.75;font-size:11px">' + t.stop + '</span></div>';
+  }
+  function renderCue() {
+    var t = T(), el = $("cue");
+    if (!running) el.textContent = t.cueIdle;
+    else if (cycleFlag) el.textContent = t.cueCycle;
+    else el.textContent = t.cueRun[cueIdx % t.cueRun.length];
+  }
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function renderSeg() { document.querySelectorAll("#bpmSeg button").forEach(function (b) { var on = +b.getAttribute("data-bpm") === bpm; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); }
+
+  function click(time, accent) {
+    if (!sound || !ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.value = accent ? 1320 : 880;
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.exponentialRampToValueAtTime(accent ? 0.35 : 0.22, time + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.06);
+    o.connect(g); g.connect(ctx.destination); o.start(time); o.stop(time + 0.07);
+  }
+  function now() { return ctx ? ctx.currentTime : performance.now() / 1000; }
+  function scheduler() {
+    var interval = 60 / bpm;
+    while (nextTime < now() + 0.12) {
+      var n = count + pending.length + 1;
+      click(nextTime, n % 30 === 1);
+      pending.push(nextTime);
+      nextTime += interval;
+    }
+  }
+  function frame() {
+    var t = now();
+    while (pending.length && pending[0] <= t) {
+      pending.shift(); count++;
+      var b = $("beat"); b.classList.add("pulse"); setTimeout(function () { b.classList.remove("pulse"); }, 90);
+      if (vib && navigator.vibrate) { try { navigator.vibrate(40); } catch (e) { /* ignore */ } }
+      if (count % 30 === 0) { cueIdx++; renderCue(); }
+    }
+    var el = t - startAt;
+    $("count").textContent = count;
+    $("time").textContent = fmt(el);
+    var inCycle = el % CYCLE;
+    $("cycle").textContent = fmt(CYCLE - inCycle);
+    $("arc").setAttribute("stroke-dashoffset", (289.03 * (1 - inCycle / CYCLE)).toFixed(2));
+    var flag = el >= CYCLE && inCycle < 8;
+    if (flag !== cycleFlag) { cycleFlag = flag; renderCue(); }
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    try { if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); } if (ctx && ctx.state === "suspended") ctx.resume(); } catch (e) { ctx = null; }
+    running = true; pending = []; cycleFlag = false;
+    startAt = count === 0 ? now() : now() - lastElapsed;
+    nextTime = now() + 0.05;
+    scheduler(); timer = setInterval(scheduler, 25);
+    raf = requestAnimationFrame(frame);
+    try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {}); } catch (e) { /* ignore */ }
+    renderCore(); renderCue();
+  }
+  var lastElapsed = 0;
+  function stop() {
+    lastElapsed = now() - startAt;
+    running = false; clearInterval(timer); cancelAnimationFrame(raf); pending = [];
+    try { if (wake) { wake.release(); wake = null; } } catch (e) { /* ignore */ }
+    renderCore(); renderCue();
+  }
+  function reset() {
+    if (running) stop();
+    count = 0; lastElapsed = 0; cueIdx = 0; cycleFlag = false;
+    $("count").textContent = "0"; $("time").textContent = "0:00"; $("cycle").textContent = fmt(CYCLE);
+    $("arc").setAttribute("stroke-dashoffset", "289.03");
+    renderCue();
+  }
+  $("beat").addEventListener("click", function () { if (running) stop(); else start(); });
+  $("reset").addEventListener("click", reset);
+  document.querySelectorAll("#bpmSeg button").forEach(function (b) { b.addEventListener("click", function () { bpm = +b.getAttribute("data-bpm"); renderSeg(); renderCore(); }); });
+  $("snd").addEventListener("click", function () { sound = !sound; this.setAttribute("aria-pressed", sound ? "true" : "false"); });
+  $("vib").addEventListener("click", function () {
+    if (!navigator.vibrate) { toast(T().noVib); return; }
+    vib = !vib; this.setAttribute("aria-pressed", vib ? "true" : "false");
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (running && document.visibilityState === "visible" && navigator.wakeLock && !wake) { try { navigator.wakeLock.request("screen").then(function (w) { wake = w; }).catch(function () {}); } catch (e) { /* ignore */ } }
+  });
+
+  /* ---------- tap test ---------- */
+  var taps = [];
+  function tapRate() {
+    if (taps.length < 5) return null;
+    var recent = taps.slice(-9), iv = [];
+    for (var i = 1; i < recent.length; i++) iv.push(recent[i] - recent[i - 1]);
+    iv.sort(function (a, b) { return a - b; });
+    var med = iv.length % 2 ? iv[(iv.length - 1) / 2] : (iv[iv.length / 2 - 1] + iv[iv.length / 2]) / 2;
+    return Math.round(60000 / med);
+  }
+  function renderTap() {
+    var t = T(), r = tapRate(), v = $("verdict");
+    if (!taps.length) { $("tapBpm").textContent = t.tapIdle; $("tapSub").textContent = t.tapMore(5); v.textContent = ""; v.className = "verdict"; $("needle").style.left = "50%"; return; }
+    if (r === null) { $("tapBpm").textContent = String(taps.length); $("tapSub").textContent = t.tapMore(5 - taps.length); v.textContent = ""; v.className = "verdict"; return; }
+    $("tapBpm").textContent = r; $("tapSub").textContent = t.tapRate(taps.length);
+    var pos = Math.max(0, Math.min(1, (r - 80) / 50));
+    $("needle").style.left = (pos * 100) + "%";
+    if (r < 100) { v.textContent = t.slow(100 - r); v.className = "verdict bad"; }
+    else if (r > 120) { v.textContent = t.fast(r - 120); v.className = "verdict bad"; }
+    else { v.textContent = t.good; v.className = "verdict good"; }
+  }
+  function onTap(e) {
+    if (e) e.preventDefault();
+    var tm = performance.now();
+    if (taps.length && tm - taps[taps.length - 1] > 2500) taps = [];
+    taps.push(tm); if (taps.length > 40) taps.shift();
+    var p = $("tap"); p.classList.add("hit"); setTimeout(function () { p.classList.remove("hit"); }, 80);
+    renderTap();
+  }
+  $("tap").addEventListener("pointerdown", onTap);
+  $("tap").addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") onTap(e); });
+  $("tapReset").addEventListener("click", function () { taps = []; renderTap(); });
+
+  /* ---------- share ---------- */
+  $("share").addEventListener("click", function () {
+    var t = T(), url = "https://www.dssass.com/CPRBeat/?lang=" + lang;
+    if (navigator.share) { navigator.share({ title: t.h1, text: t.shareText, url: url }).catch(function () {}); return; }
+    var txt = t.shareText + " " + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(t.copied); }, function () { toast(t.copyFail); });
+    else toast(t.copyFail);
+  });
+
+  window.__cpr = { tapRate: tapRate, setTaps: function (a) { taps = a; renderTap(); }, state: function () { return { count: count, running: running, bpm: bpm }; } };
+
+  initLang(); renderSeg(); applyLang(); reset();
+})();
+</script>
+</body>
+</html>

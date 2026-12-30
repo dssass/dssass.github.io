@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run Pace Calculator: Pace, Finish Time, Splits | dssass.com</title>
+<meta name="description" content="Work out running pace, finish time or distance in one tap. Switch min/km and min/mile, see per-km or per-mile splits, and what the same pace means for a 5K, 10K, half or full marathon.">
+<meta name="theme-color" content="#14181f">
+<link rel="canonical" href="https://www.dssass.com/RunPace/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Run Pace Calculator: Pace, Finish Time, Splits">
+<meta property="og:description" content="Pace, finish time or distance in one tap. min/km and min/mile, splits, and 5K to marathon at the same pace.">
+<meta property="og:image" content="https://www.dssass.com/RunPace/og.png">
+<meta property="og:url" content="https://www.dssass.com/RunPace/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run Pace Calculator: Pace, Finish Time, Splits">
+<meta name="twitter:description" content="Pace, finish time or distance in one tap. min/km and min/mile, splits, and 5K to marathon at the same pace.">
+<meta name="twitter:image" content="https://www.dssass.com/RunPace/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #14181f; --bg2: #1b212b; --card: #1f2631; --card2: #262f3c; --ink: #f2efe8; --muted: #9aa3b2; --line: #333d4c;
+    --track: #e2543b; --track2: #f07b5f; --lime: #c8f25a; --sky: #6ac3e8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font-family: "Barlow", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; min-height: 100vh; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Barlow", system-ui, sans-serif; }
+  .lanes { position: fixed; inset: 0 0 auto 0; height: 300px; pointer-events: none; z-index: 0; opacity: .9;
+    background: linear-gradient(180deg, rgba(226,84,59,.22), rgba(20,24,31,0) 85%); }
+  .lanes::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,255,255,.07) 58px 60px); -webkit-mask: linear-gradient(180deg, #000, transparent); mask: linear-gradient(180deg, #000, transparent); }
+  .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 10px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 0; }
+  .home:hover { color: var(--ink); }
+  .home svg { width: 18px; height: 18px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 2px; background: var(--card); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 700 13px/1 "Barlow", "Noto Sans TC", sans-serif; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+  .lang button.on { background: var(--track); color: #fff; }
+  .kicker { margin: 14px 0 0; font: 700 13px/1 "Barlow Condensed", "Noto Sans TC", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--track2); }
+  h1 { margin: 6px 0 4px; font: 800 clamp(34px, 9vw, 60px)/.95 "Barlow Condensed", "Noto Sans TC", sans-serif; text-transform: uppercase; letter-spacing: .005em; }
+  html[lang="zh-TW"] h1 { font-family: "Noto Sans TC", sans-serif; font-weight: 900; letter-spacing: .03em; font-size: clamp(30px, 8vw, 52px); line-height: 1.1; }
+  h1 span { color: var(--lime); }
+  .sub { margin: 6px 0 14px; color: var(--muted); font-size: 15.5px; line-height: 1.55; max-width: 620px; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .main > * { min-width: 0; }
+  @media (min-width: 880px) { .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .lbl { display: block; font: 700 12.5px/1.2 "Barlow Condensed", "Noto Sans TC", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  html[lang="zh-TW"] .lbl { letter-spacing: .06em; font-size: 13px; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 3px; }
+  .seg button { border: 0; background: transparent; color: var(--muted); font: 700 15px/1.15 "Barlow", "Noto Sans TC", sans-serif; padding: 10px 4px; border-radius: 7px; cursor: pointer; min-width: 0; }
+  .seg button.on { background: var(--track); color: #fff; }
+  .seg.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .field.solved { opacity: .38; }
+  .field.solved input, .field.solved .chip { pointer-events: none; }
+  .fhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .tag { font: 700 11px/1 "Barlow", "Noto Sans TC", sans-serif; color: var(--lime); border: 1px solid var(--lime); border-radius: 4px; padding: 3px 6px; display: none; white-space: nowrap; }
+  .field.solved .tag { display: inline-block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--card2); color: var(--ink); font: 600 14px "Barlow", "Noto Sans TC", sans-serif; padding: 8px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .trio { display: flex; align-items: flex-end; gap: 6px; flex-wrap: wrap; }
+  .num { display: flex; flex-direction: column; gap: 4px; }
+  .num span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+  .num input { width: 74px; background: var(--bg2); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; font: 700 24px/1 "Barlow Condensed", sans-serif; padding: 9px 8px; text-align: center; font-variant-numeric: tabular-nums; }
+  .num input:focus { outline: 2px solid var(--track); outline-offset: 1px; border-color: transparent; }
+  .num input.wide { width: 110px; }
+  .colon { font: 700 24px/1 "Barlow Condensed", sans-serif; color: var(--muted); padding-bottom: 12px; }
+  .unit-s { margin-left: auto; }
+  .unit-s .seg { width: 132px; }
+  .unit-s .seg button { padding: 8px 4px; font-size: 13.5px; }
+  .custom-row { display: none; margin-top: 10px; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+  .custom-row.show { display: flex; }
+  .result { background: linear-gradient(135deg, #2a1915, var(--card) 60%); border-color: #5a2d23; }
+  .big { font: 800 clamp(52px, 15vw, 84px)/1 "Barlow Condensed", sans-serif; letter-spacing: .01em; font-variant-numeric: tabular-nums; color: var(--ink); margin: 2px 0 2px; word-break: break-word; }
+  .big small { font-size: .34em; font-weight: 700; color: var(--track2); margin-left: 6px; letter-spacing: .04em; }
+  .bigsub { color: var(--muted); font-size: 14.5px; min-height: 1.3em; }
+  .err { color: var(--track2); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; min-width: 0; }
+  .stat .k { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .stat .v { font: 700 24px/1.1 "Barlow Condensed", sans-serif; margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .btn { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--ink); font: 700 15px "Barlow", "Noto Sans TC", sans-serif; padding: 11px 14px; border-radius: 10px; cursor: pointer; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.pri { background: var(--lime); color: #17200a; border-color: var(--lime); }
+  h2 { font: 800 22px/1.15 "Barlow Condensed", "Noto Sans TC", sans-serif; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 4px; }
+  html[lang="zh-TW"] h2 { font-family: "Noto Sans TC", sans-serif; font-weight: 900; font-size: 19px; letter-spacing: .04em; }
+  .note { color: var(--muted); font-size: 13.5px; line-height: 1.5; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.n { font-family: "Barlow Condensed", sans-serif; font-size: 18px; font-weight: 600; }
+  tr.cur td { color: var(--lime); }
+  .bar { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; min-width: 40px; }
+  .bar i { display: block; height: 100%; background: var(--track); }
+  .splits { max-height: 360px; overflow-y: auto; margin-top: 4px; }
+  .splits::-webkit-scrollbar { width: 6px; } .splits::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .lower { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .lower > * { min-width: 0; }
+  @media (min-width: 880px) { .lower { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+  footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); line-height: 1.65; border-top: 1px solid var(--line); padding-top: 12px; }
+  footer a { color: var(--ink); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); background: var(--lime); color: #17200a; font-weight: 700; font-size: 14px; padding: 11px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 32px); text-align: center; z-index: 30; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="lanes" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </header>
+
+  <p class="kicker" data-i="kicker"></p>
+  <h1 data-i="h1" data-html="1"></h1>
+  <p class="sub" data-i="sub"></p>
+
+  <div class="main">
+    <section class="card" aria-labelledby="solveLbl">
+      <span class="lbl" id="solveLbl" data-i="solveFor"></span>
+      <div class="seg" id="solve" role="group">
+        <button type="button" data-s="time" data-i="sTime"></button>
+        <button type="button" data-s="pace" data-i="sPace"></button>
+        <button type="button" data-s="dist" data-i="sDist"></button>
+      </div>
+
+      <div class="field" id="fDist">
+        <div class="fhead"><span class="lbl" data-i="distance"></span><span class="tag" data-i="solved"></span></div>
+        <div class="chips" id="dchips" role="group">
+          <button type="button" class="chip" data-d="5" data-i="d5k"></button>
+          <button type="button" class="chip" data-d="10" data-i="d10k"></button>
+          <button type="button" class="chip" data-d="21.0975" data-i="dHalf"></button>
+          <button type="button" class="chip" data-d="42.195" data-i="dFull"></button>
+          <button type="button" class="chip" data-d="1.609344" data-i="dMile"></button>
+          <button type="button" class="chip" data-d="custom" data-i="dCustom"></button>
+        </div>
+        <div class="custom-row" id="customRow">
+          <label class="num"><span data-i="distLbl"></span><input class="wide" id="cDist" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <div class="unit-s"><div class="seg two" id="dUnit" role="group"><button type="button" data-u="km">km</button><button type="button" data-u="mi" data-i="mi"></button></div></div>
+        </div>
+      </div>
+
+      <div class="field" id="fTime">
+        <div class="fhead"><span class="lbl" data-i="time"></span><span class="tag" data-i="solved"></span></div>
+        <div class="trio">
+          <label class="num"><span data-i="hh"></span><input id="tH" type="number" inputmode="numeric" min="0" max="99"></label><span class="colon">:</span>
+          <label class="num"><span data-i="mm"></span><input id="tM" type="number" inputmode="numeric" min="0" max="59"></label><span class="colon">:</span>
+          <label class="num"><span data-i="ss"></span><input id="tS" type="number" inputmode="numeric" min="0" max="59"></label>
+        </div>
+      </div>
+
+      <div class="field" id="fPace">
+        <div class="fhead"><span class="lbl" data-i="pace"></span><span class="tag" data-i="solved"></span></div>
+        <div class="trio">
+          <label class="num"><span data-i="mm"></span><input id="pM" type="number" inputmode="numeric" min="0" max="99"></label><span class="colon">:</span>
+          <label class="num"><span data-i="ss"></span><input id="pS" type="number" inputmode="numeric" min="0" max="59"></label>
+          <div class="unit-s"><div class="seg two" id="pUnit" role="group"><button type="button" data-u="km" data-i="perKm"></button><button type="button" data-u="mi" data-i="perMi"></button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card result" aria-live="polite">
+      <span class="lbl" id="resLbl"></span>
+      <div class="big" id="big">--</div>
+      <div class="bigsub" id="bigsub"></div>
+      <div class="stats">
+        <div class="stat"><div class="k" data-i="paceKm"></div><div class="v" id="vPk">--</div></div>
+        <div class="stat"><div class="k" data-i="paceMi"></div><div class="v" id="vPm">--</div></div>
+        <div class="stat"><div class="k" data-i="speedKm"></div><div class="v" id="vSk">--</div></div>
+        <div class="stat"><div class="k" data-i="speedMi"></div><div class="v" id="vSm">--</div></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn pri" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span data-i="share"></span></button>
+        <button type="button" class="btn" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-i="reset"></span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="lower">
+    <section class="card">
+      <h2 data-i="sameH"></h2>
+      <p class="note" data-i="sameNote"></p>
+      <table><thead><tr><th data-i="thRace"></th><th data-i="thFinish"></th><th></th></tr></thead><tbody id="same"></tbody></table>
+    </section>
+    <section class="card">
+      <h2 data-i="splitH"></h2>
+      <p class="note" id="splitNote"></p>
+      <div class="splits"><table><thead><tr><th id="thSeg"></th><th data-i="thSplit"></th><th data-i="thTotal"></th></tr></thead><tbody id="splits"></tbody></table></div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i="foot1"></p>
+    <p><span data-i="srcs"></span> <a href="https://worldathletics.org/disciplines/road-running-event/half-marathon" target="_blank" rel="noopener">World Athletics: Half marathon</a> · <a href="https://en.wikipedia.org/wiki/Marathon" target="_blank" rel="noopener">Wikipedia: Marathon</a> · <a href="https://en.wikipedia.org/wiki/Mile" target="_blank" rel="noopener">Wikipedia: Mile</a></p>
+    <p>© dssass.com · <a href="https://www.dssass.com/privacy/" data-i="privacy"></a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var MI = 1.609344;
+  var I18N = {
+    en: {
+      title: "Run Pace Calculator: Pace, Finish Time, Splits | dssass.com",
+      desc: "Work out running pace, finish time or distance in one tap. Switch min/km and min/mile, see per-km or per-mile splits, and what the same pace means for a 5K, 10K, half or full marathon.",
+      kicker: "Pace · Time · Distance",
+      h1: "Run Pace <span>Calculator</span>",
+      sub: "Know two, get the third. Pick what to solve for, fill in the rest, and get splits plus what the same pace means over other race distances.",
+      solveFor: "Solve for", sTime: "Finish time", sPace: "Pace", sDist: "Distance",
+      distance: "Distance", time: "Time", pace: "Pace", solved: "CALCULATED",
+      d5k: "5K", d10k: "10K", dHalf: "Half marathon", dFull: "Marathon", dMile: "1 mile", dCustom: "Custom",
+      distLbl: "Distance", mi: "mi", hh: "hr", mm: "min", ss: "sec", perKm: "/km", perMi: "/mi",
+      paceKm: "Pace per km", paceMi: "Pace per mile", speedKm: "Speed (km/h)", speedMi: "Speed (mph)",
+      resTime: "Your finish time", resPace: "Your pace", resDist: "Your distance",
+      share: "Copy link", reset: "Reset",
+      sameH: "Same pace, other races", sameNote: "Finish times if you held this exact pace the whole way. Real races usually get slower as the distance grows.",
+      thRace: "Race", thFinish: "Finish", thSplit: "Split", thTotal: "Elapsed",
+      splitH: "Even splits", splitNoteKm: "Each kilometre at an even pace. Switch the pace unit to see mile splits.", splitNoteMi: "Each mile at an even pace. Switch the pace unit to see kilometre splits.",
+      segKm: "km", segMi: "Mile", last: "last",
+      needTime: "Enter a time greater than zero.", needPace: "Enter a pace greater than zero.", needDist: "Enter a distance greater than zero.",
+      ofDist: function (d) { return "for " + d; }, atPace: function (p) { return "at " + p; }, inTime: function (t) { return "in " + t; },
+      copied: "Link copied", copyFail: "Could not copy. Copy the address bar instead.",
+      foot1: "All maths happens in your browser. Nothing is sent or stored, apart from remembering your language choice on this device. 1 mile = 1.609344 km exactly; half marathon = 21.0975 km; marathon = 42.195 km.",
+      srcs: "Sources:", privacy: "Privacy", toggle: "Language"
+    },
+    zh: {
+      title: "跑步配速計算機：配速、完賽時間、分段 | dssass.com",
+      desc: "一鍵算出跑步配速、完賽時間或距離。每公里／每英里配速互換，附每公里或每英里分段表，以及同樣配速跑 5K、10K、半馬、全馬要多久。",
+      kicker: "配速 · 時間 · 距離",
+      h1: "跑步<span>配速</span>計算機",
+      sub: "知道其中兩個，就能算出第三個。選要算什麼、填好其他欄位，還會列出分段時間，以及同樣配速跑其他距離要多久。",
+      solveFor: "要算", sTime: "完賽時間", sPace: "配速", sDist: "距離",
+      distance: "距離", time: "時間", pace: "配速", solved: "自動計算",
+      d5k: "5K", d10k: "10K", dHalf: "半程馬拉松", dFull: "全程馬拉松", dMile: "1 英里", dCustom: "自訂",
+      distLbl: "距離", mi: "英里", hh: "時", mm: "分", ss: "秒", perKm: "/公里", perMi: "/英里",
+      paceKm: "每公里配速", paceMi: "每英里配速", speedKm: "時速（公里）", speedMi: "時速（英里）",
+      resTime: "你的完賽時間", resPace: "你的配速", resDist: "你的距離",
+      share: "複製連結", reset: "重設",
+      sameH: "同樣配速，跑其他距離", sameNote: "假設全程維持這個配速的完賽時間。實際比賽中，距離越長通常會越慢。",
+      thRace: "距離", thFinish: "完賽", thSplit: "分段", thTotal: "累計",
+      splitH: "平均分段", splitNoteKm: "以平均配速列出每公里時間。把配速單位切到英里就能看每英里分段。", splitNoteMi: "以平均配速列出每英里時間。把配速單位切到公里就能看每公里分段。",
+      segKm: "公里", segMi: "英里", last: "最後",
+      needTime: "請輸入大於零的時間。", needPace: "請輸入大於零的配速。", needDist: "請輸入大於零的距離。",
+      ofDist: function (d) { return "距離 " + d; }, atPace: function (p) { return "配速 " + p; }, inTime: function (t) { return "用時 " + t; },
+      copied: "已複製連結", copyFail: "無法複製，請直接複製網址列。",
+      foot1: "所有計算都在你的瀏覽器裡完成，不會上傳或儲存任何資料（只會在這台裝置記住你選的語言）。1 英里 = 1.609344 公里（精確值）；半程馬拉松 = 21.0975 公里；全程馬拉松 = 42.195 公里。",
+      srcs: "資料來源：", privacy: "隱私權政策", toggle: "語言"
+    }
+  };
+  var LKEY = "dssass-runpace-lang";
+  var lang = "en";
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function qp(k) { try { return new URLSearchParams(location.search).get(k); } catch (e) { return null; } }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+
+  var st = { solve: "time", d: "10", cd: "", du: "km", pu: "km", tH: "0", tM: "50", tS: "0", pM: "5", pS: "0" };
+
+  function initLang() {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  }
+  function initState() {
+    var s = qp("s"); if (s === "time" || s === "pace" || s === "dist") st.solve = s;
+    var d = qp("d"); if (d && /^(5|10|21\.0975|42\.195|1\.609344|custom)$/.test(d)) st.d = d;
+    var cd = qp("cd"); if (cd && /^\d+(\.\d+)?$/.test(cd)) st.cd = cd;
+    var du = qp("du"); if (du === "km" || du === "mi") st.du = du;
+    var pu = qp("pu"); if (pu === "km" || pu === "mi") st.pu = pu;
+    var t = qp("t"); if (t && /^\d+-\d+-\d+$/.test(t)) { var a = t.split("-"); st.tH = a[0]; st.tM = a[1]; st.tS = a[2]; }
+    var p = qp("p"); if (p && /^\d+-\d+$/.test(p)) { var b = p.split("-"); st.pM = b[0]; st.pS = b[1]; }
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) return "--";
+    var s = Math.round(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h > 0 ? h + ":" + pad(m) + ":" + pad(r) : m + ":" + pad(r);
+  }
+  function fmtNum(x, dp) { return isFinite(x) ? x.toFixed(dp) : "--"; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) && n >= 0 ? n : 0; }
+  function unitLabel(u) { return u === "km" ? "km" : (lang === "zh" ? "英里" : "mi"); }
+  function paceStr(secPerUnit, u) { return fmtTime(secPerUnit) + " " + (u === "km" ? T().perKm : T().perMi); }
+
+  function distKm() {
+    if (st.d === "custom") { var c = num(st.cd); return st.du === "km" ? c : c * MI; }
+    return parseFloat(st.d);
+  }
+  function timeSec() { return num(st.tH) * 3600 + num(st.tM) * 60 + num(st.tS); }
+  function paceSecPerKm() { var p = num(st.pM) * 60 + num(st.pS); return st.pu === "km" ? p : p / MI; }
+
+  function compute() {
+    var t = T(), dk, ts, pk, err = "";
+    if (st.solve === "time") { dk = distKm(); pk = paceSecPerKm(); if (!(dk > 0)) err = t.needDist; else if (!(pk > 0)) err = t.needPace; ts = dk * pk; }
+    else if (st.solve === "pace") { dk = distKm(); ts = timeSec(); if (!(dk > 0)) err = t.needDist; else if (!(ts > 0)) err = t.needTime; pk = ts / dk; }
+    else { ts = timeSec(); pk = paceSecPerKm(); if (!(ts > 0)) err = t.needTime; else if (!(pk > 0)) err = t.needPace; dk = ts / pk; }
+    return { dk: dk, ts: ts, pk: pk, err: err };
+  }
+
+  function distDisplay(dk) {
+    if (st.d !== "custom" && st.solve !== "dist") {
+      var c = document.querySelector('#dchips .chip[data-d="' + st.d + '"]'); if (c) return c.textContent;
+    }
+    var u = st.solve === "dist" ? st.pu : st.du;
+    var v = u === "km" ? dk : dk / MI;
+    return fmtNum(v, 2) + " " + unitLabel(u);
+  }
+
+  function render() {
+    var t = T(), r = compute();
+    ["Dist", "Time", "Pace"].forEach(function (f) { $("f" + f).classList.toggle("solved", ({ dist: "Dist", time: "Time", pace: "Pace" })[st.solve] === f); });
+    document.querySelectorAll("#solve button").forEach(function (b) { var on = b.dataset.s === st.solve; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelectorAll("#dchips .chip").forEach(function (b) { var on = b.dataset.d === st.d; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("customRow").classList.toggle("show", st.d === "custom");
+    [["dUnit", st.du], ["pUnit", st.pu]].forEach(function (p) { document.querySelectorAll("#" + p[0] + " button").forEach(function (b) { var on = b.dataset.u === p[1]; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); });
+    $("resLbl").textContent = st.solve === "time" ? t.resTime : st.solve === "pace" ? t.resPace : t.resDist;
+
+    var ok = !r.err && isFinite(r.dk) && isFinite(r.ts) && isFinite(r.pk) && r.dk > 0 && r.ts > 0;
+    if (!ok) {
+      $("big").textContent = "--"; $("bigsub").innerHTML = '<span class="err"></span>'; $("bigsub").firstChild.textContent = r.err;
+      ["vPk", "vPm", "vSk", "vSm"].forEach(function (id) { $(id).textContent = "--"; });
+      $("same").innerHTML = ""; $("splits").innerHTML = ""; $("splitNote").textContent = st.pu === "km" ? t.splitNoteKm : t.splitNoteMi; $("thSeg").textContent = st.pu === "km" ? t.segKm : t.segMi;
+      return;
+    }
+    var big = $("big"), pu = st.pu, pUnitSec = pu === "km" ? r.pk : r.pk * MI;
+    if (st.solve === "time") { big.textContent = fmtTime(r.ts); $("bigsub").textContent = t.ofDist(distDisplay(r.dk)) + " · " + t.atPace(paceStr(pUnitSec, pu)); }
+    else if (st.solve === "pace") {
+      big.textContent = fmtTime(pUnitSec); var sm = document.createElement("small"); sm.textContent = pu === "km" ? t.perKm : t.perMi; big.appendChild(sm);
+      $("bigsub").textContent = t.ofDist(distDisplay(r.dk)) + " · " + t.inTime(fmtTime(r.ts));
+    } else {
+      var v = pu === "km" ? r.dk : r.dk / MI; big.textContent = fmtNum(v, 2); var sm2 = document.createElement("small"); sm2.textContent = unitLabel(pu); big.appendChild(sm2);
+      $("bigsub").textContent = t.inTime(fmtTime(r.ts)) + " · " + t.atPace(paceStr(pUnitSec, pu));
+    }
+    if (st.solve === "time") { var s0 = Math.round(r.ts); $("tH").value = Math.floor(s0 / 3600); $("tM").value = Math.floor((s0 % 3600) / 60); $("tS").value = s0 % 60; }
+    else if (st.solve === "pace") { var p0 = Math.round(pUnitSec); $("pM").value = Math.floor(p0 / 60); $("pS").value = p0 % 60; }
+    $("vPk").textContent = fmtTime(r.pk);
+    $("vPm").textContent = fmtTime(r.pk * MI);
+    $("vSk").textContent = fmtNum(3600 / r.pk, 2);
+    $("vSm").textContent = fmtNum(3600 / (r.pk * MI), 2);
+
+    // same pace table
+    var races = [["dMile", MI], ["d5k", 5], ["d10k", 10], ["dHalf", 21.0975], ["dFull", 42.195]];
+    var maxT = 42.195 * r.pk, html = "";
+    races.forEach(function (x) {
+      var sec = x[1] * r.pk, cur = Math.abs(x[1] - r.dk) < 1e-6;
+      html += '<tr' + (cur ? ' class="cur"' : '') + '><td>' + t[x[0]] + '</td><td class="n">' + fmtTime(sec) + '</td><td style="width:38%"><div class="bar"><i style="width:' + Math.max(2, sec / maxT * 100).toFixed(1) + '%"></i></div></td></tr>';
+    });
+    $("same").innerHTML = html;
+
+    // splits
+    $("splitNote").textContent = pu === "km" ? t.splitNoteKm : t.splitNoteMi;
+    $("thSeg").textContent = pu === "km" ? t.segKm : t.segMi;
+    var total = pu === "km" ? r.dk : r.dk / MI, n = Math.floor(total + 1e-9), rows = "", cap = 200;
+    for (var i = 1; i <= Math.min(n, cap); i++) rows += '<tr><td>' + i + '</td><td class="n">' + fmtTime(pUnitSec) + '</td><td class="n">' + fmtTime(i * pUnitSec) + '</td></tr>';
+    var rem = total - n;
+    if (rem > 0.005 && n < cap) rows += '<tr><td>' + fmtNum(total, 2) + ' <small style="color:var(--muted)">(' + t.last + ' ' + fmtNum(rem, 2) + ')</small></td><td class="n">' + fmtTime(rem * pUnitSec) + '</td><td class="n">' + fmtTime(r.ts) + '</td></tr>';
+    $("splits").innerHTML = rows;
+  }
+
+  function syncInputs() {
+    $("cDist").value = st.cd; $("tH").value = st.tH; $("tM").value = st.tM; $("tS").value = st.tS; $("pM").value = st.pM; $("pS").value = st.pS;
+  }
+  // when switching solve mode, carry the current computed value into the formerly solved field
+  function fillSolvedInto() {
+    var r = compute(); if (r.err || !isFinite(r.ts) || !isFinite(r.pk) || !isFinite(r.dk)) return;
+    if (st.solve === "time") { var s = Math.round(r.ts); st.tH = String(Math.floor(s / 3600)); st.tM = String(Math.floor((s % 3600) / 60)); st.tS = String(s % 60); }
+    else if (st.solve === "pace") { var ps = Math.round(st.pu === "km" ? r.pk : r.pk * MI); st.pM = String(Math.floor(ps / 60)); st.pS = String(ps % 60); }
+    else { st.d = "custom"; st.du = st.pu; st.cd = (st.pu === "km" ? r.dk : r.dk / MI).toFixed(2); }
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (typeof t[k] !== "string") return; if (el.hasAttribute("data-html")) el.innerHTML = t[k]; else el.textContent = t[k]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelector(".lang").setAttribute("aria-label", t.toggle);
+    render();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  var toastTimer = null;
+  function toast(m) { var e = $("toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.classList.remove("show"); }, 2200); }
+
+  function shareUrl() {
+    var u = "https://www.dssass.com/RunPace/?lang=" + lang + "&s=" + st.solve + "&d=" + st.d;
+    if (st.d === "custom") u += "&cd=" + encodeURIComponent(st.cd) + "&du=" + st.du;
+    u += "&pu=" + st.pu;
+    if (st.solve !== "time") u += "&t=" + [num(st.tH), num(st.tM), num(st.tS)].map(Math.floor).join("-");
+    if (st.solve !== "pace") u += "&p=" + [num(st.pM), num(st.pS)].map(Math.floor).join("-");
+    return u;
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  document.querySelectorAll("#solve button").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.s === st.solve) return; fillSolvedInto(); st.solve = b.dataset.s; syncInputs(); render(); }); });
+  document.querySelectorAll("#dchips .chip").forEach(function (b) { b.addEventListener("click", function () {
+    if (b.dataset.d === "custom" && st.d !== "custom" && !st.cd) { var dk = distKm(); st.cd = (st.du === "km" ? dk : dk / MI).toFixed(2); syncInputs(); }
+    st.d = b.dataset.d; render(); }); });
+  document.querySelectorAll("#dUnit button").forEach(function (b) { b.addEventListener("click", function () {
+    if (b.dataset.u === st.du) return; var c = num(st.cd); st.cd = c ? (b.dataset.u === "km" ? c * MI : c / MI).toFixed(2) : st.cd; st.du = b.dataset.u; syncInputs(); render(); }); });
+  document.querySelectorAll("#pUnit button").forEach(function (b) { b.addEventListener("click", function () {
+    if (b.dataset.u === st.pu) return;
+    var p = num(st.pM) * 60 + num(st.pS);
+    if (p > 0 && st.solve !== "pace") { var np = Math.round(b.dataset.u === "mi" ? p * MI : p / MI); st.pM = String(Math.floor(np / 60)); st.pS = String(np % 60); }
+    st.pu = b.dataset.u; syncInputs(); render(); }); });
+  [["cDist", "cd"], ["tH", "tH"], ["tM", "tM"], ["tS", "tS"], ["pM", "pM"], ["pS", "pS"]].forEach(function (p) {
+    $(p[0]).addEventListener("input", function (e) { st[p[1]] = e.target.value; render(); });
+  });
+  $("reset").addEventListener("click", function () { st = { solve: "time", d: "10", cd: "", du: "km", pu: "km", tH: "0", tM: "50", tS: "0", pM: "5", pS: "0" }; syncInputs(); render(); });
+  $("share").addEventListener("click", function () {
+    var url = shareUrl(), t = T();
+    function fb() { toast(t.copyFail); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(t.copied); }, fb); else fb(); } catch (e) { fb(); }
+  });
+
+  initLang(); initState(); syncInputs(); applyLang();
+})();
+</script>
+</body>
+</html>

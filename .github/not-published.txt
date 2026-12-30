@@ -1,0 +1,12 @@
+/.git
+/.github
+/.claude
+/.gitignore
+/.wrangler
+/_old
+/CNAME
+/README.md
+/新增 文字文件.txt
+/stock/Claude outputs
+/stock/README.md
+/stock/.htaccess

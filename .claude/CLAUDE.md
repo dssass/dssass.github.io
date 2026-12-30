@@ -5,6 +5,15 @@
 - 寫進這份 CLAUDE.md 的內容：凡是描述使用者的偏好或決定，只寫使用者明確說過的；技術經驗可以照寫（使用者 2026-10-13 指定）。
 - 做完網站要附手機截圖；網站上線後我這邊的沙盒連不到 dssass.com，要請使用者自己用手機打開確認，不要說成「我已經看過線上版」。
 
+## 目前的上線方式（2026-12-30 起，優先於下面所有舊的部署說明）
+
+- 網站檔案直接放在 repo 根目錄，例如 `SciLab/`、`Games/`、`index.html`。推到 main 後，`.github/workflows/deploy-cloudflare.yml` 會部署到 Cloudflare Pages 專案 `dssass-site`（www.dssass.com）。
+- Namecheap 主機已取消。舊的 SFTP workflow 移到 `_old/workflows/`，不會執行。
+- 下面提到的 `_src/`、`deploy-sites.yml`、`deploy-home.yml`、`deploy-travel.yml`、`snapshot-*.yml` 都是舊做法，舊檔在 `_old/`。
+- 不公開到網站的檔案列在 `.github/not-published.txt`。這個 repo 是公開的，不要提交金鑰或私人檔案。
+- `todo/` 不放上 GitHub 和網站（使用者 2026-12-30 決定）。
+- 每次部署都會更新整個網站，推送前先抓最新的 main。不要強制推送 main。
+
 ## 做網站的時候：不要用 emoji
 
 使用者不喜歡網站上出現一堆 emoji。

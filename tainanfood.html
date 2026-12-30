@@ -1,0 +1,1793 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="正在尋找台南必吃美食？這份由在地人精心整理的台南美食地圖，涵蓋超過100間口袋名單，從國華街小吃、溫體牛肉湯、深夜咖啡廳到成大周遭美食，一篇就夠！">
+  <meta name="google-site-verification" content="fYrqJij5K-3b9w8Q10Yw8VuMWUrDD_27G13SgFZn3ck" />
+  <title>台南美食選擇器</title>
+
+  <!-- ===== 分享預覽 (Open Graph / Twitter Card) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="dssass.com">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="台南美食選擇器｜在地人的 100+ 間口袋名單">
+  <meta property="og:description" content="國華街小吃、溫體牛肉湯、深夜咖啡廳到成大周遭美食，依時段、分類一鍵篩選，點店名直接開 Google 地圖。">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&h=630&fit=crop&fm=jpg&q=80">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="台南美食選擇器">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="台南美食選擇器｜在地人的 100+ 間口袋名單">
+  <meta name="twitter:description" content="國華街小吃、溫體牛肉湯、深夜咖啡廳到成大周遭美食，一鍵篩選。">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&h=630&fit=crop&fm=jpg&q=80">
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4126375387744366"
+     crossorigin="anonymous"></script>
+
+  <!-- 引入外部 CSS 檔案 -->
+  
+<style>
+:root {
+  /* 全域變數定義 */
+  --primary-color: #D4A373;   /* 主色調：咖啡色 */
+  --secondary-color: #FDF4E3; /* 次色調：米黃色 */
+  --background-color: #FEFBF6; /* 背景色：淺米白 */
+  --text-color: #4A4A4A;      /* 文字色：深灰 */
+  --subtle-gray: #A9A9A9;     /* 輔助灰 */
+  --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  --border-radius: 20px;
+  --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* ===== 頁首 (Header) ===== */
+.main-header {
+    background-color: rgba(254, 251, 246, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.header-logo {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* ===== 主要容器 ===== */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* ===== Hero Banner (大圖區) ===== */
+.hero-banner {
+    background: var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+}
+
+.hero-image {
+    width: 100%;
+    height: 350px;
+    border-radius: var(--border-radius);
+    background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text h1 {
+    font-size: 2.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.hero-text p {
+    font-size: 1rem;
+    color: var(--subtle-gray);
+    max-width: 600px;
+}
+
+/* ===== 內容卡片區 (包含搜尋與篩選) ===== */
+.content-card {
+    background-color: #FFFFFF;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.section-title {
+    font-size: 1.8em;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+/* ===== 搜尋框樣式 ===== */
+.search-box-wrapper {
+    margin-bottom: 1.5rem; /* 與下方選單的距離 */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 500px;
+  padding: 1rem;
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  border-radius: var(--border-radius);
+  font-size: 1em;
+  transition: var(--transition);
+  text-align: center;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.search-box::placeholder { color: var(--subtle-gray); }
+.search-box:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 4px rgba(212, 163, 115, 0.2);
+}
+
+/* ===== 兩段式下拉選單樣式 ===== */
+.dropdown-wrapper.two-stage {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* 兩個選單中間的距離 */
+  margin-bottom: 2rem;
+  width: 100%;
+  flex-wrap: wrap; /* 手機版空間不夠時自動換行 */
+}
+
+/* 兩個選單共用的樣式 */
+.filter-select {
+  flex: 1; /* 讓兩個選單平分寬度 */
+  min-width: 200px; /* 最小寬度，避免縮太小 */
+  max-width: 300px;
+  
+  padding: 0.8rem 2rem 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #8b5e3c;
+  
+  background-color: #fff;
+  border: 2px solid rgba(212, 163, 115, 0.4);
+  border-radius: 50px;
+  
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  text-align: center;
+  text-align-last: center;
+  
+  /* 箭頭圖示 */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D4A373' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  background-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.filter-select:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  background-color: #fff8f0;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+}
+
+/* 當第二個選單還沒啟用時 (disabled) 的樣式 */
+.filter-select:disabled {
+  background-color: #f0f0f0;
+  color: #aaa;
+  border-color: #ddd;
+  cursor: not-allowed;
+  background-image: none; /* 禁用時不顯示箭頭 */
+}
+
+/* ===== 餐廳列表與卡片 ===== */
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.item-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.item-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+.tag {
+  display: inline-block;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  padding: 0.25rem 0.6rem;
+  border-radius: 15px;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.item-name { 
+  font-size: 1.15rem; 
+  font-weight: 500; 
+  margin-bottom: 10px;  
+  font-family: inherit;
+}
+.item-name a { 
+  color: inherit; 
+  text-decoration: none; 
+  transition: var(--transition); 
+}
+.item-name a:hover { color: var(--primary-color); }
+
+.item-info {
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  font-size: 0.85rem; 
+  line-height: 1.5;
+  flex-grow: 1;
+  color: #666;
+  font-family: inherit;
+}
+.item-info a { color: var(--primary-color); text-decoration: underline; }
+
+/* ===== 懸浮按鈕 (Action Buttons) ===== */
+.action-btn {
+  position: fixed;
+  width: 48px;
+  height: 48px;
+  background: var(--secondary-color);
+  border-radius: 50%;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  transition: var(--transition);
+}
+.action-btn:hover {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+  background-color: #F5E5D5;
+}
+
+#feedbackBtn { bottom: 20px; right: 20px; }
+#randomBtn   { bottom: 20px; right: 78px; }
+#realTimeBtn {
+  bottom: 78px; /* 位於 Feedback 按鈕上方 */
+  right: 20px;  /* 與 Feedback 按鈕對齊 */
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out, transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.action-btn i, .action-btn svg {
+  color: var(--primary-color);
+  fill: var(--primary-color);
+  font-size: 1.2rem;
+  width: 1em;
+  height: 1em;
+}
+
+/* ===== 通用 Modal 樣式 ===== */
+.modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.4); z-index: 10000; backdrop-filter: blur(8px);
+}
+.modal-content {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 2rem; max-width: 450px; width: 90%;
+    background-color: #FFFFFF;
+    border-radius: var(--border-radius);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    text-align: center;
+}
+.modal-title { color: var(--primary-color); margin-bottom: 1rem; font-size: 1.5rem; }
+.modal-buttons { display: flex; gap: 1rem; justify-content: center; }
+.modal-btn { 
+    padding: 0.8rem 1.5rem; border: none; 
+    border-radius: 12px; cursor: pointer; 
+    font-weight: 600; transition: var(--transition); 
+}
+.modal-btn.primary { background: var(--primary-color); color: white; }
+.modal-btn.primary:hover { background: #c58d54; }
+.modal-btn.secondary { background: #E0E0E0; color: #333; }
+.modal-btn.secondary:hover { background: #ccc; }
+
+/* 隨機推薦 Modal 內容 */
+#randomRestaurantContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+/* 推薦卡片樣式 (用於隨機與即時推薦) */
+.suggestion-card {
+  display: block;
+  background-color: var(--secondary-color);
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-color);
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+.suggestion-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(212, 163, 115, 0.2);
+  border-color: var(--primary-color);
+  cursor: pointer;
+}
+.suggestion-card h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+.suggestion-card p {
+  font-weight: 500;
+  font-size: 1.1em;
+  margin: 0;
+}
+
+/* 即時推薦 Modal 列表樣式 */
+#realTimeList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  text-align: left;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 10px;
+  margin-bottom: 1.5rem;
+}
+#realTimeList::-webkit-scrollbar { width: 6px; }
+#realTimeList::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+#realTimeList::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 3px; }
+
+/* ===== 歡迎/公告 Modal 樣式 ===== */
+.welcome-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  justify-content: center;
+  align-items: center;
+}
+.welcome-modal-overlay.visible {
+  display: flex;
+  opacity: 1;
+}
+.welcome-modal-content {
+  background-color: #FFFFFF;
+  padding: 2.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.welcome-modal-overlay.visible .welcome-modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+.welcome-modal-title {
+  color: var(--primary-color);
+  font-size: 1.8em;
+  margin-bottom: 1rem;
+}
+.welcome-modal-body {
+  margin-bottom: 2rem;
+  line-height: 1.8;
+  color: var(--text-color);
+  text-align: left;
+}
+.welcome-modal-body hr {
+  border: none;
+  border-top: 1px solid rgba(212, 163, 115, 0.2);
+  margin: 1.5rem 0;
+}
+.welcome-modal-body h4 {
+  text-align: center;
+  margin-bottom: 0.8rem;
+  color: var(--primary-color);
+}
+.welcome-modal-body ul {
+  list-style-position: inside;
+  padding-left: 0.5rem;
+}
+.welcome-modal-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 25px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(212, 163, 115, 0.3);
+}
+.welcome-modal-btn:hover {
+  background-color: #c58d54;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 163, 115, 0.4);
+}
+
+/* ===== 留言板樣式 ===== */
+#comments-panel {
+  position: fixed;
+  top: 0;
+  right: -420px;
+  width: 400px;
+  max-width: 90vw;
+  height: 100vh;
+  background: var(--background-color);
+  z-index: 9999;
+  box-shadow: -10px 0 35px rgba(0,0,0,0.1);
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid rgba(212, 163, 115, 0.2);
+}
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+  flex-shrink: 0;
+}
+.comments-header h4 { margin: 0; font-size: 1.4em; color: var(--primary-color); }
+#close-comments-btn {
+  background: none; border: none; font-size: 2.5em; line-height: 1;
+  color: var(--subtle-gray); cursor: pointer; padding: 0; transition: color 0.2s ease;
+}
+#close-comments-btn:hover { color: var(--primary-color); }
+
+.comments-body { flex-grow: 1; overflow-y: auto; padding: 1.5rem; }
+.comments-body::-webkit-scrollbar { width: 6px; }
+.comments-body::-webkit-scrollbar-track { background: rgba(0,0,0,0.05); }
+.comments-body::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 3px; }
+
+body.comments-open #comments-panel { right: 0; }
+body.comments-open #overlay { display: block; opacity: 1; }
+#overlay {
+  display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); z-index: 9998; opacity: 0;
+  transition: opacity 0.3s ease; backdrop-filter: blur(4px);
+}
+
+#comments-list .comment {
+  padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(212, 163, 115, 0.15);
+}
+#comments-list .comment:last-child { border-bottom: none; }
+#comments-list .comment-author { font-weight: 700; color: var(--primary-color); }
+#comments-list .comment-body { margin: 0.5rem 0; line-height: 1.7; }
+#comments-list .comment-date { font-size: 0.8em; color: var(--subtle-gray); }
+
+.comment .replies {
+  margin-left: 15px; padding-left: 15px; margin-top: 1rem;
+  border-left: 2px solid rgba(212, 163, 115, 0.2);
+}
+.reply-btn {
+  background: none; border: none; color: var(--subtle-gray);
+  cursor: pointer; font-size: 0.8em; font-weight: 600;
+  padding: 4px 8px; margin-top: 4px; border-radius: 8px; transition: var(--transition);
+}
+.reply-btn:hover { background: var(--secondary-color); color: var(--primary-color); }
+.reply-form { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+#comment-form h5 { font-size: 1.2em; margin-bottom: 1rem; color: var(--text-color); }
+#comment-form { display: flex; flex-direction: column; gap: 1rem; }
+#comment-form input, #comment-form textarea {
+  width: 100%; padding: 0.8rem; border: 1px solid rgba(212, 163, 115, 0.3);
+  border-radius: 12px; font-family: 'Noto Sans TC', sans-serif; font-size: 1em;
+  background: var(--secondary-color); transition: var(--transition);
+}
+#comment-form input:focus, #comment-form textarea:focus {
+  outline: none; border-color: var(--primary-color);
+  background-color: #fff; box-shadow: 0 0 0 4px rgba(212, 163, 115, 0.2);
+}
+#comment-form textarea { min-height: 100px; resize: vertical; }
+#comment-form button {
+  padding: 0.8rem 1.5rem; background: var(--primary-color); color: white;
+  border: none; border-radius: 12px; cursor: pointer; font-size: 1em;
+  font-weight: 600; transition: var(--transition); align-self: flex-start;
+}
+#comment-form button:hover { background: #c58d54; }
+#comment-form button:disabled { background: var(--subtle-gray); cursor: not-allowed; }
+
+/* ===== 頁尾 ===== */
+.footer {
+    background: var(--secondary-color);
+    color: var(--subtle-gray);
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top: 1px solid rgba(212, 163, 115, 0.2);
+}
+.social-links { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 1rem; }
+.social-link { color: var(--subtle-gray); text-decoration: none; font-size: 1.3rem; transition: var(--transition); }
+.social-link:hover { color: var(--primary-color); transform: translateY(-3px); }
+
+/* ===== 動畫與其他 ===== */
+.fade-in { 
+  opacity: 0; 
+  transform: translateY(25px); 
+  animation: fadeInUp 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; 
+}
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+/* ===== RWD 響應式調整 ===== */
+@media (max-width: 852px) {
+  .container { padding: 1rem; }
+  .hero-banner { padding: 1.5rem; margin-bottom: 1.5rem; }
+  .hero-image { height: 150px; }
+  .hero-text h1 { font-size: 2rem; }
+  .hero-text p { font-size: 1rem; }
+  .item-card { padding: 1rem; }
+  .item-name { font-size: 1.05rem; }
+  .item-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: stretch; }
+  
+  #feedbackBtn { right: 20px; }
+  #randomBtn   { right: 85px; }
+  #realTimeBtn {
+    bottom: 95px;
+    right: 20px;
+  }
+  .hero-text-cta { font-size: 0.9em; font-weight: 600; }
+  .item-tags { gap: 0.3rem; }
+  .tag { font-size: 0.8em; padding: 0.2rem 0.5rem; }
+  .item-info { font-size: 0.85em; padding: 0.8rem; }
+}
+
+option {
+  /* 讓文字稍微大一點 */
+  font-size: 16px; 
+  /* 增加選項的高度，讓它不要擠在一起 (部分瀏覽器支援) */
+  padding: 15px 10px; 
+  /* 改背景色 (部分瀏覽器支援) */
+  background-color: #fff;
+  color: #8b5e3c;
+}
+</style>
+</head>
+<body>
+
+<header class="main-header">
+  <a href="#" class="header-logo">
+    台南美食選擇器🥐
+  </a>
+</header>
+<div class="container">
+  <a href="/" style="display:inline-block;padding:8px 4px;font-size:14px;color:inherit;opacity:.75;text-decoration:none">← DSSASS 首頁</a>
+  
+  <section class="hero-banner fade-in">
+    <div class="hero-image"></div>
+    <div class="hero-text">
+      <p>探索府城巷弄裡的美味</p>
+      <p class="hero-text-cta">!!!點選店家文字即可開啟對應的 Google 地圖位置!!!</p>
+      <p> &lt;&lt;(成大附近)是推薦給住附近的人，不算是觀光美食&gt;&gt;</p>
+    
+    </div>
+  </section>
+
+<section class="content-card fade-in">
+    <h2 class="section-title">尋找你的心頭好</h2>
+
+    <!-- 1. 搜尋框 (保留在最上方) -->
+    <div class="search-box-wrapper">
+      <input type="text" class="search-box" placeholder="輸入餐廳名稱、地區或特色..." id="searchInput">
+    </div>
+
+<!-- 2. 兩段式下拉選單 -->
+    <div class="dropdown-wrapper two-stage">
+      
+      <!-- 第一級：主分類 -->
+      <select id="mainCategorySelect" class="filter-select main-select">
+        <option value="all">🍽️ 選擇主分類...</option>
+        <option value="brunch">🥪 早午餐</option>
+        <option value="lunch">🌞 午餐</option>
+        <option value="dinner">🌙 晚餐</option>
+        <option value="beef">🐂 牛肉</option>
+        <option value="snack">🍢 街頭小吃</option>
+        <option value="dessert">🍩 甜食</option>
+        <option value="cafe">☕️ 咖啡廳</option>
+        <option value="drink">🥤 飲料</option>
+        <option value="bar">🍷 酒吧</option>
+        <option value="misc">🍽️ 其他美食</option>
+        <option value="night-market">🎡 夜市</option>
+        <option value="tourist">📸 觀光區</option>
+        <option value="late-night">🦉 宵夜</option>
+        <option value="ncku">🎓 成大專區</option>
+      </select>
+
+      <!-- 第二級：子分類 (內容會由 JS 自動產生) -->
+      <select id="subCategorySelect" class="filter-select sub-select" disabled>
+        <option value="all">👉 請先選擇主分類</option>
+      </select>
+      
+    </div>
+
+  </section>
+
+  <div class="item-grid" id="itemGrid" style="margin-top: 2.5rem;">
+    <!-- 美食卡片將由 JS 動態生成 -->
+  </div>
+</div>
+
+<!-- 互動按鈕 -->
+<button class="action-btn" id="realTimeBtn" title="即時推薦！">
+  <i class="fas fa-clock"></i>
+</button>
+
+<button class="action-btn" id="randomBtn" title="隨機推薦一間！">
+  <i class="fas fa-dice-d6"></i>
+</button>
+
+<button class="action-btn" id="feedbackBtn" title="提供意見回饋">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12zM7 9h10v2H7zm4 3h6v2h-6zm-4-5h10v2H7z"/></svg>
+</button>
+
+
+<div class="modal" id="realTimeModal">
+  <div class="modal-content">
+    <h3 class="modal-title" id="realTimeTitle"> 即時推薦 </h3>
+    <div id="realTimeList">
+      <!-- 即時推薦的餐廳列表會顯示在這裡 -->
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn secondary" id="closeRealTimeModal">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 隨機推薦 Modal -->
+<div class="modal" id="recommendModal">
+  <div class="modal-content">
+    <h3 class="modal-title">🎲 今日就吃這家</h3>
+    <div id="randomRestaurantContainer">
+      <!-- 隨機推薦的選項將會顯示在這裡 -->
+    </div>
+    <div class="modal-buttons">
+      <button class="modal-btn secondary" id="tryAgain">換一組</button>
+      <button class="modal-btn secondary" id="closeModal">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== START: 歡迎/公告 Modal ===== -->
+<div class="welcome-modal-overlay" id="welcomeModal">
+  <div class="welcome-modal-content">
+    <h2 class="welcome-modal-title">歡迎來到台南的美味角落！</h2>
+    <div class="welcome-modal-body">
+      <p>這是一個由我個人整理的美食清單，希望能幫助您找到下一餐的靈感！</p>
+      <p>!!!點選店家文字即可開啟對應的 Google 地圖位置!!!</p>
+      
+      <hr>
+      <!-- <h4>最新公告：</h4> -->
+      <!-- <ul> -->
+        <!-- <li></li> -->
+      <!-- </ul> -->
+    </div>
+    <button class="welcome-modal-btn" id="closeWelcomeModalBtn">我明白了</button>
+  </div>
+</div>
+<!-- ===== END: 歡迎/公告 Modal ===== -->
+
+
+<footer class="footer">
+    <div class="social-links">
+        <a href="mailto:dss4129889@gmail.com" class="social-link" title="Gmail"><i class="fas fa-envelope"></i></a>
+        <a href="https://www.facebook.com/zhu.zhen.jun.917365/" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/wayne7ft/" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+    </div>
+    <p>&copy; 2025 清單整理者：朱振均</p>
+</footer>
+
+<div id="overlay"></div>
+
+<div id="comments-panel">
+  <div class="comments-header">
+    <h4>留言 / 推薦</h4>
+    <button id="close-comments-btn" aria-label="關閉留言面板">&times;</button>
+  </div>
+  <div class="comments-body">
+    <div id="comments-list">
+      <p>正在載入留言...</p>
+    </div>
+    <hr style="margin: 2rem 0; border-color: rgba(212, 163, 115, 0.2);">
+    <form id="comment-form">
+      <h5>留下您的推薦或建議</h5>
+      <input type="text" id="author-input" placeholder="您的稱呼" required maxlength="50">
+      <textarea id="body-input" placeholder="寫點什麼吧..." required maxlength="500"></textarea>
+      <button type="submit">送出留言</button>
+    </form>
+  </div>
+</div>
+
+<!-- 引入外部 JavaScript 檔案 -->
+<script>
+const restaurants = [
+    // --- 早午餐 類 ---
+    // ✨ 網美/精緻 (brunch-fancy)
+    { name: 'PEKO PEKO', link: 'https://maps.app.goo.gl/ntnhh3uXHqxKb9fD7', info: '每日09:30–16:00 (週三公休)<br>特色：北非蛋、老宅', tags: ['brunch', 'brunch-fancy'] },
+    { name: '粼粼', link: 'https://maps.app.goo.gl/H9SPpZDgXgL62mhQ8', info: '營業日期:看<a href="https://www.instagram.com/ring_ring.00?igsh=MWUxbW5ta3ByNmt5bQ==" target="_blank">ig</a>, 營業時間:11:30-17:00(最後點餐時間:16:00)<br>布丁、日系風格', tags: ['brunch', 'dessert', 'brunch-fancy'] },
+    { name: '小北家灶咖ZAOKA', link: 'https://maps.app.goo.gl/ciUVRPUnD9MnBTZr9', info: '每日 09:00–16:30<br>特色：森林系網美店、健康食材', tags: ['brunch', 'brunch-fancy'] },
+    { name: '伊莉的店', link: 'https://maps.app.goo.gl/MBwfvwgk6skriehZ6', info: '法國小店，可麗餅 (平日去才不用排隊)<br>三~日 07:30–14:30', tags: ['brunch', 'brunch-fancy'] },
+    { name: '南島夢遊', link: 'https://maps.app.goo.gl/a9jm6oCmdkcLVK7HA', info: '週一、四~日 09:00–15:00 (二三公休)<br>特色：店狗、溫馨', tags: ['brunch', 'brunch-fancy'] },
+    { name: 'PIANO, PIANO', link: 'https://maps.app.goo.gl/KB16uYL4SSojV3k99', info: '明太子雞腿<br>三~五:10:00–14:00<br>六日:09:00–14:00', tags: ['brunch', 'brunch-fancy'] },
+    { name: '龍百貨', link: 'https://maps.app.goo.gl/yXdVMu3gqwuUEwgw5', info: '二~六 09:30–14:30<br>特色：恐龍主題', tags: ['brunch', 'brunch-fancy'] },
+    { name: '後座熟食店', link: 'https://maps.app.goo.gl/XTqbxAdE9pzytJVcA', info: '每日 11:00–17:00', tags: ['brunch', 'brunch-fancy'] },
+    { name: '裏葉(北區)', link: 'https://maps.app.goo.gl/qz4zv7Meu6o68ZmE8', info: '營業資訊請看<a href="https://www.instagram.com/uraha_iro_10" target="_blank">ig</a>，11:00-16:30或提早完售<br>特色：隱密、精緻', tags: ['brunch', 'brunch-fancy'] },
+    { name: '島旅(東區)', link: 'https://www.instagram.com/trip_of_island/', info: '營業資訊請看<a href="https://www.instagram.com/trip_of_island/" target="_blank">ig</a>，09:00–17:00', tags: ['brunch', 'brunch-fancy'] },
+    { name: '橋上看書(成大周遭)', link: 'https://maps.app.goo.gl/aKqu5ki27gXBemb26', info: '三~日 09:00–17:00', tags: ['brunch', 'ncku', 'brunch-fancy', 'lunch-ncku'] },
+  
+    // 🥣 傳統台式 (brunch-traditional)
+    { name: '阿公阿婆蛋餅(成大周遭)', link: 'https://maps.app.goo.gl/yvZjjUXfNjnWk2EA8', info: '週二到週日 05:30–12:30<br>特色：粉漿蛋餅大份量', tags: ['brunch', 'ncku-brunch', 'brunch-traditional'] },
+    { name: '南園街鍋貼', link: 'https://maps.app.goo.gl/yZoinYwN4SaLpJM4A', info: '週一到週六 09:30–15:00', tags: ['brunch', 'ncku', 'ncku-kaiyuan-road', 'brunch-traditional', 'lunch-ncku'] },
+    { name: '小璋炭烤輕食(成大附近)', link: 'https://maps.app.goo.gl/SoqpsqaJ6WwTkYVD7', info: '每日 06:00–17:00 (六日營業至15:00)<br>內用只有兩小桌，可先打電話<br>特色：炭烤吐司', tags: ['brunch', 'ncku', 'brunch-traditional'] },
+    { name: '龍鳳早點', link: 'https://maps.app.goo.gl/P9h42vdboFn8m61o9', info: '傳統中式早餐<br>特色：鍋貼、煎餃', tags: ['brunch', 'brunch-traditional'] },
+    { name: '豆漿嫂豆漿店(永康)', link: 'https://maps.app.goo.gl/5HqQKFFJcyXiiEjW7', info: '每日04:30–11:30<br>特色：粉漿蛋餅', tags: ['brunch', 'hungover', 'brunch-traditional'] },
+    
+    // --- 午餐 & 晚餐 類 (已加入子分類) ---
+    { name: '福泰飯桌 第三代', link: 'https://maps.app.goo.gl/m2Vp398jJoY45ojY9', info: '二~六 10:00–13:30、16:30–18:15', tags: ['lunch', 'dinner', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+    { name: '溫爸鵝肉', link: 'https://maps.app.goo.gl/H14Dc1LL2uNiePZY6', info: '一~六 11:30–18:30 (週日公休)', tags: ['lunch', 'dinner', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+    { name: '鳳姐鴨肉飯', link: 'https://maps.app.goo.gl/1H6C9fSrUZ7jug2y6', info: '每日 11:00–18:30 (三、四公休)<br>中午11點開始，賣完會提早打烊', tags: ['lunch', 'dinner', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+    { name: '和緯蝦仁飯', link: 'https://maps.app.goo.gl/HqJWwYiDRGWGT3YP6', info: '每日 06:30–13:30 (禮拜日公休)', tags: ['lunch', 'lunch-taiwanese-rice'] },
+    { name: '開元紅燒𩵚魠魚羹', link: 'https://maps.app.goo.gl/fE2hX8YC55KEtioF7', info: '每日 09:00–18:30', tags: ['lunch', 'dinner', 'ncku', 'lunch-fish', 'dinner-fish', 'ncku-kaiyuan-road', 'lunch-ncku'] },
+    { name: '德興鱔魚意麵', link: 'https://maps.app.goo.gl/1ZFvAizh7MmNdkQf6', info: '週一~週四 11:00–13:45、17:00–19:30', tags: ['lunch', 'dinner', 'lunch-fish', 'dinner-fish'] },
+    { name: '王氏魚皮', link: 'https://maps.app.goo.gl/HnktQUBKAFfNC6V88', info: '每日 04:00–14:00(六日至15:00)', tags: ['lunch', 'hungover', 'lunch-fish'] },
+    { name: '黑記鮮魚湯', link: 'https://maps.app.goo.gl/ZGqszHDYdCUs5nn87', info: '鮭魚蒸蛋<br>每日10:30–13:30、16:00–18:30', tags: ['lunch', 'dinner', 'lunch-fish', 'dinner-fish'] },
+    { name: '老黃陽春麵', link: 'https://maps.app.goo.gl/5TptQsvpnP62F2UW7', info: '每日 06:00–14:00(禮拜日公休)', tags: ['lunch', 'lunch-taiwanese-noodle'] },
+    { name: '陳家汕頭意麵', link: 'https://maps.app.goo.gl/z7GpZFK86fY4jwU58', info: '每日 07:30–14:30(禮拜日公休)', tags: ['lunch', 'lunch-taiwanese-noodle'] },
+    { name: '小丰川', link: 'https://maps.app.goo.gl/NTMEfw8rVm5raR486', info: '二~六 11:00–20:00 <br> 麵很大一碗', tags: ['lunch', 'dinner', 'lunch-taiwanese-noodle', 'dinner-taiwanese-noodle'] },
+    
+    // --- 美式 ---
+    { name: '紅眼披薩', link: 'https://maps.app.goo.gl/pKQSoHVXSkZWeYoc8', info: '二~六 11:30–14:00、17:00–21:00', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] },
+    { name: 'Little Cuba 小古巴漢堡', link: 'https://maps.app.goo.gl/w3dNXLnem5C3fFgo7', info: '二~日 10:30–15:00、17:00–20:00 (週五、週六至21:00)', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] },
+    { name: 'No Q Pizza', link: 'https://maps.app.g.co/fhRUb4FNp7v9TCE88', info: '每日12:00–21:00', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] }, 
+    { name: 'THINKPIZZA', link: 'https://maps.app.goo.gl/B5fhWXX3k1P6v5q6', info: '週一、週二、週五~週日 11:30–20:00', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] },
+    { name: '8818 比薩屋(本店)', link: 'https://maps.app.goo.gl/GkeX9oxJfuJqdMpC8', info: '每日 11:00–21:00 <br><a href="https://maps.app.goo.gl/PHAeFGcAWwX5NC9MA" target="_blank">永康店</a>', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] },
+    { name: 'ABC Burger', link: 'https://maps.app.goo.gl/x8z56vK42g1G2LpC7', info: '三~日 11:30–20:00', tags: ['lunch', 'dinner', 'lunch-american', 'dinner-american'] },
+    
+    // --- 日式/海鮮丼 ---
+    { name: '鰻丼作(中西區)', link: 'https://maps.app.goo.gl/XaEhqxtdcesFRc4e9', info: '每日 11:00–14:00、17:00–21:00 (週三公休)', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] },
+    { name: '十平(中西區)', link: 'https://maps.app.goo.gl/rEVcFS3o5wKeWrdFA', info: '不定休請參考<a href="https://www.instagram.com/zyuutsubo/" target="_blank">ig</a>貼文公告<br>每日 12:00–14:00, 18:00–20:00 (週三公休)', tags: ['lunch', 'dinner', 'mid-price', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] },
+    { name: '慕Mu 日式料理(中西區)', link: 'https://maps.app.goo.gl/A9e6PCLKttMma1kc6', info: '每日 11:00–14:00、17:00–23:00', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] },
+    { name: '鮨瑀(北區)', link: 'https://maps.app.goo.gl/F2QW2UWRgXiqUakz6', info: '二~日 11:30–14:00、17:30–21:00', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] },
+    { name: '鮨次郎壽司專賣(東區)', link: 'https://maps.app.goo.gl/cDgG57UVFM2nXvEHA', info: 'cp值最高、蝦子<br>二~日 11:00–14:00、17:00–21:00', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] },
+    { name: '肉丼丼食專門店(東區)', link: 'https://maps.app.goo.gl/ZX57k8ECR4BbXVPw9', info: '離成大很近<br>一～日 11:30–14:00、17:00–20:00', tags: ['lunch', 'dinner', 'ncku', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi', 'lunch-ncku'] },
+   
+    // --- 拉麵 ---   
+    { name: '覺丸拉麵', link: 'https://maps.app.goo.gl/koV3TtTu9dJuTYjU8', info: '每日 11:00–14:00、17:00–20:00', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '漣戶', link: 'https://maps.app.goo.gl/dcdwW6kJYqW84Tp8A', info: '每日 11:30–13:30、17:30–21:00', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '太郎中華拉麵', link: 'https://maps.app.goo.gl/Q6Ltjd555jFBEtiS9', info: '一~五: 12:30–14:30、17:30–21:30 <br>六日: 12:30–21:30', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '麵家宇味', link: 'https://maps.app.goo.gl/m1efgDxzhJQ3iNQw8', info: '每日 11:30–13:45、17:30–20:00', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '白露拉麵', link: 'https://maps.app.goo.gl/7yUuss1kJpV4feGW6', info: '星期四、五 17:30–20:00<br> 星期六、日 11:00–14:00、17:30–20:00', tags: ['dinner', 'lunch', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '吾旬拉麵', link: 'https://maps.app.goo.gl/zaTqS7tJT9o3SzoEA', info: '每日 17:30–22:30 (週一公休)', tags: ['dinner', 'dinner-ramen'] },
+    { name: '墨玖拉麵', link: 'https://maps.app.goo.gl/zBhy35eiSSMvvgXs6', info: ' 中午營業至pm1:30晚上營業至pm7:30<br>（公休日請見<a href="https://maps.app.goo.gl/zBhy35eiSSMvvgXs6" target="_blank">臉書專頁</a>）', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    
+    // --- 咖哩/炸豬排 ---   
+    { name: '朝屋ASASHOKUDOU(東區)', link: 'https://maps.app.goo.gl/dQjHLXKbt5BLzt6k6', info: '二~六11:30–14:30、16:30–19:30' , tags: ['lunch', 'dinner', 'lunch-curry', 'dinner-curry', 'lunch-pork-cutlet', 'dinner-pork-cutlet'] },
+    { name: '澤食屋(中西區要訂位)', link: 'https://maps.app.goo.gl/mFaUSTje7vQTmNLV6', info: '每日18:00–03:00<br>豬排飯、炒麵', tags: ['dinner', 'late-night', 'dinner-sashimi-donburi', 'dinner-pork-cutlet'] }, 
+    { name: '昌津柴魚(小北)', link: 'https://maps.app.goo.gl/mA1XxnZAxoGPMQsP6', info: '每日12:00–14:00、17:30–20:30<br>不定休，請看<a href="https://m.facebook.com/profile.php?id=100064182933319" target="_blank">粉絲專頁</a><br>招牌：定食、炸豬排、唐揚雞', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi', 'lunch-pork-cutlet', 'dinner-pork-cutlet'] }, 
+    { name: '才川 和洋料理(北區)', link: 'https://maps.app.goo.gl/excGjbFx3cjHJyZo7', info: '每日11:00–14:00、17:00–21:00 (週三公休)<br>炸豬排、唐揚雞', tags: ['lunch', 'dinner', 'lunch-pork-cutlet', 'dinner-pork-cutlet', ] },
+    { name: '靈魂修復所(南區)', link: 'https://www.instagram.com/mi_soulrepair', info: '各種創意咖哩，激推綠咖哩和瑪莎曼咖喱<br>每日18:30–00:00 (不定期店休，以<a href="https://www.instagram.com/mi_soulrepair" target="_blank">IG</a>為主)', tags: ['dinner', 'late-night', 'dinner-curry'] },
+    { name: '海之味食堂', link: 'https://maps.app.goo.gl/Y7NvCPMCuz3GVaRd9', info: '烤的東西很普通，燉飯烏龍麵不錯', tags: [ 'dinner', 'lunch-others', 'dinner-others'] },  
+    
+    // --- 義大利麵 --- 
+    { name: '老宅·南(南大周遭)', link: 'https://maps.app.goo.gl/5hwwTnsMhN9fvjoE6', info: '每日 11:30–15:00、17:30–21:00<br>老宅氣氛餐廳，招牌：牛排、南瓜濃湯', tags: ['lunch', 'dinner', 'mid-price', 'lunch-pasta', 'dinner-pasta'] },
+    { name: '皮亞諾義式料理餐廳', link: 'https://maps.app.goo.gl/nQbX53txCnQQ1dBQ9', info: '三~日 11:10–14:30、17:10–21:30<br>招牌：南瓜濃湯、套餐<br>適合聚餐的義式餐廳', tags: ['lunch', 'dinner', 'mid-price', 'lunch-pasta', 'dinner-pasta'] },
+    { name: '南瓜餐桌(成大周遭)', link: 'https://maps.app.goo.gl/u5BnnUFvY69pV5Bj7', info: '一~五 17:00–20:30 <br> 六、日:11:00–14:30、17:00–20:30', tags: ['lunch', 'dinner', 'mid-price', 'lunch-pasta', 'dinner-pasta'] },
+
+    // --- 火鍋/港式/其他 ---
+    { name: '辣訣', link: 'https://maps.app.goo.gl/3xoREEZYZZuFFTVi7', info: '每日 11:00–14:00、17:00–22:00', tags: ['lunch', 'dinner', 'ncku', 'lunch-hotpot', 'dinner-hotpot','ncku-victory-gate', 'lunch-ncku'] },
+    { name: '毛房 蔥柚鍋 ·冷藏肉專門', link: 'https://maps.app.goo.gl/U9jAhBaWsQyHU9iX9', info: '平日 17:30–22:00, 假日11:30–15:00, 17:30–22:00', tags: ['lunch', 'dinner', 'group-meal', 'mid-price', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '囍運麻辣鍋', link: 'https://maps.app.goo.gl/7ecDecGDZU3ZdAQ6', info: '每日 11:30–14:30、17:00–22:30 (週三、週六公休)', tags: ['lunch', 'dinner', 'group-meal', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '各鍋各的', link: 'https://maps.app.goo.gl/dro2c5gDho3A6hM9A', info: '平日 18:00–22:00<br>假日 11:00–15:00、18:00–22:00', tags: ['lunch', 'dinner', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '寓點', link: 'https://maps.app.goo.gl/Zviac3mJm4u1SkGZ8', info: '週五、週六 07:00–14:00(內用只有這兩天)<br>週三及週六提供冷藏及冷凍點心', tags: ['lunch', 'dinner', 'lunch-hongkong', 'dinner-hongkong'] },
+    { name: '捌伍貳冰室', link: 'https://maps.app.goo.gl/QP3h3Repi2SQ8soL6', info: '（公休日請查詢FB&IG粉專）<br>週一~週五 11:30–17:00', tags: ['lunch', 'dinner', 'lunch-hongkong', 'dinner-hongkong'] },
+    { name: 'ゴゴ台所（kaku.daidokoro)', link: 'https://maps.app.goo.gl/4yasAF4K37tjXov48', info: '是咖啡廳但有塔可飯跟泰北麵<br>每日 11:00–18:00', tags: ['lunch', 'dessert', 'lunch-others'] },
+    { name: 'Walking Su 藥膳麻油雞', link: 'https://maps.app.goo.gl/ytVu1RpH1QcJCzgu7', info: '17:00–22:00 固定休週日、週一', tags: ['dinner', 'ncku', 'dinner-winter-food', 'ncku-dongning-road'] },
+   
+    { name: '民生路意麵', link: 'https://maps.app.goo.gl/XwGWTyQwPf4E47Hw8', info: '一～日 15:30~01:30', tags: ['dinner', 'late-night', 'snack', 'dinner-taiwanese-noodle'] },
+    { name: '日曜日オムライス', link: 'https://maps.app.goo.gl/j496Qd5nU4kF4M8N7', info: '每日 17:30–23:30 (週二公休)', tags: ['dinner', 'dinner-curry'] },
+    { name: '大丸家', link: 'https://maps.app.goo.gl/RfKE88ivVz8RPdxR7', info: '每日 11:00–15:00、17:00–20:00 (週三公休)', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-curry'] }, 
+    { name: '食べオム洋食歐姆専門店', link: 'https://maps.app.goo.gl/PjbkktzoFzaVtW29A', info: '每日 11:00–20:00<br>有綠色豆子，個人不太喜歡 但朋友都覺得不錯', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-curry'] }, 
+    { name: '豐藏 鰻魚料理專門(中西區)', link: 'https://maps.app.goo.gl/QcE7tCgC29Kz8GAn8', info: '每日 11:30–14:30、17:30–21:30', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] }, 
+    { name: '惠比壽壽司便當(中西區)', link: 'https://maps.app.goo.gl/LxkYnJjZV4peGsVTA', info: '外帶花壽司 二~日 11:30–18:00', tags: ['lunch', 'dinner', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] }, 
+    { name: '穆木 Mummu', link: 'https://maps.app.goo.gl/aHisMz4vVvgGgqXP8', info: '每日 17:00–00:30', tags: ['dinner', 'late-night', 'dinner-sashimi-donburi'] }, 
+    { name: '台南阿官火鍋專家府前店', link: 'https://maps.google.com/?cid=51386791119871625', info: '每日 11:00–22:00 (週四公休)', tags: ['lunch', 'dinner', 'group-meal', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '溢湘涺', link: 'https://maps.app.goo.gl/Euc3TgKMdHtZcKqg6', info: '麻辣燙 / 每日 16:30–02:00', tags: ['dinner', 'late-night', 'dinner-hotpot'] },
+    { name: '福相麻辣香鍋', link: 'https://maps.app.goo.gl/akf2Cio2XzSprerg78', info: '每日 16:30–00:00', tags: ['dinner', 'late-night', 'dinner-drypot'] },
+    { name: '小赤佬干鍋', link: 'https://maps.app.goo.gl/oqkZQSFZsFQFVCPFA', info: '每日 17:00–00:00<br><a href="https://maps.app.goo.gl/oNk9cr8PBCk46TFH9/" target="_blank">忠義店</a> : 每日 17:00–23:30 (週二公休 週日到24:00)', tags: ['dinner', 'late-night', 'dinner-drypot'] },
+    { name: '貳拾港式飲茶 健康餐', link: 'https://maps.app.goo.gl/3QKxkHhxR4tDo5A28', info: '每日 11:00–15:00、17:00–03:30', tags: ['lunch', 'dinner', 'late-night', 'lunch-hongkong', 'dinner-hongkong'] },
+    { name: '糖勒？兩茶匙', link: 'https://maps.app.goo.gl/9i3JeEnTLuJkWCxJA', info: '港式 / 三~日 11:00–18:00', tags: ['dinner', 'dessert', 'dinner-hongkong'] },
+
+    // --- 居酒屋/熱炒/其他晚餐 ---
+    { name: '豐收飯桌', link: 'https://maps.app.goo.gl/JNJSpVqfEpH1eP8X9', info: '每日 16:30–23:40', tags: ['dinner', 'dinner-izakaya', 'group-meal'] },
+    { name: '澪三酒食', link: 'https://maps.app.goo.gl/2rxXWjmxKXWAYbVt5', info: '居酒屋 / 二~日 18:00–00:30', tags: ['dinner', 'dinner-izakaya'] },
+    { name: '北海燒炒物語', link: 'https://maps.app.goo.gl/VUH62EM4wpJRzrRd9', info: '熱炒 / 每日 17:00–22:00 (六日多營業午餐時段 11:30–14:00)', tags: ['dinner', 'group-meal', 'lunch', 'dinner-izakaya', 'lunch-others'] },
+    { name: '新宿ホルモン台南金仔店', link: 'https://maps.app.goo.gl/XXi2s2hMsdCeMtG26', info: '內臟燒烤店<br>每日 17:30–00:00', tags: ['dinner', 'dinner-izakaya'] },
+    { name: '三兄弟15元串燒', link: 'https://maps.app.goo.gl/4RpKqQmGxiXhArUb9', info: '豆皮好吃，要等很久建議先打電話預約<br>每日19:00–01:00', tags: ['dinner', 'late-night', 'dinner-izakaya'] },
+    { name: '上好烤魯味', link: 'https://maps.app.goo.gl/h5DaFFtNsP895oyA6', info: '每日 16:30–23:00', tags: ['dinner', 'late-night', 'dinner-others'] },
+    { name: '天天來冷飲DGCD', link: 'https://maps.app.goo.gl/7w6E2M5GNsHJaC4W9', info: '不定期推出當日限定的鹹食<br>營業時間：依<a href="https://www.instagram.com/dagumm_colddrinks/" target="_blank">限動</a>公佈，固定休週日、週一', tags: ['dinner', 'dinner-others'] },
+    { name: '燭日', link: 'https://maps.app.goo.gl/5oDD5X5DpXTg1RNk8', info: '評分不高因為有一星真的好評<br>二~日 17:30–22:00', tags: ['dinner', 'dinner-others'] },
+    { name: '毒く毒ㄑDoKuKu', link: 'https://maps.app.goo.gl/tD53qU7U2ouX8bPe9', info: '一二五六日 14:00–00:00(週三、週四公休)', tags: ['dinner', 'late-night', 'dessert', 'dinner-others'] },
+    { name: '濷宅', link: 'https://maps.app.goo.gl/VDtR5PShJ8rmfCX57', info: '二~日 18：00-00:00(餐點售完為止)', tags: ['dinner', 'late-night', 'dinner-others'] },
+    { name: '窟仔kula咖啡(中西區)', link: 'https://maps.app.goo.gl/CH5JbxjYSvPdiTmh8', info: '炙燒豬肉飯<br>每日 14:00–22:00(週四公休)', tags: ['dessert', 'dinner', 'dinner-others'] },
+    { name: '霸王豬腳(安平區)', link: 'https://maps.app.goo.gl/Qpr5osx5sRQG9kVP7', info: '每日 10:30–14:30、16:30–20:30(週二公休)', tags: ['lunch', 'dinner', 'dinner-others','lunch-taiwanese-rice','lunch-taiwanese-noodle', 'dinner-taiwanese-rice','dinner-taiwanese-noodle'] },
+    { name: '杉上鍋燒', link: 'https://maps.app.goo.gl/pDqpHrUwYriNQbC68', info: '每日 11:00–13:30、17:00–20:30 (週二公休)', tags: ['lunch', 'dinner', 'lunch-taiwanese-noodle', 'dinner-taiwanese-noodle'] },
+    { name: '麵屋吉森', link: 'https://maps.app.goo.gl/cT4cMBHp4Rz9PEt59', info: ' 11:30～14:00 / 17:30～20:30 <br>（公休日請見<a href="https://www.facebook.com/yoshimori.ramen" target="_blank">臉書專頁</a>）', tags: ['lunch', 'dinner', 'lunch-ramen', 'dinner-ramen'] },
+    { name: '落成米糕', link: 'https://maps.app.goo.gl/aSqLFcT7ZDAyAZvo8', info: '每日10:30–18:30(週三公休)', tags: ['lunch', 'dinner', 'snack', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+    { name: '月月串燒 Moonlight BBQ', link: 'https://maps.app.goo.gl/Qk4HpU6PmbHmPVE88', info: '每日 17:30–00:00', tags: ['dinner', 'late-night', 'dinner-izakaya'] },
+   
+    { name: '砂舟海南雞飯(成大周遭,原東馬)', link: 'https://maps.app.goo.gl/wXM4Crdz5JSwZJBc8', info: '一~六 11:00–18:30(週日公休)', tags: ['lunch', 'dinner', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+
+    // --- 泰式 ---
+    { name: '飲泰小吃（廚房）', link: 'https://maps.app.goo.gl/JRpYbmC65Vgao4c78', info: '每日 11:00–15:30、17:00–21:00<br>招牌：炒河粉、椒麻雞、綠咖哩', tags: ['lunch', 'dinner', 'lunch-thai', 'dinner-thai'] },
+    { name: '吉米THAI', link: 'https://maps.app.goo.gl/9qAEfYeb76NvUoeAA', info: '二~日 11:00–14:00、17:00–21:00 (週一公休)', tags: ['lunch', 'dinner', 'lunch-thai', 'dinner-thai'] },
+    { name: 'MUSA泰國料理', link: 'https://maps.app.goo.gl/nN4pWwG3nU8pS7yV8', info: '一、四~日 ; 11:00–15:00、17:00–21:00', tags: ['lunch', 'dinner', 'lunch-thai', 'dinner-thai'] },
+    
+    // --- 牛肉湯 / 聚餐 ---
+    // 在地私藏替換：捨棄文章，換成阿杰溫體牛
+    { name: ' 阿杰溫體牛肉湯', link: 'https://maps.google.com/maps?cid=3645096630466435902', info: '二~六 17:00–00:00 (週日、週一公休)<br>在地人晚餐/宵夜私藏，湯頭無味精極其清甜，肉質完勝觀光客排隊店', tags: ['beef', 'late-night', 'beef-city'] },
+    { name: '永樂牛肉湯(中西區)', link: 'https://maps.app.goo.gl/ce3szQeqTsxVqZEDA', info: '每日 00:00–09:00 (週二公休)', tags: ['beef', 'tourist', 'hungover', 'beef-city'] },
+    { name: '西羅殿牛肉湯(北區)', link: 'https://maps.app.goo.gl/ZdKip2QwR9PDa7hc7', info: '每日 04:30–13:00 (週二公休)', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '苏 - 牛肉湯(東區)', link: 'https://maps.app.goo.gl/4EhxSkij8m4uXGCh7', info: '二~日 12:00–22:00<br>不用半夜爬起來 牛燥飯很爽', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '無名牛肉湯', link: 'https://maps.app.goo.gl/szc3PJ5JWzzFYi5d8', info: '三~日 11:00–22:00', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '六千泓佐土產牛肉', link: 'https://maps.app.goo.gl/5HTv4BpxKTSjY5cr9', info: '05:00–11:00<br>要凌晨2、3點去拿號碼牌不然很常喝不到', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '阿財牛肉湯(安平)', link: 'https://maps.app.goo.gl/LTCB1aKVQpHexFYS9', info: '24hr，週三公休', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '阿棠牛肉湯(中西區)', link: 'https://maps.app.goo.gl/LiLQkunm6vexyv4H9', info: '二~日 11:30–22:00', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '阿村牛肉湯(中西區)', link: 'https://maps.app.goo.gl/d3K73r6M9Ld5Q5rL8', info: '每日 04:00–14:00(週二公休)', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '美鮮牛肉湯(南區)', link: 'https://maps.app.goo.gl/yqXMTUTBspFJFWeN7', info: '24hr，週一週二公休', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '杜牛肉湯(南區)', link: 'https://maps.app.goo.gl/q3rxP6j38FRtfWiW8', info: '每日 03:30–12:15 (週二公休)', tags: ['beef', 'hungover', 'beef-city'] },
+    { name: '順福土產牛肉湯(佳里)', link: 'https://maps.app.goo.gl/EcmtSwQMuwRgQsg66', info: '佳里區', tags: ['beef', 'beef-jiali'] },
+    { name: '萬林牛肉湯(佳里)', link: 'https://maps.app.goo.gl/Gz6B7UgQpH8DxPqM6', info: '佳里區', tags: ['beef', 'beef-jiali'] },
+    { name: '三大牛肉火鍋', link: 'https://maps.app.goo.gl/bHbmGkTFjmLfudw1A', info: '二~日 11:00–14:30、17:00–21:00', tags: ['beef', 'lunch', 'dinner', 'group-meal', 'beef-hotpot', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '皇家四季溫體牛肉火鍋', link: 'https://maps.app.goo.gl/6DrdMCV9q42nKoyZ8', info: '三~日 11:30–15:00、17:00–23:00', tags: ['beef', 'lunch', 'dinner', 'group-meal', 'beef-hotpot', 'lunch-hotpot', 'dinner-hotpot'] },
+    { name: '阿美飯店', link: 'https://maps.app.goo.gl/U2i4jSktpL69kf1q7', info: '週一、週四~週日11:30–14:00、17:00–21:00', tags: ['group-meal', 'lunch', 'dinner'] },
+    { name: '阿霞飯店', link: 'https://maps.app.goo.gl/7JSAZi5SxQcCCssm7', info: '二~日11:00–14:00、17:00–21:00', tags: ['group-meal', 'lunch', 'dinner'] },
+    { name: '桂田酒店_阿力海百匯 (buffet)', link: 'https://maps.app.goo.gl/Kgh725TEh3CSGrcW8', info: '二~日11:00–14:00、17:00–21:00', tags: ['group-meal', 'lunch', 'dinner'] },
+    { name: '享鴨 烤鴨與中華料理 (台南市長官邸店)', link: 'https://maps.google.com/maps?cid=5326400278267723493', info: '每日 11:30–14:30、17:30–22:00 (週末提早至11:00開始)<br>招牌片皮鴨須提前一天預訂', tags: ['group-meal', 'lunch', 'dinner'] },
+    
+    // --- 小吃 ---    
+    { name: '無名米糕', link: 'https://maps.app.goo.gl/9zf3rXMVWuEdwDwT7', info: '週一至週六 09:30–15:00、17:00–20:00', tags: ['lunch', 'dinner', 'snack', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice', 'snack-rice-cake'] },
+    { name: '國榮肉燥飯', link: 'https://maps.app.goo.gl/4wADyqgTPcwpNijn8', info: '每日 06:00–20:00<br>(肉燥飯有香菜)', tags: ['lunch', 'dinner', 'snack', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice', 'snack-minced-pork-rice'] },
+    { name: '阿龍香腸熟肉', link: 'https://maps.app.goo.gl/2dRaLTWgNHA3CAnN7', info: '每日 10:30–19:00', tags: ['lunch', 'dinner', 'snack', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice', 'snack-others'] },
+    { name: '鼎富發豬油拌飯', link: 'https://maps.app.goo.gl/YQBZ9L9GV9SazEWcA', info: '觀光客店還好', tags: ['lunch', 'dinner', 'snack', 'tourist', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice'] },
+    { name: '永記虱目魚丸', link: 'https://maps.app.goo.gl/s6gCNacQhWT7PNpP9', info: '每日 06:30–13:00', tags: ['lunch', 'snack', 'lunch-fish', 'snack-others'] },
+    { name: '第三代虱目魚丸', link: 'https://maps.app.goo.gl/JZGptrVMEERmEvEV8', info: '每日 06:00–14:00 (禮拜三公休)', tags: ['lunch', 'snack', 'lunch-fish', 'snack-others'] },
+    { name: '阿星鹹粥', link: 'https://maps.app.goo.gl/9PYCF98PN6PnR4DJ7', info: '週二~週日 06:00–14:00', tags: ['lunch', 'snack', 'lunch-fish', 'snack-others'] },
+    { name: '七誠米粿', link: 'https://maps.app.goo.gl/xYtaRj6NP7sRjxCw8', info: '每日 07:30–20:00', tags: ['snack', 'tourist', 'tourist-guohua', 'snack-guo-yuan'] },
+    { name: '阿文米粿', link: 'https://maps.app.goo.gl/bVhjP9W5z3tfC4t2A', info: '每日 08:30–23:00', tags: ['snack', 'snack-guo-yuan'] },
+    { name: '府城黃家蝦捲', link: 'https://maps.app.goo.gl/1zaXrFtw51S6Fqop8', info: '一、二、三四日14:30–19:00', tags: ['snack', 'snack-others'] },
+    { name: '鮮蒸蝦仁肉圓', link: 'https://maps.app.goo.gl/Wrdi368yFANH3hER7', info: '10:30–14:00、16:30–19:00', tags: ['snack', 'snack-guo-yuan'] },
+    { name: '再發號百年肉粽', link: 'https://maps.app.goo.gl/AoP8vJM2quTpsJeb8', info: '每日 10:00–20:00(周二公休)', tags: ['snack', 'snack-others'] },
+    { name: '福州香胡椒餅(北區)', link: 'https://maps.app.goo.gl/RgrFg27mntCGY9km8', info: '一~六 13:40–19:30', tags: ['snack', 'snack-others'] },
+    { name: '松村煙燻滷味', link: 'https://maps.app.goo.gl/QKJEd7iVTJoBbTSCA', info: '二~日 11:00–19:30<br><a href="https://maps.app.goo.gl/ikQhVHVfActwsj9x6" target="_blank">成功店</a>:葡吉旁邊', tags: ['snack', 'snack-others'] },
+    { name: '夏林蔥油餅(南區)', link: 'https://maps.app.goo.gl/yoKtZke8xwCLp3d58', info: '二~日 14:15–18:15', tags: ['snack', 'snack-others'] },
+    { name: '夏林臭豆腐(南區)', link: 'https://maps.app.goo.gl/cLRUZhHukXjcgaNAA', info: '二~日 13:30–19:30', tags: ['snack', 'snack-others'] },
+    { name: '灣裡薯條脆肉店(黃金海岸周遭)', link: 'https://maps.app.goo.gl/rq8ZsXr1ovSxt2LU8', info: '一~六 14:30–18:00', tags: ['snack', 'snack-others'] },
+    { name: '富川麻糬', link: 'https://maps.app.goo.gl/viqWTm8bgynu3zRR9', info: '國華街 / 每日 09:45–19:00', tags: ['tourist', 'snack', 'tourist-guohua', 'snack-others'] },
+    { name: '石精臼蚵仔煎', link: 'https://maps.app.goo.gl/j6nVwXAE3sjKo91v8', info: '香菇湯飯<br>國華街 / 每日 07:30–20:00', tags: ['tourist', 'snack', 'tourist-guohua', 'snack-others'] },
+    { name: '一味品碗粿魚羹', link: 'https://maps.app.goo.gl/6CHUC63G5FJdJinUA', info: '國華街 / 每日 05:00–17:00 (週二公休)', tags: ['tourist', 'snack', 'tourist-guohua', 'snack-others'] },
+    { name: '阿嬤臭豆腐(北區)', link: 'https://maps.app.goo.gl/mjY7hr8RF4sdhm8EA', info: '二~六 14:30–19:00 (週一公休)', tags: ['snack', 'snack-others'] },
+
+    // --- 咖啡廳 & 甜點 ------ 
+    { name: '小滿', link: 'https://maps.app.goo.gl/YWeoK6sjDzoiwgYQ6', info: '千層蛋糕<br>營業時間請見ig', tags: ['dessert'] },
+    { name: '克林姆之屋', link: 'https://maps.app.goo.gl/1nG5yRHtbgW9jhM59', info: '千層蛋糕、生日蛋糕<br>每日 11:00–21:00', tags: ['dessert'] },
+    { name: '濃特慢手作千層（工作室）', link: 'https://maps.app.goo.gl/FiWLpU4xAF3XVvS49', info: '五 15:00–18:30，六日14:00–17:00', tags: ['dessert'] },
+    { name: 'Abby coffee', link: 'https://maps.app.goo.gl/H6L3xDK5dYRgvsZw7', info: '二~日 19:30–23:30 (週一公休)<br>招牌：鑄鐵鬆餅 、肉桂捲', tags: ['dessert', 'cafe', 'late-night', 'cafe-late-night'] },
+    { name: '深藍咖啡館 府連本店(僅供外帶)', link: 'https://maps.app.goo.gl/8bmnXznM8Tg6YroX9', info: '千層蛋糕<br>每日 10:30–19:00(週三公休)<br><a href="https://maps.app.goo.gl/8bmnXznM8Tg6YroX9" target="_blank">旗艦店</a>(安平)有內用', tags: ['dessert'] },
+    { name: '順風號', link: 'https://maps.app.goo.gl/uCDV3N6tYSZmXyxC9', info: '生乳捲<br>一、二、六、日 12:00–21:00 (週三、四、五公休)', tags: ['dessert'] },
+    { name: '咚窩蕊喫茶店', link: 'https://maps.app.goo.gl/G1wA2hDDGrUvqK2j9', info: '布丁', tags: ['dessert'] },
+    { name: 'EVA伊娃日式泡芙專賣店', link: 'https://maps.app.goo.gl/4iVQCf3cpJ4T7a4k6', info: '冰淇淋泡芙<br>每日11:00–19:30 (週二公休)', tags: ['dessert'] },
+    { name: '阿櫃-日式手作銅鑼燒(中西區)', link: 'https://maps.app.goo.gl/krAxEkmfq1qrtHB68', info: '蝸牛巷內 四~六 14:30–18:00', tags: ['dessert'] },
+    { name: '說說甜點', link: 'https://maps.app.goo.gl/jBCVoYtAgPw3fmaT7', info: '戚風蛋糕(Chiffon Cake)<br>每日 13:00–21:00', tags: ['dessert'] },
+    { name: '蘇格蕾法式甜點', link: 'https://maps.app.goo.gl/r5FWm8aacghSGfrY8', info: '法式糕點甜點<br>二~六 12:00–19:00', tags: ['dessert'] },
+    { name: '提拉米蘇精緻蛋糕臺南店', link: 'https://maps.app.goo.gl/DMrXKRVSexBTgP3ZA', info: '每日 11:30–18:30', tags: ['dessert'] },
+    { name: '乜料茶居', link: 'https://maps.app.goo.gl/qrkwzxCM2gmZWDJH6', info: '每日 19:30–00:00 (週二公休)<br>要等很久 老闆很有個性', tags: ['dessert', 'late-night'] },
+    { name: '惠比壽鯛魚燒(中西區)', link: 'https://maps.app.goo.gl/6cPJp3NR5LGVDZjAA', info: '每日 12:00–18:00', tags: ['dessert'] },
+    { name: '金桃家草莓大福2號店', link: 'https://maps.app.goo.gl/DuStRk3F1ZdBjDNj6', info: '二~六 13:00–17:00', tags: ['dessert'] },
+    { name: '木溪 MERCIKTN 總舖(北區)', link: 'https://maps.app.goo.gl/MRSSn4hGGWDLBo8bA', info: '司康專賣店<br>每日 10:00 - 17:30 公休看<a href="https://www.instagram.com/merci_kitchen/" target="_blank">ig</a>', tags: ['dessert'] },
+    { name: '千森製菓ちもり(中西區)', link: 'https://maps.app.goo.gl/QwFaCPkkzTSTykiP8', info: '抹茶千層 生乳捲<br>每日 11:30–19:00(週三公休)<br>內用每人低消$200，限時90分鐘', tags: ['dessert'] },
+    { name: '綠町抹茶專門店', link: 'https://maps.app.goo.gl/NMNN1MZZ9FWwVD8n7', info: '每日 12:00–19:00 (週三公休)', tags: ['dessert'] },
+    { name: '榕樹下璞味綿綿冰', link: 'https://maps.app.goo.gl/eCQcfvFu36yPLVtf9', info: '每天12:00–21:00<br><a href="https://maps.app.goo.gl/eCQcfvFu36yPLVtf9" target="_blank">河樂店</a>、<a href="https://maps.app.goo.gl/eCQcfvFu36yPLVtf9" target="_blank">小北門店</a>', tags: ['dessert'] },
+    { name: '懷舊小棧杏仁豆腐冰(中西區)', link: 'https://maps.app.goo.gl/ccGmwqHiDPgcsDtTA', info: '每日 10:30–22:00', tags: ['dessert'] },
+    { name: '豆腐洋行•杏仁豆腐冰(東區)', link: 'https://maps.app.goo.gl/8C8UgA1ZUgeLmka59', info: '每日 13:00–22:00<br><a href="https://maps.app.goo.gl/ZQDdZ36eEEBaXHnP9" target="_blank">國華店</a>', tags: ['dessert', 'tourist-guohua'] },
+    { name: '同記安平豆花(總店)', link: 'https://maps.app.goo.gl/gmEfn6Ni4L1PekT6A', info: '每日 09:00–23:00<br><a href="https://maps.app.goo.gl/UzCAfVNamiYRLed69" target="_blank">中西區店</a>: 10:00–22:00', tags: ['dessert'] },
+    { name: '奉口冰室台南府城店', link: 'https://maps.app.goo.gl/u5BnnUFvY69pV5Bj7', info: '冰品', tags: ['dessert'] },
+    { name: '茂記黑豆花大王', link: 'https://maps.app.goo.gl/7pCSBPaeKSMXh4eC', info: '<strong>燒仙草</strong>比較好吃<br><a href="https://maps.app.goo.gl/WgWSgFzV2GKKSRsYA" target="_blank">赤崁店</a>、<a href="https://maps.app.goo.gl/5uN4wWBp6s54KaXF6" target="_blank">海安店</a>', tags: ['dessert'] },
+    { name: '冰鄉', link: 'https://maps.app.goo.gl/qWZUbNiWkVed9K7f8', info: '草莓冰需先去排隊拿號碼牌<br>每日 12:00–20:00', tags: ['dessert'] },
+    { name: '冰ㄉ• かき氷(東區)', link: 'https://www.google.com/maps?cid=16005384033278745991', info: '每日 11:00–20:00<br><a href="https://www.google.com/maps?cid=16005384033278745991" target="_blank">冰ㄉ• かき氷 二號店(中西區)</a>', tags: ['dessert'] },
+    { name: '太陽牌冰品', link: 'https://maps.app.goo.gl/FKHPwktSe2gJ4xoT7', info: '冰品', tags: ['dessert'] },
+    { name: '美雪冰菓室', link: 'https://maps.app.goo.gl/xE1kozfozeiaJF7f8', info: '冰品', tags: ['dessert'] },
+    { name: '金媽媽冰店(永康區)', link: 'https://maps.app.goo.gl/ccGmwqHiDPgcsDtTA', info: '用鍋子裝的冰很爽，不會到很膩<br>三~日 11:30–17:00', tags: ['dessert'] },
+    
+    // 咖啡廳
+    { name: '找找卯咪咖啡廳', link: 'https://maps.app.goo.gl/CEYnuwLpVnMbYRgb6', info: '不太像貓咖比較像貓咪互動店<br>用餐區在一樓，貓咪都在二樓', tags: ['cafe', 'cafe-daytime', 'cafe-cat'] },
+    { name: '貓言貓語雪花冰下午茶', link: 'https://maps.app.goo.gl/y9v89TuJDqu1mK2t5', info: '貓咖<br>三~日 12:00 - 19:00', tags: ['cafe', 'cafe-daytime', 'cafe-cat'] },
+    { name: '自己的房間(中西區)', link: 'https://maps.app.goo.gl/d8sMGiEx62seCLTg8', info: '每日 13:00–21:00', tags: ['cafe', 'cafe-daytime'] },
+    { name: '錫鼓 Tin Drum(中西區)', link: 'https://maps.app.goo.gl/vSpPDgkBy49KWVjn9', info: '日式老宅咖啡廳丨比利時鬆餅<br>10:00–17:30五六10:00–17:30、18:30–22:20', tags: ['cafe', 'cafe-daytime'] },
+    { name: '潺潺咖啡(東區)', link: 'https://maps.app.goo.gl/kqKRPgARqwTVEGp89', info: '有一隻會走來走去的貓<br>每日 12:00–19:00，公休看<a href="https://instagram.com/chan.chan.coffee/" target="_blank">Ig</a>', tags: ['cafe', 'cafe-daytime', 'cafe-cat'] },
+    { name: '仁人(東區)', link: 'https://maps.app.goo.gl/7w6KGzGFyyAjRqMK9', info: '南紡旁<br>每日 11:30–18:30', tags: ['cafe', 'cafe-daytime'] },
+    { name: 'KADOYA喫茶店', link: 'https://maps.app.goo.gl/q9WxsTFAsncocSzc7', info: '每日 13:00–20:00 (週二公休)', tags: ['cafe', 'cafe-daytime'] },
+    { name: '窄門咖啡館', link: 'https://maps.app.goo.gl/BqcPz5i4q3oQC93BA', info: '每日 11:00–20:30', tags: ['cafe', 'cafe-daytime'] },
+    { name: '穴居cave cafe', link: 'https://maps.app.goo.gl/xd7FLD3ZzWPiHEg26', info: '成大附近小店<br>每日12:00–18:00 (週二、週三公休)', tags: ['cafe', 'cafe-daytime', 'ncku'] },
+    { name: '小房子咖啡', link: 'https://maps.app.goo.gl/4CWuQEATTYBeAtAy5', info: '低消一杯飲品or $120/人', tags: ['cafe', 'cafe-daytime'] },
+    { name: '日月参上 HITSUKI SANJO', link: 'https://maps.app.goo.gl/paokq69iNiVjsLTz6', info: '貓咖<br>每日 12:30–23:30', tags: ['cafe', 'cafe-late-night', 'late-night', 'cafe-cat'] },
+    { name: '月波', link: 'https://maps.app.goo.gl/V2LLyrH5jgHUFNyw8', info: '深咖 / 每日 15:00-23:00(五六-24:00) ，月休看<a href="https://instagram.com/moon_wave___?igshid=12xi2u9ceid93" target="_blank">ig</a>', tags: ['cafe', 'cafe-late-night', 'late-night'] },
+    { name: '䖙｜THENN LEH', link: 'https://maps.app.goo.gl/xDptSDQbdizdixta8', info: '深咖<br>每日 15:00–00:00', tags: ['cafe', 'cafe-late-night', 'late-night'] },
+    { name: '腐城', link: 'https://maps.app.goo.gl/XM9sbGqDPMxGCqFq6', info: '深咖<br>每日 19:00–00:59', tags: ['cafe', 'cafe-late-night', 'late-night'] },
+    { name: '好像不錯', link: 'https://maps.app.goo.gl/tN2ZjQLke7hrHTSh7', info: '深咖<br>三~日 17:30–00:30', tags: ['cafe', 'cafe-late-night', 'late-night'] },
+    { name: '牽咖啡', link: 'https://maps.app.goo.gl/nPHkgmutRqANv5Bh6', info: '深夜好喝的飲料店<br>一~六 22:00–01:00', tags: ['cafe', 'cafe-late-night'] },
+    { name: '客憩café ケーキ', link: 'https://maps.app.goo.gl/2sgFBTshrn6GXXh69', info: '離成大很近的深咖<br>每日 15:00–00:00', tags: ['cafe', 'cafe-late-night', 'late-night', 'ncku'] },
+    { name: '山湃', link: 'https://maps.app.goo.gl/eQ1uguxmyjV4r1bcA', info: '深咖<br>一、二、五~日 17:00–00:00(週三、週四公休)', tags: ['cafe', 'cafe-late-night', 'late-night'] },
+
+    // --- 飲料 ---
+    { name: '第一站手作飲品', link: 'https://maps.app.goo.gl/rxTxcMg6CLLBxHdD7', info: '每日 09:00–21:00', tags: ['drink'] },
+    { name: '双生綠豆沙牛奶', link: 'https://maps.app.goo.gl/uvutJt6LjPDKnX3k6', info: '每日 11:00–19:00 (週二公休)', tags: ['drink'] },
+    { name: '老丘茶舖', link: 'https://maps.app.goo.gl/PGfRg1pVymtJZksC8', info: '每日 10:00–21:00 (週日公休)', tags: ['drink'] },
+    { name: '甜又鮮飲料', link: 'https://maps.app.goo.gl/QW6vjr4TCQitKqHW6', info: '每日 08:30–22:00', tags: ['drink'] },
+    { name: '小良田', link: 'https://maps.app.goo.gl/idng8vTKt5MyhfXG7', info: '每日 11:00–21:30', tags: ['drink'] },
+    { name: '島鼓計畫(成大周遭)', link: 'https://maps.app.goo.gl/69xcoDg4tTT5ppCg8', info: '一~五 10:30–20:45<br>週六: 11:30–20:45(週日公休)', tags: ['drink', 'ncku'] },
+    { name: '荳神綠豆沙 育樂店', link: 'https://maps.app.goo.gl/Abg6mzikR3wFFoVa7', info: '每日 10:30–21:30', tags: ['drink', 'ncku'] },
+    
+    // --- 中高價位 / 酒吧 / 餐酒館 ---
+    { name: 'LOLA蘿拉冷飲', link: 'https://maps.app.goo.gl/H7UNtBBVQB8fFrLc7', info: '二~日 18:00–01:00(五、六至02:00)', tags: ['mid-price', 'bar', 'late-night'] },
+    { name: '麥謎食驗室 Bue mi .Lab', link: 'https://maps.app.goo.gl/AmozeaBnPuPBBYwt5', info: '週一、週四~週日 12:00–14:00、17:50–20:00', tags: ['mid-price'] },
+    { name: 'Simple Plan 咖啡小酒館', link: 'https://maps.google.com/maps?cid=8144168612966325625', info: '每日 18:30–02:00 (週一公休)<br>特色：精釀啤酒與海鮮烏龍麵等熟食', tags: ['mid-price', 'bar'] },
+    { name: '今鶴', link: 'https://maps.app.goo.gl/Sf9p1goHHTeyStWM8', info: '每日 10:00–22:00', tags: ['mid-price'] },
+    { name: '戶羽鍋物', link: 'https://maps.google.com/?cid=9524955650233570520', info: '二~日 12:00–14:00、17:30–21:30', tags: ['high-end'] },
+    { name: '尼法', link: 'https://maps.app.goo.gl/4ezp3X9Ygz158HH37', info: '每日 12:00–14:00、18:00–21:00', tags: ['high-end'] },
+    { name: '私之家壽司刺身 （預約制）', link: 'https://maps.app.goo.gl/AXSB1REmmyfTFFRQ8', info: '每日 11:00–14:00、18:00–22:00', tags: ['high-end', 'lunch-sashimi-donburi', 'dinner-sashimi-donburi'] }, 
+    
+    //  在地私藏替換：捨棄網美餐酒館，換成芙蓉鳥燒
+    { name: ' 芙蓉鳥燒', link: 'https://maps.google.com/maps?cid=15189520787232190602', info: '每日 18:30–01:00<br>內行人才懂的高水準日式串燒，無雷烤雞肉串與惠比壽啤酒，打趴一堆網美居酒屋', tags: ['bar', 'dinner', 'dinner-izakaya', 'late-night'] },
+    { name: '萬昌起義(成大附近)', link: 'https://maps.app.goo.gl/tsmQLu5LbqZzyvHC8', info: '每日 20:00–02:00', tags: ['bar', 'ncku'] },
+    { name: 'Tipsy & Co. Bar(成大附近)', link: 'https://maps.google.com/maps?cid=4263893719011084169', info: '每日 21:00–03:00 (週一公休)<br>特色：植物系木質酒吧、小農水果調酒', tags: ['bar', 'ncku'] },
+    { name: 'moon rock', link: 'https://maps.app.goo.gl/7dykjrYpxnMr7PLT7', info: '鴨肝餛飩老母雞湯', tags: ['bar'] },
+    { name: 'TCRC Livehouse(中西區)', link: 'https://maps.app.goo.gl/9PubKXjb3LzSFcuSA', info: '五~日 19:00–23:30', tags: ['bar'] },
+    { name: 'Phowa', link: 'https://maps.google.com/maps?cid=5451851974102518642', info: '每日 19:00–01:00 (週日公休)<br>特色：TCRC 團隊打造之特色餐酒館', tags: ['bar'] },
+    { name: '宮後食酒號', link: 'https://maps.google.com/maps?cid=13465956658159964701', info: '每日 19:30營業，營業至 01:30 或 05:30 (公休見ig)', tags: ['bar'] },
+    { name: 'Classic by swallow', link: 'https://maps.app.goo.gl/ZK2a1w48VEn84vTo7', info: '19:00–02:00', tags: ['bar'] },
+    { name: 'Bar alter', link: 'https://maps.app.goo.gl/G26bXd9FTttQn6ng9', info: '19:00–02:00', tags: ['bar'] },
+
+    // --- 宵夜 ---
+    { name: '微宵夜', link: 'https://maps.app.goo.gl/HCGjNKkPKUuQuQ4x7', info: '每日 19:00–03:00 (週一公休)', tags: ['late-night', 'ncku'] },
+    { name: '小東路麻辣關東煮', link: 'https://maps.app.goo.gl/bZFB6ZS75AynKpDx6', info: '營業時間：依<a href="https://www.facebook.com/XiaoDongLuMaLaGuanDongZhu/" target="_blank">facebook</a>公佈', tags: ['late-night', 'ncku'] },
+    { name: 'T&F 手作吐司', link: 'https://maps.app.goo.gl/FH3X2viSYPvduQ6i6', info: '每日 19:30–03:00', tags: ['late-night'] },
+    { name: '盛田滷味', link: 'https://maps.app.goo.gl/Tz7NPDg81gvhqf5U9', info: '每日 18:00–01:00', tags: ['late-night','dinner','dinner-luwei'] },
+    { name: '丹瓦樓', link: 'https://maps.app.goo.gl/M9MDcUmvSGcE4asF8', info: '週一至週五 17:00–01:30<br>週六、週日 11:00–01:30', tags: ['late-night', 'dinner'] },
+    { name: '頂好意麵', link: 'https://maps.app.goo.gl/eUC8sfembdro6Sgd9', info: '每日 19:00–04:00', tags: ['late-night', 'dinner','dinner-taiwanese-noodle'] },
+    { name: '夯胖日式炭烤吐司(中西區)', link: 'https://maps.app.goo.gl/nJBM9xeMSYdNtrZ79', info: '每日 16:30–02:00', tags: ['late-night'] },
+    { name: '五條港食堂(中西區)', link: 'https://maps.app.goo.gl/pFcwbszjzTnvdfHv6', info: '一~五 23:00–05:00(要預約)', tags: ['late-night'] },
+    { name: '咕嚕叫土司(林森店)', link: 'https://maps.app.goo.gl/eUC8sfembdro6Sgd9', info: '每日 19:00–03:00<br><a href="https://maps.app.goo.gl/a4Wbx4Uek3aeJXH86" target="_blank">(民生店)</a>', tags: ['late-night', 'ncku'] },
+    { name: '亮晶晶宵夜', link: 'https://maps.app.goo.gl/BDSmT8GDYcri7Sya6', info: '一~五 20:30–02:00(餐點售完為止)', tags: ['late-night'] },
+    { name: '何記永和豆漿', link: 'https://maps.app.goo.gl/Yqygn1vr7W1h1d178', info: '一~六 20:30–02:00', tags: ['late-night'] },
+    { name: '早安，饒炸 手工蛋餅(成大周遭)', link: 'https://maps.app.goo.gl/BHnvMtu4hv6Kqerx6', info: '每日 03:30–11:30<br>很早開的早餐店 辣肉燥鐵板麵', tags: ['late-night', 'brunch', 'ncku'] },
+    { name: '丸角號生魚片(安平區)', link: 'https://maps.app.goo.gl/URWX7xivTcWcbds4A', info: '00:30–05:00(00:00就開賣了其實)', tags: ['late-night'] },
+
+    // --- 解酒/早場 ---
+    { name: '無名羊肉湯-大菜市', link: 'https://maps.google.com/maps?cid=6988823270250232013', info: '每日 05:30–12:30 (週二公休)<br>特色：新鮮當歸羊肉湯、清湯羊肉', tags: ['hungover'] },
+    { name: '王氏魚皮店', link: 'https://maps.app.goo.gl/FY1A28PoKQLsoEr78', info: '一~五 04:00–14:00<br>六、日 04:00–15:00', tags: ['hungover', 'lunch', 'lunch-fish'] },
+    { name: '新興路無名虱目魚粥', link: 'https://maps.app.goo.gl/4hnLRSVUAdcKZojF9', info: '週一~週六 06:00–10:00', tags: ['hungover'] },
+    
+    // --- 夜市 ---
+    { name: '花園夜市', link: 'https://maps.app.goo.gl/QQyL7RY3Syb9PXVz5', info: '營業時間：週四、週六、週日<br>棺材板、麻糬叔叔、白糖粿', tags: ['night-market'] },
+    { name: '武聖夜市', link: 'https://maps.app.goo.gl/TybFTNQvR7xRu1qE9', info: '營業時間：週三、週五、週六<br>摩天輪、海盜船、拔絲地瓜、麻糬冰、阿堯師雞蛋糕、生炒鴨肉羹、林家豆乳雞翅阿文麻油雞、餚饌廣式腸粉', tags: ['night-market'] },
+
+    // --- 觀光區 (國華街/保安路) ---
+    { name: '雀色喫茶(中西區)', link: 'https://maps.app.goo.gl/gK1RX4SZ5dUomDiN8', info: '永樂市場裡面，一定要預約<br>每日 15:00–22:00(五六日至23:00)，公休日請看<a href="https://www.instagram.com/sunsetdessert.lab/" target="_blank">Ig</a>', tags: ['tourist', 'cafe', 'cafe-late-night', 'tourist-guohua'] },
+    { name: '多多芙餅乾泡芙', link: 'https://maps.app.goo.gl/tux5gKfgdXQkMv536', info: '國華街<br>每日 11:00–20:30', tags: ['tourist', 'dessert', 'tourist-guohua'] },
+    { name: '炒作伙', link: 'https://maps.app.goo.gl/kpkBJKiysbKnhciU8', info: '國華街<br>16:30–00:00(三四公休)', tags: ['tourist', 'dinner', 'late-night', 'tourist-guohua'] },
+    { name: '阿川粉圓', link: 'https://maps.app.goo.gl/EBZE8x2MEErLLSPi7', info: '國華街<br>每日 10:30–21:00 (週二只到19:30)', tags: ['tourist', 'drink', 'tourist-guohua'] },
+    { name: '老鼎魯麵', link: 'https://maps.google.com/maps?cid=1470245214481090480', info: '國華街 / 每日 10:00–19:00 (週二公休)', tags: ['tourist', 'tourist-guohua'] },
+    { name: 'My老爹紅茶屋', link: 'https://maps.google.com/maps?cid=9248791426323955602', info: '國華街 / 每日 08:00–18:00 (週二公休)<br>特色：傳承古早味紅茶、仙草茶', tags: ['tourist', 'drink', 'tourist-guohua'] },
+    { name: '八寶彬圓仔惠', link: 'https://maps.app.goo.gl/ZdNaUsQKPzjLSqWDA', info: '冰品', tags: ['dessert', 'tourist', 'tourist-guohua'] },
+    { name: '阿明豬心冬粉', link: 'https://maps.app.goo.gl/ZE4fWVz8Tc29k4tb6', info: '每日 17:00–00:00 (週一公休)', tags: ['dinner', 'late-night', 'tourist', 'tourist-baoan', 'dinner-taiwanese-noodle'] },
+    { name: '醇涎坊古早味鍋燒意麵', link: 'https://maps.app.goo.gl/i77Dp1HYqNTb6pyj7', info: '每日 06:00–20:00 (週日只營業至14:00)', tags: ['lunch', 'dinner', 'tourist', 'tourist-baoan', 'lunch-taiwanese-noodle', 'dinner-taiwanese-noodle'] },
+
+    // --- 成大周遭 ---
+    { name: '小妞炒飯(成大附近)', link: 'https://maps.app.goo.gl/DnWBKgaNGq1Fc4YeA', info: '一~五 11:00–14:30、17:00–21:00', tags: ['lunch', 'dinner', 'ncku', 'lunch-taiwanese-rice', 'dinner-taiwanese-rice', 'lunch-ncku', 'dinner-ncku'] },
+    
+    //  在地私藏替換：捨棄勝利早點，換成全豐蛋餅
+    { name: ' 全豐蛋餅（原姊妹豆漿）', link: 'https://maps.google.com/maps?cid=4831115952385817589', info: '二~六 19:00–00:30 (週日、週一休)<br>在地宵夜神級蛋餅，不用去跟觀光客擠，必點沙茶蛋餅與火腿蛋餅', tags: ['late-night', 'snack'] },
+    { name: '餃場', link: 'https://maps.app.goo.gl/kNPRHbAAg1jMGZjv7', info: '育樂街 / 一~六 11:00–13:00、17:00–22:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '暖食堂 歐姆蛋包飯', link: 'https://maps.app.goo.gl/MoMqLNCm2VmUJMpc9', info: '育樂街<br>二~日、16:00–20:00', tags: ['ncku', 'dinner', 'ncku-yule-street', 'dinner-ncku'] },
+    { name: '元味屋和風洋食', link: 'https://maps.app.goo.gl/fQpY1q1R2F7f2F3E7', info: '育樂街 / 一~六 11:00–14:00、17:00–20:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '樂品屋', link: 'https://maps.app.goo.gl/cWwF8Q6G1A2h5yC26', info: '育樂街 / 一~六 11:00–14:00、16:30–20:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '有泰拜三', link: 'https://maps.app.goo.gl/kTJtenaDMZNk5Eud7', info: '育樂街 / 每日11:30–20:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '大口咬定', link: 'https://maps.app.goo.gl/6WaNgKMv6oAY9JTf9', info: '育樂街<br>每日 11:00–21:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '二樂丼飯 (之前是叫餓了)', link: 'https://maps.app.goo.gl/xj73NvoE7heaxsfh7', info: '育樂街<br>每日 11:00–14:00、17:00–21:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '竹間手作 麻辣燙', link: 'https://maps.app.goo.gl/wnDgDFanAELpqjPn7', info: '育樂街<br>一~六 18:00–23:30', tags: ['ncku', 'dinner', 'late-night', 'ncku-yule-street', 'dinner-ncku'] },
+    { name: '一煥關東煮', link: 'https://maps.app.goo.gl/wnDgDFanAELpqjPn7', info: '育樂街<br>一~日 18:00–00:00', tags: ['ncku', 'dinner', 'late-night', 'ncku-yule-street', 'dinner-ncku'] },
+    { name: '京丼', link: 'https://maps.app.goo.gl/RpDvTue99Lb4pvdCA', info: '育樂街<br>每日 11:00–14:30、16:30–21:30(週二公休)', tags: ['ncku', 'lunch', 'dinner', 'ncku-yule-street', 'lunch-ncku', 'dinner-ncku'] },
+    
+    // --- 醫學院北邊 / 東豐路 ---
+    { name: '小邁時光（東豐店）', link: 'https://maps.app.goo.gl/7mt7TqrmA69R7WuG9', info: '醫學院北邊<br>每日 08:00–16:00', tags: ['ncku', 'brunch', 'ncku-med-north', 'lunch-ncku'] },
+    { name: '昆布食堂', link: 'https://maps.app.goo.gl/uDhyvfVtGto6Daxn8', info: '醫學院北邊 / 二~六：11:00~14:00', tags: ['ncku', 'lunch', 'ncku-med-north', 'lunch-ncku'] },
+    { name: '廣越美食', link: 'https://maps.app.goo.gl/6e74LYAmAF2toGMt7', info: '醫學院北邊 / 咖哩麵包容易賣完<br>星期一至星期五：11:00~15:00， 16:30~19:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-med-north', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '添福麵館', link: 'https://maps.app.goo.gl/M4Fv5J4k6W9h3F2C7', info: '醫學院北邊<br>星期二至星期五：11:30–15:00、17:30–20:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-med-north', 'lunch-ncku', 'dinner-ncku'] },
+    
+    // --- 勝後 ---
+    { name: '七海魚皮', link: 'https://maps.app.goo.gl/sjEhKPNzB6FLfQsx8', info: '勝後 / 一～六 11:00–14:00、17:00–20:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-victory-gate', 'lunch-ncku', 'dinner-ncku'] },
+    { name: 'BitchFryFry 台南店', link: 'https://maps.app.goo.gl/Ty8jUi6zAtN7VoJH9', info: '勝後<br>每日 11:00–14:00、17:00–22:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-victory-gate', 'lunch-ncku', 'dinner-ncku'] },
+   
+    // --- 東寧路 / 其他 ---    
+    { name: '港記燒臘便當', link: 'https://maps.app.goo.gl/B9ZpB8P1F3k1j3nF7', info: '09:30–20:00 六公休', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '鴨霸當歸鴨', link: 'https://maps.app.goo.gl/TgMQ4JpAQxi84QRFA', info: '星期一~六 10:00–21:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '嚥舐麻辣鴨血', link: 'https://maps.app.goo.gl/6J2iiEVDZ9vSahPi6', info: '每日 16:30–21:00', tags: ['ncku', 'dinner', 'ncku-dongning-road', 'dinner-ncku'] },
+    { name: '飽芝林關東煮🍢', link: 'https://maps.app.goo.gl/hqacHoarmDsgaXkw5', info: '每日 11:00–23:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '萬客樓', link: 'https://maps.app.goo.gl/yXU4tQKus3dZSMUW8', info: '每日 11:00–23:00', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '上海好味道小籠湯包(貴)', link: 'https://maps.google.com/maps?cid=14677416712723879598', info: '每日 10:30–22:00 (週三公休)<br>特色：老字號小籠包、紅油抄手', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '呷飯食堂', link: 'https://maps.app.goo.gl/GjHXk3AQoMz5qs5s9', info: '一~六 11:00–14:00、16:30–20:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '富成麵食', link: 'https://maps.app.goo.gl/L6Q4hP6Zk4hY8N1C8', info: '三~日 11:30–14:00、17:00–20:30(週一、週二公休)', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '禾品平價鐵板燒', link: 'https://maps.app.goo.gl/ubUoYagq4sXuadwT8', info: '平日: 11:00–14:30、16:30–23:30<br>六日: 11:00–23:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-dongning-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '菘芝香滷味(比較北邊)', link: 'https://maps.app.goo.gl/TUeuJdu38iGpDLTW7', info: '二~六 17:30–22:00', tags: ['ncku', 'dinner', 'ncku-dongning-road','dinner-luwei', 'dinner-ncku'] },
+    
+    // 開元路 / 其他區域
+    { name: '十三小館', link: 'https://maps.app.goo.gl/gDsbud2yUad6wF8R8', info: '開元路<br>每日 11:30–14:00, 17:00–20:30 (週二公休)', tags: ['ncku', 'lunch', 'dinner', 'ncku-kaiyuan-road', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '鮮果補給站', link: 'https://maps.app.goo.gl/8iPC4dxCEouYBJWn6', info: '水果<br>每天09:30–22:00', tags: ['ncku', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '一點刈包', link: 'https://maps.app.goo.gl/oiVRQibaoMPcDZE76', info: '宵夜<br>每日 22:00–03:00', tags: ['ncku', 'late-night'] },
+    { name: '歐爺熱狗堡', link: 'https://maps.app.goo.gl/V9RsnN4FVtDf5Xuz8', info: '宵夜<br>一~六 21:00–03:30', tags: ['ncku', 'late-night'] },
+    
+    // --- 省錢 / 便當 / 簡餐 ---
+    //  在地私藏替換：高CP麵食改換 萬紅刀切麵
+    { name: '萬紅刀切麵', link: 'https://maps.google.com/maps?cid=127065952919396833', info: '每日 11:00–20:40 (週一公休)<br>成大周邊高CP值刀削麵、牛肉捲餅，內用豆漿與洛神花茶免費喝到飽', tags: ['ncku', 'lunch', 'dinner', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '煦悅(便當)', link: 'https://maps.app.goo.gl/eDVeB7KAHaJ1opRJ8', info: '省錢 / 11:00–14:00、17:00–19:00 六日公休', tags: ['ncku', 'lunch', 'dinner', 'ncku-budget', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '活力小廚(便當)', link: 'https://maps.app.goo.gl/uiBNNpeAFSxKtZd1A', info: '省錢 / 11:00–14:00、17:00–19:30 五、日公休', tags: ['ncku', 'lunch', 'dinner', 'ncku-budget', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '胖媽媽炒飯', link: 'https://maps.app.goo.gl/D7AVeTMW4vEAkAQG7', info: '省錢 / 二~六 11:30–13:30、17:00–19:30', tags: ['ncku', 'lunch', 'dinner', 'ncku-budget', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '香香小吃', link: 'https://maps.app.goo.gl/tSsM9qyKUWVLppxr6', info: '省錢<br>11:20–14:00、16:30–20:00　五公休', tags: ['ncku', 'lunch', 'dinner', 'ncku-budget', 'lunch-ncku', 'dinner-ncku'] },
+    { name: '庫肯花園餐廳', link: 'https://maps.app.goo.gl/gXn1V1P8ZgT23bV77', info: '中價位 / 每日 11:00–20:45', tags: ['ncku', 'mid-price', 'lunch', 'dinner', 'lunch-ncku', 'dinner-ncku'] },
+    
+    // (已變更) 那間茶室
+    { name: '那間茶室東南亞料理', link: 'https://maps.google.com/maps?cid=18194138884955224305', info: '大武街巷內 / 每日 09:00–16:00 (週日、週一公休)<br>特色：海南雞飯、香蘭咖椰吐司', tags: ['lunch', 'dinner', 'lunch-others', 'dinner-others', 'lunch-ncku', 'dinner-ncku'] },
+    
+    { name: '閒情茗品屋 (閒情鍋燒意麵)', link: 'https://maps.google.com/maps?cid=2469158257464742462', info: '每日 06:30–18:00 (週日營業至14:00)<br>特色：台劇《想見你》取景地、必點鍋燒意麵', tags: ['lunch', 'dinner', 'lunch-others', 'dinner-others', 'lunch-ncku', 'dinner-ncku'] },
+    
+    // --- 成大周遭早午餐 ---
+    { name: '小邁時光(成大周遭)', link: 'https://maps.app.goo.gl/poCjhbQS4QTFEQ869', info: '早午餐 / 每日 08:00–16:00', tags: ['ncku', 'brunch', 'ncku-brunch', 'brunch-fancy', 'lunch-ncku'] },
+    { name: '鐵牛早餐', link: 'https://maps.app.goo.gl/7TiEQK4ZdC643LmL7', info: '早午餐 / 二~日：07:00–12:30 (週一公休)', tags: ['ncku', 'brunch', 'ncku-brunch', 'brunch-traditional'] },
+    { name: '晨香廚房', link: 'https://maps.app.goo.gl/rxb4K9G1kQ3mVAYn9', info: '早午餐<br>每日 06:00–13:00', tags: ['ncku', 'brunch', 'ncku-brunch', 'brunch-traditional'] },
+    { name: '漢堡大叔', link: 'https://maps.app.goo.gl/hH56UzhvQ2yCaTNQ7', info: '早午餐<br>06:00–12:30(三四公休)', tags: ['ncku', 'brunch', 'ncku-brunch', 'brunch-traditional'] },  
+    { name: '食常早午餐', link: 'https://maps.app.goo.gl/72icVojsmd2M6MfH8', info: '每日 07:00–12:50<br>特色：粉漿蛋餅、炒菇', tags: ['ncku', 'ncku-brunch', 'brunch-traditional'] }
+
+  ];
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ===== 1. 變數宣告區 =====
+    const body = document.body;
+    const itemGrid = document.getElementById('itemGrid');
+    const searchInput = document.getElementById('searchInput');
+
+    // 兩段式下拉選單
+    const mainSelect = document.getElementById('mainCategorySelect');
+    const subSelect = document.getElementById('subCategorySelect');
+
+    // 功能按鈕
+    const randomBtn = document.getElementById('randomBtn');
+    const realTimeBtn = document.getElementById('realTimeBtn');
+    const feedbackBtn = document.getElementById('feedbackBtn');
+
+    // Modals
+    const modal = document.getElementById('recommendModal'); 
+    const randomRestaurantContainer = document.getElementById('randomRestaurantContainer');
+    const tryAgainBtn = document.getElementById('tryAgain');
+    const closeModalBtn = document.getElementById('closeModal');
+
+    const realTimeModal = document.getElementById('realTimeModal'); 
+    const realTimeTitle = document.getElementById('realTimeTitle');
+    const realTimeList = document.getElementById('realTimeList');
+    const closeRealTimeModalBtn = document.getElementById('closeRealTimeModal');
+
+    // 留言板
+    const commentsPanel = document.getElementById('comments-panel');
+    const closeCommentsBtn = document.getElementById('close-comments-btn');
+    const overlay = document.getElementById('overlay');
+    const commentsList = document.getElementById('comments-list');
+    const commentForm = document.getElementById('comment-form');
+    const workerUrl = 'https://comments-worker.dssass.workers.dev';
+
+
+    // ===== 2. 資料定義：主分類對應的子選項 =====
+    const subCategoryData = {
+        // ===== 早午餐分類 (已修正) =====
+        brunch: [
+            { val: 'all', text: '全部早午餐' },
+            { val: 'traditional', text: '🥣 傳統台式' }, // 對應 tag: brunch-traditional
+            { val: 'fancy', text: '✨ 現代' }           // 對應 tag: brunch-fancy
+        ],
+        lunch: [
+            { val: 'all', text: '全部午餐' },
+            { val: 'ncku', text: '🎓 成大周邊' },
+            { val: 'taiwanese-rice', text: '台式飯類' },
+            { val: 'fish', text: '魚類' },
+            { val: 'taiwanese-noodle', text: '台式麵類' },
+            { val: 'american', text: '美式' },
+            { val: 'pasta', text: '義大利麵/燉飯' },
+            { val: 'sashimi-donburi', text: '生魚片/丼飯' },
+            { val: 'ramen', text: '拉麵' },
+            { val: 'hotpot', text: '火鍋' },
+            { val: 'hongkong', text: '港式' },
+            { val: 'pork-cutlet', text: '炸豬排' },
+            { val: 'thai', text: '泰式' },
+            { val: 'others', text: '其他' }
+        ],
+        dinner: [
+            { val: 'all', text: '全部晚餐' },
+            { val: 'ncku', text: '🎓 成大周邊' },
+            { val: 'taiwanese-rice', text: '台式飯類' },
+            { val: 'winter-food', text: '冬天進補' },
+            { val: 'fish', text: '魚類' },
+            { val: 'taiwanese-noodle', text: '台式麵類' },
+            { val: 'american', text: '美式' },
+            { val: 'pasta', text: '義大利麵/燉飯' },
+            { val: 'curry', text: '咖哩' },
+            { val: 'ramen', text: '拉麵' },
+            { val: 'sashimi-donburi', text: '生魚片/丼飯' },
+            { val: 'hotpot', text: '火鍋' },
+            { val: 'luwei', text: '滷味' },
+            { val: 'drypot', text: '乾鍋' },
+            { val: 'hongkong', text: '港式' },
+            { val: 'thai', text: '泰式' },
+            { val: 'izakaya', text: '居酒屋/熱炒' },
+            { val: 'pork-cutlet', text: '炸豬排' },
+            { val: 'others', text: '其他' }
+        ],
+        beef: [
+            { val: 'all', text: '全部牛肉' },
+            { val: 'city', text: '市區' },
+            { val: 'jiali', text: '佳里' },
+            { val: 'hotpot', text: '牛肉火鍋' }
+        ],
+        snack: [
+            { val: 'all', text: '全部小吃' },
+            { val: 'minced-pork-rice', text: '肉燥飯' },
+            { val: 'rice-cake', text: '米糕' },
+            { val: 'guo-yuan', text: '米粿/肉圓' }
+        ],
+        dessert: [
+            { val: 'all', text: '全部甜食' }
+        ],
+        cafe: [
+            { val: 'all', text: '全部咖啡廳' },
+            { val: 'daytime', text: '日間' },
+            { val: 'late-night', text: '深夜' },
+            { val: 'cat', text: '🐈 貓咖' }
+        ],
+        tourist: [
+            { val: 'all', text: '全部區域' },
+            { val: 'guohua', text: '國華街' },
+            { val: 'baoan', text: '保安路' }
+        ],
+        ncku: [
+            { val: 'all', text: '全部區域' },
+            { val: 'yule-street', text: '育樂街' },
+            { val: 'med-north', text: '醫學院北邊' },
+            { val: 'victory-gate', text: '勝後/長榮路' },
+            { val: 'dongning-road', text: '東安/東寧路' },
+            { val: 'kaiyuan-road', text: '開元/南園街' },
+            { val: 'budget', text: '省錢專區' },
+            { val: 'late-night', text: '宵夜' },
+            { val: 'brunch', text: '早餐' }
+        ],
+        
+        drink: [
+            { val: 'all', text: '全部飲料' }
+        ],
+        bar: [
+            { val: 'all', text: '全部酒吧' },
+            { val: 'hungover', text: '解宿醉' }
+        ],
+        'night-market': [
+            { val: 'all', text: '全部夜市' }
+        ],
+        'late-night': [
+            { val: 'all', text: '全部宵夜' }
+        ],
+        misc: [ 
+            { val: 'all', text: '全部其他美食' },
+            { val: 'mid-price', text: '氣氛餐廳' },
+            { val: 'high-end', text: '高級料理' },
+            { val: 'group-meal', text: '合菜/buffet' }
+        ]
+    };
+
+
+    // ===== 3. 工具函式 =====
+    const escapeHtml = (unsafe) => {
+        if (typeof unsafe !== 'string') return '';
+        return unsafe.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    };
+    const stripHtml = (html) => {
+        if (!html) return "";
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || "").substring(0, 50) + '...';
+    }
+
+
+    // ===== 4. 歡迎/公告 Modal 邏輯 =====
+    const welcomeModal = document.getElementById('welcomeModal');
+    const closeWelcomeModalBtn = document.getElementById('closeWelcomeModalBtn');
+
+    if (welcomeModal && closeWelcomeModalBtn) {
+        const closeWelcomeModal = () => {
+            welcomeModal.classList.remove('visible');
+            localStorage.setItem('hasSeenWelcomeModal', 'true');
+        };
+
+        const openWelcomeModal = () => {
+            welcomeModal.classList.add('visible');
+        };
+
+        closeWelcomeModalBtn.addEventListener('click', closeWelcomeModal);
+        welcomeModal.addEventListener('click', (e) => {
+            if (e.target === welcomeModal) closeWelcomeModal();
+        });
+
+        if (!localStorage.getItem('hasSeenWelcomeModal')) {
+            setTimeout(openWelcomeModal, 1000);
+        }
+    }
+
+
+    // ===== 5. 核心：更新子選單 =====
+    function updateSubMenu() {
+        const mainCategory = mainSelect.value;
+        subSelect.innerHTML = '';
+        
+        if (mainCategory === 'all') {
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = 'all';
+            defaultOpt.textContent = '👉 請先選擇主分類';
+            subSelect.appendChild(defaultOpt);
+            subSelect.disabled = true;
+        } else {
+            subSelect.disabled = false;
+            const options = subCategoryData[mainCategory] || [{val: 'all', text: '全部顯示'}];
+            
+            options.forEach(opt => {
+                const optionTag = document.createElement('option');
+                optionTag.value = opt.val; 
+                optionTag.textContent = opt.text; 
+                subSelect.appendChild(optionTag);
+            });
+        }
+        filterAndSearch();
+    }
+
+
+    // ===== 6. 核心：搜尋與篩選 =====
+    function renderCards(data) {
+        if (!itemGrid) return;
+        if (data.length === 0) {
+            itemGrid.innerHTML = `<p style="text-align: center; color: var(--subtle-gray); grid-column: 1 / -1;">找不到符合條件的店家 😅</p>`;
+            return;
+        }
+
+        const tagDetails = {
+            'beef': '🐂 牛肉', 'brunch': '🥪 早午餐', 'lunch': '🌞 午餐',
+            'dinner': '🌙 晚餐', 'group-meal': ' 合菜/buffet', 'snack': '街頭小吃',
+            'dessert': '🍩 甜食', 'cafe': '☕️ 咖啡廳', 'drink': '🥤 飲料', 'mid-price': '🥂 氣氛餐廳',
+            'high-end': ' 高級料理', 'late-night': ' 宵夜', 'bar': '🍷 酒吧',
+            'hungover': ' 解宿醉', 'night-market': '🎡 夜市', 'tourist': '📸 觀光區',
+            'ncku': '🎓 成大'
+        };
+
+        const htmlContent = data.map((item, index) => {
+            const tagsHtml = item.tags
+                .filter(tag => tagDetails[tag])
+                .map(tag => `<span class="tag">${tagDetails[tag]}</span>`).join('');
+
+            return `
+                <div class="item-card fade-in" style="animation-delay: ${index * 0.02}s;">
+                  <h3 class="item-name">
+                    <a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.name}</a>
+                  </h3>
+                  <div class="item-info">${item.info || '詳細資訊請見店家公告'}</div>
+                </div>`;
+        }).join('');
+        itemGrid.innerHTML = htmlContent;
+    }
+
+    function filterAndSearch() {
+        if (!restaurants || restaurants.length === 0) {
+            itemGrid.innerHTML = '<p style="text-align: center; color: red;">無法讀取資料，請檢查 data.js 是否設定正確。</p>';
+            return;
+        }
+
+        const category = mainSelect.value;
+        const subCategory = subSelect.value;
+        const searchTerm = searchInput.value.toLowerCase().trim();
+
+        const filteredData = restaurants.filter(item => {
+            const tags = item.tags;
+            const textContent = `${item.name.toLowerCase()} ${stripHtml(item.info).toLowerCase()}`;
+            
+            const searchMatch = searchTerm === '' || textContent.includes(searchTerm);
+            let categoryMatch = true;
+
+            if (category === 'all') {
+                categoryMatch = true; 
+            } else if (category === 'misc') {
+                if (subCategory === 'all') {
+                    const miscTags = ['mid-price', 'high-end', 'group-meal'];
+                    categoryMatch = tags.some(t => miscTags.includes(t));
+                } else {
+                    categoryMatch = tags.includes(subCategory);
+                }
+            } else if (category === 'night-market') {
+                categoryMatch = tags.includes('night-market');
+            } else if (category === 'late-night') {
+                categoryMatch = tags.includes('late-night');
+            } else if (category === 'bar') {
+                if (subCategory === 'all') {
+                    categoryMatch = tags.includes('bar') || tags.includes('hungover');
+                } else {
+                    categoryMatch = tags.includes(subCategory);
+                }
+            } else if (category === 'drink') {
+                categoryMatch = tags.includes('drink');
+            } else {
+                // ===== 一般主分類 (包含早午餐) =====
+                const mainMatch = tags.includes(category);
+                let subMatch = true;
+                if (subCategory !== 'all') {
+                    // 檢查 "主分類-子分類" 的標籤
+                    // 例如: brunch-traditional 或 brunch-fancy
+                    subMatch = tags.includes(`${category}-${subCategory}`);
+                }
+                categoryMatch = mainMatch && subMatch;
+            }
+
+            return categoryMatch && searchMatch;
+        });
+
+        renderCards(filteredData);
+    }
+
+
+    // ===== 7. 營業時間判斷邏輯 =====
+    function checkIfOpen(restaurant) {
+        const info = restaurant.info;
+        if (!info) return false;
+
+        const now = new Date();
+        const currentDay = now.getDay();
+        const currentHour = now.getHours();
+        const currentMinute = now.getMinutes();
+        const currentTime = currentHour * 60 + currentMinute;
+
+        const closedDaysMap = { '日': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6 };
+        for (const dayChar in closedDaysMap) {
+            if (info.includes(`週${dayChar}公休`)) {
+                if (currentDay === closedDaysMap[dayChar]) return false;
+            }
+        }
+
+        if (info.includes('24hr')) {
+            let isOpen24hr = true;
+            for (const dayChar in closedDaysMap) {
+                if (info.includes(`週${dayChar}公休`)) {
+                    if (currentDay === closedDaysMap[dayChar]) {
+                        isOpen24hr = false;
+                        break;
+                    }
+                }
+            }
+            if (isOpen24hr) return true;
+        }
+
+        const timeRanges = info.match(/\d{1,2}:\d{2}\s?[–-]\s?\d{1,2}:\d{2}/g);
+        if (!timeRanges) return true;
+
+        let isOpen = false;
+        for (const range of timeRanges) {
+            const parts = range.replace(/\s/g, '').split(/[–-]/);
+            if (parts.length < 2) continue;
+
+            const start = parts[0].split(':');
+            const end = parts[1].split(':');
+
+            const startHour = parseInt(start[0], 10);
+            const startMinute = parseInt(start[1], 10);
+            const endHour = parseInt(end[0], 10);
+            const endMinute = parseInt(end[1], 10);
+
+            let startTime = startHour * 60 + startMinute;
+            let endTime = endHour * 60 + endMinute;
+
+            if (endTime < startTime) {
+                if (currentTime <= endTime || currentTime >= startTime) {
+                    isOpen = true;
+                    break;
+                }
+            } else {
+                if (currentTime >= startTime && currentTime <= endTime) {
+                    isOpen = true;
+                    break;
+                }
+            }
+        }
+        return isOpen;
+    }
+
+
+    // ===== 8. 時間推薦自動切換 =====
+    function recommendBasedOnTime() {
+        const currentHour = new Date().getHours();
+        let recommendedCategory = 'all'; 
+
+        if (currentHour >= 5 && currentHour < 11) {
+            recommendedCategory = 'brunch';
+        } else if (currentHour >= 11 && currentHour < 14) {
+            recommendedCategory = 'lunch';
+        } else if (currentHour >= 14 && currentHour < 17) {
+            recommendedCategory = 'dessert';
+        } else if (currentHour >= 17 && currentHour < 21) {
+            recommendedCategory = 'dinner';
+        } else { 
+            recommendedCategory = 'late-night'; 
+        }
+
+        if (recommendedCategory === 'late-night') {
+             mainSelect.value = 'late-night';
+             updateSubMenu(); 
+             subSelect.value = 'all';
+        } else if (recommendedCategory !== 'all') {
+             mainSelect.value = recommendedCategory;
+             updateSubMenu();
+             subSelect.value = 'all';
+        }
+        
+        filterAndSearch();
+    }
+
+
+    // ===== 9. 隨機與即時推薦功能 =====
+    function showRandomMealSuggestions() {
+        const container = randomRestaurantContainer;
+        if (!container) return;
+        container.innerHTML = '<p>正在為您尋找靈感...</p>';
+        
+        const brunchOptions = restaurants.filter(r => r.tags.includes('brunch'));
+        const lunchOptions = restaurants.filter(r => r.tags.includes('lunch'));
+        const dinnerOptions = restaurants.filter(r => r.tags.includes('dinner'));
+        
+        const randomBrunch = brunchOptions.length > 0 ? brunchOptions[Math.floor(Math.random() * brunchOptions.length)] : null;
+        const randomLunch = lunchOptions.length > 0 ? lunchOptions[Math.floor(Math.random() * lunchOptions.length)] : null;
+        const randomDinner = dinnerOptions.length > 0 ? dinnerOptions[Math.floor(Math.random() * dinnerOptions.length)] : null;
+        
+        setTimeout(() => {
+            let htmlContent = '';
+            if (randomBrunch) { htmlContent += `<a href="${randomBrunch.link}" target="_blank" class="suggestion-card"><h4>🥪 早餐 / 早午餐</h4><p>${randomBrunch.name}</p></a>`; }
+            if (randomLunch) { htmlContent += `<a href="${randomLunch.link}" target="_blank" class="suggestion-card"><h4>🌞 午餐</h4><p>${randomLunch.name}</p></a>`; }
+            if (randomDinner) { htmlContent += `<a href="${randomDinner.link}" target="_blank" class="suggestion-card"><h4>🌙 晚餐</h4><p>${randomDinner.name}</p></a>`; }
+            container.innerHTML = htmlContent || '<p>糟糕，今天沒有靈感了！</p>';
+        }, 500);
+    }
+
+    function showRealTimeSuggestions() {
+        const currentHour = new Date().getHours();
+        let greeting = '';
+        let category = '';
+
+        if (currentHour >= 5 && currentHour < 11) {
+            greeting = '早安！為您推薦正在營業的早午餐：';
+            category = 'brunch';
+        } else if (currentHour >= 11 && currentHour < 14) {
+            greeting = '午安！來看看有哪些午餐可以選擇：';
+            category = 'lunch';
+        } else if (currentHour >= 14 && currentHour < 17) {
+            greeting = '下午茶時間！推薦您來點甜的：';
+            category = 'dessert';
+        } else if (currentHour >= 17 && currentHour < 21) {
+            greeting = '晚餐時間！今晚吃這些準沒錯：';
+            category = 'dinner';
+        } else {
+            greeting = '夜深了，來點宵夜吧！';
+            category = 'late-night'; 
+        }
+
+        realTimeTitle.textContent = greeting;
+
+        const categoryRestaurants = restaurants.filter(r => r.tags.includes(category));
+        const openNowRestaurants = categoryRestaurants.filter(r => checkIfOpen(r));
+
+        if (openNowRestaurants.length > 0) {
+            let htmlContent = openNowRestaurants.map(r => `
+            <a href="${r.link}" target="_blank" rel="noopener noreferrer" class="suggestion-card">
+                <h4>${r.name}</h4>
+                <p>${stripHtml(r.info)}</p>
+            </a>
+        `).join('');
+            realTimeList.innerHTML = htmlContent;
+        } else {
+            realTimeList.innerHTML = `<p style="text-align: center;">抱歉，這個時段找不到正在營業的推薦店家 😢</p>`;
+        }
+
+        realTimeModal.style.display = 'block';
+    }
+
+
+    // ===== 10. 留言板功能 =====
+    function buildTree(comments) {
+        const commentsById = {};
+        comments.forEach(c => commentsById[c.id] = { ...c, children: [] });
+        const tree = [];
+        comments.forEach(c => {
+            if (c.parent_id && commentsById[c.parent_id]) {
+                commentsById[c.parent_id].children.push(commentsById[c.id]);
+            } else {
+                tree.push(commentsById[c.id]);
+            }
+        });
+        return tree;
+    }
+
+    function renderComments(comments, container) {
+        comments.forEach(comment => {
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment';
+            commentElement.id = `comment-${comment.id}`;
+            commentElement.innerHTML = `
+        <p class="comment-author">${escapeHtml(comment.author)}</p>
+        <p class="comment-body">${escapeHtml(comment.body)}</p>
+        <p class="comment-date">${new Date(comment.timestamp).toLocaleString()}</p>
+        <button class="reply-btn" data-comment-id="${comment.id}">回覆</button>
+        <div class="replies"></div>
+      `;
+            container.appendChild(commentElement);
+
+            if (comment.children && comment.children.length > 0) {
+                const repliesContainer = commentElement.querySelector('.replies');
+                comment.children.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                renderComments(comment.children, repliesContainer);
+            }
+        });
+    }
+
+    async function fetchComments() {
+        commentsList.innerHTML = '<p>正在載入留言...</p>';
+        try {
+            const response = await fetch(workerUrl);
+            if (!response.ok) throw new Error('無法載入留言。');
+            const comments = await response.json();
+            commentsList.innerHTML = '';
+
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<p>還沒有人留言，快來搶頭香！</p>';
+            } else {
+                const commentsTree = buildTree(comments);
+                const topLevelComments = commentsTree.filter(c => !c.parent_id);
+                topLevelComments.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+                renderComments(topLevelComments, commentsList);
+            }
+        } catch (error) {
+            commentsList.innerHTML = `<p style="color: red;">錯誤: ${error.message}</p>`;
+        }
+    }
+
+    async function submitComment(author, body, parentId, formElement) {
+        author = author.trim();
+        body = body.trim();
+        if (!author || !body) return;
+
+        const submitButton = formElement.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.textContent = '送出中...';
+
+        try {
+            const response = await fetch(workerUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ author, body, parent_id: parentId }),
+            });
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || '無法送出留言。');
+            }
+            await fetchComments();
+            if (formElement.id === 'comment-form') {
+                formElement.reset();
+            }
+        } catch (error) {
+            alert(`錯誤: ${error.message}`);
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = formElement.id === 'comment-form' ? '送出留言' : '送出回覆';
+            }
+        }
+    }
+
+
+    // ===== 11. 事件監聽 (Listeners) =====
+    
+    // 主分類改變 -> 更新子選單
+    mainSelect.addEventListener('change', updateSubMenu);
+    
+    // 子選單改變 -> 執行搜尋
+    subSelect.addEventListener('change', filterAndSearch);
+    
+    // 搜尋框輸入
+    searchInput.addEventListener('input', filterAndSearch);
+
+    // Modal 與按鈕
+    randomBtn.addEventListener('click', () => {
+        modal.style.display = 'block';
+        showRandomMealSuggestions();
+    });
+    tryAgainBtn.addEventListener('click', showRandomMealSuggestions);
+    closeModalBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+
+    realTimeBtn.addEventListener('click', showRealTimeSuggestions);
+    closeRealTimeModalBtn.addEventListener('click', () => {
+        realTimeModal.style.display = 'none';
+    });
+
+    // 留言板
+    function openComments() {
+        body.classList.add('comments-open');
+        setTimeout(fetchComments, 300);
+    }
+    function closeComments() {
+        body.classList.remove('comments-open');
+    }
+
+    feedbackBtn.addEventListener('click', openComments);
+    closeCommentsBtn.addEventListener('click', closeComments);
+    overlay.addEventListener('click', closeComments);
+
+    commentForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const authorInput = commentForm.querySelector('#author-input');
+        const bodyInput = commentForm.querySelector('#body-input');
+        submitComment(authorInput.value, bodyInput.value, null, commentForm);
+    });
+
+    commentsList.addEventListener('click', (e) => {
+        if (e.target.classList.contains('reply-btn')) {
+            const commentId = e.target.dataset.commentId;
+            const commentElement = document.getElementById(`comment-${commentId}`);
+            const existingForm = commentElement.querySelector('.reply-form');
+            if (existingForm) {
+                existingForm.remove();
+                return;
+            }
+            const replyForm = document.createElement('form');
+            replyForm.className = 'reply-form';
+            replyForm.innerHTML = `
+        <input type="text" placeholder="您的稱呼" required maxlength="50" style="background: white;">
+        <textarea placeholder="寫下您的回覆..." required maxlength="500" style="background: white;"></textarea>
+        <button type="submit">送出回覆</button>
+      `;
+            commentElement.appendChild(replyForm);
+            replyForm.querySelector('input').focus();
+            replyForm.addEventListener('submit', (submitEvent) => {
+                submitEvent.preventDefault();
+                const author = replyForm.querySelector('input').value;
+                const body = replyForm.querySelector('textarea').value;
+                submitComment(author, body, commentId, replyForm);
+            });
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (modal.style.display === 'block') {
+                modal.style.display = 'none';
+            } else if (realTimeModal.style.display === 'block') {
+                realTimeModal.style.display = 'none';
+            } else if (body.classList.contains('comments-open')) {
+                closeComments();
+            }
+        }
+    });
+
+
+    // ===== 12. 初始化 =====
+    recommendBasedOnTime();
+    
+    // 顯示即時推薦按鈕
+    setTimeout(() => {
+        if (realTimeBtn) {
+            realTimeBtn.style.display = 'flex';
+            setTimeout(() => { realTimeBtn.style.opacity = '1'; }, 50);
+        }
+    }, 1500);
+});
+</script>
+
+
+<script>
+window.addEventListener('load', function () {
+  ['https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap',
+   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'
+  ].forEach(function (href) {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.appendChild(l);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>理財試算｜發薪分配、定期定額、貸款、存錢目標｜DSSASS</title>
+<meta name="description" content="發薪日先存再花、定期定額複利、貸款還款、存錢目標反推、多的錢該先還貸款還是拿去投資，五個試算放在同一頁，數字可以互相帶入。">
+<link rel="canonical" href="https://www.dssass.com/MoneyKit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="理財試算｜DSSASS">
+<meta property="og:description" content="發薪分配、定期定額複利、貸款還款、存錢目標反推、先還貸款還是先投資，五個試算一頁完成。">
+<meta property="og:url" content="https://www.dssass.com/MoneyKit/">
+<meta property="og:image" content="https://www.dssass.com/MoneyKit/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4ece0">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ece0; --paper:#fbf6ee; --ink:#2b1d14; --ink2:#6b5646; --muted:#9a8676; --line:#e4d6c3; --grid:#ece1d1;
+  --brown:#8c4a24; --amber:#c9822a; --green:#1f5c45; --red:#a5432c; --blue:#2f5d8a;
+  --num:"Fraunces",Georgia,"Noto Sans TC",serif; --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);line-height:1.6;font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC",sans-serif;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(140,74,36,.05) 31px 32px),var(--bg);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px}
+.home:hover{color:var(--brown);border-color:var(--brown)}
+.home svg{width:16px;height:16px}
+.topbar .note{font-size:12px;color:var(--muted)}
+header.hero{padding:10px 0 4px}
+.eyebrow{font-family:var(--num);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);font-weight:600}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.12;margin:4px 0 8px;font-weight:900;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brown)}
+.lead{color:var(--ink2);margin:0;max-width:640px}
+
+/* 分頁 */
+.tabs{position:sticky;top:0;z-index:20;margin:18px -16px 0;padding:10px 16px;background:linear-gradient(var(--bg) 70%,transparent);}
+.tabs-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs-in::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:9px 14px 9px 11px;text-align:left;transition:border-color .2s,background .2s,color .2s,transform .2s}
+.tab svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:var(--brown)}
+.tab b{display:block;font-size:14.5px;line-height:1.25}
+.tab span{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.tab:hover{border-color:var(--brown)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fbf6ee}
+.tab[aria-selected="true"] svg{color:#f1c98a}
+.tab[aria-selected="true"] span{color:#cdbba8}
+
+.panel{display:none;scroll-margin-top:72px;padding-top:8px;animation:rise .35s ease both}
+.panel.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.panel>h2{font-size:22px;margin:8px 0 2px;font-weight:900}
+.panel>.sub{margin:0 0 14px;color:var(--ink2);font-size:14.5px;max-width:680px}
+
+.layout{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.layout>*{min-width:0}
+@media (min-width:900px){.layout{grid-template-columns:340px minmax(0,1fr);align-items:start}.inputs{position:sticky;top:76px}}
+.stack{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 1px 0 rgba(43,29,20,.04),0 10px 30px -18px rgba(43,29,20,.25)}
+.card h3{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:14px;height:3px;border-radius:2px;background:var(--brown)}
+
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.field label{font-size:14px;font-weight:700}
+.num-in{display:inline-flex;align-items:baseline;gap:4px}
+.num-in input{width:124px;text-align:right;font-family:var(--num);font-size:18px;font-weight:600;color:var(--ink);border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px}
+.num-in input.short{width:76px}
+.num-in input:focus{outline:2px solid var(--amber);outline-offset:1px}
+.num-in span{font-size:13px;color:var(--ink2)}
+.words{font-size:12px;color:var(--muted);text-align:right;min-height:16px}
+input[type=range]{width:100%;accent-color:var(--brown);height:28px;margin:0}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.presets button,.chipbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:12px;color:var(--ink2)}
+.presets button:hover,.chipbtn:hover{border-color:var(--brown);color:var(--brown)}
+.switch{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer;user-select:none;margin-top:4px}
+.switch input{width:18px;height:18px;accent-color:var(--brown)}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fbf6ee}
+.err{color:var(--red);font-size:13px;font-weight:700;margin-top:6px}
+
+.result .label{font-size:14px;color:var(--ink2)}
+.big{font-family:var(--num);font-weight:800;font-size:clamp(38px,10vw,60px);line-height:1.05;letter-spacing:-.01em}
+.big small{font-size:.42em;font-weight:600;margin-left:4px;color:var(--ink2)}
+.result .after{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.split.four{grid-template-columns:repeat(2,1fr)}
+@media (min-width:620px){.split.four{grid-template-columns:repeat(4,1fr)}}
+.stat{border-top:3px solid var(--c,var(--line));padding-top:8px;min-width:0}
+.stat .k{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.stat .k i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+.stat .v{font-family:var(--num);font-size:21px;font-weight:700;overflow-wrap:anywhere}
+.stat .p{font-size:12px;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:12px;gap:2px}
+.bar span{display:block;height:100%;border-radius:4px;transition:width .3s}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(201,130,42,.12);font-size:14px;font-weight:500}
+.verdict b{font-family:var(--num)}
+
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.chart-head h3{margin:0}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.legend i.ln{height:3px}
+.chart-box{position:relative;touch-action:pan-y}
+svg.chart{display:block;width:100%;overflow:visible}
+svg.chart text{font-family:"Noto Sans TC",sans-serif;font-size:11px;fill:var(--muted)}
+svg.chart .dl{font-size:12px;font-weight:700}
+svg.chart .yb{cursor:pointer}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fbf6ee;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;min-width:150px;opacity:0;transition:opacity .12s;z-index:3}
+.tip.show{opacity:1}
+.tip b{font-family:var(--num);font-size:14px}
+.tip .row{display:flex;justify-content:space-between;gap:12px}
+.tip i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+.readout{font-size:13.5px;color:var(--ink2);margin-top:8px;min-height:22px}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile .k{font-size:13px;color:var(--ink2)}
+.tile .v{font-family:var(--num);font-size:23px;font-weight:700;margin:2px 0}
+.tile .d{font-size:12px;color:var(--muted)}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmpc{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.cmpc.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.cmpc h4{margin:0 0 8px;font-size:14px}
+.cmpc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.cmpc dt{color:var(--ink2)}
+.cmpc dd{margin:0;text-align:right;font-family:var(--num);font-weight:700}
+
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font-size:12px;color:var(--muted);font-weight:500;background:var(--paper);position:sticky;top:0}
+table.t td.n{font-family:var(--num)}
+table.t tr.cur td,table.t td.cur{font-weight:700;background:rgba(201,130,42,.12)}
+table.t tr.grace td{color:var(--muted)}
+details summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0}
+.tbl-wrap{overflow:auto;margin-top:10px;max-height:420px;border:1px solid var(--line);border-radius:10px}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;font-size:14px;text-decoration:none}
+.btn:hover{border-color:var(--brown);color:var(--brown)}
+.btn.primary{background:var(--brown);border-color:var(--brown);color:#fff;font-weight:700}
+.btn.primary:hover{filter:brightness(1.08);color:#fff}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-80px);visibility:hidden;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:700;transition:transform .25s,visibility .25s;z-index:50}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+footer{color:var(--ink2);font-size:12px;padding:26px 0 40px}
+footer p{margin:0 0 8px}
+footer strong{color:var(--ink)}
+@media (max-width:520px){.card{padding:14px}.num-in input{width:112px;font-size:17px}.stat .v{font-size:18px}.cmp{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="/" aria-label="回 dssass.com 首頁">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      dssass.com
+    </a>
+    <span class="note">數字只存在你的瀏覽器</span>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Money Kit</div>
+    <h1>理財<em>試算</em></h1>
+    <p class="lead">存錢、借錢、訂目標，五個試算放在同一頁。算完一個，可以把數字直接帶到下一個繼續算。</p>
+  </header>
+
+  <nav class="tabs" aria-label="試算工具">
+    <div class="tabs-in" role="tablist">
+      <button class="tab" role="tab" data-tab="invest"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/></svg><div><b>定期定額</b><span>複利怎麼長大</span></div></button>
+      <button class="tab" role="tab" data-tab="payday"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h4"/></svg><div><b>發薪分配</b><span>先存，再花</span></div></button>
+      <button class="tab" role="tab" data-tab="loan"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg><div><b>貸款還款</b><span>月付與總利息</span></div></button>
+      <button class="tab" role="tab" data-tab="goal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg><div><b>目標反推</b><span>每月要存多少</span></div></button>
+      <button class="tab" role="tab" data-tab="versus"><svg viewBox="0 0 24 24"><path d="M12 4v16M5 8h14"/><path d="M5 8l-2.5 6a2.7 2.7 0 0 0 5 0L5 8zM19 8l-2.5 6a2.7 2.7 0 0 0 5 0L19 8z"/></svg><div><b>還貸還是投資</b><span>多的錢放哪邊</span></div></button>
+    </div>
+  </nav>
+
+  <!-- ============ 定期定額 ============ -->
+  <section class="panel" id="invest" role="tabpanel">
+    <h2>定期定額複利試算</h2>
+    <p class="sub">輸入每月投入、年化報酬率和年數，看本金和獲利怎麼一年年長大，也比較「晚 5 年開始」差多少。</p>
+    <div class="layout">
+      <section class="card inputs" aria-label="試算條件">
+        <h3>試算條件</h3>
+        <div id="investFields"></div>
+        <label class="switch"><input type="checkbox" id="realT"> 以「今天的購買力」顯示金額</label>
+      </section>
+      <div class="stack">
+        <section class="card result">
+          <div class="label" id="ivLabel"></div>
+          <div class="big" id="ivBig">—</div>
+          <div class="split">
+            <div class="stat" style="--c:var(--brown)"><div class="k"><i></i>投入本金</div><div class="v" id="ivP">—</div><div class="p" id="ivPp"></div></div>
+            <div class="stat" style="--c:var(--amber)"><div class="k"><i></i>複利獲利</div><div class="v" id="ivG">—</div><div class="p" id="ivGp"></div></div>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="ivBarP" style="background:var(--brown)"></span><span id="ivBarG" style="background:var(--amber)"></span></div>
+        </section>
+        <section class="card">
+          <div class="chart-head"><h3>資產怎麼長大</h3>
+            <div class="legend"><span><i style="background:var(--brown)"></i>投入本金</span><span><i style="background:var(--amber)"></i>複利獲利</span></div></div>
+          <div class="chart-box" id="ivBox"><svg class="chart" id="ivChart" role="img" aria-label="逐年資產堆疊面積圖"></svg><div class="tip" id="ivTip"></div></div>
+          <p class="hint">手指或滑鼠移到圖上，可以看每一年的數字。</p>
+        </section>
+        <section class="tiles" id="ivTiles"></section>
+        <section class="card"><h3>報酬率差一點，結果差多少？</h3><table class="t" id="ivSens"></table></section>
+        <section class="card"><details><summary>逐年明細表</summary><div class="tbl-wrap"><table class="t" id="ivYears"></table></div></details></section>
+        <div class="actions" data-actions="invest"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 發薪分配 ============ -->
+  <section class="panel" id="payday" role="tabpanel">
+    <h2>發薪日先存，剩下的再花</h2>
+    <p class="sub">先決定每個月要留下多少，發薪當天就轉走。看剩下的錢每天能花多少，緊急預備金多久存滿。</p>
+    <div class="layout">
+      <section class="card inputs" aria-label="收入與支出">
+        <h3>你的收入與支出</h3>
+        <div id="paydayFields"></div>
+      </section>
+      <div class="stack">
+        <section class="card result" aria-live="polite">
+          <div class="label">發薪當天先轉出</div>
+          <div class="big" id="pdBig">—</div>
+          <div class="after" id="pdAfter"></div>
+          <div class="split four">
+            <div class="stat" style="--c:var(--green)"><div class="k"><i></i>先存</div><div class="v" id="pdSave">—</div><div class="p" id="pdSaveP"></div></div>
+            <div class="stat" style="--c:var(--blue)"><div class="k"><i></i>固定支出</div><div class="v" id="pdFix">—</div><div class="p" id="pdFixP"></div></div>
+            <div class="stat" style="--c:var(--amber)"><div class="k"><i></i>可以花</div><div class="v" id="pdFree">—</div><div class="p" id="pdFreeP"></div></div>
+            <div class="stat" style="--c:var(--line)"><div class="k">每天可以花</div><div class="v" id="pdDay">—</div><div class="p">以 30 天計</div></div>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="pdBarS" style="background:var(--green)"></span><span id="pdBarF" style="background:var(--blue)"></span><span id="pdBarR" style="background:var(--amber)"></span></div>
+          <div class="err" id="pdErr" role="alert"></div>
+        </section>
+        <section class="card">
+          <h3>緊急預備金</h3>
+          <div class="bar" aria-hidden="true" style="background:var(--grid);margin-top:0"><span id="pdEmBar" style="background:var(--green)"></span></div>
+          <div class="readout" id="pdEm"></div>
+        </section>
+        <section class="card">
+          <h3>先存比例換一下，差多少？</h3>
+          <div class="tbl-wrap" style="max-height:none;margin-top:0"><table class="t" id="pdGrid"></table></div>
+          <p class="hint">標色的是你現在的設定。</p>
+        </section>
+        <div class="actions" data-actions="payday">
+          <button class="btn primary" type="button" id="pdToInvest"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>預備金存滿後，帶到「定期定額」</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 貸款 ============ -->
+  <section class="panel" id="loan" role="tabpanel">
+    <h2>貸款還款試算</h2>
+    <p class="sub">每月要繳多少、總共付多少利息、什麼時候還完。本息平均和本金平均兩種攤還方式並排比較，可加寬限期和每月多還本金。</p>
+    <div class="layout">
+      <section class="card inputs" aria-label="貸款條件">
+        <h3>你的貸款</h3>
+        <div id="loanFields"></div>
+        <div class="field">
+          <div class="field-top"><label>攤還方式</label></div>
+          <div class="seg" id="lnSeg"><button type="button" data-m="ep">本息平均攤還</button><button type="button" data-m="pp">本金平均攤還</button></div>
+          <p class="hint" id="lnHint"></p>
+        </div>
+        <div class="err" id="lnErr" role="alert"></div>
+      </section>
+      <div class="stack" id="lnOut">
+        <section class="card result" aria-live="polite">
+          <div class="label" id="lnK"></div>
+          <div class="big" id="lnV">—</div>
+          <div class="after" id="lnS"></div>
+          <div class="split four">
+            <div class="stat" style="--c:var(--amber)"><div class="k">總利息</div><div class="v" id="lnInt"></div></div>
+            <div class="stat" style="--c:var(--green)"><div class="k">總還款</div><div class="v" id="lnTot"></div></div>
+            <div class="stat" style="--c:var(--red)"><div class="k">還清時間</div><div class="v" id="lnEnd"></div></div>
+            <div class="stat" style="--c:var(--line)"><div class="k">利息佔本金</div><div class="v" id="lnRatio"></div></div>
+          </div>
+          <div class="verdict" id="lnExtra" hidden></div>
+        </section>
+        <section class="card">
+          <h3>兩種攤還方式比一比</h3>
+          <div class="cmp">
+            <div class="cmpc" id="cEP"><h4>本息平均攤還</h4><dl><dt>第一期</dt><dd id="epFirst"></dd><dt>最後一期</dt><dd id="epLast"></dd><dt>總利息</dt><dd id="epInt"></dd></dl></div>
+            <div class="cmpc" id="cPP"><h4>本金平均攤還</h4><dl><dt>第一期</dt><dd id="ppFirst"></dd><dt>最後一期</dt><dd id="ppLast"></dd><dt>總利息</dt><dd id="ppInt"></dd></dl></div>
+          </div>
+          <div class="verdict" id="lnVerdict"></div>
+        </section>
+        <section class="card">
+          <div class="chart-head"><h3>每年的錢都繳去哪</h3>
+            <div class="legend"><span><i style="background:var(--green)"></i>本金</span><span><i style="background:#e7c77d"></i>利息</span><span><i class="ln" style="background:var(--red)"></i>剩餘本金</span></div></div>
+          <div class="chart-box"><svg class="chart" id="lnChart" viewBox="0 0 640 260" role="img" aria-label="每年繳的本金與利息堆疊長條圖，以及剩餘本金折線"></svg></div>
+          <div class="readout" id="lnRead"></div>
+          <details><summary>逐年明細表</summary><div class="tbl-wrap"><table class="t"><thead><tr><th>年</th><th>本金</th><th>利息</th><th>繳款</th><th>剩餘本金</th></tr></thead><tbody id="lnBody"></tbody></table></div></details>
+        </section>
+        <div class="actions" data-actions="loan"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 目標反推 ============ -->
+  <section class="panel" id="goal" role="tabpanel">
+    <h2>存錢目標反推</h2>
+    <p class="sub">先決定想存到多少、給自己幾年，反過來算每個月要投入多少才到得了。</p>
+    <div class="layout">
+      <section class="card inputs" aria-label="目標條件">
+        <h3>你的目標</h3>
+        <div id="goalFields"></div>
+      </section>
+      <div class="stack">
+        <section class="card result" aria-live="polite">
+          <div class="label" id="glLabel"></div>
+          <div class="big" id="glBig">—</div>
+          <div class="after" id="glAfter"></div>
+          <div class="split">
+            <div class="stat" style="--c:var(--brown)"><div class="k"><i></i>自己存的</div><div class="v" id="glP">—</div><div class="p" id="glPp"></div></div>
+            <div class="stat" style="--c:var(--amber)"><div class="k"><i></i>複利幫忙的</div><div class="v" id="glG">—</div><div class="p" id="glGp"></div></div>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="glBarP" style="background:var(--brown)"></span><span id="glBarG" style="background:var(--amber)"></span></div>
+        </section>
+        <section class="card">
+          <h3>年數和報酬率換一下，每月要存多少？</h3>
+          <div class="tbl-wrap" style="max-height:none;margin-top:0"><table class="t" id="glGrid"></table></div>
+          <p class="hint">橫的是年化報酬率，直的是年數；格子裡是每月需要投入的金額。標色的是你現在的設定。</p>
+        </section>
+        <div class="actions" data-actions="goal">
+          <button class="btn primary" type="button" id="glToInvest"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>帶到「定期定額」看成長圖</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 還貸 vs 投資 ============ -->
+  <section class="panel" id="versus" role="tabpanel">
+    <h2>多的錢，先還貸款還是拿去投資？</h2>
+    <p class="sub">每個月多出一筆錢：一種做法是全部拿去多還本金，貸款提早還完後再把整筆月付金拿去投資；另一種是貸款照常繳，多的錢直接投資。比較到原本的貸款到期日那天，兩邊各累積多少。</p>
+    <div class="layout">
+      <section class="card inputs" aria-label="比較條件">
+        <h3>比較條件</h3>
+        <div id="versusFields"></div>
+        <button class="chipbtn" type="button" id="vsFromLoan" style="margin-top:10px">帶入「貸款還款」的數字</button>
+        <div class="err" id="vsErr" role="alert"></div>
+      </section>
+      <div class="stack" id="vsOut">
+        <section class="card result" aria-live="polite">
+          <div class="label" id="vsLabel"></div>
+          <div class="big" id="vsBig">—</div>
+          <div class="after" id="vsAfter"></div>
+          <div class="cmp" style="margin-top:12px">
+            <div class="cmpc" id="vsA"><h4>先多還貸款</h4><dl><dt>貸款還清</dt><dd id="vaEnd"></dd><dt>省下利息</dt><dd id="vaSave"></dd><dt>到期時資產</dt><dd id="vaFv"></dd></dl></div>
+            <div class="cmpc" id="vsB"><h4>照常繳，多的拿去投資</h4><dl><dt>貸款還清</dt><dd id="vbEnd"></dd><dt>投入本金</dt><dd id="vbIn"></dd><dt>到期時資產</dt><dd id="vbFv"></dd></dl></div>
+          </div>
+          <div class="verdict" id="vsVerdict"></div>
+        </section>
+        <section class="card">
+          <div class="chart-head"><h3>淨資產變化（投資 − 剩餘貸款）</h3>
+            <div class="legend"><span><i class="ln" style="background:var(--green)"></i>先多還貸款</span><span><i class="ln" style="background:var(--blue)"></i>拿去投資</span></div></div>
+          <div class="chart-box"><svg class="chart" id="vsChart" role="img" aria-label="兩種做法的淨資產折線圖"></svg></div>
+          <p class="hint">還貸款省下的利息是確定的；投資報酬是你假設的數字，實際每年會上下波動，也可能虧損。</p>
+        </section>
+        <section class="card"><h3>投資報酬率要多少，兩邊才打平？</h3><table class="t" id="vsSens"></table></section>
+        <div class="actions" data-actions="versus"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>計算方式：</strong>投資把年化報酬率換成等效月報酬率 (1 + 年化)^(1/12) − 1，每月先計息、月底再投入。貸款以每月計息：利息＝剩餘本金 × 年利率 ÷ 12，金額未四捨五入到元。沒有計算手續費、稅、保險與利率調整。</p>
+    <p><strong>提醒：</strong>這是試算工具，不是投資或貸款建議；實際數字以銀行與券商為準。</p>
+    <p>參考：<a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener">U.S. SEC Investor.gov 複利計算機</a>・<a href="https://en.wikipedia.org/wiki/Amortization_calculator" target="_blank" rel="noopener">Wikipedia：Amortization calculator</a></p>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js?v=20261225"></script>
+</body>
+</html>

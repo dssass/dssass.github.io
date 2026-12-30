@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DayCount: Countdown to Any Date, Shareable | dssass.com</title>
+<meta name="description" content="Make a countdown to any date in seconds: days, hours and minutes left, plus how many sleeps, weekdays and weekends until then. Save several and share one as a link.">
+<meta name="theme-color" content="#f3ede2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DayCount: Countdown to Any Date">
+<meta property="og:description" content="Days, sleeps, weekdays and weekends until the thing you're waiting for. Save it, share it as a link.">
+<meta property="og:image" content="https://www.dssass.com/DayCount/og.png">
+<meta property="og:url" content="https://www.dssass.com/DayCount/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DayCount: Countdown to Any Date">
+<meta name="twitter:description" content="Days, sleeps, weekdays and weekends until the thing you're waiting for. Save it, share it as a link.">
+<meta name="twitter:image" content="https://www.dssass.com/DayCount/og.png">
+<link rel="icon" href="https://www.dssass.com/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3ede2; --paper2: #ebe3d4; --ink: #15233f; --mut: #6b6556; --gold: #d99a1e; --rust: #b4532a;
+    --card: #fffdf8; --line: #ddd3c0; --tile: #15233f;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "DM Sans", "Noto Sans TC", system-ui, sans-serif; overflow-x: hidden;
+    background-image: radial-gradient(rgba(21,35,63,.06) 1px, transparent 1px); background-size: 18px 18px; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "DM Sans", system-ui, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 14px 16px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; }
+  .home svg { width: 18px; height: 18px; }
+  .lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 8px; padding: 2px; gap: 2px; background: var(--card); }
+  .lang button { border: 0; background: transparent; font: 700 13px/1 "DM Sans", "Noto Sans TC", sans-serif; padding: 6px 11px; border-radius: 6px; cursor: pointer; }
+  .lang button.on { background: var(--ink); color: var(--paper); }
+
+  .serif { font-family: "Fraunces", "Noto Serif TC", Georgia, serif; }
+  html[lang="zh-TW"] .serif { font-family: "Noto Serif TC", "Fraunces", serif; }
+  .kick { margin: 18px 0 2px; font: 700 12px/1 "DM Sans", "Noto Sans TC", sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--rust); }
+  h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 7vw, 46px); line-height: 1.05; letter-spacing: -.01em; }
+
+  .stage { margin-top: 14px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 6px; box-shadow: 6px 6px 0 var(--ink); padding: 18px 16px 18px; position: relative; overflow: hidden; }
+  .stage:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(90deg, var(--gold) 0 18px, var(--ink) 18px 36px); }
+  .evname { font-weight: 800; font-size: clamp(24px, 6vw, 38px); line-height: 1.1; margin: 4px 0 2px; word-break: break-word; }
+  .evdate { color: var(--mut); font-size: 14px; }
+  .flips { display: flex; gap: 6px; margin: 16px 0 6px; flex-wrap: nowrap; align-items: flex-end; max-width: 100%; }
+  .unit { text-align: center; }
+  .tile { position: relative; background: var(--tile); color: #fbf6ea; border-radius: 8px; min-width: 0; padding: 9px 8px 7px; font: 800 clamp(26px, 7vw, 54px)/1 "Fraunces", serif; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; }
+  .tile:after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: rgba(243,237,226,.18); }
+  .unit.big .tile { font-size: clamp(44px, 14vw, 104px); padding: 10px 12px 8px; background: var(--rust); }
+  .unit.big { margin-right: 4px; }
+  .unit small { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); }
+  html[lang="zh-TW"] .unit small { letter-spacing: .04em; font-size: 13px; }
+  .colon { font: 800 clamp(22px, 5vw, 40px)/1 "Fraunces", serif; color: var(--line); padding-bottom: 30px; }
+  .mode { display: inline-block; font-size: 13px; font-weight: 700; background: var(--paper2); border-radius: 99px; padding: 3px 10px; color: var(--ink); }
+
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  @media (min-width: 720px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fact { border-top: 2px solid var(--ink); padding-top: 8px; min-width: 0; }
+  .fact b { display: block; font: 800 28px/1.05 "Fraunces", serif; font-variant-numeric: tabular-nums lining-nums; }
+  .fact span { display: block; font-size: 13px; color: var(--mut); line-height: 1.3; margin-top: 2px; }
+
+  .dots-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+  .dots-h h2 { margin: 0; font-size: 18px; }
+  .legend { display: flex; gap: 12px; font-size: 12px; color: var(--mut); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .dots { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+  @media (min-width: 720px) { .dots { grid-template-columns: repeat(28, minmax(0, 1fr)); } }
+  .dots i { aspect-ratio: 1; border-radius: 3px; background: #c9d1e0; }
+  .dots i.we { background: var(--gold); }
+  .dots i.end { background: var(--rust); }
+  .dots-more { font-size: 13px; color: var(--mut); margin-top: 6px; }
+
+  .panel { margin-top: 18px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 820px) { .panel { grid-template-columns: 1.2fr 1fr; align-items: start; } }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; }
+  .box h2 { margin: 0 0 10px; font-size: 20px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+  input[type=text], input[type=date], input[type=time] { width: 100%; border: 1.5px solid var(--line); background: #fff; border-radius: 6px; padding: 10px 11px; font-size: 16px; min-width: 0; }
+  input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--ink); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { border: 1px solid var(--ink); background: transparent; border-radius: 99px; padding: 6px 11px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .chip:hover { background: var(--paper2); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .btn { border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 14px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .btn.alt { background: transparent; color: var(--ink); }
+  .btn svg { width: 18px; height: 18px; }
+  .saved { list-style: none; padding: 0; margin: 0; }
+  .saved li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .saved .go { flex: 1; min-width: 0; text-align: left; background: none; border: 0; cursor: pointer; padding: 0; }
+  .saved .go b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .saved .go span { font-size: 13px; color: var(--mut); }
+  .saved .num { font: 800 22px/1 "Fraunces", serif; font-variant-numeric: tabular-nums; }
+  .saved .x { border: 0; background: none; cursor: pointer; color: var(--mut); padding: 4px; display: grid; place-items: center; }
+  .saved .x svg { width: 16px; height: 16px; }
+  .empty { color: var(--mut); font-size: 14px; }
+  footer { margin-top: 24px; font-size: 13px; color: var(--mut); border-top: 1px solid var(--line); padding-top: 14px; }
+  footer a { color: var(--ink); }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 30px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 6px; font-size: 14px; opacity: 0; pointer-events: none; transition: .25s; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button>
+    </div>
+  </header>
+
+  <p class="kick" data-i="kick"></p>
+  <h1 class="serif" data-i="h1"></h1>
+
+  <section class="stage" aria-live="off">
+    <span class="mode" id="mode"></span>
+    <div class="evname serif" id="evname"></div>
+    <div class="evdate" id="evdate"></div>
+    <div class="flips">
+      <div class="unit big"><div class="tile" id="fD">0</div><small id="lD"></small></div>
+      <div class="unit"><div class="tile" id="fH">00</div><small id="lH"></small></div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit"><div class="tile" id="fM">00</div><small id="lM"></small></div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit"><div class="tile" id="fS">00</div><small id="lS"></small></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b id="xSleeps">0</b><span id="tSleeps"></span></div>
+      <div class="fact"><b id="xWeeks">0</b><span id="tWeeks"></span></div>
+      <div class="fact"><b id="xWork">0</b><span id="tWork"></span></div>
+      <div class="fact"><b id="xWe">0</b><span id="tWe"></span></div>
+    </div>
+    <div class="dots-h">
+      <h2 class="serif" data-i="dotsH"></h2>
+      <div class="legend"><span><i style="background:#c9d1e0"></i><span data-i="lgWd"></span></span><span><i style="background:#d99a1e"></i><span data-i="lgWe"></span></span><span><i style="background:#b4532a"></i><span data-i="lgEnd"></span></span></div>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="dots-more" id="dotsMore"></div>
+  </section>
+
+  <div class="panel">
+    <section class="box">
+      <h2 class="serif" data-i="makeH"></h2>
+      <label for="inName" data-i="nameL"></label>
+      <input type="text" id="inName" maxlength="60" autocomplete="off">
+      <div class="two">
+        <div><label for="inDate" data-i="dateL"></label><input type="date" id="inDate"></div>
+        <div><label for="inTime" data-i="timeL"></label><input type="time" id="inTime" value="00:00"></div>
+      </div>
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-p="ny" data-i="pNY"></button>
+        <button type="button" class="chip" data-p="xmas" data-i="pXmas"></button>
+        <button type="button" class="chip" data-p="fri" data-i="pFri"></button>
+        <button type="button" class="chip" data-p="d100" data-i="p100"></button>
+        <button type="button" class="chip" data-p="bday" data-i="pBday"></button>
+      </div>
+      <div class="acts">
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-i="share"></span></button>
+        <button type="button" class="btn alt" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span data-i="save"></span></button>
+      </div>
+    </section>
+    <section class="box">
+      <h2 class="serif" data-i="savedH"></h2>
+      <ul class="saved" id="saved"></ul>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i="how"></p>
+    <p data-i="priv"></p>
+    <p><a href="https://www.dssass.com/privacy/" data-i="privacy"></a> · <a href="https://www.dssass.com/">dssass.com</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+    en: {
+      title: "DayCount: Countdown to Any Date, Shareable | dssass.com",
+      desc: "Make a countdown to any date in seconds: days, hours and minutes left, plus how many sleeps, weekdays and weekends until then. Save several and share one as a link.",
+      kick: "Countdown to anything", h1: "How long until…",
+      until: "Counting down", since: "Already happened · counting up",
+      d: function (n) { return n === 1 ? "day" : "days"; }, h: "hours", m: "min", s: "sec",
+      sleeps: function (n) { return n === 1 ? "sleep to go" : "sleeps to go"; },
+      sleepsPast: "days since",
+      weeks: function (w, d) { return "weeks" + (d ? " + " + d + (d === 1 ? " day" : " days") : ""); },
+      work: "weekdays in between (Mon–Fri)", we: function (n) { return n === 1 ? "weekend in between" : "weekends in between"; },
+      dotsH: "Every day until then", lgWd: "weekday", lgWe: "Sat / Sun", lgEnd: "the day",
+      dotsMore: function (n) { return "Showing the first 364 days; " + n.toLocaleString("en-US") + " more after that."; },
+      dotsPast: "The date has passed, so there are no days left to draw.",
+      makeH: "Make your own", nameL: "What are you waiting for?", dateL: "Date", timeL: "Time (optional)",
+      namePh: "e.g. Summer trip to Japan",
+      pNY: "New Year", pXmas: "Christmas", pFri: "Next Friday", p100: "100 days from now", pBday: "My birthday",
+      nyName: "New Year's Day", xmasName: "Christmas", friName: "Friday", d100Name: "100 days from today", bdayName: "My birthday",
+      bdayAsk: "Pick your birthday in the date box (any year). The countdown jumps to the next one.",
+      defName: "My countdown",
+      share: "Copy share link", save: "Save on this device",
+      savedH: "Saved countdowns", none: "Nothing saved yet. Saved countdowns stay only in this browser.",
+      left: "left", ago: "ago", del: "Delete",
+      saved: "Saved", removed: "Removed", copied: "Link copied. Anyone who opens it sees this countdown.",
+      copyFail: "Couldn't copy. Here's the link:", shareText: function (n, d) { return d >= 0 ? d + (d === 1 ? " day" : " days") + " until " + n + ":" : n + " was " + (-d) + " days ago:"; },
+      noStore: "This browser won't let the page save. Use the share link instead.",
+      how: "Days are counted by calendar date in your own time zone. “Sleeps” is the number of nights left; weekdays and weekends count only the full days in between, not today or the day itself.",
+      priv: "Nothing is sent anywhere. Saved countdowns and your language choice stay in this browser only; a share link carries the name and date in the URL.",
+      privacy: "Privacy", toggle: "Language", locale: "en-US"
+    },
+    zh: {
+      title: "DayCount 倒數日：任何日子的倒數計時，可分享 | dssass.com",
+      desc: "幾秒做好一個倒數計時：還有幾天、幾小時、幾分鐘，還要睡幾覺、隔幾個週末、幾個上班日。可以存好幾個，也能用連結分享。",
+      kick: "什麼都能倒數", h1: "還有多久…",
+      until: "倒數中", since: "已經過了・正在累計",
+      d: function () { return "天"; }, h: "時", m: "分", s: "秒",
+      sleeps: function () { return "還要睡幾覺"; },
+      sleepsPast: "已經過了幾天",
+      weeks: function (w, d) { return "週" + (d ? "又 " + d + " 天" : ""); },
+      work: "中間的上班日（週一到週五）", we: function () { return "中間的週末"; },
+      dotsH: "到那天之前的每一天", lgWd: "平日", lgWe: "週六日", lgEnd: "當天",
+      dotsMore: function (n) { return "只畫出前 364 天，之後還有 " + n.toLocaleString("zh-TW") + " 天。"; },
+      dotsPast: "日子已經過了，沒有剩下的天數可以畫。",
+      makeH: "做一個自己的", nameL: "你在等什麼？", dateL: "日期", timeL: "時間（可不填）",
+      namePh: "例如：暑假去日本",
+      pNY: "元旦", pXmas: "聖誕節", pFri: "這個星期五", p100: "100 天後", pBday: "我的生日",
+      nyName: "元旦", xmasName: "聖誕節", friName: "星期五", d100Name: "今天起第 100 天", bdayName: "我的生日",
+      bdayAsk: "在日期欄選你的生日（年份隨便），會自動跳到下一個生日。",
+      defName: "我的倒數",
+      share: "複製分享連結", save: "存在這台裝置",
+      savedH: "已儲存的倒數", none: "還沒有儲存的倒數。儲存的內容只會留在這個瀏覽器。",
+      left: "天後", ago: "天前", del: "刪除",
+      saved: "已儲存", removed: "已刪除", copied: "已複製連結，打開的人會看到同一個倒數。",
+      copyFail: "沒辦法複製，連結在這裡：", shareText: function (n, d) { return d >= 0 ? "距離「" + n + "」還有 " + d + " 天：" : "「" + n + "」已經過了 " + (-d) + " 天："; },
+      noStore: "這個瀏覽器不讓網頁儲存，請改用分享連結。",
+      how: "天數依你所在時區的日曆日期計算。「睡幾覺」是剩下的夜晚數；上班日和週末只算中間完整的日子，不含今天和當天。",
+      priv: "不會傳送任何資料。儲存的倒數和語言選擇只留在這個瀏覽器；分享連結會把名稱和日期放在網址裡。",
+      privacy: "隱私權", toggle: "語言", locale: "zh-TW"
+    }
+  };
+
+  var LKEY = "dssass-daycount-lang", SKEY = "dssass-daycount-saved";
+  var lang = "en";
+  var ev = { n: "", d: "", t: "00:00", preset: "" };
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+  var toastT;
+  function toast(msg) { var el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2600); }
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function ymd(dt) { return dt.getFullYear() + "-" + pad(dt.getMonth() + 1) + "-" + pad(dt.getDate()); }
+  function parseD(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return null; var d = new Date(+m[1], +m[2] - 1, +m[3]); return isNaN(d) ? null : d; }
+  function validT(s) { return /^([01]\d|2[0-3]):[0-5]\d$/.test(s || ""); }
+  function dayIndex(dt) { return Math.round(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate()) / 86400000); }
+
+  /* Calendar maths: calendar-day difference, weekdays and weekend count strictly between today and target */
+  function calc(today, target) {
+    var a = dayIndex(today), b = dayIndex(target), days = b - a;
+    var work = 0, sats = 0;
+    if (days > 1) {
+      for (var i = a + 1; i < b; i++) { var wd = new Date(i * 86400000).getUTCDay(); if (wd === 6) sats++; if (wd >= 1 && wd <= 5) work++; }
+    }
+    return { days: days, work: work, weekends: sats };
+  }
+  window.__dc = { calc: function (a, b) { return calc(parseD(a), parseD(b)); } };
+
+  function defaultEvent() { var n = new Date(); return { n: "", d: (n.getFullYear() + 1) + "-01-01", t: "00:00", preset: "ny" }; }
+
+  function nextOf(month, day, base) { var y = base.getFullYear(), c = new Date(y, month, day); if (dayIndex(c) < dayIndex(base)) c = new Date(y + 1, month, day); return c; }
+  function preset(p) {
+    var t = T(), now = new Date(), d;
+    if (p === "ny") d = new Date(now.getFullYear() + 1, 0, 1);
+    else if (p === "xmas") d = nextOf(11, 25, now);
+    else if (p === "fri") { var add = (5 - now.getDay() + 7) % 7; if (add === 0) add = 7; d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add); }
+    else if (p === "d100") d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 100);
+    else if (p === "bday") { ev.preset = "bday"; ev.n = ""; $("inName").value = ""; toast(t.bdayAsk); try { $("inDate").focus(); if ($("inDate").showPicker) $("inDate").showPicker(); } catch (e) { /* ignore */ } render(); return; }
+    ev = { n: "", d: ymd(d), t: "00:00", preset: p };
+    $("inName").value = ""; $("inDate").value = ev.d; $("inTime").value = ev.t;
+    render();
+  }
+  function presetName(p) { var t = T(); return { ny: t.nyName, xmas: t.xmasName, fri: t.friName, d100: t.d100Name, bday: t.bdayName }[p] || ""; }
+  function evName() { return (ev.n || "").trim() || presetName(ev.preset) || T().defName; }
+
+  function targetDate() {
+    var d = parseD(ev.d); if (!d) return null;
+    var tt = validT(ev.t) ? ev.t.split(":") : ["00", "00"];
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate(), +tt[0], +tt[1], 0);
+  }
+
+  var lastDots = "";
+  function render() {
+    var t = T(), tgt = targetDate(), now = new Date();
+    if (!tgt) { ev = defaultEvent(); tgt = targetDate(); }
+    var loc = t.locale;
+    $("evname").textContent = evName();
+    var dateStr = tgt.toLocaleDateString(loc, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    if (ev.t && ev.t !== "00:00") dateStr += " · " + tgt.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+    $("evdate").textContent = dateStr;
+
+    var diff = tgt - now, past = diff < 0, ad = Math.abs(diff);
+    var D = Math.floor(ad / 86400000), H = Math.floor(ad / 3600000) % 24, M = Math.floor(ad / 60000) % 60, S = Math.floor(ad / 1000) % 60;
+    $("mode").textContent = past ? t.since : t.until;
+    $("fD").textContent = D.toLocaleString(loc); $("fH").textContent = pad(H); $("fM").textContent = pad(M); $("fS").textContent = pad(S);
+    $("lD").textContent = t.d(D); $("lH").textContent = t.h; $("lM").textContent = t.m; $("lS").textContent = t.s;
+
+    var c = calc(now, tgt), days = c.days;
+    if (days >= 0) { $("xSleeps").textContent = days.toLocaleString(loc); $("tSleeps").textContent = t.sleeps(days); }
+    else { $("xSleeps").textContent = (-days).toLocaleString(loc); $("tSleeps").textContent = t.sleepsPast; }
+    var ab = Math.abs(days);
+    $("xWeeks").textContent = Math.floor(ab / 7).toLocaleString(loc); $("tWeeks").textContent = t.weeks(Math.floor(ab / 7), ab % 7);
+    $("xWork").textContent = c.work.toLocaleString(loc); $("tWork").textContent = t.work;
+    $("xWe").textContent = c.weekends.toLocaleString(loc); $("tWe").textContent = t.we(c.weekends);
+
+    var key = lang + "|" + dayIndex(now) + "|" + ev.d;
+    if (key !== lastDots) {
+      lastDots = key;
+      var box = $("dots"), html = "", base = dayIndex(now), cap = 364;
+      if (days <= 0) { box.innerHTML = ""; $("dotsMore").textContent = days < 0 ? t.dotsPast : ""; if (days === 0) box.innerHTML = '<i class="end"></i>'; }
+      else {
+        var shown = Math.min(days, cap);
+        for (var i = 1; i <= shown; i++) {
+          var wd = new Date((base + i) * 86400000).getUTCDay();
+          html += i === days ? '<i class="end"></i>' : (wd === 0 || wd === 6 ? '<i class="we"></i>' : "<i></i>");
+        }
+        box.innerHTML = html;
+        $("dotsMore").textContent = days > cap ? t.dotsMore(days - cap) : "";
+      }
+    }
+  }
+
+  function readSaved() { try { var a = JSON.parse(lsGet(SKEY) || "[]"); return Array.isArray(a) ? a.filter(function (x) { return x && parseD(x.d); }).slice(0, 30) : []; } catch (e) { return []; } }
+  var DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function renderSaved() {
+    var t = T(), list = readSaved(), ul = $("saved");
+    if (!list.length) { ul.innerHTML = '<li class="empty">' + esc(t.none) + "</li>"; return; }
+    var now = new Date();
+    ul.innerHTML = list.map(function (x, i) {
+      var d = parseD(x.d), dd = calc(now, d).days;
+      var nm = (x.n || "").trim() || presetName(x.p) || t.defName;
+      return '<li><button type="button" class="go" data-i2="' + i + '"><b>' + esc(nm) + "</b><span>" + esc(d.toLocaleDateString(t.locale, { year: "numeric", month: "short", day: "numeric" })) + "</span></button>" +
+        '<span class="num">' + Math.abs(dd).toLocaleString(t.locale) + '</span><span style="font-size:12px;color:var(--mut)">' + (dd >= 0 ? t.left : t.ago) + "</span>" +
+        '<button type="button" class="x" data-del="' + i + '" aria-label="' + esc(t.del) + '">' + DEL + "</button></li>";
+    }).join("");
+  }
+  $("saved").addEventListener("click", function (e) {
+    var g = e.target.closest("[data-i2]"), x = e.target.closest("[data-del]"), list = readSaved();
+    if (x) { list.splice(+x.getAttribute("data-del"), 1); lsSet(SKEY, JSON.stringify(list)); renderSaved(); toast(T().removed); return; }
+    if (g) { var it = list[+g.getAttribute("data-i2")]; if (!it) return; ev = { n: it.n || "", d: it.d, t: validT(it.t) ? it.t : "00:00", preset: it.p || "" }; syncInputs(); lastDots = ""; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  $("save").addEventListener("click", function () {
+    var list = readSaved();
+    var item = { n: (ev.n || "").trim() || evName(), d: ev.d, t: ev.t, p: ev.preset };
+    list = list.filter(function (x) { return !(x.n === item.n && x.d === item.d && (x.t || "00:00") === item.t); });
+    list.unshift(item);
+    if (lsSet(SKEY, JSON.stringify(list.slice(0, 30)))) { renderSaved(); toast(T().saved); } else toast(T().noStore);
+  });
+
+  function shareUrl() {
+    var u = new URL("https://www.dssass.com/DayCount/");
+    if ((ev.n || "").trim()) u.searchParams.set("n", ev.n.trim()); else if (ev.preset) u.searchParams.set("p", ev.preset); else u.searchParams.set("n", evName());
+    u.searchParams.set("d", ev.d);
+    if (ev.t && ev.t !== "00:00") u.searchParams.set("t", ev.t);
+    u.searchParams.set("lang", lang);
+    return u.toString();
+  }
+  $("share").addEventListener("click", function () {
+    var t = T(), url = shareUrl(), dd = calc(new Date(), targetDate()).days, txt = t.shareText(evName(), dd) + " " + url;
+    function fallback() { toast(t.copyFail + " " + url); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(t.copied); }, fallback);
+    else fallback();
+  });
+
+  function syncInputs() { $("inName").value = ev.n || ""; $("inDate").value = ev.d; $("inTime").value = ev.t || "00:00"; }
+  $("inName").addEventListener("input", function () { ev.n = this.value; render(); });
+  $("inDate").addEventListener("change", function () {
+    var d = parseD(this.value); if (!d) return;
+    if (ev.preset === "bday") { var nx = nextOf(d.getMonth(), d.getDate(), new Date()); ev.d = ymd(nx); this.value = ev.d; }
+    else { ev.d = this.value; if (!ev.n) ev.preset = ""; }
+    lastDots = ""; render();
+  });
+  $("inTime").addEventListener("change", function () { ev.t = validT(this.value) ? this.value : "00:00"; render(); });
+  $("chips").addEventListener("click", function (e) { var b = e.target.closest("[data-p]"); if (b) { lastDots = ""; preset(b.getAttribute("data-p")); } });
+
+  function initLang() {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  }
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var v = t[el.getAttribute("data-i")]; if (typeof v === "string") el.textContent = v; });
+    $("inName").placeholder = t.namePh;
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    document.querySelector(".lang").setAttribute("aria-label", t.toggle);
+    lastDots = ""; render(); renderSaved();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+
+  function initEvent() {
+    var d = qp("d");
+    if (d && parseD(d)) { var n = qp("n") || ""; var pp = qp("p"); ev = { n: n.slice(0, 60), d: d, t: validT(qp("t")) ? qp("t") : "00:00", preset: /^(ny|xmas|fri|d100|bday)$/.test(pp || "") ? pp : "" }; }
+    else ev = defaultEvent();
+    syncInputs();
+  }
+
+  initLang(); initEvent(); applyLang();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

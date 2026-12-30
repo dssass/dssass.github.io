@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoanPlan: Loan Payment &amp; Amortization Calculator | dssass.com</title>
+<meta name="description" content="See your monthly payment, total interest and payoff date for any loan. Compare equal-payment vs equal-principal, add an interest-only period or extra payments, and share the result.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LoanPlan: Loan Payment &amp; Amortization Calculator">
+<meta property="og:description" content="Monthly payment, total interest, two repayment methods side by side, and how much extra payments save.">
+<meta property="og:image" content="https://www.dssass.com/LoanPlan/og.png">
+<meta property="og:url" content="https://www.dssass.com/LoanPlan/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3efe4; --card: #fbf9f3; --ink: #1d2b24; --muted: #5d6b63; --line: #d6cfbd;
+    --green: #1f5c45; --green2: #2f7d5f; --gold: #b8862b; --gold2: #e7c77d; --red: #a5432c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif; overflow-x: hidden;
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(31,92,69,.05) 27px 28px); }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "IBM Plex Sans", system-ui, sans-serif; }
+  .serif { font-family: "Libre Caslon Text", "Noto Serif TC", Georgia, serif; }
+  html[lang="zh-TW"] .serif { font-family: "Noto Serif TC", "Libre Caslon Text", serif; font-weight: 900; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0; }
+  .home { display: inline-flex; align-items: center; gap: 6px; color: var(--green); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 1.5px solid var(--green); border-radius: 999px; padding: 2px; background: var(--card); }
+  .lang button { border: 0; background: transparent; color: var(--green); font: 600 13px/1 "IBM Plex Sans", "Noto Sans TC", sans-serif; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .lang button.on { background: var(--green); color: #fff; }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.08; margin: 4px 0 6px; letter-spacing: -.01em; }
+  .lede { color: var(--muted); margin: 0 0 16px; max-width: 640px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 360px 1fr; align-items: start; } .inputs { position: sticky; top: 12px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+  .field { margin-bottom: 14px; }
+  .field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; font-size: 13px; color: var(--ink); margin-bottom: 6px; }
+  .field label small { font-weight: 400; color: var(--muted); font-size: 12px; text-align: right; }
+  .inrow { display: flex; align-items: center; gap: 8px; }
+  input[type=number], input[type=text] { width: 100%; min-width: 0; font: 600 18px "IBM Plex Mono", monospace; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+  input:focus { outline: 2px solid var(--gold2); border-color: var(--gold); }
+  .unit { font: 500 13px "IBM Plex Mono", monospace; color: var(--muted); white-space: nowrap; }
+  input[type=range] { width: 100%; accent-color: var(--green); margin: 6px 0 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: #ebe5d5; padding: 4px; border-radius: 10px; }
+  .seg button { border: 0; background: transparent; padding: 9px 6px; border-radius: 8px; font: 600 13px/1.25 inherit; font-family: inherit; color: var(--muted); cursor: pointer; }
+  .seg button.on { background: var(--green); color: #fff; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--green); background: var(--green); color: #fff; padding: 9px 14px; border-radius: 10px; font: 600 14px inherit; font-family: inherit; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--green); }
+  .btn svg { width: 16px; height: 16px; }
+  .hero { background: var(--green); color: #fff; border-radius: 14px; padding: 18px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border: 22px solid rgba(231,199,125,.18); border-radius: 50%; }
+  .hero .k { font-size: 13px; opacity: .85; }
+  .hero .big { font: 600 clamp(34px, 8vw, 50px)/1.1 "IBM Plex Mono", monospace; letter-spacing: -.02em; margin: 2px 0 4px; word-break: break-all; }
+  .hero .sub { font-size: 13px; opacity: .9; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .stat .k { font-size: 12px; color: var(--muted); }
+  .stat .v { font: 600 17px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+  h2 { font-size: 21px; margin: 0 0 4px; }
+  .sec { margin-top: 16px; }
+  .cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .cmpc { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
+  .cmpc.sel { border-color: var(--green); background: #eef4ef; }
+  .cmpc h3 { font-size: 14px; margin: 0 0 6px; }
+  .cmpc dl { margin: 0; display: grid; gap: 4px; }
+  .cmpc dt { font-size: 11px; color: var(--muted); }
+  .cmpc dd { margin: 0 0 4px; font: 600 15px "IBM Plex Mono", monospace; overflow-wrap: anywhere; }
+  .verdict { margin-top: 10px; padding: 10px 12px; background: #fff6df; border-left: 4px solid var(--gold); border-radius: 6px; font-size: 14px; }
+  .chartbox { margin-top: 8px; }
+  #chart { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  #chart .bar { cursor: pointer; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .readout { margin-top: 8px; font-size: 13px; background: #fff; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; min-height: 40px; }
+  .tablewrap { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 10px; text-align: right; white-space: nowrap; }
+  th { position: sticky; top: 0; background: #ebe5d5; font-weight: 600; font-size: 12px; }
+  td:first-child, th:first-child { text-align: left; }
+  tbody tr:nth-child(even) { background: #faf7ef; }
+  tr.grace td { color: var(--gold); }
+  details summary { cursor: pointer; font-weight: 600; color: var(--green); padding: 6px 0; }
+  .save { color: var(--green2); font-weight: 600; }
+  footer { margin: 28px 0 40px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--green); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; transition: .25s; pointer-events: none; max-width: calc(100% - 32px); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .err { color: var(--red); font-size: 12px; margin-top: 4px; min-height: 0; }
+  .mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--green); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgba(0,0,0,.15); transform: translateY(110%); transition: transform .25s; }
+  .mbar.show { transform: none; }
+  .mbar .k { font-size: 12px; opacity: .85; display: block; }
+  .mbar .v { font: 600 18px "IBM Plex Mono", monospace; }
+  .mbar .r { text-align: right; }
+  @media (max-width: 899px) { body { padding-bottom: 72px; } }
+  @media (min-width: 900px) { .mbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="home">dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+  </header>
+
+  <h1 class="serif" data-i="title">LoanPlan</h1>
+  <p class="lede" data-i="lede">Monthly payment, total interest and payoff date for any loan, with both repayment methods side by side.</p>
+
+  <div class="grid">
+    <section class="card inputs" aria-labelledby="inh">
+      <h2 id="inh" class="serif" style="font-size:18px;margin-bottom:12px" data-i="inTitle">Your loan</h2>
+      <div class="field">
+        <label for="amt"><span data-i="amt">Loan amount</span><small id="amtWords"></small></label>
+        <input id="amt" type="text" inputmode="numeric" autocomplete="off">
+        <div class="err" id="amtErr"></div>
+      </div>
+      <div class="field">
+        <label for="rate"><span data-i="rate">Annual interest rate</span></label>
+        <div class="inrow"><input id="rate" type="number" step="0.01" min="0" max="40" inputmode="decimal"><span class="unit">%</span></div>
+        <input id="rateR" type="range" min="0" max="15" step="0.05" aria-label="rate">
+      </div>
+      <div class="field">
+        <label for="yrs"><span data-i="yrs">Term</span></label>
+        <div class="inrow"><input id="yrs" type="number" step="1" min="1" max="50" inputmode="numeric"><span class="unit" data-i="yrsU">years</span></div>
+        <input id="yrsR" type="range" min="1" max="40" step="1" aria-label="years">
+      </div>
+      <div class="field">
+        <label for="grace"><span data-i="grace">Interest-only period</span><small data-i="graceS">optional</small></label>
+        <div class="inrow"><input id="grace" type="number" step="1" min="0" max="10" inputmode="numeric"><span class="unit" data-i="yrsU">years</span></div>
+        <div class="hint" data-i="graceH">Pay only interest at first, then repay the principal over the remaining years.</div>
+      </div>
+      <div class="field">
+        <label for="extra"><span data-i="extra">Extra principal each month</span><small data-i="graceS">optional</small></label>
+        <input id="extra" type="text" inputmode="numeric" autocomplete="off">
+        <div class="hint" data-i="extraH">Added on top of the normal payment once repayment starts.</div>
+      </div>
+      <div class="field">
+        <label><span data-i="method">Repayment method</span></label>
+        <div class="seg" role="group"><button type="button" data-m="ep" data-i="mEP">Equal payments</button><button type="button" data-m="pp" data-i="mPP">Equal principal</button></div>
+        <div class="hint" id="mHint"></div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span data-i="share">Copy share link</span></button>
+        <button class="btn ghost" id="reset" type="button" data-i="reset">Reset</button>
+      </div>
+    </section>
+
+    <section aria-live="polite">
+      <div class="hero">
+        <div class="k" id="heroK"></div>
+        <div class="big" id="heroV"></div>
+        <div class="sub" id="heroS"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="k" data-i="sInt">Total interest</div><div class="v" id="sInt"></div></div>
+        <div class="stat"><div class="k" data-i="sTot">Total repaid</div><div class="v" id="sTot"></div></div>
+        <div class="stat"><div class="k" data-i="sEnd">Paid off after</div><div class="v" id="sEnd"></div></div>
+        <div class="stat"><div class="k" data-i="sRatio">Interest / amount</div><div class="v" id="sRatio"></div></div>
+      </div>
+      <div class="verdict" id="extraNote" hidden></div>
+
+      <div class="card sec">
+        <h2 class="serif" data-i="cmpT">Two ways to repay</h2>
+        <div class="cmp">
+          <div class="cmpc" id="cEP"><h3 data-i="mEP">Equal payments</h3><dl>
+            <dt data-i="dFirst">First payment</dt><dd id="epFirst"></dd>
+            <dt data-i="dLast">Last payment</dt><dd id="epLast"></dd>
+            <dt data-i="sInt">Total interest</dt><dd id="epInt"></dd></dl></div>
+          <div class="cmpc" id="cPP"><h3 data-i="mPP">Equal principal</h3><dl>
+            <dt data-i="dFirst">First payment</dt><dd id="ppFirst"></dd>
+            <dt data-i="dLast">Last payment</dt><dd id="ppLast"></dd>
+            <dt data-i="sInt">Total interest</dt><dd id="ppInt"></dd></dl></div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <div class="card sec">
+        <h2 class="serif" data-i="chT">Where each year's money goes</h2>
+        <div class="chartbox"><svg id="chart" viewBox="0 0 640 260" role="img"></svg></div>
+        <div class="legend"><span><i style="background:var(--green)"></i><span data-i="lgP">Principal</span></span><span><i style="background:var(--gold2)"></i><span data-i="lgI">Interest</span></span><span><i style="background:var(--red);height:3px"></i><span data-i="lgB">Balance left</span></span></div>
+        <div class="readout" id="readout"></div>
+        <details class="sec"><summary data-i="tblT">Year-by-year table</summary>
+          <div class="tablewrap"><table><thead><tr><th data-i="thY">Year</th><th data-i="lgP">Principal</th><th data-i="lgI">Interest</th><th data-i="thPay">Paid</th><th data-i="lgB">Balance left</th></tr></thead><tbody id="tbody"></tbody></table></div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i="note">Estimates only. Payments are calculated monthly with interest = remaining balance × annual rate ÷ 12, and are not rounded to the cent. Real loans may differ because of fees, rate changes, insurance or the lender's rounding rules.</p>
+    <p><span data-i="src">Sources:</span> <a href="https://www.money101.com.tw/blog/%E6%88%BF%E8%B2%B8-%E6%88%BF%E8%B2%B8%E8%A9%A6%E7%AE%97-%E6%9C%88%E4%BB%98%E9%87%91-%E6%88%BF%E5%B1%8B%E8%B2%B8%E6%AC%BE" target="_blank" rel="noopener" data-i="src1">Money101: equal-payment and equal-principal formulas (Chinese)</a> · <a href="https://en.wikipedia.org/wiki/Amortization_calculator" target="_blank" rel="noopener" data-i="src2">Wikipedia: Amortization calculator</a></p>
+    <p data-i="priv">Nothing is sent anywhere. Your language choice stays in this browser; a share link carries the numbers in the URL.</p>
+  </footer>
+</div>
+<div class="mbar" id="mbar" aria-hidden="true"><div><span class="k" id="mbK"></span><span class="v" id="mbV"></span></div><div class="r"><span class="k" data-i="sInt">Total interest</span><span class="v" id="mbI"></span></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+    en: {
+      docTitle: "LoanPlan: Loan Payment & Amortization Calculator | dssass.com",
+      docDesc: "See your monthly payment, total interest and payoff date for any loan. Compare equal-payment vs equal-principal, add an interest-only period or extra payments, and share the result.",
+      home: "dssass.com", title: "LoanPlan",
+      lede: "Monthly payment, total interest and payoff date for any loan, with both repayment methods side by side.",
+      inTitle: "Your loan", amt: "Loan amount", rate: "Annual interest rate", yrs: "Term", yrsU: "years",
+      grace: "Interest-only period", graceS: "optional",
+      graceH: "Pay only interest at first, then repay the principal over the remaining years. (In Taiwan this is the mortgage “grace period”.)",
+      extra: "Extra principal each month", extraH: "Added on top of the normal payment once repayment starts.",
+      method: "Repayment method", mEP: "Equal payments", mPP: "Equal principal",
+      hEP: "Same payment every month. The standard mortgage in most countries.",
+      hPP: "Same principal every month plus interest on what is left. Starts higher, shrinks every month.",
+      share: "Copy share link", reset: "Reset",
+      heroEP: "Monthly payment", heroPP: "First monthly payment",
+      heroGrace: function (g, p) { return "Interest only for the first " + g + ": " + p + " a month"; },
+      heroSubEP: function (n) { return "for " + n; },
+      heroSubPP: function (last, n) { return "falling to " + last + " by the end · " + n; },
+      sInt: "Total interest", sTot: "Total repaid", sEnd: "Paid off after", sRatio: "Interest / amount",
+      cmpT: "Two ways to repay", dFirst: "First payment", dLast: "Last payment",
+      verdict: function (d, pct) { return "Equal principal saves " + d + " in interest (" + pct + " less), but asks for more money in the early years."; },
+      verdictSame: "With a 0% rate both methods cost the same; only the payment pattern differs.",
+      extraNote: function (x, saved, t) { return "Paying an extra " + x + " a month saves " + saved + " in interest and finishes " + t + " sooner."; },
+      chT: "Where each year's money goes", lgP: "Principal", lgI: "Interest", lgB: "Balance left",
+      tblT: "Year-by-year table", thY: "Year", thPay: "Paid",
+      readHint: "Tap a bar to see that year.",
+      readout: function (y, p, i, b) { return "Year " + y + ": principal " + p + ", interest " + i + ", balance left " + b + "."; },
+      yr: function (n) { return n === 1 ? "1 year" : n + " years"; },
+      mo: function (n) { return n === 1 ? "1 month" : n + " months"; },
+      dur: function (y, m) { var s = []; if (y) s.push(y === 1 ? "1 yr" : y + " yrs"); if (m || !y) s.push(m === 1 ? "1 mo" : m + " mo"); return s.join(" "); },
+      words: function (v) { return ""; },
+      errAmt: "Enter an amount above 0.", errGrace: "The interest-only period must be shorter than the term.",
+      copied: "Link copied", copyFail: "Could not copy. The link is in the address bar.",
+      shareText: "My loan plan on LoanPlan",
+      note: "Estimates only. Payments are calculated monthly with interest = remaining balance × annual rate ÷ 12, and are not rounded to the cent. Real loans may differ because of fees, rate changes, insurance or the lender's rounding rules.",
+      src: "Sources:", src1: "Money101: equal-payment and equal-principal formulas (Chinese)", src2: "Wikipedia: Amortization calculator",
+      priv: "Nothing is sent anywhere. Your language choice stays in this browser; a share link carries the numbers in the URL.",
+      chartLabel: "Stacked bars of principal and interest paid each year, with a line for the remaining balance"
+    },
+    zh: {
+      docTitle: "貸款還款試算：每月要繳多少、總利息多少｜dssass.com",
+      docDesc: "輸入貸款金額、利率、年限，馬上算出每月還款、總利息和還清時間。本息平均攤還和本金平均攤還並排比較，可加寬限期和每月多還本金，結果可分享。",
+      home: "dssass.com", title: "貸款還款試算",
+      lede: "每月要繳多少、總共付多少利息、什麼時候還完，兩種攤還方式一次比較。",
+      inTitle: "你的貸款", amt: "貸款金額", rate: "年利率", yrs: "貸款年限", yrsU: "年",
+      grace: "寬限期", graceS: "選填",
+      graceH: "寬限期內只繳利息，之後在剩下的年限內攤還本金。",
+      extra: "每月多還本金", extraH: "開始還本金後，每月在應繳金額之外多還的錢。",
+      method: "攤還方式", mEP: "本息平均攤還", mPP: "本金平均攤還",
+      hEP: "每月繳一樣的金額，房貸最常見的方式。",
+      hPP: "每月還一樣的本金，再加上剩餘本金的利息。前期繳比較多，之後逐月變少。",
+      share: "複製分享連結", reset: "重設",
+      heroEP: "每月還款", heroPP: "第一個月還款",
+      heroGrace: function (g, p) { return "前 " + g + "寬限期只繳利息：每月 " + p; },
+      heroSubEP: function (n) { return "共 " + n; },
+      heroSubPP: function (last, n) { return "最後一期降到 " + last + "・共 " + n; },
+      sInt: "總利息", sTot: "總還款", sEnd: "還清時間", sRatio: "利息佔本金",
+      cmpT: "兩種攤還方式比一比", dFirst: "第一期", dLast: "最後一期",
+      verdict: function (d, pct) { return "本金平均攤還少付 " + d + " 利息（少 " + pct + "），但前幾年每月要繳比較多。"; },
+      verdictSame: "利率 0% 時兩種方式總額一樣，只差在每月金額的分配。",
+      extraNote: function (x, saved, t) { return "每月多還 " + x + "，可以省下 " + saved + " 利息，提早 " + t + "還清。"; },
+      chT: "每年的錢都繳去哪", lgP: "本金", lgI: "利息", lgB: "剩餘本金",
+      tblT: "逐年明細表", thY: "年", thPay: "繳款",
+      readHint: "點長條看那一年的明細。",
+      readout: function (y, p, i, b) { return "第 " + y + " 年：本金 " + p + "，利息 " + i + "，剩餘本金 " + b + "。"; },
+      yr: function (n) { return n + " 年"; },
+      mo: function (n) { return n + " 個月"; },
+      dur: function (y, m) { var s = ""; if (y) s += y + " 年"; if (m || !y) s += (s ? " " : "") + m + " 個月"; return s; },
+      words: function (v) { if (v >= 1e8) return "約 " + trim(v / 1e8) + " 億"; if (v >= 1e4) return "約 " + trim(v / 1e4) + " 萬"; return ""; },
+      errAmt: "請輸入大於 0 的金額。", errGrace: "寬限期必須比貸款年限短。",
+      copied: "已複製連結", copyFail: "無法自動複製，請直接複製網址列。",
+      shareText: "我的貸款試算結果",
+      note: "僅供估算。以每月計息：利息＝剩餘本金 × 年利率 ÷ 12，金額未四捨五入到元。實際貸款可能因手續費、利率調整、保險或銀行的進位規則而不同。",
+      src: "出處：", src1: "Money101：本息／本金平均攤還公式", src2: "Wikipedia：Amortization calculator（英文）",
+      priv: "資料不會上傳。語言選擇只存在這個瀏覽器；分享連結會把數字放在網址裡。",
+      chartLabel: "每年繳的本金與利息堆疊長條圖，以及剩餘本金折線"
+    }
+  };
+  function trim(x) { return (Math.round(x * 100) / 100).toString(); }
+
+  var LKEY = "dssass-loanplan-lang";
+  var lang = "en";
+  var DEF = { en: { a: 400000, r: 6.5, y: 30, g: 0, x: 0, m: "ep" }, zh: { a: 10000000, r: 2.2, y: 30, g: 0, x: 0, m: "ep" } };
+  var st = null;
+  var selYear = null;
+
+  function T() { return I18N[lang]; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+  function $(id) { return document.getElementById(id); }
+
+  function fmt(v) {
+    var digits = Math.abs(v) < 1000 ? 2 : 0;
+    return v.toLocaleString(lang === "zh" ? "zh-TW" : "en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+  function parseNum(s) { var n = parseFloat(String(s).replace(/[^0-9.]/g, "")); return isFinite(n) ? n : NaN; }
+
+  // Core: monthly simulation. Returns schedule summary.
+  function simulate(a, ratePct, years, graceY, extra, method) {
+    var r = ratePct / 100 / 12, n = Math.round(years * 12), g = Math.round(graceY * 12), m = n - g;
+    var bal = a, months = [], totI = 0, pay;
+    var P = r === 0 ? a / m : a * r * Math.pow(1 + r, m) / (Math.pow(1 + r, m) - 1);
+    var fixedPrin = a / m;
+    for (var k = 1; k <= n && bal > 1e-7; k++) {
+      var interest = bal * r, prin;
+      if (k <= g) { prin = 0; }
+      else if (method === "ep") { prin = P - interest + extra; }
+      else { prin = fixedPrin + extra; }
+      if (prin > bal) prin = bal;
+      pay = prin + interest;
+      bal -= prin; totI += interest;
+      if (bal < 1e-7) bal = 0;
+      months.push({ p: prin, i: interest, b: bal, pay: pay, grace: k <= g });
+    }
+    return { months: months, totI: totI, n: months.length, firstRepay: months[Math.min(g, months.length - 1)], last: months[months.length - 1], graceMonths: g };
+  }
+
+  function readInputs() {
+    var a = parseNum($("amt").value), r = parseFloat($("rate").value), y = parseInt($("yrs").value, 10), g = parseInt($("grace").value, 10), x = parseNum($("extra").value);
+    if (!isFinite(r) || r < 0) r = 0; if (r > 40) r = 40;
+    if (!isFinite(y) || y < 1) y = 1; if (y > 50) y = 50;
+    if (!isFinite(g) || g < 0) g = 0;
+    if (!isFinite(x) || x < 0) x = 0;
+    return { a: a, r: r, y: y, g: g, x: x, m: st ? st.m : "ep" };
+  }
+
+  function groupInput(el) {
+    var v = parseNum(el.value);
+    if (!isFinite(v)) return;
+    var pos = el.value.length - el.selectionStart;
+    var s = Math.floor(v).toLocaleString("en-US");
+    if (s !== el.value) { el.value = s; try { var p = Math.max(0, s.length - pos); el.setSelectionRange(p, p); } catch (e) { /* ignore */ } }
+  }
+
+  function render() {
+    var t = T(), s = readInputs();
+    s.m = st.m; st = s;
+    $("amtWords").textContent = isFinite(s.a) ? t.words(s.a) : "";
+    $("amtErr").textContent = "";
+    var ok = isFinite(s.a) && s.a > 0;
+    if (!ok) { $("amtErr").textContent = t.errAmt; return; }
+    if (s.g >= s.y) { $("amtErr").textContent = t.errGrace; return; }
+    $("rateR").value = Math.min(15, s.r); $("yrsR").value = Math.min(40, s.y);
+    document.querySelectorAll(".seg button").forEach(function (b) { var on = b.getAttribute("data-m") === s.m; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("mHint").textContent = s.m === "ep" ? t.hEP : t.hPP;
+
+    var ep = simulate(s.a, s.r, s.y, s.g, s.x, "ep"), pp = simulate(s.a, s.r, s.y, s.g, s.x, "pp");
+    var cur = s.m === "ep" ? ep : pp;
+    var base = simulate(s.a, s.r, s.y, s.g, 0, s.m);
+
+    $("heroK").textContent = s.m === "ep" ? t.heroEP : t.heroPP;
+    $("heroV").textContent = fmt(cur.firstRepay.pay);
+    var durTxt = t.dur(Math.floor(cur.n / 12), cur.n % 12);
+    var sub = s.m === "ep" ? t.heroSubEP(durTxt) : t.heroSubPP(fmt(cur.last.pay), durTxt);
+    if (s.g > 0) sub += " · " + t.heroGrace(t.yr(s.g), fmt(s.a * s.r / 1200));
+    $("heroS").textContent = sub;
+    $("sInt").textContent = fmt(cur.totI);
+    $("mbK").textContent = $("heroK").textContent; $("mbV").textContent = $("heroV").textContent; $("mbI").textContent = fmt(cur.totI);
+    $("sTot").textContent = fmt(cur.totI + s.a);
+    $("sEnd").textContent = durTxt;
+    $("sRatio").textContent = (cur.totI / s.a * 100).toFixed(1) + "%";
+
+    $("epFirst").textContent = fmt(ep.firstRepay.pay); $("epLast").textContent = fmt(ep.last.pay); $("epInt").textContent = fmt(ep.totI);
+    $("ppFirst").textContent = fmt(pp.firstRepay.pay); $("ppLast").textContent = fmt(pp.last.pay); $("ppInt").textContent = fmt(pp.totI);
+    $("cEP").classList.toggle("sel", s.m === "ep"); $("cPP").classList.toggle("sel", s.m === "pp");
+    var diff = ep.totI - pp.totI;
+    $("verdict").textContent = diff > 0.5 ? t.verdict(fmt(diff), (diff / ep.totI * 100).toFixed(1) + "%") : t.verdictSame;
+
+    var en = $("extraNote");
+    if (s.x > 0 && base.totI - cur.totI > 0.5) {
+      var dm = base.n - cur.n;
+      en.hidden = false; en.textContent = t.extraNote(fmt(s.x), fmt(base.totI - cur.totI), t.dur(Math.floor(dm / 12), dm % 12));
+    } else en.hidden = true;
+
+    var years = [];
+    cur.months.forEach(function (mo, idx) {
+      var yi = Math.floor(idx / 12);
+      if (!years[yi]) years[yi] = { p: 0, i: 0, b: 0, grace: true };
+      years[yi].p += mo.p; years[yi].i += mo.i; years[yi].b = mo.b; if (!mo.grace) years[yi].grace = false;
+    });
+    st.years = years;
+    drawChart(years, s.a);
+    var rows = years.map(function (y, i) { return "<tr" + (y.grace ? ' class="grace"' : "") + "><td>" + (i + 1) + "</td><td class=mono>" + fmt(y.p) + "</td><td class=mono>" + fmt(y.i) + "</td><td class=mono>" + fmt(y.p + y.i) + "</td><td class=mono>" + fmt(y.b) + "</td></tr>"; });
+    $("tbody").innerHTML = rows.join("");
+    if (selYear !== null && selYear >= years.length) selYear = null;
+    showReadout();
+    syncURL();
+  }
+
+  function showReadout() {
+    var t = T(), ys = st.years;
+    if (!ys || selYear === null) { $("readout").textContent = t.readHint; return; }
+    var y = ys[selYear];
+    $("readout").textContent = t.readout(selYear + 1, fmt(y.p), fmt(y.i), fmt(y.b));
+  }
+
+  function drawChart(years, a) {
+    var svg = $("chart"), W = 640, H = 260, L = 8, R = 8, Tp = 12, B = 26;
+    var max = 0; years.forEach(function (y) { max = Math.max(max, y.p + y.i); });
+    if (max <= 0) max = 1;
+    var n = years.length, bw = (W - L - R) / n, gap = Math.min(4, bw * 0.25);
+    var h = H - Tp - B, out = [];
+    out.push('<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R) + '" y2="' + (H - B) + '" stroke="#d6cfbd"/>');
+    var pts = [];
+    years.forEach(function (y, i) {
+      var x = L + i * bw + gap / 2, w = Math.max(1, bw - gap);
+      var hp = y.p / max * h, hi = y.i / max * h;
+      var sel = selYear === i;
+      out.push('<g class="bar" data-y="' + i + '">');
+      out.push('<rect x="' + (L + i * bw) + '" y="' + Tp + '" width="' + bw + '" height="' + h + '" fill="' + (sel ? "rgba(184,134,43,.12)" : "transparent") + '"/>');
+      out.push('<rect x="' + x.toFixed(2) + '" y="' + (H - B - hp).toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + hp.toFixed(2) + '" fill="#1f5c45"/>');
+      out.push('<rect x="' + x.toFixed(2) + '" y="' + (H - B - hp - hi).toFixed(2) + '" width="' + w.toFixed(2) + '" height="' + hi.toFixed(2) + '" fill="#e7c77d"/>');
+      out.push("</g>");
+      pts.push((L + i * bw + bw / 2).toFixed(2) + "," + (Tp + h - y.b / a * h).toFixed(2));
+    });
+    pts.unshift((L).toFixed(2) + "," + Tp);
+    out.push('<polyline points="' + pts.join(" ") + '" fill="none" stroke="#a5432c" stroke-width="2.2" stroke-linejoin="round" pointer-events="none"/>');
+    var step = n <= 10 ? 1 : n <= 20 ? 5 : 5;
+    for (var i = 0; i < n; i++) {
+      if ((i + 1) % step === 0 || i === 0) out.push('<text x="' + (L + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" font-size="11" text-anchor="middle" fill="#5d6b63" font-family="IBM Plex Mono, monospace">' + (i + 1) + "</text>");
+    }
+    svg.innerHTML = out.join("");
+    svg.setAttribute("aria-label", T().chartLabel);
+  }
+
+  function syncURL() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set("a", Math.round(st.a)); u.searchParams.set("r", st.r); u.searchParams.set("y", st.y);
+      if (st.g) u.searchParams.set("g", st.g); else u.searchParams.delete("g");
+      if (st.x) u.searchParams.set("x", Math.round(st.x)); else u.searchParams.delete("x");
+      u.searchParams.set("m", st.m);
+      if (u.searchParams.has("lang")) u.searchParams.set("lang", lang);
+      history.replaceState(null, "", u);
+    } catch (e) { /* ignore */ }
+  }
+
+  function shareURL() {
+    var u = new URL(location.href); u.searchParams.set("lang", lang); u.hash = ""; return u.toString();
+  }
+
+  function toast(msg) { var el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2200); }
+
+  function fill(s) {
+    $("amt").value = Math.round(s.a).toLocaleString("en-US");
+    $("rate").value = s.r; $("yrs").value = s.y; $("grace").value = s.g;
+    $("extra").value = s.x ? Math.round(s.x).toLocaleString("en-US") : "";
+    $("extra").placeholder = "0";
+    st = { m: s.m };
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.docTitle;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.docDesc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (typeof t[k] === "string") el.textContent = t[k]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    render();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    applyLang();
+  }
+
+  // init
+  (function () {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    var d = DEF[lang], s = { a: d.a, r: d.r, y: d.y, g: d.g, x: d.x, m: d.m };
+    var qa = parseFloat(qp("a")), qr = parseFloat(qp("r")), qy = parseInt(qp("y"), 10), qg = parseInt(qp("g"), 10), qx = parseFloat(qp("x")), qm = qp("m");
+    if (qa > 0) s.a = qa; if (qr >= 0 && qr <= 40) s.r = qr; if (qy >= 1 && qy <= 50) s.y = qy; if (qg >= 0 && qg < s.y) s.g = qg; if (qx >= 0) s.x = qx; if (qm === "ep" || qm === "pp") s.m = qm;
+    fill(s);
+  })();
+
+  ["rate", "yrs", "grace"].forEach(function (id) { $(id).addEventListener("input", render); });
+  ["amt", "extra"].forEach(function (id) { $(id).addEventListener("input", function () { groupInput($(id)); render(); }); });
+  $("rateR").addEventListener("input", function () { $("rate").value = $("rateR").value; render(); });
+  $("yrsR").addEventListener("input", function () { $("yrs").value = $("yrsR").value; render(); });
+  document.querySelectorAll(".seg button").forEach(function (b) { b.addEventListener("click", function () { st.m = b.getAttribute("data-m"); render(); }); });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  $("chart").addEventListener("click", function (e) {
+    var g = e.target.closest ? e.target.closest(".bar") : null;
+    if (!g) return;
+    selYear = parseInt(g.getAttribute("data-y"), 10);
+    drawChart(st.years, st.a); showReadout();
+  });
+  $("reset").addEventListener("click", function () { selYear = null; fill(DEF[lang]); render(); });
+  $("share").addEventListener("click", function () {
+    var url = shareURL(), t = T();
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+      navigator.share({ title: t.docTitle, text: t.shareText, url: url }).catch(function () { /* cancelled */ });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { toast(t.copied); }, function () { toast(t.copyFail); });
+    else toast(t.copyFail);
+  });
+
+  applyLang();
+  (function () {
+    var bar = $("mbar"), hero = document.querySelector(".hero"), inputs = document.querySelector(".inputs");
+    function upd() {
+      var hr = hero.getBoundingClientRect(), ir = inputs.getBoundingClientRect(), vh = window.innerHeight;
+      var heroVisible = hr.top < vh && hr.bottom > 0;
+      var inInputs = ir.bottom > 0 && ir.top < vh;
+      bar.classList.toggle("show", inInputs && !heroVisible);
+    }
+    window.addEventListener("scroll", upd, { passive: true }); window.addEventListener("resize", upd); upd();
+  })();
+  window.__loanplan = { simulate: simulate };
+})();
+</script>
+</body>
+</html>

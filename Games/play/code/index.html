@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.dssass.com/Games/">
+<base target="_top">
+<script>if(top===self)location.replace("/Games/"+location.search+"#code")</script>
+<title>CodeBreak: Daily 4-Digit Code Puzzle (Bulls &amp; Cows / 1A2B) | dssass.com</title>
+<meta name="description" content="Crack a secret 4-digit code using A/B clues. A new daily puzzle for everyone, unlimited practice, a scratch pad for your deductions, and a shareable result.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0f1113; --panel: #171a1d; --panel2: #1f2327; --line: #2c3237; --text: #e9ece6; --muted: #8d978f; --lime: #b6f23c; --amber: #ffb02e; --red: #ff5d5d; --cyan: #57d6e8; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Chakra Petch", "Noto Sans TC", system-ui, sans-serif; overflow-x: hidden; min-height: 100vh;
+    background-image: radial-gradient(circle at 50% -10%, rgba(182,242,60,.10), transparent 55%), linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: auto, 24px 24px, 24px 24px; }
+  html[lang="zh-TW"] body { font-family: "Noto Sans TC", "Chakra Petch", system-ui, sans-serif; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px 32px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 0 6px; }
+  .home { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .home:hover { color: var(--lime); }
+  .home svg { width: 16px; height: 16px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel); }
+  .lang button { border: 0; background: transparent; color: var(--muted); font: 700 13px/1 "Chakra Petch", "Noto Sans TC", sans-serif; padding: 6px 11px; border-radius: 6px; cursor: pointer; }
+  .lang button.on { background: var(--lime); color: #111; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 12px; }
+  h1 { margin: 0; font: 700 clamp(30px, 7vw, 44px)/1 "Chakra Petch", "Noto Sans TC", sans-serif; letter-spacing: .02em; }
+  h1 b { color: var(--lime); }
+  html[lang="zh-TW"] h1 { font-weight: 900; }
+  .tag { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .modes { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .modes button { border: 0; background: transparent; color: var(--muted); font: 600 14px inherit; font-family: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  .modes button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px var(--lime); }
+  .layout { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .status { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap; }
+  .status b { color: var(--text); }
+  .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 340px; margin: 0 auto 12px; }
+  .slot { aspect-ratio: 1 / 1.1; border: 2px solid var(--line); border-radius: 12px; display: grid; place-items: center; font: 800 clamp(30px, 9vw, 42px) "JetBrains Mono", monospace; background: #0c0e10; transition: border-color .15s, transform .15s; }
+  .slot.cur { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(182,242,60,.15); }
+  .slot.filled { transform: scale(1.02); }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  .pad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; max-width: 420px; margin: 0 auto; }
+  .key { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 0; height: 52px; font: 700 22px "JetBrains Mono", monospace; cursor: pointer; position: relative; touch-action: manipulation; }
+  .key:active { transform: translateY(1px); }
+  .key[disabled] { opacity: .3; cursor: default; }
+  .key.out { color: #555c61; text-decoration: line-through; }
+  .key.in::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--amber); }
+  .actions { display: grid; grid-template-columns: 1fr 1.6fr; gap: 7px; max-width: 420px; margin: 7px auto 0; }
+  .key.wide { font: 700 15px "Chakra Petch", "Noto Sans TC", sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .key.go { background: var(--lime); color: #111; border-color: var(--lime); }
+  .key svg { width: 20px; height: 20px; }
+  .msg { min-height: 24px; text-align: center; font-size: 14px; color: var(--amber); margin: 10px 0 0; }
+  .hist { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; }
+  .hist li { display: grid; grid-template-columns: 28px auto 1fr auto; align-items: center; gap: 10px; background: #0c0e10; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+  .hist .n { color: var(--muted); font: 600 12px "JetBrains Mono", monospace; }
+  .hist .g { font: 800 22px "JetBrains Mono", monospace; letter-spacing: .18em; }
+  .pegs { display: flex; gap: 5px; justify-content: flex-start; }
+  .peg { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #3a4146; }
+  .peg.a { background: var(--lime); border-color: var(--lime); }
+  .peg.b { background: var(--amber); border-color: var(--amber); }
+  .hist .ab { font: 800 16px "JetBrains Mono", monospace; white-space: nowrap; }
+  .hist .ab .A { color: var(--lime); } .hist .ab .B { color: var(--amber); }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 8px; }
+  .side h2 { font-size: 15px; margin: 0 0 8px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  html[lang="zh-TW"] .side h2 { letter-spacing: .1em; }
+  .rules p { margin: 0 0 8px; font-size: 14px; }
+  .ex { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 13px; background: #0c0e10; border-radius: 10px; padding: 10px; border: 1px solid var(--line); }
+  .ex .mono { font-weight: 800; }
+  .ex .A { color: var(--lime); } .ex .B { color: var(--amber); }
+  .side .panel + .panel { margin-top: 12px; }
+  .scratch-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; margin: 6px 0; }
+  .switch { position: relative; width: 44px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; z-index: 1; }
+  .switch span { position: absolute; inset: 0; background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; transition: .2s; }
+  .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--muted); transition: .2s; }
+  .switch input:checked + span { background: rgba(182,242,60,.2); border-color: var(--lime); }
+  .switch input:checked + span::after { left: 23px; background: var(--lime); }
+  .left { font: 800 26px "JetBrains Mono", monospace; color: var(--cyan); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+  .stats div { background: #0c0e10; border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; min-width: 0; }
+  .stats b { display: block; font: 800 20px "JetBrains Mono", monospace; }
+  .stats small { color: var(--muted); font-size: 11px; line-height: 1.2; display: block; }
+  .overlay { position: fixed; inset: 0; background: rgba(5,6,7,.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay.show { display: flex; }
+  .dialog { background: var(--panel); border: 1px solid var(--lime); border-radius: 16px; padding: 20px; width: 100%; max-width: 380px; text-align: center; }
+  .dialog.lose { border-color: var(--red); }
+  .dialog h3 { margin: 0 0 6px; font-size: 24px; }
+  .dialog .code { font: 800 40px "JetBrains Mono", monospace; letter-spacing: .25em; color: var(--lime); margin: 6px 0; padding-left: .25em; }
+  .dialog.lose .code { color: var(--red); }
+  .dialog p { color: var(--muted); margin: 6px 0; font-size: 14px; }
+  .dialog .grid { font: 700 13px "JetBrains Mono", monospace; color: var(--text); white-space: pre-line; background: #0c0e10; border-radius: 10px; padding: 10px; margin: 10px 0; text-align: left; max-height: 160px; overflow: auto; }
+  .dbtns { display: grid; gap: 8px; margin-top: 12px; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 10px; padding: 11px 14px; font: 700 15px inherit; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn.pri { background: var(--lime); color: #111; border-color: var(--lime); }
+  .btn svg { width: 18px; height: 18px; }
+  .countdown { font: 700 14px "JetBrains Mono", monospace; color: var(--cyan); }
+  footer { margin-top: 24px; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--lime); }
+  .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 30px); opacity: 0; background: var(--lime); color: #111; font-weight: 700; padding: 10px 16px; border-radius: 10px; font-size: 14px; transition: .25s; pointer-events: none; z-index: 20; max-width: calc(100% - 32px); }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+.home,.lang{display:none!important}.wrap>header{display:none}.top{margin-top:16px!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>dssass.com</a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+  </header>
+  <div class="top">
+    <div>
+      <h1 id="h1">CODE<b>BREAK</b></h1>
+      <p class="tag" data-i="tag">Crack the secret 4-digit code. Every digit is different.</p>
+    </div>
+    <div class="modes" role="group"><button type="button" data-mode="daily" data-i="daily">Daily</button><button type="button" data-mode="free" data-i="free">Practice</button></div>
+  </div>
+
+  <div class="layout">
+    <main class="panel">
+      <div class="status"><span id="stLeft"></span><span id="stRight"></span></div>
+      <div class="slots" id="slots"><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
+      <div class="pad" id="pad"></div>
+      <div class="actions">
+        <button class="key wide" id="del" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5H9l-7 7 7 7h12V5z"/><path d="M17 9l-6 6M11 9l6 6"/></svg><span data-i="del">Delete</span></button>
+        <button class="key wide go" id="enter" type="button"><span data-i="enter">Guess</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <ol class="hist" id="hist"></ol>
+    </main>
+
+    <aside class="side">
+      <div class="panel rules">
+        <h2 data-i="howT">How to play</h2>
+        <p data-i="how1">Guess a 4-digit code with no repeated digits (0 can come first). Each guess gets a clue:</p>
+        <div class="ex">
+          <span class="mono A">A</span><span data-i="howA">right digit in the right spot</span>
+          <span class="mono B">B</span><span data-i="howB">right digit in the wrong spot</span>
+        </div>
+        <p style="margin-top:8px" data-i="how2">Example: the code is 4271 and you guess 1234. The 2 is in place (1A); 1 and 4 are in the code but elsewhere (2B). Clue: 1A2B.</p>
+        <p class="scratch-note" data-i="scratch">Long-press or right-click a key to mark it: out, in, or unknown. It is just a note for you.</p>
+      </div>
+      <div class="panel">
+        <h2 data-i="helpT">Helper</h2>
+        <div class="row"><label for="showLeft" data-i="showLeft">Show how many codes are still possible</label><span class="switch"><input type="checkbox" id="showLeft"><span></span></span></div>
+        <div id="leftBox" hidden><span class="left" id="leftN">5040</span> <span style="color:var(--muted);font-size:13px" data-i="leftU">codes fit every clue so far</span></div>
+      </div>
+      <div class="panel">
+        <h2 data-i="statT">Daily stats</h2>
+        <div class="stats">
+          <div><b id="s1">0</b><small data-i="sPlayed">Played</small></div>
+          <div><b id="s2">0</b><small data-i="sWon">Solved</small></div>
+          <div><b id="s3">0</b><small data-i="sStreak">Streak</small></div>
+          <div><b id="s4">-</b><small data-i="sAvg">Avg. guesses</small></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <p data-i="fact">There are 10 × 9 × 8 × 7 = 5,040 possible codes. It has been shown that every code can be solved within 7 guesses, and the best possible average is about 5.21.</p>
+    <p><span data-i="src">Source:</span> <a href="https://en.wikipedia.org/wiki/Bulls_and_cows" target="_blank" rel="noopener" data-i="src1">Wikipedia: Bulls and cows</a></p>
+    <p data-i="priv">No sign-up, nothing sent anywhere. Your stats, today's progress and language choice stay in this browser.</p>
+  </footer>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="dialog" id="dlg">
+    <h3 id="ovT"></h3>
+    <div class="code" id="ovCode"></div>
+    <p id="ovSub"></p>
+    <div class="grid" id="ovGrid"></div>
+    <p id="ovNext"></p>
+    <div class="dbtns">
+      <button class="btn pri" id="ovShare" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i="shareBtn">Share result</span></button>
+      <button class="btn" id="ovPlay" type="button" data-i="playMore">Play a practice round</button>
+      <button class="btn" id="ovClose" type="button" data-i="close">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+  var MAX = 10;
+  var EPOCH = Date.UTC(2026, 10, 1);
+  var I18N = {
+    en: {
+      docTitle: "CodeBreak: Daily 4-Digit Code Puzzle (Bulls & Cows / 1A2B) | dssass.com",
+      docDesc: "Crack a secret 4-digit code using A/B clues. A new daily puzzle for everyone, unlimited practice, a scratch pad for your deductions, and a shareable result.",
+      tag: "Crack the secret 4-digit code. Every digit is different.",
+      daily: "Daily", free: "Practice", del: "Delete", enter: "Guess",
+      howT: "How to play", how1: "Guess a 4-digit code with no repeated digits (0 can come first). Each guess gets a clue:",
+      howA: "right digit in the right spot", howB: "right digit in the wrong spot",
+      how2: "Example: the code is 4271 and you guess 1234. The 2 is in place (1A); 1 and 4 are in the code but elsewhere (2B). Clue: 1A2B.",
+      scratch: "Long-press or right-click a key to mark it: out, in, or unknown. It is just a note for you.",
+      helpT: "Helper", showLeft: "Show how many codes are still possible", leftU: "codes fit every clue so far",
+      statT: "Daily stats", sPlayed: "Played", sWon: "Solved", sStreak: "Streak", sAvg: "Avg. guesses",
+      fact: "There are 10 × 9 × 8 × 7 = 5,040 possible codes. It has been shown that every code can be solved within 7 guesses, and the best possible average is about 5.21.",
+      src: "Source:", src1: "Wikipedia: Bulls and cows",
+      priv: "No sign-up, nothing sent anywhere. Your stats, today's progress and language choice stay in this browser.",
+      dailyN: function (n) { return "Daily #" + n; }, practice: "Practice round",
+      guessOf: function (k) { return "Guess " + k + " of " + MAX; },
+      empty: "Your guesses and clues will appear here.",
+      need4: "Enter 4 digits first.", repeat: "Digits can't repeat.", dup: "You already tried that one.",
+      inconsistent: "Heads-up: that guess can't be the code, based on your earlier clues.",
+      winT: "Cracked it!", loseT: "Out of guesses",
+      winSub: function (k) { return k === 1 ? "First try. Unreal." : "Solved in " + k + " guesses."; },
+      loseSub: "That was the code. Try again tomorrow, or practice now.", loseSubFree: "That was the code. Want another one?",
+      next: "Next daily code in ", shareBtn: "Share result", playMore: "Play a practice round", close: "Close", newRound: "New code",
+      shareHead: function (mode, n, k) { return "CodeBreak " + (mode === "daily" ? "#" + n : "practice") + " " + k + "/" + MAX; },
+      copied: "Result copied", copyFail: "Could not copy",
+      mark: ["unknown", "out", "in"],
+      keyLabel: function (d, m) { return "Digit " + d + (m ? ", marked " + m : ""); },
+      seeResult: "See result"
+    },
+    zh: {
+      docTitle: "猜數字 1A2B：每日密碼挑戰｜dssass.com",
+      docDesc: "用 A、B 提示破解 4 位數密碼。每天全世界同一題、可無限練習、有筆記標記，結果可以分享給朋友比一比。",
+      tag: "破解 4 位數密碼，每個數字都不一樣。",
+      daily: "每日一題", free: "練習", del: "刪除", enter: "猜",
+      howT: "玩法", how1: "猜一組 4 位數、數字不重複（0 可以在第一位）。每猜一次會得到提示：",
+      howA: "數字對、位置也對", howB: "數字對、位置不對",
+      how2: "例如答案是 4271，你猜 1234：2 的位置對（1A）；1 和 4 有在答案裡但位置不對（2B），提示就是 1A2B。",
+      scratch: "長按或按右鍵可以在鍵盤上做記號：不在、在、未知。只是給你自己看的筆記。",
+      helpT: "小幫手", showLeft: "顯示還有幾組可能的答案", leftU: "組答案符合目前所有提示",
+      statT: "每日戰績", sPlayed: "玩過", sWon: "破解", sStreak: "連續", sAvg: "平均次數",
+      fact: "所有可能的密碼共 10 × 9 × 8 × 7 = 5,040 組。已有人證明任何密碼都能在 7 次內猜中，最佳策略平均約 5.21 次。",
+      src: "出處：", src1: "Wikipedia：Bulls and cows（英文）",
+      priv: "不用註冊，資料不會上傳。戰績、今天的進度和語言選擇只存在這個瀏覽器。",
+      dailyN: function (n) { return "每日第 " + n + " 題"; }, practice: "練習局",
+      guessOf: function (k) { return "第 " + k + " 次／共 " + MAX + " 次"; },
+      empty: "你猜的數字和提示會顯示在這裡。",
+      need4: "請先輸入 4 個數字。", repeat: "數字不能重複。", dup: "這組已經猜過了。",
+      inconsistent: "提醒：照前面的提示，這組不可能是答案。",
+      winT: "破解成功！", loseT: "次數用完了",
+      winSub: function (k) { return k === 1 ? "一次就中，太神了。" : "用了 " + k + " 次破解。"; },
+      loseSub: "這就是答案。明天再來，或先練習一局。", loseSubFree: "這就是答案。再來一題？",
+      next: "下一題倒數 ", shareBtn: "分享結果", playMore: "玩一局練習", close: "關閉", newRound: "換一題",
+      shareHead: function (mode, n, k) { return "猜數字 1A2B " + (mode === "daily" ? "#" + n : "練習") + " " + k + "/" + MAX; },
+      copied: "已複製結果", copyFail: "無法複製",
+      mark: ["未知", "不在", "在"],
+      keyLabel: function (d, m) { return "數字 " + d + (m ? "，標記為" + m : ""); },
+      seeResult: "看結果"
+    }
+  };
+  var LKEY = "dssass-codebreak-lang", SKEY = "dssass-codebreak-stats", DKEY = "dssass-codebreak-day", HKEY = "dssass-codebreak-helper";
+  var lang = "en", mode = "daily", secret = "", guesses = [], cur = "", done = false, marks = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+  function T() { return I18N[lang]; }
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function makeCode(rnd) { var d = "0123456789".split(""); for (var i = 9; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var x = d[i]; d[i] = d[j]; d[j] = x; } return d.slice(0, 4).join(""); }
+  function todayNum() { var n = new Date(); return Math.floor((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - EPOCH) / 86400000) + 1; }
+  function dailyCode(n) { return makeCode(mulberry32(n * 2654435761 + 97)); }
+  function score(g, s) { var a = 0, b = 0; for (var i = 0; i < 4; i++) { if (g[i] === s[i]) a++; else if (s.indexOf(g[i]) >= 0) b++; } return [a, b]; }
+
+  var ALL = (function () { var out = []; for (var i = 0; i < 10000; i++) { var s = ("000" + i).slice(-4); if (new Set(s).size === 4) out.push(s); } return out; })();
+  function remaining(list) { return ALL.filter(function (c) { return list.every(function (g) { var r = score(g.g, c); return r[0] === g.a && r[1] === g.b; }); }); }
+
+  function loadStats() { try { var s = JSON.parse(lsGet(SKEY) || "null"); if (s && typeof s.played === "number") return s; } catch (e) { /* ignore */ } return { played: 0, won: 0, streak: 0, best: 0, total: 0, last: 0 }; }
+  function saveStats(s) { lsSet(SKEY, JSON.stringify(s)); }
+
+  function startDaily() {
+    mode = "daily"; var n = todayNum(); secret = dailyCode(n); cur = ""; marks = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    guesses = []; done = false;
+    try { var d = JSON.parse(lsGet(DKEY) || "null"); if (d && d.n === n && Array.isArray(d.g)) { guesses = d.g.map(function (g) { var r = score(g, secret); return { g: g, a: r[0], b: r[1] }; }); done = !!d.done; if (Array.isArray(d.m) && d.m.length === 10) marks = d.m; } } catch (e) { /* ignore */ }
+    if (done) saveDaily();
+    renderAll();
+  }
+  function startFree() { mode = "free"; secret = makeCode(Math.random); cur = ""; guesses = []; done = false; marks = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; renderAll(); }
+  function localDay() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function saveDaily() { if (mode !== "daily") return; lsSet(DKEY, JSON.stringify({ n: todayNum(), g: guesses.map(function (x) { return x.g; }), done: done, m: marks, d: localDay(), w: done && guesses.length > 0 && guesses[guesses.length - 1].a === 4 })); }
+
+  function say(m, shake) { $("msg").textContent = m || ""; if (shake) { var s = $("slots"); s.classList.remove("shake"); void s.offsetWidth; s.classList.add("shake"); } }
+
+  function press(d) {
+    if (done) return;
+    if (cur.length >= 4) return;
+    if (cur.indexOf(d) >= 0) { say(T().repeat, true); return; }
+    cur += d; say(""); renderInput();
+  }
+  function back() { if (done) return; cur = cur.slice(0, -1); say(""); renderInput(); }
+  function submit() {
+    var t = T();
+    if (done) { showResult(); return; }
+    if (cur.length < 4) { say(t.need4, true); return; }
+    if (guesses.some(function (g) { return g.g === cur; })) { say(t.dup, true); return; }
+    var warn = guesses.length && remaining(guesses).indexOf(cur) < 0;
+    var r = score(cur, secret);
+    guesses.push({ g: cur, a: r[0], b: r[1] }); cur = "";
+    if (r[0] === 4 || guesses.length >= MAX) finish(r[0] === 4);
+    say(!done && warn ? t.inconsistent : "");
+    saveDaily(); renderAll();
+    if (done) setTimeout(showResult, 450);
+  }
+  function finish(won) {
+    done = true;
+    if (mode !== "daily") return;
+    var s = loadStats(), n = todayNum();
+    if (s.last === n) return;
+    s.played++; if (won) { s.won++; s.total += guesses.length; s.streak = (s.last === n - 1 ? s.streak : 0) + 1; } else s.streak = 0;
+    s.last = n; saveStats(s);
+  }
+
+  function renderInput() {
+    var slots = $("slots").children;
+    for (var i = 0; i < 4; i++) { slots[i].textContent = cur[i] || ""; slots[i].classList.toggle("cur", !done && i === cur.length); slots[i].classList.toggle("filled", !!cur[i]); }
+    document.querySelectorAll(".key[data-d]").forEach(function (k) { var d = k.getAttribute("data-d"); k.disabled = done || cur.indexOf(d) >= 0; });
+  }
+  function renderPad() {
+    var t = T(), pad = $("pad"), order = "1234567890";
+    if (!pad.children.length) {
+      order.split("").forEach(function (d) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "key"; b.setAttribute("data-d", d); b.textContent = d;
+        var timer = null, longFired = false;
+        b.addEventListener("pointerdown", function () { longFired = false; timer = setTimeout(function () { longFired = true; cycleMark(+d); }, 450); });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { b.addEventListener(ev, function () { clearTimeout(timer); }); });
+        b.addEventListener("click", function () { if (longFired) { longFired = false; return; } press(d); });
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); if (!longFired) cycleMark(+d); longFired = false; });
+        pad.appendChild(b);
+      });
+    }
+    pad.querySelectorAll(".key").forEach(function (k) { var d = +k.getAttribute("data-d"); k.classList.toggle("out", marks[d] === 1); k.classList.toggle("in", marks[d] === 2); k.setAttribute("aria-label", t.keyLabel(d, marks[d] ? t.mark[marks[d]] : "")); });
+  }
+  function cycleMark(d) { marks[d] = (marks[d] + 1) % 3; saveDaily(); renderPad(); }
+
+  function renderHist() {
+    var t = T(), h = $("hist");
+    if (!guesses.length) { h.innerHTML = '<li class="empty" style="display:block">' + t.empty + "</li>"; return; }
+    h.innerHTML = guesses.map(function (g, i) {
+      var pegs = ""; for (var k = 0; k < 4; k++) pegs += '<span class="peg ' + (k < g.a ? "a" : k < g.a + g.b ? "b" : "") + '"></span>';
+      return '<li><span class="n">' + (i + 1) + '</span><span class="g">' + g.g + '</span><span class="pegs" aria-hidden="true">' + pegs + '</span><span class="ab"><span class="A">' + g.a + 'A</span><span class="B">' + g.b + "B</span></span></li>";
+    }).reverse().join("");
+  }
+  function renderStats() {
+    var s = loadStats();
+    $("s1").textContent = s.played; $("s2").textContent = s.won; $("s3").textContent = s.streak; $("s4").textContent = s.won ? (s.total / s.won).toFixed(1) : "-";
+  }
+  function renderStatus() {
+    var t = T();
+    $("stLeft").innerHTML = "<b>" + (mode === "daily" ? t.dailyN(todayNum()) : t.practice) + "</b>";
+    $("stRight").textContent = t.guessOf(Math.min(guesses.length + (done ? 0 : 1), MAX));
+    document.querySelectorAll(".modes button").forEach(function (b) { var on = b.getAttribute("data-mode") === mode; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("enter").querySelector("span").textContent = done ? t.seeResult : t.enter;
+    var on = $("showLeft").checked; $("leftBox").hidden = !on;
+    if (on) $("leftN").textContent = remaining(guesses).length.toLocaleString("en-US");
+  }
+  function renderAll() { renderPad(); renderInput(); renderHist(); renderStats(); renderStatus(); }
+
+  function shareText() {
+    var t = T(), won = guesses.length && guesses[guesses.length - 1].a === 4;
+    var lines = guesses.map(function (g) { return g.a + "A" + g.b + "B"; });
+    var head = t.shareHead(mode, todayNum(), won ? guesses.length : "X");
+    return head + "\n" + lines.join(" → ") + "\n" + shareURL();
+  }
+  function shareURL() { var u = new URL("/Games/#code", location.href); u.searchParams.set("lang", lang); return u.toString(); }
+
+  function showResult() {
+    var t = T(), won = guesses.length && guesses[guesses.length - 1].a === 4;
+    $("dlg").classList.toggle("lose", !won);
+    $("ovT").textContent = won ? t.winT : t.loseT;
+    $("ovCode").textContent = secret;
+    $("ovSub").textContent = won ? t.winSub(guesses.length) : (mode === "daily" ? t.loseSub : t.loseSubFree);
+    $("ovGrid").textContent = guesses.map(function (g, i) { return (i + 1) + ".  " + g.g + "   " + g.a + "A" + g.b + "B"; }).join("\n");
+    $("ovPlay").textContent = mode === "daily" ? t.playMore : t.newRound;
+    tick();
+    $("ov").classList.add("show");
+    $("ovShare").focus();
+  }
+  function tick() {
+    if (mode !== "daily") { $("ovNext").textContent = ""; return; }
+    var n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), s = Math.max(0, Math.floor((m - n) / 1000));
+    var hh = Math.floor(s / 3600), mm = Math.floor(s % 3600 / 60), ss = s % 60;
+    $("ovNext").innerHTML = T().next + '<span class="countdown">' + [hh, mm, ss].map(function (x) { return ("0" + x).slice(-2); }).join(":") + "</span>";
+  }
+  setInterval(function () { if ($("ov").classList.contains("show")) tick(); }, 1000);
+  function closeOv() { $("ov").classList.remove("show"); }
+  function toast(m) { var el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2000); }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.docTitle;
+    document.querySelector('meta[name="description"]').setAttribute("content", t.docDesc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (typeof t[k] === "string") el.textContent = t[k]; });
+    $("h1").innerHTML = lang === "zh" ? "猜數字 <b>1A2B</b>" : "CODE<b>BREAK</b>";
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderAll();
+    if ($("ov").classList.contains("show")) showResult();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  document.querySelectorAll(".modes button").forEach(function (b) { b.addEventListener("click", function () { var m = b.getAttribute("data-mode"); say(""); if (m === "daily") startDaily(); else startFree(); }); });
+  $("del").addEventListener("click", back);
+  $("enter").addEventListener("click", submit);
+  $("showLeft").addEventListener("change", function () { lsSet(HKEY, $("showLeft").checked ? "1" : "0"); renderStatus(); });
+  $("ovClose").addEventListener("click", closeOv);
+  $("ov").addEventListener("click", function (e) { if (e.target === $("ov")) closeOv(); });
+  $("ovPlay").addEventListener("click", function () { closeOv(); startFree(); });
+  $("ovShare").addEventListener("click", function () {
+    var txt = shareText(), t = T();
+    if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ text: txt }).catch(function () { /* cancelled */ }); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(t.copied); }, function () { toast(t.copyFail); });
+    else toast(t.copyFail);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($("ov").classList.contains("show")) { if (e.key === "Escape") closeOv(); return; }
+    if (/^[0-9]$/.test(e.key)) { press(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { back(); e.preventDefault(); }
+    else if (e.key === "Enter") {
+      var ae = document.activeElement;
+      if (ae && ae.tagName === "BUTTON" && !ae.classList.contains("key")) return;
+      submit(); e.preventDefault();
+    }
+  });
+
+  (function init() {
+    var q = qp("lang"), saved = lsGet(LKEY);
+    if (q === "zh" || q === "en") lang = q;
+    else if (saved === "zh" || saved === "en") lang = saved;
+    else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+    $("showLeft").checked = lsGet(HKEY) === "1";
+    startDaily();
+    applyLang();
+    if (done && mode === "daily") { /* already finished today: leave board visible */ }
+  })();
+  window.__codebreak = { score: score, dailyCode: dailyCode, todayNum: todayNum, remaining: remaining, secret: function () { return secret; } };
+})();
+</script>
+</body>
+</html>

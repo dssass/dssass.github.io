@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TVFit: What Size TV for Your Room? Viewing Distance Calculator | dssass.com</title>
+<meta name="description" content="Enter how far your sofa is from the wall and see which TV size fits: the SMPTE and THX viewing angles, a to-scale room diagram, and whether you can even see 4K from there.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TVFit: What Size TV Fits Your Room?">
+<meta property="og:description" content="Sofa distance in, TV size out. See the viewing angle to scale, and whether 4K is worth it from your seat.">
+<meta property="og:image" content="https://www.dssass.com/TVFit/og.png">
+<meta property="og:url" content="https://www.dssass.com/TVFit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080c1a; --bg2:#0e1428; --panel:#121a33; --line:#24305a; --text:#e8ecfb; --muted:#8e98bd; --glow:#5ee6ff; --glow2:#a78bfa; --ok:#5df2a6; --warn:#ffc35c; --hot:#ff7a9a; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; min-height:100vh; overflow-x:hidden; background:var(--bg); color:var(--text);
+    font:15px/1.5 "Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -5%, rgba(94,230,255,.16), transparent 60%), radial-gradient(ellipse 50% 40% at 100% 30%, rgba(167,139,250,.10), transparent 70%); }
+  html[lang="zh-TW"] body { font-family:"Noto Sans TC","Space Grotesk",system-ui,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 16px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0 4px; }
+  .home { display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-weight:600; font-size:14px; }
+  .home:hover { color:var(--glow); }
+  .home svg { width:16px; height:16px; }
+  .lang { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:var(--panel); }
+  .lang button { border:0; background:transparent; color:var(--muted); font:700 13px/1 "Space Grotesk","Noto Sans TC",sans-serif; padding:7px 12px; border-radius:999px; cursor:pointer; }
+  .lang button.on { background:var(--glow); color:#04121a; }
+  h1 { margin:8px 0 2px; font-size:clamp(28px,7vw,46px); line-height:1.05; letter-spacing:-.02em; }
+  h1 b { color:var(--glow); text-shadow:0 0 24px rgba(94,230,255,.45); }
+  .sub { margin:0 0 14px; color:var(--muted); max-width:640px; }
+  .grid { display:grid; gap:14px; }
+  @media (min-width:900px){ .grid { grid-template-columns: 380px 1fr; align-items:start; } }
+  .card { background:linear-gradient(180deg,var(--panel),var(--bg2)); border:1px solid var(--line); border-radius:18px; padding:16px; min-width:0; }
+  .tabs { display:flex; gap:6px; margin-bottom:14px; background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:3px; }
+  .tabs button { flex:1; border:0; background:transparent; color:var(--muted); font:600 14px/1.2 inherit; font-family:inherit; padding:9px 6px; border-radius:9px; cursor:pointer; }
+  .tabs button.on { background:var(--panel); color:var(--text); box-shadow:inset 0 0 0 1px var(--line); }
+  label.lbl { display:block; font-size:13px; color:var(--muted); font-weight:600; margin-bottom:6px; }
+  .row { display:flex; align-items:center; gap:10px; }
+  .num { display:flex; align-items:baseline; gap:6px; }
+  .num input { width:110px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:10px; font:700 28px/1 "Space Grotesk",sans-serif; padding:8px 10px; }
+  .num input:focus { outline:2px solid var(--glow); outline-offset:1px; }
+  .unit { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-left:auto; }
+  .unit button { border:0; background:var(--bg); color:var(--muted); font:700 13px/1 "Space Grotesk",sans-serif; padding:9px 12px; cursor:pointer; }
+  .unit button.on { background:var(--glow2); color:#140a2e; }
+  input[type=range] { width:100%; margin:14px 0 4px; accent-color:var(--glow); }
+  .hint { font-size:12.5px; color:var(--muted); margin:0; }
+  select { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:10px; font:700 22px/1.1 "Space Grotesk",sans-serif; padding:9px 10px; }
+  .big { margin-top:16px; padding:14px; border-radius:14px; background:rgba(94,230,255,.06); border:1px solid rgba(94,230,255,.28); }
+  .big .k { font-size:12.5px; color:var(--muted); font-weight:600; letter-spacing:.02em; }
+  .big .v { font-size:clamp(34px,10vw,48px); font-weight:700; line-height:1.05; color:var(--glow); text-shadow:0 0 20px rgba(94,230,255,.35); }
+  .big .v small { font-size:.45em; color:var(--text); font-weight:600; margin-left:4px; }
+  .big .r { font-size:13.5px; margin-top:4px; }
+  .pills { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .pill { background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:10px; min-width:0; }
+  .pill .k { font-size:12px; color:var(--muted); }
+  .pill .v { font-size:20px; font-weight:700; }
+  .acts { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .btn { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:600 14px/1 inherit; font-family:inherit; padding:10px 14px; border-radius:11px; cursor:pointer; }
+  .btn.pri { background:var(--glow); color:#04121a; border-color:var(--glow); }
+  .btn svg { width:16px; height:16px; }
+  h2 { font-size:16px; margin:0 0 10px; letter-spacing:.01em; }
+  .room { width:100%; height:auto; display:block; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--muted); font-weight:600; font-size:12px; padding:6px 4px; border-bottom:1px solid var(--line); }
+  td { padding:8px 4px; border-bottom:1px solid rgba(36,48,90,.6); vertical-align:middle; }
+  td.sz { font-weight:700; white-space:nowrap; }
+  .bar { position:relative; height:10px; border-radius:6px; background:var(--bg); border:1px solid var(--line); min-width:60px; }
+  .bar span { position:absolute; left:0; top:0; bottom:0; border-radius:6px; }
+  .bar .zone { position:absolute; top:-3px; bottom:-3px; border-left:1px dashed var(--muted); border-right:1px dashed var(--muted); opacity:.6; }
+  .tag { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 7px; border-radius:999px; white-space:nowrap; }
+  .t-small { background:rgba(142,152,189,.15); color:var(--muted); }
+  .t-ok { background:rgba(93,242,166,.14); color:var(--ok); }
+  .t-cine { background:rgba(94,230,255,.14); color:var(--glow); }
+  .t-big { background:rgba(255,122,154,.14); color:var(--hot); }
+  tr.pick td { background:rgba(94,230,255,.06); }
+  .k4 { font-size:12px; color:var(--muted); white-space:nowrap; }
+  .k4 b { color:var(--warn); font-weight:700; }
+  .facts { display:grid; gap:10px; }
+  @media (min-width:700px){ .facts { grid-template-columns:repeat(3,1fr); } }
+  .fact { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:12px; }
+  .fact h3 { margin:0 0 4px; font-size:14px; color:var(--glow); }
+  .fact p { margin:0; font-size:13.5px; color:var(--muted); }
+  footer { margin-top:22px; font-size:12.5px; color:var(--muted); }
+  footer a { color:var(--muted); }
+  footer ol { padding-left:18px; margin:6px 0; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:var(--glow); color:#04121a; font-weight:700; padding:10px 16px; border-radius:999px; opacity:0; transition:.25s; pointer-events:none; z-index:9; max-width:90vw; text-align:center; }
+  .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  .scroll-x { overflow-x:auto; }
+  @media (max-width:420px){ .hide-s { display:none; } td, th { padding-left:3px; padding-right:3px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span data-i="home">dssass.com</span></a>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+  </header>
+
+  <h1 id="h1">TV<b>FIT</b></h1>
+  <p class="sub" data-i="sub">How far is your sofa from the wall? Get the TV size that fills your view the way film engineers recommend, and see whether 4K actually shows from your seat.</p>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="calc-h">
+      <h2 id="calc-h" class="hide-visually" style="position:absolute;left:-9999px" data-i="calcH">Calculator</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" id="tabD" class="on" data-mode="dist" data-i="tabD">I know my distance</button>
+        <button type="button" id="tabS" data-mode="size" data-i="tabS">I have a TV</button>
+      </div>
+
+      <div id="paneD">
+        <label class="lbl" for="dist" data-i="distL">Eyes to screen</label>
+        <div class="row">
+          <div class="num"><input id="dist" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="2.5"><span id="uLbl">m</span></div>
+          <div class="unit" role="group" aria-label="Unit"><button type="button" data-u="m" class="on">m</button><button type="button" data-u="ft">ft</button></div>
+        </div>
+        <input id="distR" type="range" min="80" max="600" step="5" value="250" aria-label="Distance">
+        <p class="hint" data-i="distHint">Measure from where your eyes are when you sit, not from the sofa's back.</p>
+
+        <div class="big">
+          <div class="k" data-i="recK">Best size for you</div>
+          <div class="v" id="recV">60–82<small>in</small></div>
+          <div class="r" id="recR"></div>
+        </div>
+        <div class="pills">
+          <div class="pill"><div class="k" data-i="p30">Everyday (SMPTE 30°)</div><div class="v" id="p30v">–</div></div>
+          <div class="pill"><div class="k" data-i="p40">Cinema (THX 40°)</div><div class="v" id="p40v">–</div></div>
+        </div>
+      </div>
+
+      <div id="paneS" hidden>
+        <label class="lbl" for="size" data-i="sizeL">Your TV (diagonal, 16:9)</label>
+        <select id="size"></select>
+        <div class="big">
+          <div class="k" data-i="seatK">Sit about this far away</div>
+          <div class="v" id="seatV">–</div>
+          <div class="r" id="seatR"></div>
+        </div>
+        <div class="pills">
+          <div class="pill"><div class="k" data-i="dimK">Screen width × height</div><div class="v" id="dimV">–</div></div>
+          <div class="pill"><div class="k" data-i="k4K">Full 4K detail within</div><div class="v" id="k4V">–</div></div>
+        </div>
+      </div>
+
+      <div class="acts">
+        <button type="button" class="btn pri" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg><span data-i="share">Share result</span></button>
+        <button type="button" class="btn" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i="copy">Copy link</span></button>
+      </div>
+    </section>
+
+    <div class="grid" style="grid-template-columns:minmax(0,1fr)">
+      <section class="card">
+        <h2 data-i="roomH">Your living room, from above (to scale)</h2>
+        <svg class="room" id="room" viewBox="0 0 600 340" role="img" aria-label="Top-down diagram"></svg>
+        <div class="legend"><span><i style="background:var(--glow)"></i><span id="lgA">Your view angle</span></span><span><i style="background:rgba(93,242,166,.5)"></i><span data-i="lgZ">30°–40° sweet spot</span></span></div>
+      </section>
+
+      <section class="card">
+        <h2 id="tblH" data-i="tblH">Every common size, from your seat</h2>
+        <div class="scroll-x">
+        <table>
+          <thead><tr><th data-i="thS">Size</th><th data-i="thA">Angle</th><th style="width:34%" class="hide-s" data-i="thB">Fill</th><th data-i="thV">Verdict</th><th data-i="th4">4K visible?</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:14px">
+    <h2 data-i="whyH">Why these numbers</h2>
+    <div class="facts">
+      <div class="fact"><h3 data-i="f1h">30° for everyday</h3><p data-i="f1p">SMPTE, the film and TV engineering society, recommends the screen fill at least 30° of your horizontal view. Good for news, sports and mixed use.</p></div>
+      <div class="fact"><h3 data-i="f2h">36°–40° for movies</h3><p data-i="f2p">THX suggests 36° to 40° for a cinema feel. Go wider and you start turning your head to follow the action.</p></div>
+      <div class="fact"><h3 data-i="f3h">When 4K stops mattering</h3><p data-i="f3p">With normal (20/20) vision you can tell apart details about 1 arcminute wide. Sit farther than the point where one 4K pixel shrinks below that, and 4K looks the same as 1080p.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div data-i="srcH">Sources and method</div>
+    <ol>
+      <li><a href="https://inchcalculator.com/tv-size-viewing-distance-calculator" target="_blank" rel="noopener" data-i="s1">Inch Calculator: SMPTE 30° and THX 36°–40° viewing angles</a></li>
+      <li><a href="https://www.rtings.com/tv/learn/size-to-distance-relationship" target="_blank" rel="noopener" data-i="s2">RTINGS: TV size to distance relationship</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Visual_acuity" target="_blank" rel="noopener" data-i="s3">Wikipedia: Visual acuity (20/20 ≈ 1 arcminute)</a></li>
+    </ol>
+    <p data-i="meth">Screen width = 2 × distance × tan(angle ÷ 2); a 16:9 screen is 0.872 × its diagonal wide. These are guidelines, not rules: room light, seating and taste matter too.</p>
+    <p data-i="priv">No sign-up, nothing sent anywhere. Only your language and unit choice are saved in this browser.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+    en: {
+      title: "TVFit: What Size TV for Your Room? Viewing Distance Calculator | dssass.com",
+      desc: "Enter how far your sofa is from the wall and see which TV size fits: the SMPTE and THX viewing angles, a to-scale room diagram, and whether you can even see 4K from there.",
+      home: "dssass.com", calcH: "Calculator",
+      sub: "How far is your sofa from the wall? Get the TV size that fills your view the way film engineers recommend, and see whether 4K actually shows from your seat.",
+      tabD: "I know my distance", tabS: "I have a TV",
+      distL: "Eyes to screen", distHint: "Measure from where your eyes are when you sit, not from the sofa's back.",
+      recK: "Best size for you", p30: "Everyday (SMPTE 30°)", p40: "Cinema (THX 40°)",
+      recR: function (lo, hi, d) { return "Anything from " + lo + " to " + hi + " inches lands in the sweet spot at " + d + "."; },
+      recTiny: "That's very close. A monitor-sized screen is plenty.",
+      sizeL: "Your TV (diagonal, 16:9)", seatK: "Sit about this far away",
+      seatR: function (cine, every) { return cine + " for a cinema feel, up to " + every + " for everyday viewing."; },
+      dimK: "Screen width × height", k4K: "Full 4K detail within",
+      share: "Share result", copy: "Copy link",
+      roomH: "Your living room, from above (to scale)", lgA: function (a) { return "Your view angle: " + a + "°"; }, lgZ: "30°–40° sweet spot",
+      tblH: "Every common size, from your seat", tblHs: "Common sizes at that sweet-spot distance",
+      thS: "Size", thA: "Angle", thB: "Fill", thV: "Verdict", th4: "4K visible?",
+      vSmall: "Small", vOk: "Everyday", vCine: "Cinema", vBig: "Too wide",
+      k4yes: "Yes", k4no: function (d) { return "No, sit < " + d; },
+      sofa: "you", tv: "TV", wall: "wall",
+      whyH: "Why these numbers",
+      f1h: "30° for everyday", f1p: "SMPTE, the film and TV engineering society, recommends the screen fill at least 30° of your horizontal view. Good for news, sports and mixed use.",
+      f2h: "36°–40° for movies", f2p: "THX suggests 36° to 40° for a cinema feel. Go wider and you start turning your head to follow the action.",
+      f3h: "When 4K stops mattering", f3p: "With normal (20/20) vision you can tell apart details about 1 arcminute wide. Sit farther than the point where one 4K pixel shrinks below that, and 4K looks the same as 1080p.",
+      srcH: "Sources and method",
+      s1: "Inch Calculator: SMPTE 30° and THX 36°–40° viewing angles", s2: "RTINGS: TV size to distance relationship", s3: "Wikipedia: Visual acuity (20/20 ≈ 1 arcminute)",
+      meth: "Screen width = 2 × distance × tan(angle ÷ 2); a 16:9 screen is 0.872 × its diagonal wide. These are guidelines, not rules: room light, seating and taste matter too.",
+      priv: "No sign-up, nothing sent anywhere. Only your language and unit choice are saved in this browser.",
+      copied: "Link copied", copyFail: "Couldn't copy. Select the address bar instead.",
+      shareText: function (d, lo, hi) { return "I sit " + d + " from my TV, so the sweet spot is " + lo + "–" + hi + " inches. Check yours:"; },
+      shareTextS: function (s, d) { return "For a " + s + "-inch TV, sit about " + d + " away. Check yours:"; },
+      inch: "in"
+    },
+    zh: {
+      title: "TVFit：客廳該買幾吋電視？觀看距離計算 | dssass.com",
+      desc: "輸入沙發到電視的距離，算出適合的電視尺寸：SMPTE 與 THX 視角建議、等比例客廳示意圖，以及從你的位置看不看得出 4K。",
+      home: "dssass.com", calcH: "計算器",
+      sub: "沙發離電視多遠？算出符合影視工程建議的電視尺寸，順便看看從你的座位到底看不看得出 4K。",
+      tabD: "我知道距離", tabS: "我已經有電視",
+      distL: "眼睛到螢幕的距離", distHint: "從坐下時眼睛的位置量起，不是從沙發椅背。",
+      recK: "最適合你的尺寸", p30: "日常觀看（SMPTE 30°）", p40: "電影感（THX 40°）",
+      recR: function (lo, hi, d) { return "距離 " + d + " 時，" + lo + " 到 " + hi + " 吋都在舒適範圍內。"; },
+      recTiny: "這個距離很近，螢幕尺寸的顯示器就夠了。",
+      sizeL: "你的電視（對角線，16:9）", seatK: "建議坐這麼遠",
+      seatR: function (cine, every) { return "想要電影感坐 " + cine + "，日常看最遠到 " + every + "。"; },
+      dimK: "螢幕寬 × 高", k4K: "看得出 4K 細節的距離",
+      share: "分享結果", copy: "複製連結",
+      roomH: "從上方看你的客廳（等比例）", lgA: function (a) { return "你的視角：" + a + "°"; }, lgZ: "30°–40° 舒適範圍",
+      tblH: "常見尺寸在你座位的效果", tblHs: "在舒適距離下的常見尺寸",
+      thS: "尺寸", thA: "視角", thB: "佔視野", thV: "評價", th4: "看得出 4K？",
+      vSmall: "偏小", vOk: "日常", vCine: "電影感", vBig: "太大",
+      k4yes: "看得出", k4no: function (d) { return "否，要 < " + d; },
+      sofa: "你", tv: "電視", wall: "牆",
+      whyH: "這些數字怎麼來的",
+      f1h: "日常觀看 30°", f1p: "美國電影電視工程師協會（SMPTE）建議螢幕至少佔水平視野 30°，適合新聞、運動和一般節目。",
+      f2h: "看電影 36°–40°", f2p: "THX 建議 36° 到 40°，有電影院的感覺。再寬就得轉頭才看得到畫面兩側。",
+      f3h: "什麼時候 4K 就沒差了", f3p: "視力 1.0（20/20）大約能分辨 1 角分寬的細節。坐得比「一個 4K 像素小於 1 角分」的距離還遠，4K 看起來就跟 1080p 一樣。",
+      srcH: "出處與計算方式",
+      s1: "Inch Calculator：SMPTE 30° 與 THX 36°–40° 視角建議", s2: "RTINGS：電視尺寸與距離的關係", s3: "維基百科：視力（20/20 約 1 角分）",
+      meth: "螢幕寬 = 2 × 距離 × tan(視角 ÷ 2)；16:9 螢幕的寬是對角線的 0.872 倍。這些是建議值，房間亮度、座位和個人喜好也很重要。",
+      priv: "不用註冊、不傳送任何資料，只會在這個瀏覽器記住你的語言和單位。",
+      copied: "已複製連結", copyFail: "無法複製，請直接複製網址列。",
+      shareText: function (d, lo, hi) { return "我坐在離電視 " + d + " 的地方，最適合 " + lo + "–" + hi + " 吋。算算你家："; },
+      shareTextS: function (s, d) { return s + " 吋電視建議坐 " + d + " 遠。算算你家："; },
+      inch: "吋"
+    }
+  };
+  var LKEY = "dssass-tvfit-lang", UKEY = "dssass-tvfit-unit";
+  var SIZES = [32, 43, 50, 55, 65, 75, 85, 98, 100];
+  var R16 = 16 / Math.sqrt(16 * 16 + 9 * 9), H16 = 9 / Math.sqrt(16 * 16 + 9 * 9); // width & height per diagonal
+  var ARCMIN = Math.tan(Math.PI / 180 / 60);
+  var lang = "en", unit = "m", mode = "dist", distCm = 250, sizeIn = 65;
+  var $ = function (s) { return document.querySelector(s); };
+  function T() { return I18N[lang]; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+
+  // math (all lengths in cm, sizes in inches)
+  function widthForAngle(dCm, deg) { return 2 * dCm * Math.tan(deg * Math.PI / 360); }
+  function diagForAngle(dCm, deg) { return widthForAngle(dCm, deg) / R16 / 2.54; }
+  function angleFor(dCm, diagIn) { return 2 * Math.atan(diagIn * 2.54 * R16 / 2 / dCm) * 180 / Math.PI; }
+  function distForAngle(diagIn, deg) { return diagIn * 2.54 * R16 / 2 / Math.tan(deg * Math.PI / 360); }
+  function dist4K(diagIn, px) { return (diagIn * 2.54 * R16 / px) / ARCMIN; }
+
+  function fmtLen(cm, short) {
+    if (unit === "ft") { var ft = cm / 30.48; if (short) return ft.toFixed(1) + " ft"; var f = Math.floor(ft), i = Math.round((ft - f) * 12); if (i === 12) { f++; i = 0; } return f + " ft " + i + " in"; }
+    return (cm / 100).toFixed(cm < 100 ? 2 : 1) + " m";
+  }
+  function fmtLenS(cm) { return unit === "ft" ? (cm / 30.48).toFixed(1) + " ft" : (cm / 100).toFixed(1) + " m"; }
+
+  function verdict(a) {
+    if (a < 30) return ["t-small", T().vSmall];
+    if (a < 36) return ["t-ok", T().vOk];
+    if (a <= 40.5) return ["t-cine", T().vCine];
+    return ["t-big", T().vBig];
+  }
+
+  function renderTable(dCm, pick) {
+    var t = T(), html = "";
+    SIZES.forEach(function (s) {
+      var a = angleFor(dCm, s), v = verdict(a), d4 = dist4K(s, 3840);
+      var pct = Math.min(100, a / 60 * 100);
+      var col = a < 30 ? "var(--muted)" : a <= 40.5 ? "var(--ok)" : "var(--hot)";
+      var k4 = dCm <= d4 ? '<span class="k4">' + t.k4yes + "</span>" : '<span class="k4"><b>' + t.k4no(fmtLenS(d4)) + "</b></span>";
+      html += '<tr class="' + (s === pick ? "pick" : "") + '"><td class="sz">' + s + '"</td><td>' + a.toFixed(0) + '°</td><td class="hide-s"><div class="bar"><div class="zone" style="left:50%;width:16.7%"></div><span style="width:' + pct.toFixed(1) + "%;background:" + col + '"></span></div></td><td><span class="tag ' + v[0] + '">' + v[1] + "</span></td><td>" + k4 + "</td></tr>";
+    });
+    $("#tb").innerHTML = html;
+  }
+
+  function renderRoom(dCm, diagIn) {
+    var t = T(), svg = $("#room");
+    var W = 600, H = 360, wallY = 44;
+    var wCm = diagIn * 2.54 * R16;
+    var span = Math.max(dCm * 1.25, wCm * 1.35, 150);
+    var sc = (H - wallY - 40) / dCm; // px per cm vertically fit
+    sc = Math.min(sc, (W - 60) / Math.max(wCm, widthForAngle(dCm, 40)));
+    var cx = W / 2, eyeY = wallY + dCm * sc;
+    var hw = wCm * sc / 2;
+    var z30 = widthForAngle(dCm, 30) * sc / 2, z40 = widthForAngle(dCm, 40) * sc / 2;
+    var a = angleFor(dCm, diagIn);
+    var s = "";
+    s += '<defs><radialGradient id="gl" cx="50%" cy="0%" r="80%"><stop offset="0" stop-color="#5ee6ff" stop-opacity=".35"/><stop offset="1" stop-color="#5ee6ff" stop-opacity="0"/></radialGradient></defs>';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + wallY + '" fill="#0e1428"/><line x1="0" y1="' + wallY + '" x2="' + W + '" y2="' + wallY + '" stroke="#24305a" stroke-width="2"/>';
+    s += '<text x="12" y="28" fill="#8e98bd" font-size="18" font-family="inherit">' + t.wall + "</text>";
+    // sweet zone wedge
+    s += '<path d="M' + cx + " " + eyeY + " L" + (cx - z40) + " " + wallY + " L" + (cx - z30) + " " + wallY + ' Z" fill="rgba(93,242,166,.18)"/>';
+    s += '<path d="M' + cx + " " + eyeY + " L" + (cx + z30) + " " + wallY + " L" + (cx + z40) + " " + wallY + ' Z" fill="rgba(93,242,166,.18)"/>';
+    // view cone
+    s += '<path d="M' + cx + " " + eyeY + " L" + (cx - hw) + " " + wallY + " L" + (cx + hw) + " " + wallY + ' Z" fill="url(#gl)" stroke="#5ee6ff" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    // tv
+    s += '<rect x="' + (cx - hw) + '" y="' + (wallY - 2) + '" width="' + (2 * hw) + '" height="8" rx="2" fill="#5ee6ff"/>';
+    s += '<text x="' + cx + '" y="' + (wallY - 9) + '" text-anchor="middle" fill="#e8ecfb" font-size="21" font-weight="700" font-family="inherit">' + diagIn + '" ' + t.tv + "</text>";
+    // distance line
+    var lx = Math.max(24, cx - Math.max(hw, z40) - 26);
+    s += '<line x1="' + lx + '" y1="' + (wallY + 6) + '" x2="' + lx + '" y2="' + eyeY + '" stroke="#a78bfa" stroke-width="1.5"/>';
+    s += '<line x1="' + (lx - 6) + '" y1="' + eyeY + '" x2="' + (lx + 6) + '" y2="' + eyeY + '" stroke="#a78bfa" stroke-width="1.5"/>';
+    s += '<text x="' + (lx + 8) + '" y="' + ((wallY + eyeY) / 2) + '" fill="#a78bfa" font-size="21" font-weight="700" font-family="inherit">' + fmtLen(dCm, true) + "</text>";
+    // angle arc
+    var r = Math.min(60, (eyeY - wallY) * 0.4), ang = a * Math.PI / 360;
+    s += '<path d="M' + (cx - r * Math.sin(ang)) + " " + (eyeY - r * Math.cos(ang)) + " A" + r + " " + r + " 0 0 1 " + (cx + r * Math.sin(ang)) + " " + (eyeY - r * Math.cos(ang)) + '" fill="none" stroke="#5ee6ff" stroke-width="2"/>';
+    s += '<text x="' + cx + '" y="' + (eyeY - r - 8) + '" text-anchor="middle" fill="#5ee6ff" font-size="22" font-weight="700" font-family="inherit">' + a.toFixed(0) + "°</text>";
+    // sofa + head
+    var sw = Math.max(70, 200 * sc); sw = Math.min(sw, 240);
+    s += '<rect x="' + (cx - sw / 2) + '" y="' + (eyeY + 8) + '" width="' + sw + '" height="18" rx="7" fill="#24305a"/>';
+    s += '<circle cx="' + cx + '" cy="' + eyeY + '" r="11" fill="#a78bfa"/>';
+    s += '<text x="' + cx + '" y="' + (eyeY + 46) + '" text-anchor="middle" fill="#e8ecfb" font-size="18" font-family="inherit">' + t.sofa + "</text>";
+    svg.setAttribute("viewBox", "0 0 " + W + " " + Math.ceil(eyeY + 54));
+    svg.innerHTML = s;
+    $("#lgA").textContent = t.lgA(a.toFixed(0));
+  }
+
+  function nearestSize(x) { var b = SIZES[0]; SIZES.forEach(function (s) { if (Math.abs(s - x) < Math.abs(b - x)) b = s; }); return b; }
+
+  function render() {
+    var t = T();
+    if (mode === "dist") {
+      var lo = Math.round(diagForAngle(distCm, 30)), hi = Math.round(diagForAngle(distCm, 40));
+      $("#recV").innerHTML = lo + "–" + hi + "<small>" + t.inch + "</small>";
+      $("#recR").textContent = hi < 30 ? t.recTiny : t.recR(lo, hi, fmtLen(distCm));
+      $("#p30v").textContent = lo + '"'; $("#p40v").textContent = hi + '"';
+      $("#tblH").textContent = t.tblH;
+      var pick = nearestSize(Math.round(diagForAngle(distCm, 35)));
+      renderTable(distCm, pick);
+      renderRoom(distCm, pick);
+    } else {
+      var dC = distForAngle(sizeIn, 40), dE = distForAngle(sizeIn, 30), mid = distForAngle(sizeIn, 35);
+      $("#seatV").textContent = fmtLen(dC) + " – " + fmtLen(dE);
+      $("#seatR").textContent = t.seatR(fmtLen(dC), fmtLen(dE));
+      var w = sizeIn * 2.54 * R16, h = sizeIn * 2.54 * H16;
+      $("#dimV").textContent = unit === "ft" ? (w / 2.54).toFixed(0) + "×" + (h / 2.54).toFixed(0) + " in" : w.toFixed(0) + "×" + h.toFixed(0) + " cm";
+      $("#k4V").textContent = fmtLen(dist4K(sizeIn, 3840));
+      $("#tblH").textContent = t.tblHs;
+      renderTable(mid, sizeIn);
+      renderRoom(Math.round(mid), sizeIn);
+    }
+  }
+
+  function syncInputs() {
+    var v = unit === "ft" ? distCm / 30.48 : distCm / 100;
+    $("#dist").value = v.toFixed(unit === "ft" ? 1 : 2).replace(/0$/, "");
+    $("#distR").value = Math.round(distCm);
+    $("#uLbl").textContent = unit;
+    document.querySelectorAll(".unit button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-u") === unit); });
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("#paneD").hidden = m !== "dist"; $("#paneS").hidden = m !== "size";
+    $("#tabD").classList.toggle("on", m === "dist"); $("#tabS").classList.toggle("on", m === "size");
+    $("#tabD").setAttribute("aria-selected", m === "dist"); $("#tabS").setAttribute("aria-selected", m === "size");
+    render();
+  }
+
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    document.querySelectorAll("[data-i]").forEach(function (el) { var v = t[el.getAttribute("data-i")]; if (typeof v === "string") el.textContent = v; });
+    $("#h1").innerHTML = lang === "zh" ? "電視該買<b>幾吋</b>？" : "TV<b>FIT</b>";
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    var opts = "";
+    SIZES.forEach(function (s) { opts += '<option value="' + s + '"' + (s === sizeIn ? " selected" : "") + ">" + s + " " + (lang === "zh" ? "吋" : "inch") + "</option>"; });
+    $("#size").innerHTML = opts;
+    render();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  function shareURL() {
+    var u = new URL(location.href); u.search = ""; u.hash = "";
+    if (mode === "dist") u.searchParams.set("d", (distCm / 100).toFixed(2)); else u.searchParams.set("tv", String(sizeIn));
+    if (unit === "ft") u.searchParams.set("u", "ft");
+    u.searchParams.set("lang", lang);
+    return u.toString();
+  }
+  function shareText() {
+    var t = T();
+    if (mode === "dist") return t.shareText(fmtLen(distCm), Math.round(diagForAngle(distCm, 30)), Math.round(diagForAngle(distCm, 40)));
+    return t.shareTextS(sizeIn, fmtLen(distForAngle(sizeIn, 35)));
+  }
+  var toastT;
+  function toast(msg) { var el = $("#toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("show"); }, 2000); }
+  function copyLink() {
+    var txt = shareText() + " " + shareURL();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { toast(T().copied); }, function () { toast(T().copyFail); });
+    else toast(T().copyFail);
+  }
+
+  // events
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  document.querySelectorAll(".unit button").forEach(function (b) { b.addEventListener("click", function () { unit = b.getAttribute("data-u"); lsSet(UKEY, unit); syncInputs(); render(); }); });
+  $("#dist").addEventListener("input", function () {
+    var v = parseFloat(this.value); if (!isFinite(v) || v <= 0) return;
+    var cm = unit === "ft" ? v * 30.48 : v * 100;
+    distCm = Math.max(50, Math.min(1000, cm));
+    $("#distR").value = Math.round(distCm); render();
+  });
+  $("#distR").addEventListener("input", function () { distCm = +this.value; syncInputs(); render(); });
+  $("#size").addEventListener("change", function () { sizeIn = +this.value; render(); });
+  $("#share").addEventListener("click", function () {
+    if (navigator.share) navigator.share({ title: document.title, text: shareText(), url: shareURL() }).catch(function () { /* cancelled */ });
+    else copyLink();
+  });
+  $("#copy").addEventListener("click", copyLink);
+
+  // init
+  var q = qp("lang"), saved = lsGet(LKEY);
+  if (q === "zh" || q === "en") lang = q;
+  else if (saved === "zh" || saved === "en") lang = saved;
+  else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  var qu = qp("u"), su = lsGet(UKEY);
+  unit = qu === "ft" || qu === "m" ? qu : (su === "ft" || su === "m" ? su : (/^en-US/i.test(navigator.language || "") ? "ft" : "m"));
+  var qd = parseFloat(qp("d")); if (isFinite(qd) && qd > 0.4 && qd <= 10) distCm = qd * 100;
+  var qt = parseInt(qp("tv"), 10); if (SIZES.indexOf(qt) >= 0) { sizeIn = qt; mode = "size"; }
+  syncInputs();
+  applyLang();
+  setMode(mode);
+})();
+</script>
+</body>
+</html>

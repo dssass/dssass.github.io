@@ -1,65 +1,951 @@
----
-layout: home
-title: 首頁 - Dss Blog
-description: 探索台南的味覺記憶，跟著在地人的腳步，品嚐最道地的台南美食。
----
-<!-- index.html -->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSSASS | Side Quests</title>
 
-<!-- 英雄區塊 -->
-<section class="hero-section fade-in">
-    <h1 class="hero-title">探索台南的味覺記憶</h1>
-    <p class="hero-subtitle">跟著在地人的腳步，品嚐最道地的台南美食，發現隱藏在巷弄裡的美味秘境</p>
-    <a href="#features" class="hero-cta">
-        <span>開始探索</span>
-        <span>🗺️</span>
-    </a>
-</section>
+    <!-- 網站圖示（檔案放在 public_html/ 根目錄） -->
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/icon-512.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#06070c">
 
-<!-- 特色功能區塊 -->
-<section id="features" class="features-section">
-    <div class="features-grid">
-        <div class="feature-card fade-in">
-            <span class="feature-icon">🏆</span>
-            <h3 class="feature-title">在地人推薦</h3>
-            <p class="feature-description">由台南在地人精心挑選，帶你品嚐最道地的古都風味，避開觀光陷阱，直達美食精髓。</p>
-        </div>
-        <div class="feature-card fade-in">
-            <span class="feature-icon">📍</span>
-            <h3 class="feature-title">精準定位</h3>
-            <p class="feature-description">詳細的地址資訊和營業時間，讓你輕鬆找到每一間推薦店家，不會空手而歸。</p>
-        </div>
-        <div class="feature-card fade-in">
-            <span class="feature-icon">⭐</span>
-            <h3 class="feature-title">真實評價</h3>
-            <p class="feature-description">真實的用餐體驗分享，包含菜品推薦、價位參考，幫你做出最好的選擇。</p>
-        </div>
-    </div>
-</section>
+    <!-- 分享預覽（Instagram、LINE、Messenger、Discord 都讀這些） -->
+    <meta name="description" content="主線是生活">
+    <link rel="canonical" href="https://www.dssass.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DSSASS">
+    <meta property="og:url" content="https://www.dssass.com/">
+    <meta property="og:title" content="DSSASS | Side Quests 支線任務">
+    <meta property="og:description" content="主線是生活。旅行、打工、美食紀錄。">
+    <meta property="og:image" content="https://www.dssass.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DSSASS Side Quests：金色太陽與環繞的行星">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DSSASS | Side Quests 支線任務">
+    <meta name="twitter:description" content="旅行、打工、美食紀錄。">
+    <meta name="twitter:image" content="https://www.dssass.com/og-image.jpg">
 
-<!-- 精選文章區塊 -->
-<section class="articles-section">
-    <h2 class="section-title fade-in">精選美食文章</h2>
-    <div class="articles-grid">
-        <a href="https://www.dssass.com/test2.html" class="article-card fade-in">
-            <div class="article-badge">熱門推薦</div>
-            <h3 class="article-title">台南美食完整導覽</h3>
-            <p class="article-excerpt">從早餐到宵夜，從小吃到正餐，這是一份最完整的台南美食地圖。我們走訪了台南的大街小巷，為你精選出最值得品嚐的美味...</p>
-            <div class="article-meta">
-                <span>📅 2025-01-15</span>
-                <span>👁️ 1,234 次瀏覽</span>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- 有 JS 才把進場前的元素藏起來，JS 掛掉時內容照樣看得到 -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <style>
+        /* ================= 基礎 ================= */
+        @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+        :root {
+            --bg: #06070c;
+            --text: #efe9dd;                       /* 暖象牙白，取代冷白 */
+            --dim: rgba(239, 233, 221, 0.62);
+            --faint: rgba(239, 233, 221, 0.38);
+            --line: rgba(239, 233, 221, 0.1);
+            --gold: #e2b86b;                       /* 主色：香檳金 */
+            --gold-hi: #f6e0b0;
+            --ember: #d9773f;                      /* 輔色：餘燼橘 */
+            --ink: #1a1207;                        /* 金色上的深字 */
+            --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', sans-serif;
+            --serif: 'Instrument Serif', Georgia, serif;
+            --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', sans-serif;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+        body { font-family: var(--body); background: var(--bg); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+        ::selection { background: rgba(226, 184, 107, 0.32); color: #fff; }
+        a { color: inherit; text-decoration: none; }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 12px; }
+        .i { width: 1em; height: 1em; display: block; flex: none; }
+
+        /* 星空畫布 + 星雲（低飽和的深藍、鏽紅、墨綠） */
+        #stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+        .nebula { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        /* 原本用 filter: blur(120px)，很吃效能；改成直接畫柔邊的放射漸層，外觀相近 */
+        .nebula span { position: absolute; border-radius: 50%; padding: 120px; margin: -120px; background: radial-gradient(closest-side, var(--nc) 22%, color-mix(in srgb, var(--nc) 50%, transparent) 58%, transparent); animation: drift 30s ease-in-out infinite; }
+        .nebula span:nth-child(1) { width: 720px; height: 720px; --nc: #16365c; top: -260px; right: -200px; opacity: 0.85; }
+        .nebula span:nth-child(2) { width: 580px; height: 580px; --nc: #5a2412; bottom: -240px; left: -220px; animation-delay: -10s; opacity: 0.8; }
+        .nebula span:nth-child(3) { width: 460px; height: 460px; --nc: #0e3d3c; top: 42%; left: 36%; animation-delay: -18s; opacity: 0.4; }
+        .nebula span:nth-child(4) { width: 320px; height: 320px; --nc: #7a4a14; top: 16%; left: 54%; animation-delay: -5s; opacity: 0.22; }
+        @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(60px, -40px) scale(1.12); } 66% { transform: translate(-50px, 50px) scale(0.92); } }
+
+        /* 底片顆粒：讓畫面不再是「塑膠感」的純色漸層 */
+        body::after { content: ''; position: fixed; inset: 0; z-index: 3; pointer-events: none; opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            }
+        @keyframes grain { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); } 60% { transform: translate(-4%, -2%); } 80% { transform: translate(3%, 4%); } }
+
+        /* 滑鼠周圍的柔光 */
+        .cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 1; background: radial-gradient(circle, rgba(226, 184, 107, 0.1), transparent 62%); opacity: 0; transition: opacity 0.6s; will-change: transform; }
+        .cursor-glow.on { opacity: 1; }
+
+        main, nav, footer { position: relative; z-index: 2; }
+        /* 不在畫面上的區塊：動畫全部暫停，省下 GPU */
+        [data-off], [data-off] *, [data-off] *::before, [data-off] *::after { animation-play-state: paused !important; }
+
+        /* ================= 導覽列 ================= */
+        nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(1200px, calc(100% - 32px)); padding: 12px 14px 12px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 100; border-radius: 999px; border: 1px solid transparent; transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s; }
+        nav.scrolled { background: rgba(8, 9, 15, 0.62); border-color: var(--line); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
+        .logo { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+        .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--gold) 45%, var(--ember)); box-shadow: 0 0 14px rgba(226, 184, 107, 0.8); animation: corePulseSm 4s ease-in-out infinite; }
+        @keyframes corePulseSm { 50% { box-shadow: 0 0 22px rgba(240, 179, 92, 1); } }
+        .nav-cta { font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 999px; background: rgba(239, 233, 221, 0.06); border: 1px solid rgba(239, 233, 221, 0.12); transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.5s var(--ease-out); }
+        .nav-cta:hover { background: rgba(226, 184, 107, 0.14); border-color: rgba(226, 184, 107, 0.5); color: var(--gold-hi); }
+
+        /* ================= Hero ================= */
+        .hero { position: relative; min-height: 100vh; width: min(1200px, calc(100% - 48px)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 40px; padding: 120px 0 60px; }
+        .hero-copy { will-change: transform, opacity; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(226, 184, 107, 0.08); border: 1px solid rgba(226, 184, 107, 0.28); color: var(--gold); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 28px; }
+        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(226, 184, 107, 0.7); animation: ping 2s infinite; }
+        @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(226, 184, 107, 0); } 100% { box-shadow: 0 0 0 0 rgba(226, 184, 107, 0); } }
+
+        h1 { font-family: var(--display); font-weight: 700; font-size: clamp(56px, 7.2vw, 108px); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 28px; }
+        h1 .l1 { display: block; white-space: nowrap; }
+        .serif-word { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.1em; letter-spacing: -0.01em; padding: 0 0.08em 0.22em 0; margin-bottom: -0.22em;
+            background: linear-gradient(100deg, var(--gold-hi) 0%, var(--gold) 30%, var(--ember) 55%, var(--gold) 75%, var(--gold-hi) 100%); background-size: 240% auto;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 7s linear infinite; }
+        @keyframes shine { to { background-position: 240% center; } }
+        h1 .l2 { display: block; font-size: 0.5em; margin-top: 16px; letter-spacing: 0.22em; font-weight: 500; color: transparent; -webkit-text-stroke: 1.2px rgba(239, 233, 221, 0.55); }
+        .l2 .ch { display: inline-block; transition: opacity 0.7s ease, transform 0.9s var(--ease-out), color 0.4s, -webkit-text-stroke-color 0.4s; transition-delay: calc(0.65s + var(--i) * 0.08s); }
+        .js .l2 .ch { opacity: 0; transform: translateY(0.5em) rotate(8deg); }
+        .loaded .l2 .ch { opacity: 1; transform: none; animation: glint 7s ease-in-out infinite; animation-delay: calc(2.4s + var(--i) * 0.18s); }
+        @keyframes glint { 0%, 86%, 100% { color: transparent; } 91% { color: rgba(226, 184, 107, 0.85); -webkit-text-stroke-color: var(--gold); } }
+
+        /* 文字遮罩進場：字從下方的「切口」升上來 */
+        .mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.26em; margin: 0 -0.1em -0.26em; }
+        .mask > span { display: inline-block; transition: transform 1.2s var(--ease-out) var(--d, 0s), opacity 0.9s ease var(--d, 0s), filter 1s ease var(--d, 0s); }
+        .js .mask > span { transform: translateY(115%) rotate(7deg); opacity: 0; filter: blur(6px); }
+        .loaded .hero .mask > span, .in .mask > span { transform: none; opacity: 1; filter: blur(0); }
+
+        .js .fade-up { opacity: 0; translate: 0 24px; }
+        .fade-up { transition: opacity 0.9s ease var(--d, 0s), translate 1.1s var(--ease-out) var(--d, 0s); }
+        .loaded .fade-up { opacity: 1; translate: 0 0; }
+
+        .subtitle { font-size: 19px; line-height: 1.75; color: var(--dim); margin-bottom: 40px; }
+        .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+        .magnetic { transition: transform 0.5s var(--ease-out); }
+        .btn-primary { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 9px 9px 9px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; color: var(--ink); background: linear-gradient(135deg, var(--gold-hi), var(--gold) 45%, #c8843c); box-shadow: 0 14px 40px rgba(226, 184, 107, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.6); overflow: hidden; transition: transform 0.5s var(--ease-out), box-shadow 0.3s; }
+        .btn-primary::after { content: ''; position: absolute; top: 0; left: 0; width: 60%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); transform: translateX(-200%) skewX(-20deg); animation: sweep 3.8s ease-in-out infinite; }
+        @keyframes sweep { 0%, 55% { transform: translateX(-200%) skewX(-20deg); } 100% { transform: translateX(270%) skewX(-20deg); } }
+        .btn-primary:hover { box-shadow: 0 22px 56px rgba(226, 184, 107, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6); }
+        .btn-primary .arrow { width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--gold-hi); display: grid; place-items: center; font-size: 18px; overflow: hidden; }
+        .btn-primary:hover .arrow .i { animation: dropLoop 0.7s var(--ease-out); }
+        @keyframes dropLoop { 0% { transform: translateY(0); } 45% { transform: translateY(140%); } 46% { transform: translateY(-140%); } 100% { transform: translateY(0); } }
+        .btn-ghost { display: inline-flex; align-items: center; padding: 0 26px; min-height: 56px; border-radius: 999px; font-weight: 600; font-size: 15px; color: var(--text); border: 1px solid rgba(239, 233, 221, 0.18); background: rgba(239, 233, 221, 0.03); transition: transform 0.5s var(--ease-out), border-color 0.3s, color 0.3s, background 0.3s; }
+        .btn-ghost:hover { border-color: rgba(226, 184, 107, 0.55); color: var(--gold-hi); background: rgba(226, 184, 107, 0.06); }
+        .hint { margin-top: 22px; font-size: 13px; color: var(--faint); }
+
+        .scroll-cue { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--display); font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--faint); }
+        .scroll-cue span { position: relative; width: 1px; height: 46px; overflow: hidden; background: linear-gradient(rgba(239, 233, 221, 0.25), transparent); }
+        .scroll-cue span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--gold); animation: cue 2.2s var(--ease-out) infinite; }
+        @keyframes cue { to { top: 100%; } }
+
+        /* ---------- 軌道系統：中心是太陽，每顆星球 = 一個子網站 ---------- */
+        .system { position: relative; width: 100%; max-width: 620px; aspect-ratio: 1; justify-self: center; will-change: transform; }
+        .system::before { content: ''; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(circle, rgba(240, 179, 92, 0.3), transparent 65%); filter: blur(24px); will-change: transform, opacity; animation: breathe 5s ease-in-out infinite; }
+        @keyframes breathe { 0%, 100% { transform: scale(1); opacity: 0.65; } 50% { transform: scale(1.22); opacity: 1; } }
+        .system-tilt { position: absolute; inset: 0; transform: rotate(-14deg); }
+        .orbits { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .orbits ellipse { fill: none; stroke: rgba(239, 233, 221, 0.15); stroke-width: 0.25; }
+        .orbits .draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 2.4s var(--ease-out) var(--d) forwards; }
+        .orbits .dash { stroke-dasharray: 1 1.6; stroke: rgba(226, 184, 107, 0.24); opacity: 0; animation: fadeIn 1.8s ease var(--d) forwards; }
+        .orbits .comet { stroke: var(--gold-hi); stroke-width: 0.7; stroke-linecap: round; stroke-dasharray: 6 94; opacity: 0; animation: comet var(--dur) linear infinite, fadeIn 1.2s ease 2.4s forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        @keyframes fadeIn { to { opacity: 1; } }
+        @keyframes comet { to { stroke-dashoffset: -100; } }
+
+        .core { position: absolute; left: 50%; top: 50%; width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(14deg); border-radius: 50%; z-index: 3; display: grid; place-items: center;
+            background: radial-gradient(circle at 38% 34%, #fffaf0 0%, #fbe3ad 18%, #f0b35c 42%, var(--ember) 68%, #8a3311 100%);
+            box-shadow: 0 0 50px rgba(240, 179, 92, 0.7), 0 0 120px rgba(217, 119, 63, 0.4), 0 0 220px rgba(217, 119, 63, 0.18), inset -10px -14px 26px rgba(90, 25, 5, 0.55);
+            animation: coreIn 1.6s var(--ease-out) 0.2s both; }
+        .core span { position: relative; z-index: 2; font-family: var(--display); font-weight: 700; font-size: clamp(11px, 1.2vw, 15px); letter-spacing: 0.1em; color: rgba(58, 22, 6, 0.85); text-shadow: 0 1px 0 rgba(255, 240, 210, 0.5); }
+        /* 日冕光芒 */
+        .core::before { content: ''; position: absolute; inset: -40%; border-radius: 50%; z-index: -1;
+            background: repeating-conic-gradient(from 0deg, rgba(246, 210, 140, 0) 0deg 7deg, rgba(246, 210, 140, 0.45) 9deg, rgba(246, 210, 140, 0) 11deg 20deg);
+            -webkit-mask: radial-gradient(closest-side, transparent 52%, #000 58%, transparent 100%); mask: radial-gradient(closest-side, transparent 52%, #000 58%, transparent 100%);
+            animation: spin 60s linear infinite; }
+        .core::after { content: ''; position: absolute; inset: -17%; border-radius: 50%; border: 1px solid rgba(246, 224, 176, 0.18); border-top-color: rgba(246, 224, 176, 0.85); animation: spin 14s linear infinite reverse; }
+        @keyframes coreIn { from { scale: 0.2; opacity: 0; filter: blur(12px); } }
+        @keyframes corePulse { 50% { box-shadow: 0 0 70px rgba(240, 179, 92, 0.9), 0 0 160px rgba(217, 119, 63, 0.5), 0 0 260px rgba(217, 119, 63, 0.24), inset -10px -14px 26px rgba(90, 25, 5, 0.55); } }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .planet { position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 50%; will-change: transform; }
+        .planet-body { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; transform: rotate(14deg); background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.7), transparent 38%), linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 0 24px color-mix(in srgb, var(--c1) 55%, transparent), inset -6px -8px 14px rgba(0, 0, 0, 0.4); transition: transform 0.4s var(--spring), box-shadow 0.3s; animation: popIn 1s var(--spring) var(--d, 0s) both; }
+        @keyframes popIn { from { scale: 0; opacity: 0; } }
+        .planet.ringed .planet-body::after { content: ''; position: absolute; left: -38%; right: -38%; top: 40%; bottom: 40%; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.5); border-top-color: rgba(255, 255, 255, 0.15); transform: rotate(-22deg); }
+        .planet::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--c1); opacity: 0; pointer-events: none; }
+        .planet:hover::before, .planet:focus-visible::before { animation: ripple 1.4s var(--ease-out) infinite; }
+        @keyframes ripple { from { transform: scale(0.9); opacity: 0.9; } to { transform: scale(2); opacity: 0; } }
+        .planet:hover .planet-body, .planet:focus-visible .planet-body { transform: rotate(14deg) scale(1.28); box-shadow: 0 0 40px var(--c1), inset -6px -8px 14px rgba(0, 0, 0, 0.35); }
+        .p-label { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%) rotate(14deg) translateY(6px); white-space: nowrap; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(8, 9, 15, 0.88); border: 1px solid rgba(226, 184, 107, 0.3); color: var(--gold-hi); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.35s var(--ease-out); }
+        .planet:hover .p-label, .planet:focus-visible .p-label { opacity: 1; transform: translateX(-50%) rotate(14deg) translateY(0); }
+
+        /* 載入前先暫停所有進場動畫，等字型好了一起開始 */
+        .js:not(.loaded) .core, .js:not(.loaded) .planet-body, .js:not(.loaded) .orbits ellipse { animation-play-state: paused; }
+
+        /* ================= 交叉跑馬燈（會跟著捲動速度加速、反向） ================= */
+        .marquee-wrap { position: relative; padding: 80px 0 60px; overflow: hidden; }
+        .band { overflow: hidden; padding: 18px 0; }
+        .band-a { transform: rotate(-3deg) scale(1.08); border-block: 1px solid var(--line); background: rgba(239, 233, 221, 0.02); }
+        .band-b { position: relative; z-index: 1; margin-top: -14px; padding: 14px 0; transform: rotate(2.5deg) scale(1.08); background: linear-gradient(90deg, #b9783a, var(--gold) 30%, var(--gold-hi) 50%, var(--gold) 70%, #b9783a); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+        .track { display: flex; align-items: center; width: max-content; will-change: transform; animation: scrollX 34s linear infinite; }
+        .band-b .track { animation-duration: 40s; animation-direction: reverse; }
+        .track span { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -0.01em; padding-right: 40px; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(239, 233, 221, 0.45); }
+        .track span.fill { color: var(--text); -webkit-text-stroke: 0; }
+        .track .spark { width: 18px; height: 18px; margin-right: 40px; color: var(--gold); }
+        .band-b .track span { font-size: 22px; color: var(--ink); -webkit-text-stroke: 0; padding-right: 32px; }
+        .band-b .track span.out { color: transparent; -webkit-text-stroke: 1px rgba(26, 18, 7, 0.75); }
+        .band-b .track .spark { width: 14px; height: 14px; margin-right: 32px; color: var(--ink); }
+        @keyframes scrollX { to { transform: translateX(-50%); } }
+
+        /* ================= 區塊標題 ================= */
+        .projects { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 120px 0 120px; scroll-margin-top: 60px; }
+        .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; }
+        .eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-family: var(--display); font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); }
+        .eyebrow::before { content: ''; width: 40px; height: 1px; background: currentColor; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease-out) 0.2s; }
+        .in .eyebrow::before { transform: scaleX(1); }
+        .section-title { font-family: var(--display); font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+        .section-title em { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 0.62em; color: var(--gold); margin-left: 0.25em; letter-spacing: 0; }
+        .section-subtitle { color: var(--dim); font-size: 16px; max-width: 22em; text-align: right; }
+
+        /* ================= Bento 網站列表 ================= */
+        .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 18px; perspective: 1400px; }
+        .tile { --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg; position: relative; border-radius: 28px; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; border: 1px solid var(--line); background: #0b0c14; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.25s ease-out, border-color 0.4s, box-shadow 0.4s; }
+        .tile.wide { grid-column: span 2; }
+        .tile.big { grid-column: span 2; grid-row: span 2; }
+
+        /* 每個網站的漸層（新增網站時加一個 class 即可）；稍微降飽和，配深色更沉穩 */
+        .tile .bg { position: absolute; inset: 0; z-index: -3; background: var(--g); opacity: 0.85; filter: saturate(0.82); transition: transform 0.8s var(--ease-out); }
+        .tile::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(rgba(239, 233, 221, 0.14) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(to top, rgba(6, 7, 12, 0.96) 8%, rgba(6, 7, 12, 0.6) 45%, rgba(6, 7, 12, 0.08) 85%); }
+        .tile::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(380px circle at var(--mx) var(--my), rgba(255, 244, 220, 0.16), transparent 50%); opacity: 0; transition: opacity 0.3s; }
+        .t-wat    { --c1: #b8322a; --c2: #1c2a44; --g: linear-gradient(140deg, #1c2a44 0%, #3b3f8f 45%, #b8322a 100%); --glow: rgba(184, 50, 42, 0.45); }
+        .t-ki     { --c1: #c8202f; --c2: #f6c343; --g: linear-gradient(135deg, #c8202f 0%, #f6c343 100%); --glow: rgba(246, 195, 67, 0.4); }
+        .t-travel { --c1: #ffe29f; --c2: #ff7e5f; --g: linear-gradient(165deg, #ffc371 0%, #ff7e5f 35%, #2b5876 80%); --glow: rgba(255, 126, 95, 0.4); }
+        .t-food   { --c1: #ff9a9e; --c2: #fecfef; --g: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); --glow: rgba(255, 154, 158, 0.4); }
+        .t-stock  { --c1: #4facfe; --c2: #00f2fe; --g: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); --glow: rgba(79, 172, 254, 0.45); }
+        .t-games  { --c1: #ffd166; --c2: #3a4599; --g: linear-gradient(135deg, #191f45 0%, #3a4599 55%, #ffd166 120%); --glow: rgba(255, 209, 102, 0.4); }
+
+        .tile:hover { border-color: rgba(239, 233, 221, 0.22); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 60px var(--glow); }
+        .tile:hover::after { opacity: 1; }
+        .tile:hover .bg { transform: scale(1.08); }
+
+        /* hover 時沿著卡片邊框跑一圈的光 */
+        .edge { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; padding: 1.5px;
+            background: conic-gradient(from var(--ang), transparent 0 62%, var(--c1) 76%, #fff 82%, var(--c2) 88%, transparent 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            opacity: 0; transition: opacity 0.4s; animation: edgeSpin 3.2s linear infinite paused; }
+        .tile:hover .edge { opacity: 1; animation-play-state: running; }
+        @keyframes edgeSpin { to { --ang: 360deg; } }
+
+        .tile-orb { position: absolute; top: -46px; right: -46px; width: 190px; height: 190px; border-radius: 50%; z-index: -1; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.8), transparent 34%), linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 0 60px var(--glow), inset -18px -24px 40px rgba(0, 0, 0, 0.38); animation: bob 7s ease-in-out infinite; transition: transform 0.7s var(--spring); }
+        .tile-orb::after { content: ''; position: absolute; left: -30%; right: -30%; top: 42%; bottom: 42%; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35); transform: rotate(-20deg); transition: transform 0.9s var(--spring); }
+        .tile.big .tile-orb { width: 340px; height: 340px; top: -70px; right: -70px; }
+        .tile:nth-child(2) .tile-orb { animation-delay: -1.5s; }
+        .tile:nth-child(3) .tile-orb { animation-delay: -3s; }
+        .tile:nth-child(4) .tile-orb { animation-delay: -4.5s; }
+        .tile:nth-child(5) .tile-orb { animation-delay: -2.2s; }
+        @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: -8px 10px; } }
+        .tile:hover .tile-orb { transform: scale(1.12) rotate(-8deg); }
+        .tile:hover .tile-orb::after { transform: rotate(-4deg) scaleX(1.08); }
+
+        .tile-tag { align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.3px; padding: 6px 12px; border-radius: 999px; background: rgba(20, 20, 26, 0.42); border: 1px solid rgba(255, 255, 255, 0.18); margin-bottom: 14px; }
+        .tile-title { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; max-width: calc(100% - 60px); transition: translate 0.5s var(--ease-out); }
+        .tile:hover .tile-title { translate: 0 -3px; }
+        .tile.big .tile-title { font-family: var(--display); font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 14px; }
+        .tile-text { color: rgba(239, 233, 221, 0.72); font-size: 14.5px; line-height: 1.7; max-width: 32em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-right: 60px; }
+        .tile.big .tile-text { font-size: 16px; -webkit-line-clamp: 4; }
+        .tile-go { position: absolute; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: #12100b; font-size: 20px; transform: rotate(-45deg); transition: transform 0.45s var(--spring), background 0.3s; }
+        .tile:hover .tile-go { transform: rotate(0deg) scale(1.08); background: var(--gold-hi); }
+
+        /* ================= 更多支線（小工具） ================= */
+        .more { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 120px; scroll-margin-top: 90px; }
+        .finder { display: flex; gap: 12px; margin-bottom: 22px; }
+        .finder-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 18px; border-radius: 999px; color: var(--dim); background: rgba(239, 233, 221, 0.05); border: 1px solid rgba(239, 233, 221, 0.12); cursor: text; transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
+        .finder-box:focus-within { border-color: rgba(226, 184, 107, 0.6); background: rgba(226, 184, 107, 0.06); box-shadow: 0 0 0 4px rgba(226, 184, 107, 0.1); }
+        .finder-box .i { font-size: 18px; color: var(--gold); }
+        .finder-box input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font: inherit; font-size: 16px; color: var(--text); }
+        .finder-box input::placeholder { color: var(--faint); }
+        .finder-box kbd { font: 600 12px var(--display); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--faint); }
+        .finder-dice { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 54px; padding: 0 22px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--gold-hi); background: rgba(226, 184, 107, 0.1); border: 1px solid rgba(226, 184, 107, 0.35); transition: background 0.3s, border-color 0.3s, transform 0.5s var(--ease-out); }
+        .finder-dice:hover { background: rgba(226, 184, 107, 0.2); border-color: rgba(226, 184, 107, 0.6); }
+        .finder-dice .i { font-size: 18px; transition: rotate 0.6s var(--spring); }
+        .finder-dice:hover .i { rotate: 180deg; }
+        .finder-empty { padding: 48px 0; text-align: center; color: var(--dim); }
+        .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+        .cat { padding: 22px 22px 10px; border-radius: 24px; background: rgba(14, 16, 24, 0.72); border: 1px solid rgba(239, 233, 221, 0.12); }
+        .cat summary { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; list-style: none; pointer-events: none; }
+        .cat summary::-webkit-details-marker { display: none; }
+        .cat summary b { font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--gold-hi); }
+        .cat summary span { font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
+        .cat summary small, .cat summary .i { display: none; }
+        .cat ul { list-style: none; }
+        .cat li + li { border-top: 1px solid var(--line); }
+        .cat-link { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 10px 0; transition: color 0.3s; }
+        .cat-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.7), transparent 38%), linear-gradient(135deg, var(--c1), var(--c2)); transition: transform 0.45s var(--spring); }
+        .cat-link b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+        .cat-link small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
+        .cat-link:hover { color: var(--gold-hi); }
+        .cat-link:hover .cat-dot { transform: scale(1.18); }
+        .cat [hidden], .cat[hidden] { display: none; }
+        @media (max-width: 1024px) { .cats { grid-template-columns: 1fr 1fr; } }
+
+        /* ================= 接續上次（最近開過的網站，只存在這台裝置） ================= */
+        .resume { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 50px 0 0; }
+        .resume[hidden] { display: none; }
+        .resume + .projects { padding-top: 80px; }
+        .resume-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+        .resume-head h2 { font-size: 20px; font-weight: 700; }
+        .resume-clear { font: inherit; font-size: 13px; color: var(--dim); background: none; border: 0; padding: 10px 4px; cursor: pointer; }
+        .resume-clear:hover { color: var(--gold-hi); }
+        .resume-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .resume-item { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 14px 16px; border-radius: 18px; background: rgba(239, 233, 221, 0.05); border: 1px solid rgba(239, 233, 221, 0.12); transition: border-color 0.3s, background 0.3s; }
+        .resume-item:hover { border-color: rgba(226, 184, 107, 0.55); background: rgba(226, 184, 107, 0.08); }
+        .resume-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.7), transparent 38%), linear-gradient(135deg, var(--c1), var(--c2)); }
+        .resume-item b { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .resume-item small { font-size: 12px; color: var(--dim); }
+        .resume-item > span:last-child { min-width: 0; }
+        @media (max-width: 1024px) { .resume-list { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 640px) {
+            .resume { width: calc(100% - 32px); padding-top: 34px; }
+            .resume + .projects { padding-top: 56px; }
+            .resume-list { gap: 10px; }
+            .resume-item { padding: 12px; gap: 10px; }
+            .resume-dot { width: 24px; height: 24px; }
+            .resume-item b { font-size: 14px; }
+        }
+
+        /* 捲動進場：模糊 + 上浮 + 微縮放 */
+        .reveal { transition: opacity 0.9s ease, translate 1s var(--ease-out), scale 1s var(--ease-out); }
+        .js .reveal { opacity: 0; translate: 0 48px; scale: 0.96; }
+        .js .reveal.in { opacity: 1; translate: 0 0; scale: 1; }
+        .tile.reveal { transition: opacity 0.9s ease, translate 1s var(--ease-out), scale 1s var(--ease-out), transform 0.25s ease-out, border-color 0.4s, box-shadow 0.4s; }
+
+        /* ================= Footer ================= */
+        footer { padding: 40px 24px 36px; overflow: hidden; text-align: center; }
+        .footer-big { font-family: var(--display); font-weight: 700; font-size: clamp(80px, 21vw, 300px); line-height: 0.85; letter-spacing: -0.04em; user-select: none; white-space: nowrap; }
+        .footer-big span { display: inline-block; color: transparent; -webkit-text-stroke: 1px rgba(226, 184, 107, 0.3); transition: transform 1.3s var(--ease-out) calc(var(--i) * 0.07s), opacity 1s ease calc(var(--i) * 0.07s), color 0.5s, -webkit-text-stroke-color 0.5s; }
+        .js .footer-big span { transform: translateY(55%); opacity: 0; }
+        footer.in .footer-big span { transform: none; opacity: 1; animation: float 6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.5s); }
+        .footer-big span:hover { color: rgba(226, 184, 107, 0.85); -webkit-text-stroke-color: var(--gold-hi); transition-delay: 0s; }
+        @keyframes float { 50% { translate: 0 -4%; } }
+        .footer-text { margin-top: 26px; color: var(--faint); font-size: 14px; }
+
+        /* ================= 平板 ================= */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 130px; gap: 10px; }
+            .hero-copy { display: flex; flex-direction: column; align-items: center; }
+            .cta-row { justify-content: center; }
+            .system { max-width: 520px; width: 100%; }
+            .scroll-cue { display: none; }
+            .bento { grid-template-columns: repeat(2, 1fr); }
+            .tile.big { grid-row: span 2; }
+        }
+
+        /* ================= 手機 ================= */
+        @media (max-width: 640px) {
+            nav { top: 10px; padding: 10px 10px 10px 18px; }
+            .logo { font-size: 19px; }
+            .nav-cta { padding: 8px 14px; font-size: 13px; }
+
+            .hero { width: calc(100% - 32px); min-height: auto; padding: 110px 0 30px; }
+            h1 { margin-bottom: 20px; }
+            .subtitle { font-size: 16px; margin-bottom: 30px; }
+            .btn-primary { font-size: 15px; padding-left: 22px; }
+            .btn-primary .arrow { width: 34px; height: 34px; }
+            .btn-ghost { min-height: 52px; padding: 0 20px; font-size: 14px; }
+            .system { max-width: 380px; margin-top: 10px; }
+            .p-label { display: none; }
+
+            .marquee-wrap { padding: 40px 0 20px; }
+            .band { padding: 13px 0; }
+            .band-b { margin-top: -8px; padding: 10px 0; }
+            .track span { font-size: 22px; padding-right: 26px; }
+            .track .spark { width: 13px; height: 13px; margin-right: 26px; }
+            .band-b .track span { font-size: 16px; padding-right: 22px; }
+            .band-b .track .spark { width: 11px; height: 11px; margin-right: 22px; }
+
+            .projects { width: calc(100% - 32px); padding: 80px 0 70px; }
+            .section-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
+            .section-subtitle { text-align: left; font-size: 14px; }
+
+            .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 190px; gap: 12px; }
+            .tile { padding: 16px; border-radius: 22px; }
+            .tile.wide, .tile.big { grid-column: span 2; }
+            .tile.big { grid-row: span 2; }
+            .tile-orb { width: 120px; height: 120px; top: -34px; right: -34px; }
+            .tile.big .tile-orb { width: 220px; height: 220px; top: -50px; right: -50px; }
+            .tile-tag { font-size: 10px; padding: 4px 9px; margin-bottom: 10px; }
+            .tile-title { font-size: 16px; max-width: 100%; }
+            .tile.big .tile-title { font-size: 28px; }
+            .tile-text { font-size: 12.5px; padding-right: 0; }
+            .tile:not(.wide):not(.big) .tile-text { display: none; }
+            .tile-go { width: 36px; height: 36px; font-size: 16px; right: 14px; bottom: 14px; }
+            .tile.wide .tile-text, .tile.big .tile-text { padding-right: 44px; }
+            .tile:not(.wide):not(.big) .tile-title { padding-right: 40px; }
+
+            .more { width: calc(100% - 32px); padding-bottom: 70px; }
+            .finder { gap: 8px; margin-bottom: 14px; }
+            .finder-box, .finder-dice { height: 48px; }
+            .finder-box { padding: 0 14px; gap: 9px; }
+            .finder-box kbd { display: none; }
+            .finder-dice { padding: 0 15px; font-size: 13px; }
+            /* 手機：分類先收合，點開才展開 */
+            .cats { grid-template-columns: 1fr; gap: 10px; }
+            .cat { padding: 0 16px; border-radius: 20px; }
+            .cat summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 8px; margin: 0; padding: 14px 0; cursor: pointer; pointer-events: auto; }
+            .cat summary b { font-size: 18px; }
+            .cat summary .i { display: block; font-size: 18px; color: var(--gold); transition: rotate 0.3s var(--ease-out); }
+            .cat[open] summary .i { rotate: 180deg; }
+            .cat summary small { display: block; grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--dim); }
+            .cat[open] summary small { display: none; }
+            .cat ul { border-top: 1px solid var(--line); padding-bottom: 6px; }
+        }
+
+        /* 系統開了「減少動態效果」：只關掉大幅移動的效果，柔和動畫照常 */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .track { animation-duration: 90s !important; }
+            .js .reveal { translate: 0 0; scale: 1; }
+            .js .mask > span { transform: none; filter: none; }
+            .js .l2 .ch, .js .footer-big span { transform: none; }
+            footer.in .footer-big span { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 圖示（inline SVG，不用 emoji） -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 20l-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+        <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0C12.6 6.2 17.8 11.4 24 12 17.8 12.6 12.6 17.8 12 24 11.4 17.8 6.2 12.6 0 12 6.2 11.4 11.4 6.2 12 0Z" fill="currentColor"/></symbol>
+    </svg>
+
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <nav id="nav">
+        <a href="#" class="logo"><span class="logo-dot"></span>DSSASS</a>
+        <a href="#more" class="nav-cta magnetic">分類找</a>
+    </nav>
+
+    <main>
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+            <div class="hero-copy" id="heroCopy">
+                <div class="hero-badge fade-up" style="--d:.1s"><span class="pulse-dot"></span>dssass.com</div>
+                <h1 aria-label="Side Quests 支線任務">
+                    <span class="l1" aria-hidden="true"><span class="mask"><span style="--d:.2s">Side</span></span> <span class="mask"><span class="serif-word" style="--d:.38s">Quests</span></span></span>
+                    <span class="l2" aria-hidden="true">支線任務</span>
+                </h1>
+                <p class="subtitle fade-up" style="--d:.95s">主線是生活<br>旅行、打工、美食等紀錄。</p>
+                <div class="cta-row fade-up" style="--d:1.1s">
+                    <a href="#projects" class="btn-primary magnetic">看主要網站 <span class="arrow"><svg class="i"><use href="#i-down"/></svg></span></a>
+                    <a href="#more" class="btn-ghost magnetic">照分類找</a>
+                </div>
+                <p class="hint fade-up" style="--d:1.25s">也可以直接點星球前往</p>
             </div>
-        </a>
-        <div class="article-card fade-in" style="opacity: 0.7;">
-            <h3 class="article-title">台南甜點巡禮</h3>
-            <p class="article-excerpt">探索台南的甜點文化，從傳統的椪餅、蜜餞到現代的創意甜品，帶你品嚐台南獨有的甜蜜滋味...</p>
-            <div class="article-meta">
-                <span>📅 即將發布</span>
-                <span>🚀 敬請期待</span>
+
+            <!-- 軌道系統：新增網站時，加一顆 .planet 並在 SVG 加一條軌道 -->
+            <div class="system" id="system">
+                <div class="system-tilt">
+                    <svg class="orbits" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                                <feGaussianBlur stdDeviation=".7" result="b" />
+                                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                            </filter>
+                        </defs>
+                        <ellipse class="draw" pathLength="100" style="--d:.3s" cx="50" cy="50" rx="19" ry="8.2" />
+                        <ellipse class="dash" style="--d:.45s" cx="50" cy="50" rx="26" ry="11.2" />
+                        <ellipse class="draw" pathLength="100" style="--d:.6s" cx="50" cy="50" rx="33" ry="14.2" />
+                        <ellipse class="dash" style="--d:.75s" cx="50" cy="50" rx="40" ry="17.2" />
+                        <ellipse class="draw" pathLength="100" style="--d:.9s" cx="50" cy="50" rx="47" ry="20.2" />
+                        <ellipse class="dash" style="--d:1.05s" cx="50" cy="50" rx="54" ry="23.2" />
+                        <!-- 沿軌道跑的流光 -->
+                        <ellipse class="comet" pathLength="100" style="--dur:11s" cx="50" cy="50" rx="33" ry="14.2" />
+                        <ellipse class="comet" pathLength="100" style="--dur:18s; animation-delay:-7s, 2.4s" cx="50" cy="50" rx="54" ry="23.2" />
+                    </svg>
+
+                    <div class="core"><span>DSSASS</span></div>
+
+                    <a class="planet" href="https://www.dssass.com/tainanfood" target="_blank" rel="noopener"
+                       data-r="0.19" data-speed="0.42" data-start="0.5" style="--s: 46px; --c1: #ff9a9e; --c2: #fecfef">
+                        <span class="planet-body"></span><span class="p-label">台南美食</span>
+                    </a>
+                    <a class="planet ringed" href="https://www.dssass.com/Travel" target="_blank" rel="noopener"
+                       data-r="0.26" data-speed="0.33" data-start="2.6" style="--s: 50px; --c1: #ffc371; --c2: #ff7e5f">
+                        <span class="planet-body"></span><span class="p-label">世界旅遊</span>
+                    </a>
+                    <a class="planet" href="https://www.dssass.com/stock/" target="_blank" rel="noopener"
+                       data-r="0.33" data-speed="0.26" data-start="4.4" style="--s: 54px; --c1: #4facfe; --c2: #00f2fe">
+                        <span class="planet-body"></span><span class="p-label">Stock Analysis</span>
+                    </a>
+                    <a class="planet ringed" href="https://www.dssass.com/Kingsisland" target="_blank" rel="noopener"
+                       data-r="0.40" data-speed="0.2" data-start="1.3" style="--s: 58px; --c1: #c8202f; --c2: #f6c343">
+                        <span class="planet-body"></span><span class="p-label">Kings Island 美打生存指南</span>
+                    </a>
+                    <a class="planet" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener"
+                       data-r="0.47" data-speed="0.15" data-start="3.6" style="--s: 62px; --c1: #b8322a; --c2: #1c2a44">
+                        <span class="planet-body"></span><span class="p-label">Work and Travel USA Guide</span>
+                    </a>
+                    <a class="planet ringed" href="https://www.dssass.com/Games/" target="_blank" rel="noopener"
+                       data-r="0.54" data-speed="0.11" data-start="5.2" style="--s: 66px; --c1: #ffd166; --c2: #3a4599">
+                        <span class="planet-body"></span><span class="p-label">遊戲廳</span>
+                    </a>
+                </div>
             </div>
+
+            <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
+        </section>
+
+        <!-- ===== 交叉跑馬燈 ===== -->
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="band band-a"><div class="track">
+                <span class="fill">Travel</span><svg class="spark"><use href="#i-spark"/></svg><span>Food &amp; Life</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">J-1 Guide</span><svg class="spark"><use href="#i-spark"/></svg><span>Interactive Guide</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">Investment</span><svg class="spark"><use href="#i-spark"/></svg><span>Side Quests</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span class="fill">Travel</span><svg class="spark"><use href="#i-spark"/></svg><span>Food &amp; Life</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">J-1 Guide</span><svg class="spark"><use href="#i-spark"/></svg><span>Interactive Guide</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">Investment</span><svg class="spark"><use href="#i-spark"/></svg><span>Side Quests</span><svg class="spark"><use href="#i-spark"/></svg>
+            </div></div>
+            <div class="band band-b"><div class="track">
+                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+            </div></div>
         </div>
-    </div>
-</section>
 
+        <!-- ===== 接續上次：開過任何一個網站後才會出現 ===== -->
+        <section class="resume" id="resume" aria-labelledby="resumeTitle" hidden>
+            <div class="resume-head"><h2 id="resumeTitle">接續上次</h2><button type="button" class="resume-clear" id="resumeClear">清除紀錄</button></div>
+            <div class="resume-list" id="resumeList"></div>
+        </section>
 
+        <!-- ===== 網站列表（Bento） ===== -->
+        <section class="projects" id="projects">
+            <div class="section-head reveal">
+                <div>
+                    <p class="eyebrow">01 · Featured</p>
+                    <h2 class="section-title"><span data-mask>主要網站</span></h2>
+                </div>
+                <p class="section-subtitle">先從這幾個開始逛</p>
+            </div>
 
+            <div class="bento">
+                <a class="tile big t-travel reveal" href="https://www.dssass.com/Travel" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">Travel</span>
+                    <h3 class="tile-title">世界旅遊</h3>
+                    <p class="tile-text">全球自由行攻略。亞洲、歐洲、美洲與世界奇觀的景點、互動地圖和行程規劃。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
 
+                <a class="tile wide t-wat reveal" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">J-1 Guide</span>
+                    <h3 class="tile-title">Work and Travel USA Guide</h3>
+                    <p class="tile-text">美國打工度假（J-1）完整指南。出發前、到美國、回台灣三階段待辦清單，附進度蓋章、App 與銀行整理、工作地點比較。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
+
+                <a class="tile t-ki reveal" href="https://www.dssass.com/Kingsisland" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">J-1 Guide</span>
+                    <h3 class="tile-title">Kings Island 美打生存指南</h3>
+                    <p class="tile-text">寫給來俄亥俄州 Kings Island 打工的 J-1 學生。交通、宿舍、薪水真相、找二工、放假去哪，全部做成可以點、可以玩的互動指南。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
+
+                <a class="tile t-food reveal" href="https://www.dssass.com/tainanfood" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">Food &amp; Life</span>
+                    <h3 class="tile-title">台南美食</h3>
+                    <p class="tile-text">在地整理的一百多間口袋名單：國華街小吃、溫體牛肉湯、深夜咖啡廳和成大周邊。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
+
+                <a class="tile wide t-stock reveal" href="https://www.dssass.com/stock/" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">Investment</span>
+                    <h3 class="tile-title">Stock Analysis</h3>
+                    <p class="tile-text">Alpha-Sim 股票量化分析工作台：個股圖表與 SMC、籌碼判讀、比較、投資組合、估值與情境模擬。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
+
+                <a class="tile wide t-games reveal" href="https://www.dssass.com/Games/" target="_blank" rel="noopener">
+                    <div class="bg"></div><span class="edge" aria-hidden="true"></span>
+                    <span class="tile-orb" aria-hidden="true"></span>
+                    <span class="tile-tag">每日遊戲</span>
+                    <h3 class="tile-title">遊戲廳</h3>
+                    <p class="tile-text">關燈、1A2B、美國 50 州、手指碰碰、腦力測驗，每天各一關，過關就點亮一盞燈。</p>
+                    <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== 分類：主要網站以外的小站（資料在下方 MORE 陣列，新增網站加一行即可） ===== -->
+        <section class="more" id="more">
+            <div class="section-head reveal">
+                <div>
+                    <p class="eyebrow">02 · Categories</p>
+                    <h2 class="section-title"><span data-mask>分類找</span></h2>
+                </div>
+                <p class="section-subtitle">其他 <span id="moreCount">22</span> 個小站，照用途分好了</p>
+            </div>
+            <div class="finder reveal">
+                <label class="finder-box"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="finder" type="search" placeholder="直接搜尋，例如：時差、貸款、保存期限" autocomplete="off" aria-label="搜尋小站"><kbd aria-hidden="true">/</kbd></label>
+                <button type="button" class="finder-dice magnetic" id="lucky"><svg class="i" aria-hidden="true"><use href="#i-dice"/></svg>隨機一條</button>
+            </div>
+            <div class="cats" id="cats"></div>
+            <p class="finder-empty" hidden>找不到符合的支線，換個關鍵字試試。</p>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="footer-big" aria-hidden="true">DSSASS</div>
+        <p class="footer-text">© <span id="year">2026</span> DSSASS. All rights reserved.</p>
+    </footer>
+
+    <script>
+        /* ---------- 分類小站：新增網站時在 MORE 加一行，cat 填下面的代號 ---------- */
+        const MORE_CATS = [
+            ['travel', '旅行'], ['food', '美食'], ['play', '好奇心'],
+            ['learn', '學習理財'], ['rhythm', '作息習慣'], ['life', '生活工具']
+        ];
+        const MORE = [
+            { cat: 'travel', href: '/Timezone', title: '跨時區約時間', text: '找出台灣、美國、歐洲都醒著的時段', c1: '#8b6cff', c2: '#c6f432', kw: '時差 會議 開會 timezone' },
+            { cat: 'learn', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
+            { cat: 'travel', href: '/TravelKit/', title: '旅行準備', text: '時差、插頭、小費、打包清單、旅伴分帳', c1: '#e0a800', c2: '#556b2f', kw: '選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費、打包清單，旅伴分帳也在這裡。' },
+            { cat: 'travel', href: '/SunTimes/', title: '世界日出日落', text: '各城市的日出日落和日照長短', c1: '#f2a541', c2: '#1b2340', kw: '看各城市的日出日落時間，以及一年裡日照長短怎麼變。' },
+            { cat: 'food', href: '/GongguanEat/', title: '公館吃什麼', text: '公館到大安三百多家店，抽一家就出發', c1: '#feca57', c2: '#e8603c', kw: '公館到大安三百多家店，選時段、類別和距離，抽一家就出發。' },
+            { cat: 'food', href: '/BobaOrder/', title: '珍奶點餐助手', text: '選好甜度冰塊，組出一句中文點餐', c1: '#f6d6a8', c2: '#8b5a2b', kw: '選飲料、甜度、冰塊和配料，組出一句完整的中文點餐。' },
+            { cat: 'life', href: '/LifeKit/', title: '生活小幫手', text: '買菜比價、坪數換算、洗衣標籤、煮蛋計時', c1: '#ffd84d', c2: '#3a6ea5', kw: '買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤、煮蛋計時。' },
+            { cat: 'rhythm', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },
+            { cat: 'rhythm', href: '/RunPace/', title: '跑步配速', text: '配速、距離、完賽時間互換，附每公里分段', c1: '#ff8a5c', c2: '#14181f', kw: '換算配速、距離和完賽時間，附每公里分段。' },
+            { cat: 'rhythm', href: '/LifeWeeks/', title: '人生週曆', text: '把人生畫成一格一格的星期', c1: '#e5e5e5', c2: '#2a2a2a', kw: '把人生畫成一格一格的星期，標出走過的重要時刻。' },
+            { cat: 'rhythm', href: '/daily.html', title: '每日修行', text: '每天的任務和習慣，還有決定期限', c1: '#f472b6', c2: '#7c3aed', isNew: true, kw: '決定 選擇 猶豫 期限 習慣 每天的任務和習慣一頁記下來；拿不定主意的事，寫下條件、設好期限再選。' },
+            { cat: 'play', href: '/BirthdayOdds/', title: '生日巧合計算', text: '幾個人裡就可能有兩人同一天生日？', c1: '#fecfef', c2: '#ff7e8a', kw: '幾個人聚在一起，就很可能有兩個人同一天生日？' },
+            { cat: 'play', href: '/SolarScale/', title: '口袋太陽系', text: '行星真實的大小和距離', c1: '#f3a712', c2: '#1c2a44', kw: '把太陽縮成一顆球，看行星真實的大小和距離。' },
+            { cat: 'learn', href: '/MoneyKit/', title: '理財試算', text: '發薪日存錢、複利、貸款、目標反推', c1: '#e2b86b', c2: '#5a2c12', isNew: true, kw: '複利 房貸 利息 存錢 薪水 發薪 預備金 compound loan 發薪日先存多少、定期定額複利、貸款還款、存錢目標反推，還能比較先還貸款還是投資。' },
+            { cat: 'learn', href: '/SciLab/', title: '理化看得見', text: '國中理化 18 個單元的互動圖解', c1: '#e98a4b', c2: '#17694f', isNew: true, kw: '國中 理化 自然 會考 物理 化學 光 力 電 磁 酸鹼 公式 迷思 國中理化 18 個單元的互動圖解：拉滑桿看透鏡成像、浮力、酸鹼滴定、電路和電磁感應怎麼變。' },
+            { cat: 'learn', href: '/ADCLab/', title: 'ADC 互動實驗室', text: '調參數看取樣、量化、SAR 和 ΔΣ', c1: '#ff8a47', c2: '#004f4d', isNew: true, kw: 'adc 類比數位轉換器 ic 設計 電路 電子 取樣 量化 頻譜 fft sar 類比電壓怎麼變成數字：調參數看取樣、量化、SAR 和 ΔΣ 當場模擬，還有故障診斷和計算題。' },
+            { cat: 'play', href: '/EarthYear/', title: '地球的一年', text: '把 45.4 億年壓成一年', c1: '#6fb1ff', c2: '#0f2a2e', isNew: true, kw: '地球歷史 earth 把 45.4 億年壓成一年：恐龍在 12 月 26 日消失，人類在跨年前 35 分鐘才出現。' },
+            { cat: 'food', href: '/FridgeLife/', title: '冰箱保存期限', text: '剩菜和肉在冷藏、冷凍各能放幾天', c1: '#bfe9ff', c2: '#1f4e6b', isNew: true, kw: '冷藏 冷凍 fridge 剩菜、肉、海鮮和蛋在冷藏、冷凍各能放幾天，選存放日就算出最後食用日。' },
+            { cat: 'life', href: '/DayCount/', title: '倒數日', text: '任何日期的倒數，可以存好幾個並分享', c1: '#ffb86b', c2: '#3b1d4a', isNew: true, kw: '倒數 countdown 日期 替任何日期做倒數：還有幾天、幾個平日和週末，可以存好幾個並分享。' },
+            { cat: 'life', href: '/TVFit/', title: '電視該買幾吋', text: '從沙發到牆的距離，看哪個尺寸剛好', c1: '#9aa7ff', c2: '#16182e', isNew: true, kw: '電視 尺寸 觀看距離 tv 輸入沙發到牆的距離，看哪個尺寸剛好，附等比例的房間示意圖。' },
+            { cat: 'life', href: '/ThunderCount/', title: '閃電離你多遠', text: '從閃光到雷聲的秒數算出距離', c1: '#ffe27a', c2: '#232a4d', isNew: true, kw: '打雷 雷雨 lightning thunder 看到閃光按一下、聽到雷聲再按一下，算出距離和雷雨是否正在靠近。' },
+            { cat: 'life', href: '/CPRBeat/', title: 'CPR 節拍器', text: '按壓節拍和計數，附徒手 CPR 四步驟', c1: '#ff8f8f', c2: '#3a0d14', isNew: true, kw: '急救 心肺復甦 每分鐘 100 到 120 下的按壓節拍和計數，附徒手 CPR 四步驟。' }
+        ];
+        (() => {
+            const box = document.getElementById('cats'), phone = matchMedia('(max-width: 640px)');
+            const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            const norm = t => t.toLowerCase().replace(/\s+/g, '');
+            box.innerHTML = MORE_CATS.map(([id, name]) => {
+                const list = MORE.filter(m => m.cat === id);
+                return `<details class="cat reveal" open>
+                    <summary><b>${name}</b><span>${list.length}</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><small>${list.map(m => esc(m.title)).join('、')}</small></summary>
+                    <ul>${list.map(m => `<li data-find="${esc(norm(name + m.title + m.text + m.href + (m.kw || '')))}"><a class="cat-link" href="${m.href}" target="_blank" rel="noopener" style="--c1:${m.c1};--c2:${m.c2}"><span class="cat-dot" aria-hidden="true"></span><span><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></a></li>`).join('')}</ul>
+                </details>`;
+            }).join('');
+            document.getElementById('moreCount').textContent = MORE.length;
+            const cats = [...box.children], rows = [...box.querySelectorAll('li')];
+            const finder = document.getElementById('finder'), emptyMsg = document.querySelector('.finder-empty');
+            let q = '';
+            /* 桌機全部展開；手機先收合，搜尋時自動展開有結果的分類 */
+            const layout = () => cats.forEach(c => { c.open = !phone.matches || !!q; c.firstElementChild.tabIndex = phone.matches ? 0 : -1; });
+            const apply = () => {
+                const was = q; q = norm(finder.value);
+                rows.forEach(r => { r.hidden = !!q && !r.dataset.find.includes(q); });
+                cats.forEach(c => { c.hidden = !c.querySelector('li:not([hidden])'); c.classList.add('in'); });
+                emptyMsg.hidden = cats.some(c => !c.hidden);
+                if (!!was !== !!q) layout();
+            };
+            layout(); phone.addEventListener('change', layout);
+            finder.addEventListener('input', apply);
+            addEventListener('keydown', e => {
+                if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); finder.focus(); finder.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+                else if (e.key === 'Escape' && document.activeElement === finder) { finder.value = ''; apply(); finder.blur(); }
+            });
+            document.getElementById('lucky').addEventListener('click', () => {
+                const vis = rows.filter(r => !r.hidden), pool = vis.length ? vis : rows, a = pool[Math.floor(Math.random() * pool.length)].querySelector('a');
+                window.__visit(a);
+                window.open(a.href, '_blank', 'noopener');
+            });
+        })();
+    </script>
+
+    <script>
+        /* ---------- 接續上次：記住最近開過的網站，只存在瀏覽器 localStorage，不會上傳 ---------- */
+        (() => {
+            const KEY = 'dssass-recent', MAX = 4;
+            const box = document.getElementById('resume'), list = document.getElementById('resumeList');
+            const pathOf = a => new URL(a.href).pathname;
+            const sites = new Map();
+            document.querySelectorAll('.tile, .cat-link').forEach(t => {
+                const cs = getComputedStyle(t);
+                sites.set(pathOf(t), { href: t.getAttribute('href'), title: t.querySelector('.tile-title, b').textContent, c1: cs.getPropertyValue('--c1'), c2: cs.getPropertyValue('--c2') });
+            });
+            const read = () => {
+                try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v.filter(r => r && sites.has(r.p) && Number.isFinite(r.t)) : []; }
+                catch { return []; }
+            };
+            const write = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { } };
+            const day = t => new Date(t).setHours(0, 0, 0, 0);
+            const ago = t => { const d = Math.round((day(Date.now()) - day(t)) / 864e5); return d <= 0 ? '今天' : d === 1 ? '昨天' : d + ' 天前'; };
+            const render = () => {
+                const rows = read().slice(0, MAX);
+                box.hidden = !rows.length;
+                list.replaceChildren(...rows.map(r => {
+                    const s = sites.get(r.p), a = document.createElement('a');
+                    a.className = 'resume-item'; a.href = s.href; a.target = '_blank'; a.rel = 'noopener';
+                    a.style.setProperty('--c1', s.c1); a.style.setProperty('--c2', s.c2);
+                    a.innerHTML = '<span class="resume-dot" aria-hidden="true"></span><span><b></b><small></small></span>';
+                    a.querySelector('b').textContent = s.title;
+                    a.querySelector('small').textContent = ago(r.t);
+                    return a;
+                }));
+            };
+            const visit = a => { const p = pathOf(a); if (sites.has(p)) write([{ p, t: Date.now() }, ...read().filter(r => r.p !== p)].slice(0, 12)); };
+            const onOpen = e => { const a = e.target.closest('.tile, .planet, .resume-item, .cat-link'); if (a && (e.type === 'click' || e.button === 1)) visit(a); };
+            document.addEventListener('click', onOpen);
+            document.addEventListener('auxclick', onOpen);
+            window.__visit = visit;   // 「隨機一條」也算
+            document.getElementById('resumeClear').addEventListener('click', () => { try { localStorage.removeItem(KEY); } catch { } render(); });
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+            addEventListener('pageshow', render);
+            render();
+        })();
+    </script>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const root = document.documentElement;
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+        /* ---------- 文字拆字（給進場動畫用） ---------- */
+        const l2 = document.querySelector('.l2');
+        l2.innerHTML = [...l2.textContent.trim()].map((c, i) => `<span class="ch" style="--i:${i}">${c}</span>`).join('');
+        document.querySelectorAll('[data-mask]').forEach(el => {
+            const t = el.textContent.trim();
+            el.closest('h2').setAttribute('aria-label', t);
+            el.setAttribute('aria-hidden', 'true');
+            el.innerHTML = [...t].map((c, i) => `<span class="mask"><span style="--d:${(0.1 + i * 0.07).toFixed(2)}s">${c}</span></span>`).join('');
+        });
+        const fb = document.querySelector('.footer-big');
+        fb.innerHTML = [...fb.textContent.trim()].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+
+        /* ---------- 字型載好再一起開場 ---------- */
+        const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+        Promise.race([fontsReady, new Promise(r => setTimeout(r, 800))]).then(() => requestAnimationFrame(() => {
+            root.classList.add('loaded');
+        }));
+
+        /* ---------- 導覽列：捲動後變毛玻璃 ---------- */
+        const nav = document.getElementById('nav');
+        const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+        /* ---------- 星空：閃爍 + 滑鼠視差 + 捲動視差 + 快速捲動時拉成光速線 ---------- */
+        const cv = document.getElementById('stars'), ctx = cv.getContext('2d');
+        const STAR_COLORS = ['rgb(255,255,255)', 'rgb(255,240,214)', 'rgb(206,230,238)'];
+        let W, H, DPR, stars = [], mx = 0, my = 0, tx = 0, ty = 0, meteor = null;
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+            W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
+            const n = Math.min(260, Math.round(innerWidth * innerHeight / 5200));
+            stars = Array.from({ length: n }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                r: (Math.random() * 1.2 + 0.3) * DPR, d: Math.random() * 0.9 + 0.1,
+                p: Math.random() * Math.PI * 2, s: Math.random() * 0.02 + 0.005,
+                c: STAR_COLORS[Math.random() < 0.6 ? 0 : (Math.random() < 0.5 ? 1 : 2)]
+            }));
+        }
+        resize(); addEventListener('resize', resize);
+
+        /* 滑鼠：星空視差 + 金色柔光跟隨 */
+        const glow = document.querySelector('.cursor-glow');
+        let gx = innerWidth / 2, gy = innerHeight / 2, gtx = gx, gty = gy;
+        if (finePointer && !reduce) {
+            addEventListener('mousemove', e => {
+                tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5);
+                gtx = e.clientX; gty = e.clientY; glow.classList.add('on');
+            }, { passive: true });
+            document.addEventListener('mouseleave', () => glow.classList.remove('on'));
+        }
+
+        let lastSY = scrollY, vel = 0;
+        function drawStars() {
+            ctx.clearRect(0, 0, W, H);
+            mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+            const warp = reduce ? 0 : Math.max(-70, Math.min(70, vel)) * DPR;
+            const sOff = reduce ? 0 : scrollY * 0.12 * DPR;
+            const streak = Math.abs(warp) > 2;
+            for (const s of stars) {
+                s.p += s.s;
+                const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.p));
+                const x = ((s.x - mx * 40 * s.d * DPR) % W + W) % W;
+                const y = ((s.y - my * 40 * s.d * DPR - sOff * s.d) % H + H) % H;
+                ctx.globalAlpha = a * s.d;
+                if (streak) {
+                    ctx.strokeStyle = s.c; ctx.lineWidth = s.r * 1.3;
+                    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + warp * s.d * 0.7); ctx.stroke();
+                } else {
+                    ctx.fillStyle = s.c;
+                    if (s.r < 1.1 * DPR) ctx.fillRect(x - s.r, y - s.r, s.r * 2, s.r * 2);   // 小星星畫方塊就好，比畫圓快很多
+                    else { ctx.beginPath(); ctx.arc(x, y, s.r, 0, 6.283); ctx.fill(); }
+                }
+            }
+            // 流星（金色尾巴）
+            if (!reduce) {
+                if (!meteor && Math.random() < 0.004) meteor = { x: Math.random() * W * 0.8 + W * 0.2, y: Math.random() * H * 0.4, l: 0 };
+                if (meteor) {
+                    meteor.l += 1;
+                    const len = 150 * DPR, k = meteor.l * 14 * DPR;
+                    const x = meteor.x - k, y = meteor.y + k * 0.45;
+                    const g = ctx.createLinearGradient(x, y, x + len, y - len * 0.45);
+                    g.addColorStop(0, 'rgba(255,246,226,0.95)'); g.addColorStop(1, 'rgba(226,184,107,0)');
+                    ctx.globalAlpha = Math.max(0, 1 - meteor.l / 45);
+                    ctx.strokeStyle = g; ctx.lineWidth = 1.6 * DPR;
+                    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y - len * 0.45); ctx.stroke();
+                    if (meteor.l > 45) meteor = null;
+                }
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        /* ---------- 軌道星球 ---------- */
+        const system = document.getElementById('system');
+        const heroCopy = document.getElementById('heroCopy');
+        const planets = [...document.querySelectorAll('.planet')].map((el, i) => {
+            el.querySelector('.planet-body').style.setProperty('--d', (1.0 + i * 0.12).toFixed(2) + 's');
+            return { el, r: +el.dataset.r, speed: +el.dataset.speed, a: +el.dataset.start, hover: false };
+        });
+        let globalSlow = 1;
+        planets.forEach(p => {
+            p.el.addEventListener('mouseenter', () => p.hover = true);
+            p.el.addEventListener('mouseleave', () => p.hover = false);
+            p.el.addEventListener('focus', () => p.hover = true);
+            p.el.addEventListener('blur', () => p.hover = false);
+        });
+        system.addEventListener('mouseenter', () => globalSlow = 0.35);
+        system.addEventListener('mouseleave', () => globalSlow = 1);
+
+        function placePlanets(dt) {
+            const S = system.clientWidth, c = S / 2;
+            const anyHover = planets.some(p => p.hover);
+            for (const p of planets) {
+                p.a += p.speed * dt * (anyHover ? 0 : globalSlow) * (reduce ? 0.5 : 1);
+                const ax = p.r * S, by = ax * 0.43;
+                const x = c + ax * Math.cos(p.a), y = c + by * Math.sin(p.a);
+                const depth = (Math.sin(p.a) + 1) / 2;           // 0 = 後方, 1 = 前方
+                const sc = 0.72 + 0.38 * depth;
+                p.el.style.transform = `translate(${x}px, ${y}px) scale(${p.hover ? 1 : sc})`;
+                p.el.style.opacity = (0.55 + 0.45 * depth).toFixed(2);
+                p.el.style.zIndex = p.hover ? 10 : (Math.sin(p.a) > 0 ? 5 : 1);
+            }
+        }
+
+        /* ---------- 捲動：Hero 太陽系往後退、跑馬燈跟著捲動速度加速／反向 ---------- */
+        document.querySelectorAll('.track').forEach(t => {
+            const n = Math.ceil(innerWidth * 1.15 / (t.scrollWidth / 2)), kids = [...t.children];
+            for (let i = 1; i < n; i++) kids.forEach(k => t.appendChild(k.cloneNode(true)));
+            if (n > 1) t.style.animationDuration = parseFloat(getComputedStyle(t).animationDuration) * n + 's';   // 維持原本速度
+        });
+        const marquee = [...document.querySelectorAll('.track')].map(t => t.getAnimations()[0]).filter(Boolean);
+        let mRate = 1, mDir = 1, lastHeroP = -1;
+        function onFrameScroll() {
+            const sy = scrollY, d = sy - lastSY; lastSY = sy;
+            vel += (d - vel) * 0.2;
+            if (reduce) return;
+            const p = Math.min(sy / innerHeight, 1);
+            if (Math.abs(p - lastHeroP) > 0.001) {
+                lastHeroP = p;
+                system.style.transform = `translateY(${p * 120}px) scale(${1 - p * 0.18}) rotate(${p * 10}deg)`;
+                heroCopy.style.transform = `translateY(${p * -50}px)`;
+                heroCopy.style.opacity = Math.max(0, 1 - p * 1.2).toFixed(3);
+            }
+            if (Math.abs(d) > 0.5) mDir = Math.sign(d);
+            const target = mDir * (1 + Math.min(Math.abs(vel) * 0.12, 4));
+            const next = mRate + (target - mRate) * 0.08;
+            if (Math.abs(next - mRate) > 0.002) { mRate = next; marquee.forEach(a => a.playbackRate = mRate); }
+        }
+
+        /* 區塊離開畫面就暫停它的動畫；Hero 不在畫面上時也不用再算星球位置 */
+        let heroOn = true;
+        if ('IntersectionObserver' in window) {
+            const heroEl = document.querySelector('.hero');
+            const vis = new IntersectionObserver(es => es.forEach(en => {
+                en.target.toggleAttribute('data-off', !en.isIntersecting);
+                if (en.target === heroEl) heroOn = en.isIntersecting;
+            }), { rootMargin: '80px 0px' });
+            [heroEl, document.querySelector('.marquee-wrap'), ...document.querySelectorAll('.tile'), document.getElementById('footer')].forEach(el => vis.observe(el));
+        }
+
+        let last = performance.now();
+        function loop(now) {
+            if (document.hidden) { last = now; requestAnimationFrame(loop); return; }
+            const dt = Math.min((now - last) / 1000, 0.05); last = now;
+            onFrameScroll();
+            drawStars();
+            if (heroOn) placePlanets(dt);
+            if (finePointer && !reduce) {
+                gx += (gtx - gx) * 0.12; gy += (gty - gy) * 0.12;
+                glow.style.transform = `translate(${gx}px, ${gy}px)`;
+            }
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+
+        /* ---------- 磁吸按鈕 + 卡片 3D 傾斜與聚光燈 ---------- */
+        if (finePointer && !reduce) {
+            document.querySelectorAll('.magnetic').forEach(el => {
+                el.addEventListener('mousemove', e => {
+                    const r = el.getBoundingClientRect();
+                    const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+                    el.style.transform = `translate(${x * 0.22}px, ${y * 0.35}px)`;
+                });
+                el.addEventListener('mouseleave', () => el.style.transform = '');
+            });
+            document.querySelectorAll('.tile').forEach(t => {
+                t.addEventListener('mousemove', e => {
+                    const r = t.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+                    t.style.setProperty('--mx', px * 100 + '%');
+                    t.style.setProperty('--my', py * 100 + '%');
+                    t.style.setProperty('--ry', ((px - 0.5) * 8).toFixed(2) + 'deg');
+                    t.style.setProperty('--rx', ((0.5 - py) * 8).toFixed(2) + 'deg');
+                });
+                t.addEventListener('mouseleave', () => { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+            });
+        }
+
+        /* ---------- 捲動進場 ---------- */
+        const rev = [...document.querySelectorAll('.reveal')];
+        const targets = [...rev, document.getElementById('footer')];
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver(es => es.forEach(en => {
+                if (!en.isIntersecting) return;
+                const i = rev.indexOf(en.target);
+                if (i >= 0) {
+                    en.target.style.transitionDelay = (i % 4) * 0.09 + 's';
+                    setTimeout(() => en.target.style.transitionDelay = '', 1300);
+                }
+                en.target.classList.add('in');
+                io.unobserve(en.target);
+            }), { threshold: 0.12 });
+            targets.forEach(el => io.observe(el));
+        } else targets.forEach(el => el.classList.add('in'));
+    </script>
+</body>
+</html>

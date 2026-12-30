@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今晚怎麼睡｜DSSASS</title>
+<meta name="description" content="輸入明天幾點起床，排出今晚的時間表：最後一杯咖啡、睡前呼吸、上床時間和睡眠週期，一頁看完。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="dssass.com">
+<meta property="og:title" content="今晚怎麼睡｜DSSASS">
+<meta property="og:description" content="輸入明天幾點起床，排出今晚的時間表：最後一杯咖啡、睡前呼吸、上床時間和睡眠週期，一頁看完。">
+<meta property="og:url" content="https://www.dssass.com/Rhythm/">
+<meta property="og:image" content="https://www.dssass.com/Rhythm/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2050">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1c2050; --night2:#262b63; --deep:#14173b; --line:rgba(205,200,255,.18);
+  --text:#efedff; --dim:rgba(239,237,255,.68); --faint:rgba(239,237,255,.45);
+  --lamp:#ffb661; --lav:#b9b4ff; --rem:#ff9ec7; --leaf:#8fdcb4; --warn:#ff8f73;
+  --serif:"Fraunces","Noto Serif TC",Georgia,serif; --hd:"Noto Serif TC","Fraunces",serif;
+  --body:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--deep)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--body);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(255,182,97,.16),transparent 60%),linear-gradient(180deg,#2a2f6e 0%,var(--night) 38%,var(--deep) 100%) no-repeat;background-color:var(--deep)}
+a{color:var(--lav)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1100px,calc(100% - 32px));margin:0 auto}
+.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.t{font-family:var(--serif);font-variant-numeric:tabular-nums lining-nums}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.home{display:inline-flex;align-items:center;gap:6px;color:var(--dim);text-decoration:none;font-size:14px}
+.home:hover{color:var(--text)}
+.top span{color:var(--faint);font-size:14px}
+
+/* hero */
+.hero{padding:18px 0 34px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.hero h1{margin:0;font:800 clamp(30px,4.4vw,46px)/1.2 var(--hd);letter-spacing:.01em}
+.hero p{color:var(--dim);margin:10px 0 0;max-width:34em}
+.ask{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.mode{display:inline-flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;margin-bottom:12px}
+.mode button{border:0;background:none;color:var(--dim);padding:7px 16px;border-radius:999px;font-size:14px}
+.mode button[aria-pressed="true"]{background:var(--lamp);color:#2a1d07;font-weight:700}
+.clockin{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.clockin label{font-size:14px;color:var(--dim);width:100%}
+.clockin input[type=time]{background:none;border:0;border-bottom:2px solid var(--lamp);color:var(--text);font:600 clamp(50px,8vw,76px)/1.1 var(--serif);padding:0 2px;width:min(100%,6.4em);color-scheme:dark}
+.clockin input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.5;width:22px;height:22px;padding:0;margin-left:6px}
+.nowbtn{border:1px solid var(--line);background:none;color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px}
+.slider{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;color:var(--dim)}
+.slider input{accent-color:var(--lamp);width:100%}
+.slider b{color:var(--text);font-weight:500;min-width:4.5em;text-align:right}
+
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:34px}
+.opt{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:18px;padding:14px 16px;color:var(--text);position:relative}
+.opt .tm{font:600 38px/1.1 var(--serif)}
+.opt .c{font-size:13.5px;color:var(--dim)}
+.opt .tag{display:inline-block;margin-top:8px;font-size:12px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--dim)}
+.opt.good .tag{background:rgba(143,220,180,.16);color:var(--leaf)}
+.opt[aria-pressed="true"]{border-color:var(--lamp);background:rgba(255,182,97,.12);box-shadow:inset 0 0 0 1px var(--lamp)}
+
+/* layout */
+.cols{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start;padding-bottom:60px}
+.tonight{position:sticky;top:18px}
+.tonight h2,.blk h2{margin:0 0 4px;font:800 24px/1.3 var(--hd)}
+.tonight .sub,.blk .sub{margin:0 0 16px;color:var(--dim);font-size:14px}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line::before{content:"";position:absolute;left:66px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--lamp),var(--lav) 55%,#7fc8ff)}
+.line li{display:grid;grid-template-columns:56px 22px 1fr;gap:10px;align-items:start;padding:8px 0}
+.line .tm{font:600 19px/1.4 var(--serif);text-align:right;color:var(--text)}
+.line .pip{width:14px;height:14px;border-radius:50%;margin:5px 0 0 5px;background:var(--night);border:2px solid var(--lav);position:relative;z-index:1}
+.line li.caf .pip{border-color:var(--lamp)} .line li.bed .pip{background:var(--lav)} .line li.wake .pip{background:#7fc8ff;border-color:#7fc8ff}
+.line li.past{opacity:.45}
+.line b{display:block;font-weight:500}
+.line small{display:block;color:var(--dim);font-size:13px;line-height:1.5}
+.line a{font-size:13px}
+
+.blk{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:24px;padding:22px 24px;margin-bottom:22px}
+.lgd{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--dim);margin-top:8px}
+.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.nightbar{width:100%;height:66px;display:block;border-radius:10px;overflow:hidden;background:var(--deep)}
+.axis{display:flex;justify-content:space-between;font:500 12.5px/1 var(--serif);color:var(--faint);margin-top:6px}
+
+/* caffeine */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stats div{background:rgba(0,0,0,.18);border-radius:14px;padding:10px 12px}
+.stats .k{font-size:12.5px;color:var(--dim)}
+.stats .v{font:600 26px/1.2 var(--serif)}
+.stats .v small{font:500 13px var(--body);color:var(--dim);margin-left:3px}
+.verdict{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:rgba(143,220,180,.12);color:var(--leaf);font-size:14px}
+.verdict.mid{background:rgba(255,182,97,.12);color:var(--lamp)}
+.verdict.bad{background:rgba(255,143,115,.13);color:var(--warn)}
+.verdict.none{background:rgba(255,255,255,.06);color:var(--dim)}
+svg.chart{width:100%;height:auto;display:block}
+.drinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin:14px 0 10px}
+.drinks button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);border-radius:14px;padding:9px 11px}
+.drinks button svg{width:20px;height:20px;color:var(--lamp)}
+.drinks button b{font-weight:500;font-size:14px}
+.drinks button span{font-size:12px;color:var(--dim)}
+.drinks button[aria-pressed="true"]{border-color:var(--lamp);background:rgba(255,182,97,.12)}
+.addrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.addrow label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--dim)}
+.addrow input{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--text);color-scheme:dark;width:120px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;color:var(--dim);padding:7px 11px;font-family:var(--serif)}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--text)}
+.btn{border:1px solid var(--line);background:none;color:var(--text);border-radius:999px;padding:7px 16px;font-size:14px}
+.btn.solid{background:var(--lamp);border-color:var(--lamp);color:#2a1d07;font-weight:700}
+.log{list-style:none;margin:14px 0 0;padding:0}
+.log li{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.log .tm{font:600 16px/1 var(--serif);width:46px}
+.log .mg{margin-left:auto;color:var(--dim)}
+.log button{border:0;background:none;color:var(--faint)}
+.log .empty{color:var(--dim);border:0}
+.lastcall{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.lastcall div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 12px;font-size:13.5px}
+.lastcall b{font:600 20px/1 var(--serif);color:var(--lamp);white-space:nowrap}
+.lastcall b.no{font:500 13px var(--body);color:var(--warn)}
+details.set{margin-top:14px;font-size:14px}
+details.set summary{cursor:pointer;color:var(--lav)}
+.setgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.setgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--dim)}
+.setgrid input[type=range]{accent-color:var(--lamp)}
+.note{font-size:12.5px;color:var(--faint);margin:10px 0 0}
+
+/* breath */
+.breath{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.orbbox{position:relative;width:240px;height:240px}
+.orbbox svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#orb{position:absolute;left:50%;top:50%;width:180px;height:180px;border-radius:50%;transform:translate(-50%,-50%) scale(.55);
+  background:radial-gradient(circle at 38% 34%,#fff4e2,var(--lamp) 40%,#e0814a 75%);box-shadow:0 0 60px rgba(255,182,97,.45)}
+.orbtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2a1d07;pointer-events:none}
+.orbtxt b{font:700 18px/1.2 var(--hd)}
+.orbtxt span{font:600 30px/1 var(--serif)}
+.pats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pats button{border:1px solid var(--line);background:none;color:var(--dim);border-radius:999px;padding:6px 14px;font-size:14px}
+.pats button[aria-pressed="true"]{background:rgba(255,255,255,.12);color:var(--text);border-color:var(--lav)}
+.patdesc{font-size:14px;color:var(--dim);min-height:4.8em}
+.patdesc strong{color:var(--text);font-weight:500}
+.brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--dim)}
+.brow .t{color:var(--text)}
+
+footer{padding:0 0 40px;color:var(--faint);font-size:12.5px}
+footer p{margin:4px 0;max-width:75ch}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);max-width:calc(100% - 32px);background:var(--lamp);color:#2a1d07;padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:20px}
+  .cols{grid-template-columns:1fr}
+  .tonight{position:static}
+  .opts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .blk{padding:18px 16px}
+  .stats .v{font-size:21px}
+  .breath{grid-template-columns:1fr;justify-items:center}
+  .lastcall,.setgrid{grid-template-columns:1fr}
+  .opt .tm{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="home" href="/"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>DSSASS</a><span>睡眠與作息</span></header>
+
+  <section class="hero">
+    <div>
+      <h1>今晚怎麼睡</h1>
+      <p>輸入明天幾點起床，排出今晚的時間表：最後一杯咖啡、睡前呼吸、上床，以及剛好在睡眠週期結束時醒來的鬧鐘。</p>
+    </div>
+    <div class="ask">
+      <div class="mode" role="group" aria-label="計算方式">
+        <button type="button" data-mode="wake" aria-pressed="true">我要幾點起床</button>
+        <button type="button" data-mode="bed" aria-pressed="false">我要幾點上床</button>
+      </div>
+      <div class="clockin">
+        <label for="timeIn" id="timeLbl">明天起床時間</label>
+        <input type="time" id="timeIn" value="07:00">
+        <button type="button" class="nowbtn" id="nowBtn" hidden>現在就去睡</button>
+      </div>
+      <div class="slider"><label for="fallIn">入睡需要</label><input type="range" id="fallIn" min="0" max="45" step="5" value="15"><b id="fallOut">15 分鐘</b></div>
+    </div>
+  </section>
+
+  <div class="opts" id="opts" role="group" aria-label="睡幾個週期"></div>
+
+  <div class="cols">
+    <aside class="tonight" aria-labelledby="tnH">
+      <h2 id="tnH">今晚的時間表</h2>
+      <p class="sub" id="tnSub"></p>
+      <ol class="line" id="line"></ol>
+    </aside>
+
+    <div>
+      <section class="blk" id="cycles">
+        <h2>你的一晚</h2>
+        <p class="sub" id="nightTitle"></p>
+        <svg class="nightbar" id="bar" viewBox="0 0 1000 66" preserveAspectRatio="none" role="img"></svg>
+        <div class="axis" id="axis"></div>
+        <div class="lgd"><span><i style="background:#3b3f78"></i>入睡中</span><span><i style="background:#8a7cf0"></i>淺眠</span><span><i style="background:#5b4bd1"></i>深眠</span><span><i style="background:#ff9ec7"></i>快速動眼期</span></div>
+        <details class="set"><summary>週期長度（進階）</summary>
+          <div class="slider"><label for="cycIn">一個週期</label><input type="range" id="cycIn" min="80" max="110" step="5" value="90"><b id="cycOut">90 分鐘</b></div>
+          <p class="note">睡眠週期平均約 90 分鐘，但每個人、每晚都不一樣（約 70–120 分鐘）。知道自己節奏的話可以調整。</p>
+        </details>
+      </section>
+
+      <section class="blk" id="caffeine">
+        <h2>咖啡因</h2>
+        <p class="sub">記下今天喝了什麼，看睡覺時體內還剩多少，以及最晚幾點還能再喝一杯。</p>
+        <div class="stats"><div><div class="k">現在體內</div><div class="v" id="nowMg">0<small>毫克</small></div></div><div><div class="k">上床時</div><div class="v" id="bedMg">0<small>毫克</small></div></div><div><div class="k">今天總量</div><div class="v" id="totMg">0<small>毫克</small></div></div></div>
+        <p class="verdict none" id="verdict"></p>
+        <svg class="chart" id="chart" role="img" aria-label="今天 6:00 到明天 6:00 體內咖啡因的曲線"></svg>
+        <div class="drinks" id="drinks"></div>
+        <div class="addrow">
+          <label>時間<input type="time" id="dTime"></label>
+          <label id="multWrap">份量<span class="seg" id="mult"><button type="button" data-m="0.5" aria-pressed="false">½×</button><button type="button" data-m="1" aria-pressed="true">1×</button><button type="button" data-m="1.5" aria-pressed="false">1½×</button><button type="button" data-m="2" aria-pressed="false">2×</button></span></label>
+          <label id="mgWrap" hidden>咖啡因（毫克）<input type="number" id="mgIn" min="1" max="1000" inputmode="numeric" placeholder="例如 120"></label>
+          <button type="button" class="btn solid" id="addDrink">加入</button>
+        </div>
+        <ul class="log" id="log"></ul>
+        <h3 style="margin:16px 0 0;font:700 16px/1.4 var(--hd)">最後一杯</h3>
+        <p class="note" style="margin-top:2px">最晚幾點再喝一杯，上床時還能低於你的門檻。</p>
+        <div class="lastcall" id="lastcall"></div>
+        <details class="set"><summary>門檻與半衰期</summary>
+          <div class="setgrid">
+            <label>上床時的門檻：<b id="thrOut" class="t">50 毫克</b><input type="range" id="thrIn" min="10" max="150" step="5" value="50"></label>
+            <label>咖啡因半衰期：<b id="hlOut" class="t">5 小時</b><input type="range" id="hlIn" min="3" max="7" step="0.5" value="5"></label>
+          </div>
+          <p class="note">半衰期因人而異，多數人大約 4 到 6 小時。門檻是你自己覺得舒服的界線，不是醫學標準。美國 FDA 表示，每天 400 毫克是多數健康成人不會出現負面影響的量。</p>
+        </details>
+      </section>
+
+      <section class="blk" id="breath">
+        <h2>睡前呼吸</h2>
+        <p class="sub">上床前花幾分鐘，跟著圓圈慢下來。吸氣時圓圈變大，吐氣時縮小。</p>
+        <div class="breath">
+          <div class="orbbox"><div id="orb"></div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle id="ring" cx="50" cy="50" r="47" fill="none" stroke="var(--lav)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="295.3" stroke-dashoffset="295.3"/></svg>
+            <div class="orbtxt" aria-live="polite"><b id="phase">準備好了</b><span id="count"></span></div></div>
+          <div>
+            <div class="pats" id="pats" role="group" aria-label="呼吸節奏"></div>
+            <p class="patdesc" id="patdesc"></p>
+            <div class="brow"><span>長度</span><span class="seg" id="lens"></span></div>
+            <div class="brow"><button type="button" class="btn solid" id="go">開始</button><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="snd">提示音</label><span>已呼吸 <b class="t" id="cyc">0</b> 次・<b class="t" id="elapsed">0:00</b></span></div>
+          </div>
+        </div>
+        <p class="note">這是放鬆用的計時器，不是醫療建議。覺得頭暈或不舒服就停下來，正常呼吸。</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p>本頁僅供規劃參考，不是醫療建議。實際睡眠週期不會剛好 90 分鐘，時間軸是一般夜晚的簡化示意。建議 18–60 歲成人每晚至少睡 7 小時（CDC）。咖啡因含量取自 Mayo Clinic 的表格，模型假設每杯約 45 分鐘吸收完，之後每經過一個半衰期減半；懷孕、正在服藥或有健康狀況的人請先問醫師。</p>
+    <p>你的設定和今天的咖啡紀錄只存在這個瀏覽器，咖啡紀錄每天早上 6 點重置。<a href="/privacy/">隱私權政策</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js" defer></script>
+</body>
+</html>

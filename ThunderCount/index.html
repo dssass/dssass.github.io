@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ThunderCount: How Far Away Is the Lightning? Flash-to-Bang Timer | dssass.com</title>
+<meta name="description" content="Tap when you see the flash and again when you hear the thunder to see how far away the lightning struck, whether the storm is getting closer, and when it's safe to go back outside.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ThunderCount: How Far Away Was That Lightning?">
+<meta property="og:description" content="Tap at the flash, tap at the thunder. Every 5 seconds is about a mile. Track the storm and get a 30-minute all-clear timer.">
+<meta property="og:image" content="https://www.dssass.com/ThunderCount/og.png">
+<meta property="og:url" content="https://www.dssass.com/ThunderCount/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b1020; --bg2:#121a33; --panel:#161f3d; --line:#28345e; --ink:#eef1ff; --muted:#97a2cc; --volt:#ffd23f; --volt2:#ffe88a; --red:#ff5d5d; --green:#4fd69c; --sky:#7aa2ff; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink); background:radial-gradient(120% 60% at 50% -10%, #25316a 0%, var(--bg) 60%) fixed, var(--bg);
+    font:16px/1.5 "Barlow","Noto Sans TC",system-ui,sans-serif; }
+  html[lang="zh-TW"] body { font-family:"Noto Sans TC","Barlow",system-ui,sans-serif; }
+  button { font:inherit; color:inherit; }
+  .num { font-family:"Barlow Condensed","Noto Sans TC",sans-serif; font-variant-numeric:tabular-nums; }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 16px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0 4px; }
+  .home { display:inline-flex; align-items:center; gap:6px; color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+  .home:hover { color:var(--volt); }
+  .home svg { width:16px; height:16px; }
+  .tools { display:flex; gap:8px; align-items:center; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--bg2); }
+  .seg button { border:0; background:transparent; padding:6px 10px; font-size:13px; font-weight:700; cursor:pointer; color:var(--muted); }
+  .seg button.on { background:var(--volt); color:#1a1400; }
+  h1 { margin:10px 0 2px; font:800 clamp(34px,9vw,60px)/1 "Barlow Condensed","Noto Sans TC",sans-serif; letter-spacing:.01em; text-transform:uppercase; }
+  html[lang="zh-TW"] h1 { text-transform:none; letter-spacing:.04em; font-weight:900; font-family:"Noto Sans TC",sans-serif; font-size:clamp(30px,8vw,52px); }
+  h1 span { color:var(--volt); }
+  .sub { margin:6px 0 14px; color:var(--muted); max-width:560px; }
+
+  .main { display:grid; gap:16px; }
+  @media (min-width:860px){ .main { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; } }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:16px; }
+  .readout { text-align:center; padding:4px 0 10px; min-height:118px; }
+  .readout .lab { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  html[lang="zh-TW"] .readout .lab { letter-spacing:.2em; }
+  .readout .big { font-weight:800; font-size:clamp(56px,17vw,84px); line-height:1; color:var(--ink); }
+  .readout .big small { font-size:.42em; color:var(--muted); margin-left:4px; font-weight:600; }
+  .readout .alt { color:var(--muted); font-size:15px; margin-top:4px; }
+  .tapWrap { display:grid; place-items:center; padding:6px 0 4px; }
+  .tap { position:relative; width:min(250px,70vw); aspect-ratio:1; border-radius:50%; border:0; cursor:pointer; display:grid; place-items:center; text-align:center; padding:22px;
+    background:radial-gradient(circle at 50% 35%, #2a3772, #18224a 70%); box-shadow:0 0 0 2px var(--line), 0 18px 40px rgba(0,0,0,.45); transition:transform .08s; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .tap:active { transform:scale(.97); }
+  .tap svg { width:54px; height:54px; color:var(--volt); display:block; margin:0 auto 6px; }
+  .tap b { display:block; font-size:clamp(19px,5.4vw,23px); line-height:1.15; }
+  .tap span { display:block; font-size:13px; color:var(--muted); margin-top:4px; }
+  .tap.count { background:radial-gradient(circle at 50% 35%, #fff2b0, var(--volt) 70%); color:#1a1400; box-shadow:0 0 0 2px var(--volt2), 0 0 50px rgba(255,210,63,.45); }
+  .tap.count svg { color:#1a1400; }
+  .tap.count span { color:#5a4a00; }
+  .tap.count::after { content:""; position:absolute; inset:-8px; border-radius:50%; border:2px solid var(--volt); animation:pulse 1s infinite; }
+  @keyframes pulse { 0% { opacity:.8; transform:scale(.96); } 100% { opacity:0; transform:scale(1.12); } }
+  .flash { position:fixed; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:8; }
+  .flash.go { animation:fl .35s ease-out; }
+  @keyframes fl { 0% { opacity:.55; } 100% { opacity:0; } }
+  .row2 { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--bg2); border-radius:10px; padding:9px 13px; font-weight:600; font-size:14px; cursor:pointer; }
+  .btn:hover { border-color:var(--volt); }
+  .btn svg { width:16px; height:16px; }
+  .msg { text-align:center; min-height:24px; margin-top:10px; font-weight:600; }
+  .msg.closer { color:var(--red); } .msg.away { color:var(--green); } .msg.warn { color:var(--volt); }
+
+  .alert { display:flex; gap:12px; align-items:flex-start; border-radius:16px; padding:14px; margin-bottom:14px; background:#3a1520; border:1px solid #6d2533; }
+  .alert.clear { background:#10301f; border-color:#1f5b3c; }
+  .alert.idle { background:var(--bg2); border-color:var(--line); }
+  .alert svg { flex:none; width:28px; height:28px; color:var(--red); }
+  .alert.clear svg { color:var(--green); } .alert.idle svg { color:var(--sky); }
+  .alert b { display:block; font-size:17px; line-height:1.25; }
+  .alert p { margin:3px 0 0; color:var(--muted); font-size:14px; }
+  .timer { font-size:34px; font-weight:800; line-height:1; margin-top:6px; color:var(--ink); }
+
+  .radar { width:100%; max-width:420px; display:block; margin:0 auto; }
+  .legend { text-align:center; color:var(--muted); font-size:13px; margin:6px 0 0; }
+  h2 { font-size:18px; margin:18px 0 8px; }
+  .log { width:100%; border-collapse:collapse; font-size:15px; }
+  .log th { text-align:left; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; padding:6px 4px; border-bottom:1px solid var(--line); }
+  .log td { padding:7px 4px; border-bottom:1px solid var(--line); }
+  .log td.r, .log th.r { text-align:right; }
+  .log tr:first-child td { color:var(--volt); }
+  .empty { color:var(--muted); font-size:14px; margin:0; }
+
+  .safety { display:grid; gap:12px; margin-top:20px; }
+  @media (min-width:720px){ .safety { grid-template-columns:repeat(3,1fr); } }
+  .card { background:var(--bg2); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .card h3 { margin:0 0 6px; font-size:16px; display:flex; align-items:center; gap:8px; }
+  .card h3 svg { width:18px; height:18px; flex:none; }
+  .card.ok h3 svg { color:var(--green); } .card.no h3 svg { color:var(--red); } .card.rule h3 svg { color:var(--volt); }
+  .card ul { margin:0; padding-left:18px; color:var(--muted); font-size:14px; }
+  .card li { margin:3px 0; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  footer { margin-top:22px; font-size:13px; color:var(--muted); }
+  footer a { color:var(--volt); }
+  footer p { margin:6px 0; }
+  .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%,30px); opacity:0; background:var(--volt); color:#1a1400; padding:10px 16px; border-radius:10px; font-weight:700; font-size:14px; transition:.25s; pointer-events:none; max-width:calc(100% - 32px); text-align:center; z-index:9; }
+  .toast.on { opacity:1; transform:translate(-50%,0); }
+  @media (prefers-reduced-motion:reduce){ .tap.count::after, .flash.go { animation:none; } }
+</style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+<div class="wrap">
+  <header>
+    <a class="home" href="https://www.dssass.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>dssass.com</span></a>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Units" id="units"><button type="button" data-u="km">km</button><button type="button" data-u="mi">mi</button></div>
+      <div class="seg lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="zh" lang="zh-TW">中</button></div>
+    </div>
+  </header>
+
+  <h1 id="h1">How far was <span>that lightning?</span></h1>
+  <p class="sub" data-i="sub">Tap when you see the flash, tap again when the thunder arrives. Sound covers about a mile every 5 seconds, so the gap tells you the distance.</p>
+
+  <div class="main">
+    <div class="panel">
+      <div class="readout" id="readout"></div>
+      <div class="tapWrap"><button type="button" class="tap" id="tap"></button></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="row2">
+        <button type="button" class="btn" id="heard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg><span data-i="heard">Heard thunder only</span></button>
+        <button type="button" class="btn" id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-i="share">Share</span></button>
+        <button type="button" class="btn" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8M3 3v5h5"/></svg><span data-i="reset">Reset</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="alert idle" id="alert"></div>
+      <div class="panel">
+        <svg class="radar" id="radar" viewBox="0 0 400 400" role="img" aria-label="Strike map"></svg>
+        <p class="legend" data-i="legend">You are in the middle. Directions are not measured, only distance.</p>
+        <h2 data-i="logT">Strikes this session</h2>
+        <div id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="safety">
+    <div class="card rule"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-i="c1t">When thunder roars, go indoors</span></h3><p data-i="c1">If you can hear thunder, you are likely within striking distance. Don't wait for rain. Stay inside at least 30 minutes after the last thunder.</p></div>
+    <div class="card ok"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg><span data-i="c2t">Safe places</span></h3><ul data-i="c2"><li>A substantial building with electricity or plumbing</li><li>An enclosed, metal-topped car with the windows up</li></ul></div>
+    <div class="card no"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="c3t">Avoid</span></h3><ul data-i="c3"><li>Anywhere outside: no place outdoors is safe</li><li>Isolated trees, hilltops, open water</li><li>Indoors: baths, sinks, corded phones and wired electronics, windows and porches</li></ul></div>
+  </div>
+
+  <footer>
+    <p data-i="src">Sources: the National Weather Service, <a href="https://www.weather.gov/safety/lightning-science-thunder" target="_blank" rel="noopener">Understanding Lightning: Thunder</a> (about 5 seconds per mile; thunder heard up to about 10 miles away), <a href="https://www.weather.gov/safety/lightning-tips" target="_blank" rel="noopener">Lightning Tips</a> (safe shelter, 30 minutes after the last thunder) and <a href="https://www.weather.gov/safety/lightning-safety" target="_blank" rel="noopener">Lightning Safety</a>. Kilometres are converted from the 5-seconds-per-mile rule.</p>
+    <p data-i="priv">This is a rough estimate, not a warning service. Nothing is sent anywhere; only your language and unit choice are saved in this browser.</p>
+    <p>© dssass.com</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KM_PER_MI = 1.609344, SEC_PER_MI = 5, SHELTER_MS = 30 * 60 * 1000, MAX_S = 60;
+  var I18N = {
+    en: {
+      title:"ThunderCount: How Far Away Is the Lightning? Flash-to-Bang Timer | dssass.com",
+      desc:"Tap when you see the flash and again when you hear the thunder to see how far away the lightning struck, whether the storm is getting closer, and when it's safe to go back outside.",
+      h1:'How far was <span>that lightning?</span>',
+      sub:"Tap when you see the flash, tap again when the thunder arrives. Sound covers about a mile every 5 seconds, so the gap tells you the distance.",
+      ready:"Ready", counting:"Counting", lastStrike:"Last strike",
+      tapFlash:"Tap at the flash", tapThunder:"Tap at the thunder", tapNext:"Tap at the next flash", key:"or press Space",
+      secs:"{s} seconds after the flash", waiting:"Waiting for the thunder…",
+      tooLong:"Over 60 seconds: probably a different flash. Try again.", tooShort:"Too quick. Tap once at the flash, once at the thunder.",
+      close:"Very close. Get inside now.", closer:"Getting closer: {d} nearer than last time", away:"Moving away: {d} farther than last time", same:"About the same distance as last time",
+      heard:"Heard thunder only", share:"Share", reset:"Reset",
+      aIdleT:"No thunder logged yet", aIdle:"When you hear thunder, tap a button. A 30-minute all-clear timer starts and restarts with every rumble.",
+      aStormT:"Stay inside", aStorm:"Thunder within the last 30 minutes. All clear at {t} if no more thunder.", aClearT:"30 minutes without thunder", aClear:"The usual all-clear rule is met. Keep an ear out for new storms.",
+      legend:"You are in the middle. Directions are not measured, only distance.",
+      ring10:"thunder rarely heard past here", logT:"Strikes this session", none:"Nothing yet. Your strikes will show up here.",
+      thTime:"Time", thGap:"Gap", thDist:"Distance", onlyHeard:"heard only",
+      c1t:"When thunder roars, go indoors", c1:"If you can hear thunder, you are likely within striking distance. Don't wait for rain. Stay inside at least 30 minutes after the last thunder.",
+      c2t:"Safe places", c2:"<li>A substantial building with electricity or plumbing</li><li>An enclosed, metal-topped car with the windows up</li>",
+      c3t:"Avoid", c3:"<li>Anywhere outside: no place outdoors is safe</li><li>Isolated trees, hilltops, open water</li><li>Indoors: baths, sinks, corded phones and wired electronics, windows and porches</li>",
+      src:'Sources: the National Weather Service, <a href="https://www.weather.gov/safety/lightning-science-thunder" target="_blank" rel="noopener">Understanding Lightning: Thunder</a> (about 5 seconds per mile; thunder heard up to about 10 miles away), <a href="https://www.weather.gov/safety/lightning-tips" target="_blank" rel="noopener">Lightning Tips</a> (safe shelter, 30 minutes after the last thunder) and <a href="https://www.weather.gov/safety/lightning-safety" target="_blank" rel="noopener">Lightning Safety</a>. Kilometres are converted from the 5-seconds-per-mile rule.',
+      priv:"This is a rough estimate, not a warning service. Nothing is sent anywhere; only your language and unit choice are saved in this browser.",
+      shareHit:"That lightning was about {d} away ({s} s from flash to thunder). Measure yours:", shareNone:"Count the seconds between flash and thunder to see how far the lightning is:",
+      copied:"Link copied", cleared:"Cleared", radar:"Strike map"
+    },
+    zh: {
+      title:"閃電有多遠？打雷秒數換算距離計時器｜dssass.com",
+      desc:"看到閃電按一下、聽到雷聲再按一下，就知道雷打在多遠、雷雨是不是越來越近，以及什麼時候可以安全出門。",
+      h1:'剛剛那道閃電<span>離我多遠？</span>',
+      sub:"看到閃電按一下，聽到雷聲再按一下。聲音大約每 5 秒走 1 英里（約 1.6 公里），中間隔幾秒就能算出距離。",
+      ready:"準備好了", counting:"計時中", lastStrike:"上一道閃電",
+      tapFlash:"看到閃電時按", tapThunder:"聽到雷聲時按", tapNext:"下一道閃電時按", key:"也可以按空白鍵",
+      secs:"閃電後 {s} 秒", waiting:"等雷聲…",
+      tooLong:"超過 60 秒，可能是另一道閃電，再試一次。", tooShort:"太快了。看到閃電按一次，聽到雷聲再按一次。",
+      close:"非常近，馬上進室內。", closer:"越來越近：比上一次近了 {d}", away:"正在遠離：比上一次遠了 {d}", same:"跟上一次的距離差不多",
+      heard:"只聽到雷聲", share:"分享", reset:"重來",
+      aIdleT:"還沒有記錄到雷聲", aIdle:"聽到雷聲就按一下。會開始 30 分鐘的解除倒數，每次再打雷就重新計算。",
+      aStormT:"待在室內", aStorm:"30 分鐘內有打雷。如果沒有再打雷，{t} 可以解除。", aClearT:"已經 30 分鐘沒有雷聲", aClear:"符合一般的解除原則。仍要留意是否有新的雷雨靠近。",
+      legend:"你在正中間。這裡只量距離，不量方向。",
+      ring10:"超過這裡通常聽不到雷聲", logT:"這次記錄的閃電", none:"還沒有記錄，量到的閃電會顯示在這裡。",
+      thTime:"時間", thGap:"間隔", thDist:"距離", onlyHeard:"只聽到雷",
+      c1t:"聽到雷聲，就進室內", c1:"聽得到雷聲，代表你可能就在雷擊範圍內。不要等到下雨才躲。最後一聲雷之後至少再待 30 分鐘。",
+      c2t:"安全的地方", c2:"<li>有水電管線的堅固建築物</li><li>車窗關好、有金屬車頂的密閉汽車</li>",
+      c3t:"要避開", c3:"<li>所有戶外地點：雷雨時戶外沒有安全的地方</li><li>孤立的大樹、山頂、水邊</li><li>室內：泡澡、洗碗、有線電話和插著電的電器、窗邊和陽台</li>",
+      src:'資料來源：美國國家氣象局（NWS）<a href="https://www.weather.gov/safety/lightning-science-thunder" target="_blank" rel="noopener">Understanding Lightning: Thunder</a>（每 5 秒約 1 英里；雷聲大約只傳到 10 英里外）、<a href="https://www.weather.gov/safety/lightning-tips" target="_blank" rel="noopener">Lightning Tips</a>（安全避難處、最後一聲雷後 30 分鐘）和 <a href="https://www.weather.gov/safety/lightning-safety" target="_blank" rel="noopener">Lightning Safety</a>。公里數由「每 5 秒 1 英里」換算（1 英里 ≈ 1.6 公里，約每 3 秒 1 公里）。',
+      priv:"這只是粗略估算，不是預警服務。不會傳送任何資料，只有語言和單位選擇存在這個瀏覽器。",
+      shareHit:"剛剛那道閃電大約在 {d} 外（閃電到雷聲 {s} 秒）。你也量量看：", shareNone:"數閃電到雷聲隔幾秒，就知道雷打在多遠：",
+      copied:"已複製連結", cleared:"已清除", radar:"閃電距離圖"
+    }
+  };
+  var LKEY = "dssass-thundercount-lang", UKEY = "dssass-thundercount-unit";
+  var lang = "en", unit = "km", state = "idle", t0 = 0, raf = 0, strikes = [], lastThunder = 0, msg = { k:"", d:"", cls:"" };
+  var $ = function (s) { return document.querySelector(s); };
+  function T() { return I18N[lang]; }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function qp(k) { try { return new URL(location.href).searchParams.get(k); } catch (e) { return null; } }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? o[k] : m; }); }
+  function miles(s) { return s / SEC_PER_MI; }
+  function inUnit(mi) { return unit === "km" ? mi * KM_PER_MI : mi; }
+  function uLabel() { return unit === "km" ? (lang === "zh" ? "公里" : "km") : (lang === "zh" ? "英里" : "mi"); }
+  function distStr(mi) { var v = inUnit(mi); return (v < 10 ? v.toFixed(1) : Math.round(v)) + " " + uLabel(); }
+  function otherStr(mi) { if (unit === "km") return (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + (lang === "zh" ? " 英里" : " mi"); var k = mi * KM_PER_MI; return (k < 10 ? k.toFixed(1) : Math.round(k)) + (lang === "zh" ? " 公里" : " km"); }
+  function clock(ms) { return new Intl.DateTimeFormat(lang === "zh" ? "zh-TW" : "en-US", { hour:"numeric", minute:"2-digit" }).format(new Date(ms)); }
+  var BOLT = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>';
+  var EAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5zM16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg>';
+
+  function renderReadout() {
+    var t = T(), r = $("#readout"), h;
+    if (state === "count") {
+      var s = (performance.now() - t0) / 1000;
+      h = '<div class="lab">' + t.counting + '</div><div class="big num">' + s.toFixed(1) + '<small>s</small></div><div class="alt">' + distStr(miles(s)) + "</div>";
+    } else {
+      var last = null; for (var i = strikes.length - 1; i >= 0; i--) if (strikes[i].s != null) { last = strikes[i]; break; }
+      if (last) h = '<div class="lab">' + t.lastStrike + '</div><div class="big num">' + (inUnit(miles(last.s)) < 10 ? inUnit(miles(last.s)).toFixed(1) : Math.round(inUnit(miles(last.s)))) + "<small>" + uLabel() + '</small></div><div class="alt">' + fmt(t.secs, { s:last.s.toFixed(1) }) + " · " + otherStr(miles(last.s)) + "</div>";
+      else h = '<div class="lab">' + t.ready + '</div><div class="big num">0.0<small>s</small></div><div class="alt">' + (lang === "zh" ? "5 秒 ≈ 1 英里 ≈ 1.6 公里" : "5 seconds ≈ 1 mile ≈ 1.6 km") + "</div>";
+    }
+    r.innerHTML = h;
+  }
+  function renderTap() {
+    var t = T(), b = $("#tap");
+    var hasStrike = strikes.some(function (x) { return x.s != null; });
+    if (state === "count") { b.className = "tap count"; b.innerHTML = "<div>" + EAR + "<b>" + t.tapThunder + "</b><span>" + t.waiting + "</span></div>"; }
+    else { b.className = "tap"; b.innerHTML = "<div>" + BOLT + "<b>" + (hasStrike ? t.tapNext : t.tapFlash) + "</b><span>" + t.key + "</span></div>"; }
+  }
+  function renderMsg() {
+    var t = T(), el = $("#msg");
+    el.className = "msg " + (msg.cls || "");
+    el.textContent = msg.k ? fmt(t[msg.k], { d:msg.d ? distStr(msg.d) : "" }) : "";
+  }
+  function renderAlert() {
+    var t = T(), el = $("#alert"), now = Date.now();
+    var ico = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; };
+    if (!lastThunder) { el.className = "alert idle"; el.innerHTML = ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>') + "<div><b>" + t.aIdleT + "</b><p>" + t.aIdle + "</p></div>"; return; }
+    var left = lastThunder + SHELTER_MS - now;
+    if (left > 0) {
+      var m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+      el.className = "alert"; el.innerHTML = ico('<path d="M3 11l9-7 9 7M5 10v10h14V10"/>') + "<div><b>" + t.aStormT + '</b><div class="timer num">' + m + ":" + (s < 10 ? "0" : "") + s + "</div><p>" + fmt(t.aStorm, { t:clock(lastThunder + SHELTER_MS) }) + "</p></div>";
+    } else { el.className = "alert clear"; el.innerHTML = ico('<path d="M5 12l5 5L20 7"/>') + "<div><b>" + t.aClearT + "</b><p>" + t.aClear + "</p></div>"; }
+  }
+  function renderRadar() {
+    var t = T(), maxMi = 12, R = 180, c = 200, h = "";
+    var rings = unit === "km" ? [[3 / KM_PER_MI, "3"], [8 / KM_PER_MI, "8"], [16 / KM_PER_MI, "16"]] : [[2, "2"], [5, "5"], [10, "10"]];
+    h += '<defs><radialGradient id="rg"><stop offset="0" stop-color="#ff5d5d" stop-opacity=".35"/><stop offset="1" stop-color="#ff5d5d" stop-opacity="0"/></radialGradient></defs>';
+    h += '<circle cx="200" cy="200" r="' + R + '" fill="#0e1530" stroke="#28345e"/>';
+    h += '<circle cx="200" cy="200" r="' + (R * (10 / maxMi)) + '" fill="url(#rg)"/>';
+    rings.forEach(function (rg, i) {
+      var rr = R * Math.min(rg[0], maxMi) / maxMi;
+      h += '<circle cx="200" cy="200" r="' + rr.toFixed(1) + '" fill="none" stroke="#3a4880" stroke-dasharray="' + (i === 2 ? "0" : "4 5") + '"/>';
+      h += '<text x="' + (200 + 4) + '" y="' + (200 - rr - 5).toFixed(1) + '" fill="#97a2cc" font-size="13" font-family="Barlow Condensed,sans-serif">' + rg[1] + " " + uLabel() + "</text>";
+    });
+    var r10 = R * 10 / maxMi;
+    h += '<text x="200" y="' + (200 + r10 + 16).toFixed(1) + '" fill="#97a2cc" font-size="12" text-anchor="middle" font-family="Barlow,Noto Sans TC,sans-serif">' + t.ring10 + "</text>";
+    var pts = strikes.filter(function (x) { return x.s != null; });
+    pts.forEach(function (x, i) {
+      var rr = R * Math.min(miles(x.s), maxMi) / maxMi, a = x.a;
+      var px = c + rr * Math.cos(a), py = c + rr * Math.sin(a), latest = i === pts.length - 1;
+      var op = latest ? 1 : Math.max(.25, .85 - (pts.length - 1 - i) * .12);
+      h += '<g transform="translate(' + px.toFixed(1) + " " + py.toFixed(1) + ')" opacity="' + op.toFixed(2) + '"><path d="M1.5 -11 L-6 2 H-0.5 L-2 11 L6 -2 H0.5 Z" fill="' + (latest ? "#ffd23f" : "#c9b45a") + '"/>' + (latest ? '<circle r="14" fill="none" stroke="#ffd23f" stroke-opacity=".5"/>' : "") + "</g>";
+    });
+    h += '<circle cx="200" cy="200" r="7" fill="#7aa2ff"/><circle cx="200" cy="200" r="13" fill="none" stroke="#7aa2ff" stroke-opacity=".5"/>';
+    h += '<text x="200" y="228" fill="#eef1ff" font-size="13" text-anchor="middle" font-weight="700" font-family="Barlow,Noto Sans TC,sans-serif">' + (lang === "zh" ? "你" : "You") + "</text>";
+    var svg = $("#radar"); svg.innerHTML = h; svg.setAttribute("aria-label", t.radar);
+  }
+  function renderLog() {
+    var t = T(), el = $("#log");
+    if (!strikes.length) { el.innerHTML = '<p class="empty">' + t.none + "</p>"; return; }
+    var h = '<table class="log"><thead><tr><th>' + t.thTime + '</th><th class="r">' + t.thGap + '</th><th class="r">' + t.thDist + "</th></tr></thead><tbody>";
+    strikes.slice().reverse().slice(0, 12).forEach(function (x) {
+      h += "<tr><td>" + clock(x.at) + '</td><td class="r num">' + (x.s != null ? x.s.toFixed(1) + " s" : "—") + '</td><td class="r num">' + (x.s != null ? distStr(miles(x.s)) : t.onlyHeard) + "</td></tr>";
+    });
+    el.innerHTML = h + "</tbody></table>";
+  }
+  function renderAll() { renderReadout(); renderTap(); renderMsg(); renderAlert(); renderRadar(); renderLog(); }
+  function loop() { if (state !== "count") return; renderReadout(); raf = requestAnimationFrame(loop); }
+  function flashFx() { var f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+
+  function tap() {
+    if (state !== "count") {
+      state = "count"; t0 = performance.now(); msg = { k:"", d:"", cls:"" }; flashFx(); renderTap(); renderMsg(); loop();
+      try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) { /* ignore */ }
+      return;
+    }
+    var s = (performance.now() - t0) / 1000; state = "idle"; cancelAnimationFrame(raf);
+    if (s < 0.3) { msg = { k:"tooShort", cls:"warn" }; renderAll(); return; }
+    if (s > MAX_S) { msg = { k:"tooLong", cls:"warn" }; renderAll(); return; }
+    var prev = null; for (var i = strikes.length - 1; i >= 0; i--) if (strikes[i].s != null) { prev = strikes[i]; break; }
+    strikes.push({ s:Math.round(s * 10) / 10, at:Date.now(), a:Math.random() * Math.PI * 2 });
+    lastThunder = Date.now();
+    var mi = miles(s);
+    if (mi < 1) msg = { k:"close", cls:"closer" };
+    else if (prev) {
+      var dd = mi - miles(prev.s);
+      if (Math.abs(dd) < 0.2) msg = { k:"same", cls:"" };
+      else msg = { k:dd < 0 ? "closer" : "away", d:Math.abs(dd), cls:dd < 0 ? "closer" : "away" };
+    } else msg = { k:"", d:"", cls:"" };
+    try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) { /* ignore */ }
+    renderAll();
+  }
+  function heardOnly() {
+    if (state === "count") { state = "idle"; cancelAnimationFrame(raf); }
+    strikes.push({ s:null, at:Date.now(), a:0 }); lastThunder = Date.now(); msg = { k:"", d:"", cls:"" }; renderAll();
+  }
+  function reset() { state = "idle"; cancelAnimationFrame(raf); strikes = []; lastThunder = 0; msg = { k:"", d:"", cls:"" }; renderAll(); toast(T().cleared); }
+  var tt;
+  function toast(m) { var el = $("#toast"); el.textContent = m; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { el.classList.remove("on"); }, 1800); }
+  function shareURL() { var u = new URL(location.href); u.search = ""; u.hash = ""; u.searchParams.set("lang", lang); return u.toString(); }
+  function doShare() {
+    var t = T(), last = null; for (var i = strikes.length - 1; i >= 0; i--) if (strikes[i].s != null) { last = strikes[i]; break; }
+    var text = last ? fmt(t.shareHit, { d:distStr(miles(last.s)), s:last.s.toFixed(1) }) : t.shareNone, url = shareURL();
+    if (navigator.share) { navigator.share({ title:"ThunderCount", text:text, url:url }).catch(function () {}); return; }
+    var full = text + " " + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(function () { toast(t.copied); }, function () { prompt("", full); });
+    else prompt("", full);
+  }
+  function applyLang() {
+    var t = T();
+    document.documentElement.lang = lang === "zh" ? "zh-TW" : "en";
+    document.title = t.title;
+    var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute("content", t.desc);
+    $("#h1").innerHTML = t.h1;
+    document.querySelectorAll("[data-i]").forEach(function (el) { var k = el.getAttribute("data-i"); if (t[k] != null) el.innerHTML = t[k]; });
+    document.querySelectorAll(".lang button").forEach(function (b) { var on = b.getAttribute("data-lang") === lang; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("#units").setAttribute("aria-label", lang === "zh" ? "單位" : "Units");
+    renderAll();
+  }
+  function applyUnit() {
+    document.querySelectorAll("#units button").forEach(function (b) { var on = b.getAttribute("data-u") === unit; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    renderAll();
+  }
+  function setLang(l) {
+    lang = l; lsSet(LKEY, l);
+    try { var u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.set("lang", l); history.replaceState(null, "", u); } } catch (e) { /* ignore */ }
+    applyLang();
+  }
+
+  $("#tap").addEventListener("click", tap);
+  $("#heard").addEventListener("click", heardOnly);
+  $("#reset").addEventListener("click", reset);
+  $("#share").addEventListener("click", doShare);
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  document.querySelectorAll("#units button").forEach(function (b) { b.addEventListener("click", function () { unit = b.getAttribute("data-u"); lsSet(UKEY, unit); applyUnit(); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.code !== "Space" || e.repeat) return;
+    var ae = document.activeElement, tag = (ae && ae.tagName) || "";
+    if (ae && ae.id === "tap") return; // native Space activates the focused button
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    e.preventDefault(); tap();
+  });
+  setInterval(function () { if (lastThunder) renderAlert(); }, 1000);
+
+  var q = qp("lang"), saved = lsGet(LKEY), su = lsGet(UKEY);
+  if (q === "zh" || q === "en") lang = q;
+  else if (saved === "zh" || saved === "en") lang = saved;
+  else lang = /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  if (su === "km" || su === "mi") unit = su; else unit = /^en-US$/i.test(navigator.language || "") ? "mi" : "km";
+  applyLang(); applyUnit();
+})();
+</script>
+</body>
+</html>
