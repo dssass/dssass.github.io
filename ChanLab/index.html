@@ -37,8 +37,8 @@ var LANG = 'zh'; // 目前只有中文版
 
 <section class="hero" id="home"><div class="open">
 <div><h1>先看懂一筆交易，<br>再學名詞</h1>
-<p>這張流程圖，就是一筆交易從頭到尾要問的事。先看過，再往下看一筆真的比特幣交易怎麼買、怎麼賣。名詞等一下再認識就好。</p>
-<a class="btn" href="#demo" id="start">看真的例子</a></div>
+<p>這張流程圖，就是一筆交易從頭到尾要問的事。先看過，再往下看九張畫出來的例子，最後看一筆真的比特幣交易。名詞等一下再認識就好。</p>
+<a class="btn" href="#examples" id="start">看圖上的例子</a></div>
 <svg id="heroSvg" role="img" aria-label="流程圖：大圖往上，衝出去再回頭有守住，又開始往上，賺的比賠的多，才買進並寫好兩個價格。漲到目標價就賣掉賺錢，跌到認錯價就賣掉賠一點。"></svg>
 </div></section>
 
@@ -46,7 +46,12 @@ var LANG = 'zh'; // 目前只有中文版
 <nav class="toc" id="toc" aria-label="目錄"></nav>
 <main>
 
-<section class="ch" id="demo"><h2>看一筆真的交易</h2>
+<section class="ch" id="examples"><h2>先看幾個例子</h2>
+<p class="lead">這些是畫出來的，方便看清楚。橘色那塊是價格一直來回的地方，綠色那塊是看對能賺的，紅色那塊是看錯會賠的。大圖的方向都先當作看好了。</p>
+<div class="figs exs" id="exs"></div>
+</section>
+
+<section class="ch" id="demo"><h2>再看一筆真的交易</h2>
 <div class="walk"><svg id="dSvg" role="img" aria-label="比特幣 1 小時走勢，一步一步標出買進和賣出的位置"></svg>
 <div class="tell"><p id="dText" aria-live="polite"></p>
 <div><button class="btn alt2" id="dBack">上一步</button><button class="btn" id="dNext">下一步</button><span id="dNo"></span></div></div>
@@ -55,13 +60,9 @@ var LANG = 'zh'; // 目前只有中文版
 <figure class="fig" data-r="lossPlain"><figcaption>同樣的做法，這次買了之後跌到認錯價，賠一小筆就走。沒有每次都對的方法，所以要先寫好。</figcaption></figure>
 </section>
 
-<section class="ch" id="examples"><h2>再看幾個例子</h2>
-<p class="lead">這些是畫出來的，方便看清楚。綠色那塊是看對能賺的，紅色那塊是看錯會賠的。大圖的方向都先當作看好了。</p>
-<div class="figs exs" id="exs"></div>
-</section>
-
 <section class="ch" id="named"><h2>剛剛看到的，都有名字</h2>
-<figure class="fig" data-r="named"><figcaption>同一張圖，換成名詞來標。</figcaption></figure>
+<figure class="fig" data-w="nameW"><figcaption>畫出來的例子，換成名詞來標。</figcaption></figure>
+<figure class="fig" data-r="named"><figcaption>剛剛那筆真的交易，也換成名詞來標。</figcaption></figure>
 <ul class="pairs" id="pairs"></ul>
 </section>
 
@@ -144,10 +145,10 @@ var LANG = 'zh'; // 目前只有中文版
 <dl class="what"><div><dt>這是什麼</dt><dd>價格在同一個地方來回至少三段，三段都走過的那一塊，就是中樞。</dd></div><div><dt>為什麼要看</dt><dd>買的人和賣的人在這裡拉鋸。看價格從哪邊離開，就知道誰贏了。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="zs"><figcaption>三段漲跌都走過的價格，就是中樞。</figcaption></figure>
-<figure class="fig" data-r="zs"><figcaption>來回大約七小時，價格才往上離開。</figcaption></figure>
 <figure class="fig" data-w="ext"><figcaption>延伸：一直跑回來，中樞越拉越長。</figcaption></figure>
 <figure class="fig" data-w="born"><figcaption>新生：走遠了，在別的地方排出新的中樞。</figcaption></figure>
 <figure class="fig" data-w="merge"><figcaption>擴展：兩個中樞去過的地方碰在一起，合成更大的中樞。</figcaption></figure>
+<figure class="fig" data-r="zs"><figcaption>來回大約七小時，價格才往上離開。</figcaption></figure>
 </div>
 <div class="tool" id="calc"><h3>中樞計算器</h3>
 <p>填三段的高點和低點，再填離開之後回調的低點，看看是不是後面會教的<a href="#points">三買</a>。先幫你放了一組示範數字。</p>
@@ -166,6 +167,8 @@ var LANG = 'zh'; // 目前只有中文版
 <section class="ch" id="level"><h2>看不清楚，就放大看</h2>
 <dl class="what"><div><dt>這是什麼</dt><dd>同一段走勢，換成時間更短的圖來看，裡面會有更多細節。</dd></div><div><dt>為什麼要看</dt><dd>大圖看不出來的轉彎，小圖常常先看得到。</dd></div></dl>
 <div class="figs">
+<figure class="fig" data-w="lvBig"><figcaption>大圖上，這段下跌看起來只有一條線。</figcaption></figure>
+<figure class="fig" data-w="lvZoom"><figcaption>放大來看，裡面其實跌了兩次，第二次比較短。</figcaption></figure>
 <figure class="fig" data-r="big"><figcaption>四小時圖上，這段回調只是一小段。</figcaption></figure>
 <figure class="fig" data-r="zoom"><figcaption>放大到一小時圖，裡面有兩次下跌，第二次比較短。</figcaption></figure>
 </div>
@@ -179,8 +182,8 @@ var LANG = 'zh'; // 目前只有中文版
 <input id="bcR" type="range" min="35" max="140" value="66"><p class="say" id="bcSay" aria-live="polite"></p></div>
 <div class="figs">
 <figure class="fig" data-w="macd"><figcaption>價格創新低，MACD 柱卻小很多。</figcaption></figure>
-<figure class="fig" data-r="bei"><figcaption>真實的背馳：第二次跌得比較短，後來就漲上去了。</figcaption></figure>
 <figure class="fig" data-w="push2"><figcaption>兩次都推不過同一個高點，也是沒力了。</figcaption></figure>
+<figure class="fig" data-r="bei"><figcaption>真實的背馳：第二次跌得比較短，後來就漲上去了。</figcaption></figure>
 </div>
 </section>
 
@@ -197,9 +200,9 @@ var LANG = 'zh'; // 目前只有中文版
 <section class="ch" id="again"><h2>背馳之後的兩個坑</h2>
 <dl class="what"><div><dt>這是什麼</dt><dd>看到背馳就衝進去，最常遇到的兩種狀況。</dd></div><div><dt>為什麼要看</dt><dd>背馳只說「累了」，沒有說「馬上轉彎」。</dd></div></dl>
 <div class="figs">
-<figure class="fig" data-r="again"><figcaption>背馳了，結果只彈一下又大跌，所以不要急著搶進去。</figcaption></figure>
 <figure class="fig" data-w="r1"><figcaption>前面沒有背馳，反彈完要小心再破前低。</figcaption></figure>
 <figure class="fig" data-w="r2"><figcaption>前面已經背馳，再掉下來不一定會破前低。</figcaption></figure>
+<figure class="fig" data-r="again"><figcaption>背馳了，結果只彈一下又大跌，所以不要急著搶進去。</figcaption></figure>
 </div>
 </section>
 
@@ -215,24 +218,27 @@ var LANG = 'zh'; // 目前只有中文版
 <dl class="what"><div><dt>這是什麼</dt><dd>二買之後，價格又在中樞裡來回，靠近下邊的低點就叫類二買。「類」是「很像」的意思。</dd></div><div><dt>為什麼要看</dt><dd>錯過二買時，還有地方可以等。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="l21"><figcaption>二買之後在中樞裡來回，靠近下邊的低點就是類二買。</figcaption></figure>
-<figure class="fig" data-r="like2"><figcaption>真實走勢：類二買出現在中樞的下邊，不在中軸。</figcaption></figure>
 <figure class="fig" data-w="l22"><figcaption>也可能出現在三買之後的新中樞裡。</figcaption></figure>
+<figure class="fig" data-r="like2"><figcaption>真實走勢：類二買出現在中樞的下邊，不在中軸。</figcaption></figure>
 </div>
 </section>
 
 <section class="ch" id="third"><h2>這個三買好不好</h2>
 <dl class="what"><div><dt>這是什麼</dt><dd>三買有時候會失敗，價格又掉回中樞。</dd></div><div><dt>為什麼要看</dt><dd>看它有沒有再創新高，早點發現不對。</dd></div></dl>
 <div class="figs">
-<figure class="fig" data-r="b3ok"><figcaption>成功：回調沒回到中樞，接著又創新高。</figcaption></figure>
-<figure class="fig" data-r="b3no"><figcaption>失敗：沒過前高，接著跌穿中樞。</figcaption></figure>
+<figure class="fig" data-w="b3yes"><figcaption>成功：回調沒回到中樞，接著又創新高。</figcaption></figure>
+<figure class="fig" data-w="b3bad"><figcaption>失敗：沒過前高，接著跌穿中樞。</figcaption></figure>
+<figure class="fig" data-r="b3ok"><figcaption>真實的成功：守在中樞上面，接著又創新高。</figcaption></figure>
+<figure class="fig" data-r="b3no"><figcaption>真實的失敗：沒過前高，後來跌穿中樞。</figcaption></figure>
 </div>
 </section>
 
 <section class="ch" id="two-three"><h2>2+3 買點</h2>
 <dl class="what"><div><dt>這是什麼</dt><dd>同一個低點，剛好是二買，也是三買。</dd></div><div><dt>為什麼要看</dt><dd>兩個理由疊在一起，比只有一個更有把握。</dd></div></dl>
 <div class="figs">
-<figure class="fig" data-r="b23"><figcaption>上漲穿過整個中樞，第一次回調又守在上面，二買剛好也是三買。</figcaption></figure>
+<figure class="fig" data-w="b23w"><figcaption>一口氣漲過整個中樞，第一次回調又守在上面，二買剛好也是三買。</figcaption></figure>
 <figure class="fig" data-w="only2"><figcaption>回調掉回中樞裡，就只是二買。</figcaption></figure>
+<figure class="fig" data-r="b23"><figcaption>真實走勢裡的 2+3 買點。</figcaption></figure>
 </div>
 </section>
 
@@ -270,8 +276,8 @@ var LANG = 'zh'; // 目前只有中文版
 <dl class="what"><div><dt>這是什麼</dt><dd>三買或二買出現後，等收盤越過一條線才動手。這條線叫理由線。</dd></div><div><dt>為什麼要看</dt><dd>多等這一下，可以少做很多假的。</dd></div></dl>
 <div class="figs">
 <figure class="fig" data-w="ce3"><figcaption>三買：收盤超過理由線，就可以進場。</figcaption></figure>
-<figure class="fig" data-r="cein"><figcaption>真實的三買：等 ② 收盤越過理由線才進場。</figcaption></figure>
 <figure class="fig" data-w="ce2"><figcaption>二買候選：先越過中間高點，再等第一次回調。</figcaption></figure>
+<figure class="fig" data-r="cein"><figcaption>真實的三買：等 ② 收盤越過理由線才進場。</figcaption></figure>
 </div>
 </section>
 
@@ -305,10 +311,10 @@ var LANG = 'zh'; // 目前只有中文版
 <div class="figs">
 <figure class="fig" data-w="tp1"><figcaption>三推：三次都推到同一條線，收盤突破才進場。</figcaption></figure>
 <figure class="fig" data-w="tp2"><figcaption>上緣往下斜也可以。</figcaption></figure>
-<figure class="fig" data-r="tp"><figcaption>真實的三推，這是往下的版本。</figcaption></figure>
 <figure class="fig" data-w="wide"><figcaption>越走越寬，不做。</figcaption></figure>
 <figure class="fig" data-w="up3"><figcaption>高點一個比一個高，不做。</figcaption></figure>
 <figure class="fig" data-c="wb"><figcaption>W 底：收盤突破頸線才進場。</figcaption></figure>
+<figure class="fig" data-r="tp"><figcaption>真實的三推，這是往下的版本。</figcaption></figure>
 <figure class="fig" data-r="wb"><figcaption>真實的 W 底：突破頸線後往上走。</figcaption></figure>
 </div>
 </section>
@@ -356,6 +362,8 @@ var LANG = 'zh'; // 目前只有中文版
 
 <section class="ch" id="run"><h2>從頭到尾走一次</h2>
 <div class="figs">
+<figure class="fig" data-w="runWin"><figcaption>賺的樣子：等三賣，跌過理由線進場做空，到第一目標出場。</figcaption></figure>
+<figure class="fig" data-w="runLoss"><figcaption>賠的樣子：一樣照規則進場，碰到止損就走。</figcaption></figure>
 <figure class="fig" data-r="win"><figcaption>真實走勢，賺了一筆：② 做空進場，④ 到目標全部出場。</figcaption></figure>
 <figure class="fig" data-r="loss"><figcaption>真實走勢，賠了一筆：照規則進場，還是碰到止損，賠 1R。</figcaption></figure>
 </div>
@@ -381,7 +389,9 @@ var LANG = 'zh'; // 目前只有中文版
 
 <section class="ch" id="limits"><h2>事後看，永遠比較簡單</h2>
 <div class="figs">
-<figure class="fig" data-r="before"><figcaption>當下你只看得到這樣。</figcaption></figure>
+<figure class="fig" data-w="befW"><figcaption>走到一半時，沒有人知道接下來會怎樣。</figcaption></figure>
+<figure class="fig" data-w="laterW"><figcaption>走完再回頭看，才覺得很明顯。</figcaption></figure>
+<figure class="fig" data-r="before"><figcaption>真實走勢，當下你只看得到這樣。</figcaption></figure>
 <figure class="fig" data-r="later"><figcaption>後來才知道會這樣走；這套還沒用舊資料測過，不保證會賺錢。</figcaption></figure>
 </div>
 </section>
@@ -410,8 +420,8 @@ var LANG = 'zh'; // 目前只有中文版
 </main></div>
 <footer><p>標「真實走勢」的圖，用的是 Binance 公開的歷史價格，時間是 UTC。這些例子是事後挑出來教學的，不代表每次都會這樣走。其他圖和數字都是編的。綠色是漲，紅色是跌。這裡只教看圖，不是投資建議，交易可能會賠錢。<a href="/">dssass.com</a></p></footer>
 </div>
-<script src="text.js?v=10"></script>
-<script src="figs.js?v=9"></script>
+<script src="text.js?v=11"></script>
+<script src="figs.js?v=10"></script>
 <script src="real-data.js?v=7"></script>
 <script src="real.js?v=8"></script>
 <script src="pics.js?v=5"></script>
