@@ -16,17 +16,16 @@ https://www.dssass.com
 
 ## 如何更新內容？
 
-1.  直接在電腦上用 VS Code 編輯 `index.html` 檔案。
-2.  編輯完成後，在 VS Code 的終端機中依序輸入以下指令即可更新網站：
+這個 repo 放的是整個 www.dssass.com，台南美食是其中的 `tainanfood.html`。
+
+1. 先抓最新的內容：`git pull`
+2. 修改檔案並在瀏覽器打開檢查。
+3. 送出：
     ```bash
     git add .
-    git commit -m "Update food list"
+    git commit -m "說明改了什麼"
     git push
     ```
- 
-從現在開始，您想編輯網站時：
-打開任何一台電腦的瀏覽器，登入 GitHub。
-進入專案，點擊 Code -> Codespaces，然後點擊您已經建立好的那個 Codespace (它會記住您的進度)。
-雲端 VS Code 開啟後，在終端機輸入 bundle exec jekyll serve。
-開始享受在 VS Code 裡編輯，並在另一個分頁即時預覽的開發體驗。
-編輯完成後，使用 VS Code 左側的「原始檔控制」功能來提交 (Commit) 和推送 (Push) 您的變更，就像在本地端一樣。
+4. 推到 main 後，GitHub Actions 會自動部署到 www.dssass.com。
+
+新增子網站的完整步驟寫在 [.claude/CLAUDE.md](.claude/CLAUDE.md)。

@@ -726,6 +726,11 @@ a { color: inherit; }
 
 /* ---------- Map markers (Google Maps) ---------- */
 .gm-style { font-family: "Noto Sans TC", sans-serif; }
+/* 備援地圖（Leaflet）：圓心對準座標、底圖調成跟頁面同一個暖色調 */
+.osm-pin { position: absolute; transform: translate(-50%, -50%); }
+.map-wrap.osm .gpin, .map-wrap.osm .me-dot { transform: none; }
+.map-wrap.osm .leaflet-container { background: #f6efe3; font: inherit; z-index: 0; }
+.map-wrap.osm .leaflet-tile-pane { filter: sepia(.28) saturate(.82) brightness(1.03); }
 .gpin { transform: translateY(50%); cursor: pointer; }   /* 進階標記預設以底部對準座標，改成圓心對準 */
 .pin { position: relative; width: 34px; height: 34px; }
 .pin b {
@@ -3830,6 +3835,8 @@ const GMAPS_KEY = 'AIzaSyC65iia9wO9Ze88YlwTflHlIMiTinClO4c';
 // 進階標記（AdvancedMarker）需要 Map ID。DEMO_MAP_ID 只適合測試，正式上線請到 Google Cloud「地圖管理」建立自己的 Map ID
 const GMAPS_MAP_ID = 'DEMO_MAP_ID';
 
+let G = null;          // 目前使用的地圖引擎：google.maps，或載入失敗時的 OpenStreetMap 備援（同名介面）
+let osmOn = false;
 let map = null, stopMarkers = [], poiMk = new Map(), lastBounds = null;
 const mapWrap = $('#mapWrap');
 const stage = $('#stage');
@@ -3861,64 +3868,170 @@ const GM_FIX = {
   BillingNotEnabledMapError: () => `<b>專案還沒綁定帳單</b>Google 地圖一定要綁信用卡才能用（每月有免費額度，個人網站通常用不完）。到 Google Cloud →「帳單」綁定。`
 };
 let gmCode = '';
-function showGmError() {
-  const fix = GM_FIX[gmCode];
-  mapFail('', (fix ? fix() : `<b>Google 地圖載入失敗</b>Google 回報：<code>${esc(gmCode || '未知錯誤')}</code>，網址 ${here()}`) +
-    '<small>行程、搜尋和 Google Maps 導航照樣能用，只是這裡看不到地圖。</small>');
-}
 ['error', 'warn'].forEach(k => {
   const orig = console[k];
   console[k] = function (...args) {
     try {
       const m = String(args[0] || '').match(/\b([A-Z][A-Za-z]+MapError)\b/);
-      if (m && !gmCode) { gmCode = m[1]; if (mapWrap.classList.contains('nomap') || !map) showGmError(); }
+      if (m && !gmCode) {
+        gmCode = m[1];
+        const fix = GM_FIX[gmCode];       // 修法只寫在主控台給站長看，訪客看到的是備援地圖
+        if (fix) orig.call(console, '[給站長] ' + fix().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+        useOsm();
+      }
     } catch (e) {}
     return orig.apply(this, args);
   };
 });
 
+// ---------- 備援地圖：Google 地圖載不到（帳單、金鑰、網路）時，改用 Leaflet + OpenStreetMap ----------
+// 只實作這一頁用到的 Google Maps 介面，所以 initMap / drawMap 等程式不用分兩套。
+function osmEngine(L) {
+  const at = p => Array.isArray(p) ? L.latLng(p) : L.latLng(typeof p.lat === 'function' ? p.lat() : p.lat, typeof p.lng === 'function' ? p.lng() : p.lng);
+  class LatLng { constructor(a, b) { this._a = a; this._b = b; } lat() { return this._a; } lng() { return this._b; } equals(o) { return Math.abs(this._a - o.lat()) < 1e-9 && Math.abs(this._b - o.lng()) < 1e-9; } }
+  class Point { constructor(x, y) { this.x = x; this.y = y; } }
+  class LatLngBounds {
+    constructor() { this.b = L.latLngBounds([]); }
+    extend(p) { this.b.extend(at(p)); return this; }
+    getNorthEast() { const p = this.b.getNorthEast(); return new LatLng(p.lat, p.lng); }
+    getSouthWest() { const p = this.b.getSouthWest(); return new LatLng(p.lat, p.lng); }
+  }
+  class Map {
+    constructor(el, o) {
+      this.l = L.map(el, { center: at(o.center), zoom: o.zoom, minZoom: o.minZoom, maxZoom: 19, zoomControl: false, worldCopyJump: true });
+      if (o.zoomControl) L.control.zoom({ position: 'topright' }).addTo(this.l);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(this.l);
+      new ResizeObserver(() => this.l.invalidateSize({ pan: false })).observe(el);
+    }
+    getZoom() { return this.l.getZoom(); }
+    setZoom(z) { this.l.setZoom(z, { animate: false }); }
+    setCenter(p) { this.l.setView(at(p), this.l.getZoom(), { animate: false }); }
+    panTo(p) { this.l.panTo(at(p)); }
+    fitBounds(b, p) { this.l.fitBounds(b.b, { paddingTopLeft: [p.left, p.top], paddingBottomRight: [p.right, p.bottom], animate: false, maxZoom: 12 }); }
+    addListener(type, fn) { this.l.on(type, e => fn({ latLng: new LatLng(e.latlng.lat, e.latlng.lng), stop() {} })); }
+    getProjection() {   // Google 的世界座標：整個地球是 256 × 256
+      const crs = this.l.options.crs;
+      return {
+        fromLatLngToPoint: p => { const q = crs.latLngToPoint(at(p), 0); return new Point(q.x, q.y); },
+        fromPointToLatLng: q => { const p = crs.pointToLatLng(L.point(q.x, q.y), 0); return new LatLng(p.lat, p.lng); }
+      };
+    }
+  }
+  class AdvancedMarkerElement {
+    constructor(o) {
+      this.content = o.content; this._z = o.zIndex || 0;
+      const box = document.createElement('div');
+      box.className = 'osm-pin'; box.appendChild(o.content);
+      this.m = L.marker(at(o.position), { icon: L.divIcon({ html: box, className: 'osm-ic', iconSize: [0, 0] }), title: o.title || '', alt: o.title || '', zIndexOffset: this._z * 1000 });
+      this.map = o.map;
+    }
+    set map(v) { if (v) this.m.addTo(v.l); else this.m.remove(); }
+    get zIndex() { return this._z; }
+    set zIndex(z) { this._z = z; this.m.setZIndexOffset((z || 0) * 1000); }
+    set position(p) { this.m.setLatLng(at(p)); }
+    addListener(type, fn) { this.m.on(type, fn); }
+  }
+  // 兩點間的大圓航線：跨洲的飛行路線才會是弧線
+  function arc(pts) {
+    const R = Math.PI / 180, out = [];
+    pts.forEach((b, i) => {
+      if (!i) { out.push([b.lat, b.lng]); return; }
+      const a = pts[i - 1], [y1, x1, y2, x2] = [a.lat * R, a.lng * R, b.lat * R, b.lng * R];
+      const d = 2 * Math.asin(Math.sqrt(Math.sin((y2 - y1) / 2) ** 2 + Math.cos(y1) * Math.cos(y2) * Math.sin((x2 - x1) / 2) ** 2));
+      if (!d) return;
+      for (let k = 1; k <= 48; k++) {
+        const f = k / 48, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+        const x = A * Math.cos(y1) * Math.cos(x1) + B * Math.cos(y2) * Math.cos(x2);
+        const y = A * Math.cos(y1) * Math.sin(x1) + B * Math.cos(y2) * Math.sin(x2);
+        const z = A * Math.sin(y1) + B * Math.sin(y2);
+        let lng = Math.atan2(y, x) / R;
+        const prev = out[out.length - 1][1];
+        while (lng - prev > 180) lng -= 360;
+        while (lng - prev < -180) lng += 360;      // 跨過換日線時不要橫越整張地圖
+        out.push([Math.atan2(z, Math.hypot(x, y)) / R, lng]);
+      }
+    });
+    return out;
+  }
+  class Polyline {
+    constructor(o) {
+      const ic = o.icons && o.icons[0], pts = o.path.map(at);
+      this.p = L.polyline(o.geodesic ? arc(pts) : pts, ic
+        ? { color: ic.icon.strokeColor, weight: ic.icon.scale, opacity: 1, dashArray: `${ic.icon.scale * 2} ${parseInt(ic.repeat, 10) - ic.icon.scale * 2}`, interactive: false }
+        : { color: o.strokeColor, weight: o.strokeWeight, opacity: o.strokeOpacity, interactive: false }).addTo(o.map.l);
+    }
+    setMap(v) { if (!v) this.p.remove(); }
+  }
+  return {
+    Map, LatLng, Point, LatLngBounds, Polyline, marker: { AdvancedMarkerElement },
+    ControlPosition: {}, CollisionBehavior: null,
+    event: { addListenerOnce: (m, type, fn) => setTimeout(fn, 0) },
+    importLibrary: () => Promise.reject(new Error('備援地圖沒有 Google 地點資料'))
+  };
+}
+async function useOsm() {
+  if (osmOn) return;
+  osmOn = true; placesOK = false;
+  try {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = '/assets/vendor/leaflet/leaflet.css';
+    await Promise.all([css, Object.assign(document.createElement('script'), { src: '/assets/vendor/leaflet/leaflet.js' })]
+      .map(el => new Promise((ok, no) => { el.onload = ok; el.onerror = no; document.head.appendChild(el); })));
+    const old = $('#map'), el = old.cloneNode(false);   // 換一個乾淨的容器，Google 的錯誤視窗和浮水印一起移除
+    el.removeAttribute('style');
+    old.replaceWith(el);
+    markerPool.clear(); linePool.clear(); meMk = null;
+    mapWrap.classList.remove('nomap'); mapWrap.classList.add('osm');
+    G = osmEngine(window.L);
+    initMap();
+    drawMap();
+    setTimeout(maybeShowCoach, 600);
+  } catch (e) {
+    console.warn('備援地圖也載入失敗', e);
+    mapFail('地圖暫時載入不了，行程、搜尋和 Google Maps 導航照樣能用。');
+  }
+  mapReady = true;
+  trySplash();
+}
+
 // 非同步載入 Google Maps（官方建議的 loading=async 寫法，不會擋住頁面）
 function loadGoogleMaps() {
-  if (!GMAPS_KEY) {
-    mapFail('還沒設定 Google Maps 金鑰（在檔案裡搜尋 GMAPS_KEY）。行程和 Google Maps 導航照樣能用。');
-    return;
-  }
-  window.gm_authFailure = () => {
-    if (gmCode) { showGmError(); return; }
-    mapFail('', `<b>Google 拒絕了這把金鑰</b>常見原因：這個網址（${here()}）沒加進金鑰的允許清單、金鑰貼錯，或沒啟用 Maps JavaScript API。<small>正在讀取 Google 的錯誤代碼…</small>`);
-    setTimeout(() => { if (gmCode) showGmError(); }, 400);
-  };
+  if (!GMAPS_KEY) { useOsm(); return; }
+  window.gm_authFailure = () => useOsm();
   if (location.protocol === 'file:') { gmCode = 'RefererNotAllowedMapError'; }   // 直接開檔案一定會被擋，先講清楚
   window.__gmapsReady = async () => {
+    if (osmOn) return;
     try {
       await Promise.all(['core', 'maps', 'marker'].map(n => google.maps.importLibrary(n)));
+      if (osmOn) return;                 // 等待期間 Google 已經拒絕，改用備援地圖了
+      G = google.maps;
       initMap();
       drawMap();
       mapReady = true;
       trySplash();
       setTimeout(maybeShowCoach, 600);
       // 地點搜尋（Places API New）；載入失敗也不影響地圖，會自動退回 OpenStreetMap 搜尋
-      google.maps.importLibrary('places').then(() => { placesOK = true; refineExtras(); }).catch(() => {});
-    } catch (e) { mapFail(); }
+      google.maps.importLibrary('places').then(() => { if (osmOn) return; placesOK = true; refineExtras(); }).catch(() => {});
+    } catch (e) { useOsm(); }
   };
   const sc = document.createElement('script');
   sc.src = 'https://maps.googleapis.com/maps/api/js?' + new URLSearchParams({
     key: GMAPS_KEY, v: 'weekly', loading: 'async', callback: '__gmapsReady', language: 'zh-TW', region: 'TW'
   });
   sc.async = true;
-  sc.onerror = () => mapFail();
+  sc.onerror = () => useOsm();
   document.head.appendChild(sc);
 }
 
 function initMap() {
-  map = new google.maps.Map($('#map'), {
+  map = new G.Map($('#map'), {
     center: { lat: 25, lng: 10 },
     zoom: 2,
     minZoom: 2,
     mapId: GMAPS_MAP_ID,
     disableDefaultUI: true,
     zoomControl: mq.matches,                                                   // 手機用兩指縮放就好，不放按鈕
-    zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_TOP },   // 放右上，才不會被底部面板蓋住
+    zoomControlOptions: { position: G.ControlPosition.RIGHT_TOP },   // 放右上，才不會被底部面板蓋住
     gestureHandling: 'greedy',                                                 // 手機單指就能拖地圖
     clickableIcons: true,                                                      // 底圖上的商家／景點可以點
     backgroundColor: '#f6efe3'   // 跟地圖陸地同色：還沒載到的區塊看起來就像空地，不會閃一塊深色
@@ -3932,7 +4045,7 @@ function initMap() {
     if (busy.has(e.placeId)) return;     // 連點兩下只加一次
     busy.add(e.placeId);
     try {
-      const { Place } = await google.maps.importLibrary('places');
+      const { Place } = await G.importLibrary('places');
       const place = new Place({ id: e.placeId, requestedLanguage: 'zh-TW' });
       await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] });
       const loc = place.location || e.latLng;
@@ -3957,7 +4070,7 @@ function useMarker(keep, key, ll, html, o = {}) {
     el.innerHTML = html;
     const opt = { map, position: gll(ll), content: el, zIndex: o.z, title: o.title || '' };
     if (o.collide) opt.collisionBehavior = o.collide;          // 景點互相重疊時自動藏掉比較不重要的
-    mk = new google.maps.marker.AdvancedMarkerElement(opt);
+    mk = new G.marker.AdvancedMarkerElement(opt);
     mk.addListener('click', () => { if (mk._onClick) mk._onClick(); });
     markerPool.set(key, mk);
   } else if (mk.zIndex !== o.z) {
@@ -3968,7 +4081,7 @@ function useMarker(keep, key, ll, html, o = {}) {
   return mk;
 }
 function useLine(keep, key, path, o) {
-  if (!linePool.has(key)) linePool.set(key, new google.maps.Polyline({ map, path, clickable: false, ...o }));
+  if (!linePool.has(key)) linePool.set(key, new G.Polyline({ map, path, clickable: false, ...o }));
   keep.add(key);
 }
 function pruneMap(keepM, keepL) {
@@ -4034,7 +4147,7 @@ function drawMap(opts = {}) {
       .filter(([id, p]) => !used.has(id) && passFilter(p))
       .sort((x, y) => placeRank(y[0]) - placeRank(x[0]));
     poiTotal = list.length;
-    const CB = google.maps.CollisionBehavior;
+    const CB = G.CollisionBehavior;
     list.slice(0, mq.matches ? 150 : 60)
       .forEach(([id, p]) => poiMk.set(id, useMarker(keepM, 'poi|' + id + '|' + p.ll.join(','), p.ll, `<div class="poi">${iconFromTag(p.tag)}</div>`,
         { z: 1 + placeRank(id), title: p.title || p.name, collide: mq.matches && CB && CB.OPTIONAL_AND_HIDES_LOWER_PRIORITY, onClick: () => showPlaceCard(id) })));
@@ -4049,7 +4162,7 @@ function drawMap(opts = {}) {
 function fitMap() {
   if (!map) return;
   if (!lastBounds) { map.setCenter({ lat: 25, lng: 10 }); map.setZoom(2); return; }
-  const b = new google.maps.LatLngBounds();
+  const b = new G.LatLngBounds();
   lastBounds.forEach(ll => b.extend(gll(ll)));
   if (b.getNorthEast().equals(b.getSouthWest())) { map.setZoom(12); map.setCenter(offsetLL(lastBounds[0], 12)); return; }
   // 面板蓋住的那一段不算，景點要落在看得到的地圖裡
@@ -4057,7 +4170,7 @@ function fitMap() {
   const bottom = Math.min(30 + coverPx() + cardCover(), Math.max(10, H - 110));
   const top = Math.min(topCover() + 14, Math.max(10, H - bottom - 50));
   map.fitBounds(b, { top, bottom, left: 40, right: 56 });
-  google.maps.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > 12) map.setZoom(12); });
+  G.event.addListenerOnce(map, 'idle', () => { if (map.getZoom() > 12) map.setZoom(12); });
 }
 
 async function fetchRoute(lls) {
@@ -4190,8 +4303,8 @@ function offsetLL(ll, z) {
   const dy = (coverPx() + cardCover() - topCover()) / 2;
   const proj = map && map.getProjection();
   if (!proj || !dy) return gll(ll);
-  const p = proj.fromLatLngToPoint(new google.maps.LatLng(ll[0], ll[1]));
-  const q = proj.fromPointToLatLng(new google.maps.Point(p.x, p.y + dy / 2 ** z));
+  const p = proj.fromLatLngToPoint(new G.LatLng(ll[0], ll[1]));
+  const q = proj.fromPointToLatLng(new G.Point(p.x, p.y + dy / 2 ** z));
   return { lat: q.lat(), lng: q.lng() };
 }
 
@@ -4424,7 +4537,7 @@ $('#locBtn').addEventListener('click', () => {
     if (!meMk) {
       const el = document.createElement('div');
       el.className = 'me-dot';
-      meMk = new google.maps.marker.AdvancedMarkerElement({ map, position: gll(ll), content: el, zIndex: 2000, title: '你在這裡' });
+      meMk = new G.marker.AdvancedMarkerElement({ map, position: gll(ll), content: el, zIndex: 2000, title: '你在這裡' });
     } else meMk.position = gll(ll);
     const dot = meMk.content;                      // 定位到的那一下閃兩次就停
     dot.classList.remove('ping'); void dot.offsetWidth; dot.classList.add('ping');
@@ -4841,7 +4954,7 @@ async function googleFind(q) {
   try {
     const req = { textQuery: q, fields: ['displayName', 'location'], maxResultCount: 1, language: 'zh-TW' };
     if (state.cc.length === 1) req.includedRegionCode = state.cc[0].toLowerCase();
-    const { places } = await google.maps.places.Place.searchByText(req);
+    const { places } = await G.places.Place.searchByText(req);
     const loc = places && places[0] && places[0].location;
     return loc ? [loc.lat(), loc.lng()] : null;
   } catch (err) {
@@ -4875,7 +4988,7 @@ function acClose() {
 function acCancel() { clearTimeout(acTimer); acSeq++; acClose(); }
 
 async function acFetch(text) {
-  const P = google.maps.places;
+  const P = G.places;
   if (!acToken) acToken = new P.AutocompleteSessionToken();   // 同一次搜尋共用 token，Google 只算一次 session
   const req = { input: text, sessionToken: acToken, language: 'zh-TW' };
   const regions = state.cc.slice(0, 15).map(c => c.toLowerCase());
@@ -4994,7 +5107,7 @@ async function refineExtras() {
   refining = true;
   let changed = false;
   try {
-    const { Place } = await google.maps.importLibrary('places');
+    const { Place } = await G.importLibrary('places');
     for (const id of ids.slice(0, 20)) {
       refineTried.add(id);
       const p = PLACES[id];
@@ -5817,11 +5930,11 @@ function renderStepCities() {
 // ---------- ③ 景點：內建景點 ＋ Google 熱門景點（有照片、介紹、評分）
 function waitPlaces(ms = 6000) {
   if (placesOK) return Promise.resolve(true);
-  if (!GMAPS_KEY || mapWrap.classList.contains('nomap')) return Promise.resolve(false);
+  if (osmOn || !GMAPS_KEY || mapWrap.classList.contains('nomap')) return Promise.resolve(false);
   return new Promise(res => {
     const t0 = Date.now();
     const iv = setInterval(() => {
-      if (placesOK || Date.now() - t0 > ms || mapWrap.classList.contains('nomap')) { clearInterval(iv); res(placesOK); }
+      if (placesOK || osmOn || Date.now() - t0 > ms || mapWrap.classList.contains('nomap')) { clearInterval(iv); res(placesOK); }
     }, 150);
   });
 }
@@ -5835,7 +5948,7 @@ async function cityPlaces(cid) {
   let g = [];
   if (await waitPlaces()) {
     try {
-      const { Place } = await google.maps.importLibrary('places');
+      const { Place } = await G.importLibrary('places');
       const { places } = await Place.searchByText({
         textQuery: `top tourist attractions in ${c.en}`,
         fields: ['id', 'displayName', 'formattedAddress', 'location', 'photos', 'editorialSummary', 'rating', 'userRatingCount', 'primaryTypeDisplayName'],
@@ -6258,7 +6371,7 @@ function showTips(force) {
   }
   const hasMap = !!map && !mapWrap.classList.contains('nomap');
   $('#tipList').innerHTML = `
-    ${hasMap ? '<li><div><b>🗺️ 點地圖就能加景點</b><p>點地圖上的店家、餐廳或景點，就會直接加進目前這一天</p></div></li>' : ''}
+    ${hasMap ? '<li><div><b>🗺️ 點地圖就能加景點</b><p>' + (osmOn ? '點地圖上的圖示看景點介紹，再加進目前這一天' : '點地圖上的店家、餐廳或景點，就會直接加進目前這一天') + '</p></div></li>' : ''}
     ${homeScreenTip()}
     <li><div><b>✋ 調整行程</b><p>往左滑可以移到別天或刪除；按住 <em>⋮⋮</em> 拖曳可以換順序</p></div></li>`;
   $('#tipTry').hidden = !hasMap;

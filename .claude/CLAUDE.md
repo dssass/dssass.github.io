@@ -3,16 +3,55 @@
 使用者：dssass。回報一律用繁體中文，手機好讀、標題清楚。
 
 - 寫進這份 CLAUDE.md 的內容：凡是描述使用者的偏好或決定，只寫使用者明確說過的；技術經驗可以照寫（使用者 2026-10-13 指定）。
-- 做完網站要附手機截圖；網站上線後我這邊的沙盒連不到 dssass.com，要請使用者自己用手機打開確認，不要說成「我已經看過線上版」。
+- 做完網站要附手機截圖；上線後要打開正式站確認。如果你的環境連不到 dssass.com，就請使用者自己用手機打開確認，不要說成「我已經看過線上版」。
 
-## 目前的上線方式（2026-12-30 起，優先於下面所有舊的部署說明）
+## 上線方式（2026-12-30 起）
 
-- 網站檔案直接放在 repo 根目錄，例如 `SciLab/`、`Games/`、`index.html`。推到 main 後，`.github/workflows/deploy-cloudflare.yml` 會部署到 Cloudflare Pages 專案 `dssass-site`（www.dssass.com）。
-- Namecheap 主機已取消。舊的 SFTP workflow 移到 `_old/workflows/`，不會執行。
-- 下面提到的 `_src/`、`deploy-sites.yml`、`deploy-home.yml`、`deploy-travel.yml`、`snapshot-*.yml` 都是舊做法，舊檔在 `_old/`。
-- 不公開到網站的檔案列在 `.github/not-published.txt`。這個 repo 是公開的，不要提交金鑰或私人檔案。
+- 這個 repo（`dssass/dssass.github.io`）的 main 就是正式站的內容。推到 main，或把 PR 合併到 main，`.github/workflows/deploy-cloudflare.yml` 就會部署到 Cloudflare Pages 專案 `dssass-site`，更新 www.dssass.com。
+- 網站檔案直接放在 repo 根目錄，例如 `SciLab/`、`Games/`、`Travel.html`、`index.html`。
+- 每次部署都會更新整個網站，所以動手前和推送前都要先抓最新的 main。不要強制推送 main。
+- 不要用 wrangler 或任何上傳工具把某個資料夾直接部署上去，會蓋掉別人剛推上來的內容。
+- 不公開到網站的檔案列在 `.github/not-published.txt`。這個 repo 是公開的，不要提交金鑰、token 或私人檔案。
 - `todo/` 不放上 GitHub 和網站（使用者 2026-12-30 決定）。
-- 每次部署都會更新整個網站，推送前先抓最新的 main。不要強制推送 main。
+- `_old/` 是舊檔備份，不會公開也不會執行，不要在裡面改網站。Namecheap、SFTP、FileZilla 都已經不用了。
+
+## 新增子網站
+
+1. 抓最新的 main，開一個分支。先看首頁和 `_old/_src/sites/IDEAS.md`，確認沒有做過類似的網站。
+2. 建立 `<Slug>/index.html`，放在 repo 根目錄。需要的 JS、CSS、圖片可以放在同一個資料夾。
+3. 做分享預覽圖 `<Slug>/og.png`，`<head>` 照下面「分享預覽圖」寫。
+4. 首頁分類：在根目錄 `index.html` 的 `MORE` 陣列加一行。欄位是 `cat`、`href`、`title`、`text`、`c1`、`c2`、`kw`（搜尋用的關鍵字），新網站可加 `isNew: true`；`cat` 用上方 `MORE_CATS` 已有的代號。首頁的星球和精選大卡片不要自己加，見「首頁」。
+5. 在 `sitemap.xml` 加一行 `https://www.dssass.com/<Slug>/`。
+6. 照「上線前檢查」做完，再推到 main 或合併 PR，就會自動上線。
+
+新遊戲不要另開子網站，加進 `Games/`：遊戲放 `Games/play/<id>/`，再到 `Games/app.js` 的 `GAMES` 加一項。
+
+## 更新現有網頁
+
+1. 抓最新的 main，直接改根目錄裡的那個檔案。網址 `/Travel` 對應 `Travel.html`，`/SciLab/` 對應 `SciLab/index.html`。
+2. 只改使用者要改的部分，不要順手改他已經決定的結構、內容和結論。
+3. 網站改名、合併或刪除要先問使用者。同意後在 `_redirects` 加舊網址的轉址，並更新 `MORE` 和 `sitemap.xml`。
+4. 不要改 `localStorage` 的鍵名和格式，不然使用者存過的資料和遊戲進度會不見。`AllDark/`、`StateQuiz/`、`CodeBreak/`、`Chopsticks/`、`BrainLab/` 是舊遊戲網址的轉址頁，不要刪。
+5. 照「上線前檢查」做完再推到 main。
+
+## 上線前檢查
+
+- 手機（390 寬）和桌機（1280 寬）都打開看過：沒有左右捲動、沒有程式錯誤，主要功能實際操作過一次。
+- 站內連結和首頁的新連結都打得開。
+- 部署完到 GitHub Actions 看「Deploy to Cloudflare Pages」有沒有成功，再打開正式站確認。
+
+## 首頁
+
+- 首頁只放幾個主要網站，其他用分類呈現（使用者 2026-12 決定）。
+- 新子網站要不要放上首頁由使用者決定，先問再加。使用者說不要的不用再問：定期定額複利試算（2026-10-11）。
+- 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在分類清單。
+- 星球 `data-r` 以 `index.html` 實際最大的值 +0.07 為準，ellipse 的 rx／ry 跟著算。
+- 首頁不用寫使用者是誰；寫信、Instagram、Facebook 三個按鈕保留（使用者 2026-12-30）。
+
+## 設計
+
+- 設計的美感要放在最前面（使用者 2026-12-30）。
+- 台南美食維持原本的設計（使用者 2026-12-30 說原本的比較好）。
 
 ## 做網站的時候：不要用 emoji
 
@@ -23,49 +62,36 @@
 - 文字內容（說明、提示、Toast 訊息、表格）也不要夾 emoji。
 - 這條適用於所有新網站、每日子網站，以及修改既有頁面時新增的內容。改舊頁面時不用順手刪掉原本就有的 emoji，除非使用者要求。
 
-## 子網站的位置與上線方式
+## 每日新子網站
 
-- 每日子網站放在 `_src/sites/<Slug>/index.html`（單一自包含 HTML），點子紀錄在 `_src/sites/IDEAS.md`。
-- PR 合併到 main 後，`.github/workflows/deploy-sites.yml` 會自動把它上傳到 `https://www.dssass.com/<Slug>/`，所以「合併＝上線」。
-- 使用者 2026-10-12 決定：每日子網站「檢查通過就自動上線」。每日 routine 自己做品質檢查（node --check、playwright 手機／桌機截圖、實際操作主要功能）和 PR 上的部署試跑，全部通過就由 Claude 自己合併，不用等使用者按 Merge；沒通過就不合併並回報原因。
-- Travel 的原始檔是 `_src/travel/Travel.html`，由 `deploy-travel.yml` 部署。
-- 首頁原始檔是 `_src/home/index.html`，合併到 main 後由 `deploy-home.yml` 上傳到 `https://www.dssass.com/`（手動執行選 snapshot 可把主機版本存回 main）。
-- 新子網站要不要放上首頁由使用者決定：「dssass 首頁加入新子網站」routine 每晚先問，使用者同意才照 `_src/sites/<Slug>/HOMEPAGE_SNIPPET.md` 加進首頁。使用者說不要的記在 `_src/home/NOT_ON_HOMEPAGE.md`，之後不再問。
-- 首頁星系最多 7 顆星球（只放精選），滿了要請使用者選一顆換下來；其他網站只放在「所有網站」列表。
-- 星球 `data-r` 以 `_src/home/index.html` 實際最大的值 +0.07 為準，ellipse 的 rx／ry 跟著算。早期片段寫過 0.94、0.86 是錯的，不要再用。
-- 每日 routine「dssass 每日新增兩個子網站」每天 09:47（台北）做 2 個網站、各開一個 PR；同一天已經做過的數量要扣掉，使用者另外要求做的網站（例如 VocabRPG）不算。兩個網站方向要不同（工具／指南／資料視覺化／小遊戲輪流），配色、視覺風格要跟首頁和其他子網站明顯不同。
-- 這個 routine 綁在固定的工作階段（session_01P4D5yr1Ln4F66S5pZqRps5）上跑，因為每次開新工作階段的排程沒有 repo 推送權限。舊的「dssass 每日新子網站」routine 已停用，不要再打開，不然一天會跑兩次。
+- 使用者 2026-10-12 決定：每日子網站「檢查通過就自動上線」。每日排程自己做品質檢查（node --check、手機／桌機截圖、實際操作主要功能），全部通過就由 Claude 自己合併到 main，不用等使用者按 Merge；沒通過就不合併並回報原因。這只適用於每日排程，其他改動照使用者當次的指示。
+- 每日排程一天做 2 個網站；同一天已經做過的數量要扣掉，使用者另外要求做的網站（例如 VocabRPG）不算。兩個網站方向要不同（工具／指南／資料視覺化／小遊戲輪流），配色、視覺風格要跟首頁和其他子網站明顯不同。
+- 舊的「dssass 每日新子網站」routine 已停用，不要再打開，不然一天會跑兩次。
+- 排程的說明如果還寫 `_src/sites/`、`deploy-sites.yml` 或 SFTP，以這份檔案為準。
 
 ## 中英雙語（使用者 2026-10-12 決定）
 
 - 新的子網站一律做成「同一個 index.html 裡有英文和中文」，**英文優先**（使用者 2026-10-12 決定）：右上角放「EN / 中」切換按鈕（純文字或 SVG，不用國旗 emoji），EN 在前。
 - 預設語言順序：網址參數 `?lang=en` 或 `?lang=zh` → localStorage 記住的選擇（包 try/catch）→ 瀏覽器語言（`navigator.language` 以 zh 開頭就用中文，其他一律英文）。也就是中文手機打開是中文、英文或其他語言手機打開是英文（使用者 2026-10-12 決定）。
-- HTML 原始碼本身就用英文：`<html lang="en">`、英文 `<title>`（寫在同一行，部署檢查會用它）、英文 meta description，讓沒有 JS 的爬蟲和分享預覽看到英文。
+- HTML 原始碼本身就用英文：`<html lang="en">`、英文 `<title>`、英文 meta description，讓沒有 JS 的爬蟲和分享預覽看到英文。
 - 切換時要一起改：`<html lang>`（zh-TW / en）、`<title>`、meta description、所有介面文字、提示、Toast、分享文字、表格標題、頁尾出處說明。分享連結要帶上目前的 `lang`。
 - 英文要自然、像給外國朋友看的，不是逐字翻譯；只對台灣人有意義的內容（例如台幣、台灣專有名詞）在英文版加簡短說明。
 - 驗證時兩種語言都要截圖看過：用 en-US 瀏覽器打開要是英文，且畫面上沒有殘留中文（切換按鈕的「中」除外）；用 zh-TW 瀏覽器打開、`?lang=zh` 或按「中」要是完整中文；切換後重新整理要記得選擇。
-- 首頁卡片（HOMEPAGE_SNIPPET.md）維持中文，因為首頁是中文。
+- 首頁的卡片和分類清單維持中文，因為首頁是中文。
 
 ## 分享預覽圖（使用者 2026-10-12 發現 LINE／FB 分享時預覽是空白）
 
-- 每個子網站都要有 `_src/sites/<Slug>/og.png`（1200×630 PNG，跟網站同一套配色，大字標題＋一個代表功能的圖形＋ dssass.com），`deploy-sites.yml` 會跟 `index.html` 一起上傳。
+- 每個子網站都要有 `<Slug>/og.png`（1200×630 PNG，跟網站同一套配色，大字標題＋一個代表功能的圖形＋ dssass.com），跟 `index.html` 放在同一個資料夾。
 - `<head>` 要有：`og:type`、`og:site_name`、`og:title`、`og:description`、`og:url`（`https://www.dssass.com/<Slug>/`）、`og:image`（`https://www.dssass.com/<Slug>/og.png`，一定要絕對網址）、`og:image:width`、`og:image:height`、`twitter:card`=`summary_large_image`。
 - 可以用 playwright 開一個 1200×630 的 HTML 卡片截圖產生 og.png，做完要親自看過圖（字不能被切到、斷行要好看）。
 
-## 部署與主機（踩過的坑）
+## 分享預覽的快取
 
-- 部署被擋下「主機上的 <Slug>/index.html 不是 git 裡的任何版本」時，代表主機上有人改過：先手動執行 `snapshot-sites.yml`（輸入 Slug），它會把主機版本推到 `snapshot-site/<Slug>` 分支；把那個檔案原封不動 commit 進工作分支（讓它進 git 紀錄），再在上面改。不要用 force 硬蓋。
-- 部署的比對會忽略 BOM、CRLF、行尾空白和空行（Windows 記事本／FileZilla 常改到這些）；擋下時紀錄裡會印出清理後的差異，可以用 `get_job_logs` 讀。
-- `deploy-sites.yml` 只會上傳每個子網站的 `index.html` 和 `og.png`，其他檔案（圖片、JS、CSS）不會上傳，所以網站要維持單一檔案；要加新的檔案類型得先改 workflow。
-- 沙盒連不到 dssass.com（代理會擋），也下載不了 GitHub Actions 的 artifact；要看主機上的檔案，就用 snapshot workflow 推到分支或讀 job log。
-- `server-snapshot` 分支已經存在，所以不能建立 `server-snapshot/...` 這種名字的分支（git 會衝突），這也是新的 snapshot 分支叫 `snapshot-site/<Slug>` 的原因。
-- 同一天兩個網站 PR 都會改 `IDEAS.md`，第一個合併後第二個一定衝突：把 main 合進第二個分支解決（不要 rebase、不要 force push），等試跑重新通過再合併。
-- 只改 `.claude/`、`.github/`、`_src/` 的變更不會觸發舊的 Jekyll 整站部署（`deploy.yml` 的 paths-ignore）；只改 `IDEAS.md` 或規則的 PR 也不會觸發子網站部署。
 - LINE／FB 會快取分享預覽，改了 og.png 之後舊連結可能還是舊圖；可以在網址後面加 `?v=2` 再分享，FB 可用 Sharing Debugger 重新抓。
 
 ## 做網站的檢查技巧（踩過的坑）
 
-- playwright 要指定 `executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'`（不要 `playwright install`）；測語言用 `browser.newContext({ locale: 'en-US' | 'zh-TW' })`；測手機觸控加 `hasTouch: true`。Google Fonts 在沙盒裡載得到。
+- playwright 測語言用 `browser.newContext({ locale: 'en-US' | 'zh-TW' })`；測手機觸控加 `hasTouch: true`。沙盒可能擋掉外部圖片和字型，評論外觀前先看正式站。
 - 手機版要讓主要功能先出現：用 grid 的 `order`／`grid-row` 讓手機順序是「標題 → 主功能 → 說明」，桌機再排成兩欄。
 - 固定定位的 Toast 平常要 `visibility: hidden`，不然整頁截圖會把它拍進去。
 - canvas 在迴圈裡畫格子會改 `fillStyle`，畫文字（刻度、標籤）前要重新設定顏色，不然會被前一格的顏色蓋掉。

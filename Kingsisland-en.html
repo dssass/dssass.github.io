@@ -72,6 +72,7 @@ a{color:var(--blue)}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{border:0;background:transparent;padding:0.5rem 0.875rem;border-radius:62.4375rem;white-space:nowrap;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.ic{width:1.1em;height:1.1em;margin-right:0.375rem;vertical-align:-0.18em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab.seen:not([aria-selected="true"])::after{content:"";display:inline-block;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--green);margin-left:0.375rem;vertical-align:middle}
 .panel{display:none;padding:1.75rem 0 5.625rem}
 .panel.active{display:block;animation:fadeUp .35s ease}
@@ -396,11 +397,11 @@ footer p{margin:0.25rem 0}
 
 <header class="hero">
   <div class="wrap">
-    <div class="hero-top"><a class="lang-switch" href="https://www.dssass.com/">← DSSASS home</a><a class="lang-switch" href="Kingsisland.html" hreflang="zh-TW" lang="zh-TW">🌐 中文</a></div>
+    <div class="hero-top"><a class="lang-switch" href="https://www.dssass.com/">← DSSASS home</a><a class="lang-switch" href="Kingsisland.html" hreflang="zh-TW" lang="zh-TW">中文</a></div>
     <h1>Kings Island J-1 Survival Guide</h1>
-    <p>A reference for anyone doing J-1 Work and Travel at Kings Island, Ohio · Just want the downsides? Tap <button class="hero-link" id="toJob">🍔 The job</button></p>
+    <p>A reference for anyone doing J-1 Work and Travel at Kings Island, Ohio · Just want the downsides? Tap <button class="hero-link" id="toJob">The job</button></p>
     <div class="warn">
-      <strong>⚠️ Rule #1: don't come here.</strong>
+      <strong>Rule #1: don't come here.</strong>
       For your J-1 summer, pick a really big city (but watch the rent) or a famous national park. If you can't get either, at least pick somewhere with lots of second jobs and tips.
       <div class="hero-btns">
         <button class="b-yes" id="gotIt">I got placed here anyway 😭</button>
@@ -414,16 +415,16 @@ footer p{margin:0.25rem 0}
 
 <nav class="tabs" aria-label="Chapters">
   <div class="wrap" role="tablist">
-    <button class="tab" role="tab" data-t="arrive" aria-selected="true">✈️ Getting there</button>
-    <button class="tab" role="tab" data-t="pack">🧳 Packing</button>
-    <button class="tab" role="tab" data-t="dorm">🏠 Housing</button>
-    <button class="tab" role="tab" data-t="onboard">📝 Onboarding</button>
-    <button class="tab" role="tab" data-t="job">🍔 The job</button>
-    <button class="tab" role="tab" data-t="side">💼 Second job</button>
-    <button class="tab" role="tab" data-t="bank">💰 Banks</button>
-    <button class="tab" role="tab" data-t="park">🎢 The park</button>
-    <button class="tab" role="tab" data-t="fun">🗺️ Days off</button>
-    <button class="tab" role="tab" data-t="leave">🛫 Leaving the US</button>
+    <button class="tab" role="tab" data-t="arrive" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2-6a2 2 0 0 1 2-1.500h8A2 2 0 0 1 18 7l2 6v5H4zM4 13h16M7.500 18v2M16.500 18v2"/></svg>Getting there</button>
+    <button class="tab" role="tab" data-t="pack"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M9 12v4M15 12v4"/></svg>Packing</button>
+    <button class="tab" role="tab" data-t="dorm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg>Housing</button>
+    <button class="tab" role="tab" data-t="onboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg>Onboarding</button>
+    <button class="tab" role="tab" data-t="job"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 6 0 0 1 16 0zM4 15h16M6 19h12a2 2 0 0 0 2-1H4a2 2 0 0 0 2 1"/></svg>The job</button>
+    <button class="tab" role="tab" data-t="side"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>Second job</button>
+    <button class="tab" role="tab" data-t="bank"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l8-5 8 5zM6 9v8M10 9v8M14 9v8M18 9v8M4 20h16"/></svg>Banks</button>
+    <button class="tab" role="tab" data-t="park"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19c3 0 3-12 6-12s3 8 6 8 3-6 6-6M9 7v12M15 15v4M21 9v10"/></svg>The park</button>
+    <button class="tab" role="tab" data-t="fun"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14"/></svg>Days off</button>
+    <button class="tab" role="tab" data-t="leave"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M4 13l16-6-3 7-9 2zM8 11 6 7"/></svg>Leaving the US</button>
   </div>
 </nav>
 
@@ -435,20 +436,20 @@ footer p{margin:0.25rem 0}
   <p class="lead">Fly into Cincinnati/Northern Kentucky Airport (CVG).<br>The airport is actually in <b>Kentucky</b>, and Kings Island isn't in Cincinnati either: it's in <b>Mason, Ohio</b>, a fair way out.</p>
 
   <div class="card">
-    <h3>💸 Getting there from the airport</h3>
-    <div class="cmp-row"><span>🚗 Rideshare</span><div class="cmp-bar"><i style="--w:100%;background:var(--red)"></i></div><b>$70</b></div>
-    <div class="cmp-row"><span>🚌 Bus</span><div class="cmp-bar"><i style="--w:8%;background:var(--green)"></i></div><b>$5.5</b></div>
-    <p style="margin:0.375rem 0 0">The bus saves you about <b style="color:var(--green)">$64.50</b>, but you have to transfer, time the schedules right, and <b>the bus doesn't go all the way to the housing</b>.<br><b>💡 For your first trip, I'd still take an Uber.</b></p>
+    <h3>Getting there from the airport</h3>
+    <div class="cmp-row"><span>Rideshare</span><div class="cmp-bar"><i style="--w:100%;background:var(--red)"></i></div><b>$70</b></div>
+    <div class="cmp-row"><span>Bus</span><div class="cmp-bar"><i style="--w:8%;background:var(--green)"></i></div><b>$5.5</b></div>
+    <p style="margin:0.375rem 0 0">The bus saves you about <b style="color:var(--green)">$64.50</b>, but you have to transfer, time the schedules right, and <b>the bus doesn't go all the way to the housing</b>.<br><b>For your first trip, I'd still take an Uber.</b></p>
   </div>
 
   <div class="card">
     <div class="seg" role="group" aria-label="How to get there">
-      <button id="modeCar" aria-pressed="true">🚗 Rideshare</button>
-      <button id="modeBus" aria-pressed="false">🚌 Bus (budget)</button>
+      <button id="modeCar" aria-pressed="true">Rideshare</button>
+      <button id="modeBus" aria-pressed="false">Bus (budget)</button>
     </div>
 
     <div id="carBox">
-      <span class="job-tag t-best">✅ Recommended for arrival day</span>
+      <span class="job-tag t-best">Recommended for arrival day</span>
       <div class="price">About $70</div>
       <p>Just call an Uber or Lyft (check both and take the cheaper one). You don't have to tip on a rideshare if you don't want to.</p>
       <p class="note">※ Tipping is still very common in the US, so it's your call.</p>
@@ -465,7 +466,7 @@ footer p{margin:0.25rem 0}
         <li><span class="step-num"></span><br><b>[Paying shortcut]</b> At the bottom of the app there should be a <b>Ride now</b> button. Sometimes it shows a QR code with your funds; if you can scan it, just scan it.</li>
         <li><span class="step-num"></span><br><b>[Normal ticket flow]</b> If the shortcut doesn't work, tap <b>Buy tickets</b> at the bottom ➔ pick <b>TANK</b> (Kentucky, cheaper) or <b>Metro</b> (Cincinnati) ➔ tap the fare and pay.</li>
         <li><span class="step-num"></span><br><b>[Airport route]</b> At the airport, take the <b>2X</b> downtown and get off at the main bus hub (Government Square). Then use the app to transfer to the <b>71X</b> (Kings Island Express), get off <b><a href="https://maps.app.goo.gl/JhvMgeZpsTGb9ae8A?g_st=ic" target="_blank" rel="noopener">by the Taco Bell/McDonald's</a></b>, and walk about 15 minutes to the housing.</li>
-        <li><span class="step-num"></span><br><b>🚨 Most important:</b> the 71X barely runs! Whether it's arrival day or a day trip downtown, <b>check the timetable in the app</b>. Miss the last bus and you're paying $70 for an Uber.</li>
+        <li><span class="step-num"></span><br><b>Most important:</b> the 71X barely runs! Whether it's arrival day or a day trip downtown, <b>check the timetable in the app</b>. Miss the last bus and you're paying $70 for an Uber.</li>
       </ol>
       <div class="step-nav">
         <button class="btn" id="prev">Back</button>
@@ -478,7 +479,7 @@ footer p{margin:0.25rem 0}
 
   <div class="card">
     <div class="card-head">
-      <h3>🗺️ Bus route map (tap a stop)</h3>
+      <h3>Bus route map (tap a stop)</h3>
       <button class="btn primary" id="routePlay">▶ Simulate the ride</button>
     </div>
     <div id="route"></div>
@@ -486,13 +487,13 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="alert">
-    <b>🚨 Set your navigation to: Kings Island Associate Housing</b><br>
+    <b>Set your navigation to: Kings Island Associate Housing</b><br>
     It's behind the Great Wolf Lodge hotel, and that's where you check in. Don't navigate to the Kings Island park itself, or you'll be dragging your luggage a long way.<br>When we arrived, someone happened to open the gate for us. If nobody's around, you may have to use the intercom at the gate. I'm honestly not sure. It's that kind of place.
-    <div style="margin-top:0.625rem"><a href="https://www.google.com/maps/search/?api=1&query=Kings+Island+Associate+Housing+Mason+OH" target="_blank" rel="noopener">📍 Open in Google Maps</a></div>
+    <div style="margin-top:0.625rem"><a href="https://www.google.com/maps/search/?api=1&query=Kings+Island+Associate+Housing+Mason+OH" target="_blank" rel="noopener">Open in Google Maps</a></div>
   </div>
 
   <div class="card" style="border: 0.125rem solid var(--blue); background: var(--blue-soft);">
-    <h3 style="margin-top:0; color: var(--blue);">💡 Hidden tips for buses and getting around the park</h3>
+    <h3 style="margin-top:0; color: var(--blue);">Hidden tips for buses and getting around the park</h3>
     <ul style="margin:0; padding-left:1.25rem; font-size:.93rem; color: var(--ink);">
       <li style="margin-bottom:0.5rem"><b>Housing ➔ downtown:</b> To take the 71X downtown on a day off, the closest stop to the housing is <b><a href="https://maps.app.goo.gl/JhvMgeZpsTGb9ae8A?g_st=ic" target="_blank" rel="noopener">next to the Taco Bell</a></b>.</li>
       <li><b>Park ➔ water park / bus:</b> If your feet are dying inside Kings Island, take the <b>little train next to Potato Works</b> straight to the water park (Soak City). There's <b>also a bus stop outside the water park</b> where you can catch a bus downtown.</li>
@@ -524,8 +525,8 @@ footer p{margin:0.25rem 0}
   <p class="lead">The rooms are cramped. Be ready for that.</p>
 
   <div class="card">
-    <h3>🛏️ What a room looks like (tap the furniture)</h3>
-    <a href="https://www.instagram.com/reel/DZrTDB0uS8x/" target="_blank" rel="noopener" class="ig-link" style="margin-bottom:0.75rem;">🎬 Watch a real room tour</a>
+    <h3>What a room looks like (tap the furniture)</h3>
+    <a href="https://www.instagram.com/reel/DZrTDB0uS8x/" target="_blank" rel="noopener" class="ig-link" style="margin-bottom:0.75rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch a real room tour</a>
     <div class="room" id="room">
       <button style="grid-area:b1" data-i="Bunk bed: there are two sets of bunk beds in the room; this is one of them. Mattress only: you bring your own sheets, pillow and blanket."><span>🛏️</span><small>Bunk bed</small></button>
       <button style="grid-area:sh" data-i="Small shelf: squeezed between the two bunk beds, good for small things."><span>📚</span><small>Small shelf</small></button>
@@ -538,11 +539,11 @@ footer p{margin:0.25rem 0}
       </div>
       <button style="grid-area:l2" data-i="Lockers: one per person; the other two are on this side."><span>🗄️🗄️</span><small>Lockers ×2</small></button>
     </div>
-    <div class="info-box" id="roomInfo" aria-live="polite">👆 Tap the furniture above.</div>
+    <div class="info-box" id="roomInfo" aria-live="polite">Tap the furniture above.</div>
   </div>
 
   <div class="card">
-    <h3>💵 Housing rent (2026 prices)</h3>
+    <h3>Housing rent (2026 prices)</h3>
     <p style="margin-top:0">Rent is charged per day and taken straight out of every paycheck. Tap a period to see the price:</p>
     <div class="rent-bar" id="rentBar"></div>
     <div class="info-box" id="rentInfo" aria-live="polite"></div>
@@ -551,36 +552,36 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="card">
-    <h3>🎱 The rec center (everyone calls it the Rec)</h3>
+    <h3>The rec center (everyone calls it the Rec)</h3>
     <p style="margin-top:0">Tap to see what's inside:</p>
     <div class="chips" id="rec" style="margin-bottom:0">
-      <button class="chip" aria-pressed="false" data-i="You can cook, but the whole housing complex (dozens of people) shares the few induction burners in the Rec. At dinner rush you can easily lose half an hour waiting for a burner or the microwave, and sometimes people leave a mess behind.">🍳 Kitchen</button>
-      <button class="chip" aria-pressed="false" data-i="Ping pong table.">🏓 Ping pong</button>
-      <button class="chip" aria-pressed="false" data-i="Pool table.">🎱 Pool</button>
-      <button class="chip" aria-pressed="false" data-i="Basketball.">🏀 Basketball</button>
-      <button class="chip" aria-pressed="false" data-i="Air hockey.">🏒 Air hockey</button>
-      <button class="chip" aria-pressed="false" data-i="A small shop that sells drinks and microwave food.">🛒 Shop</button>
+      <button class="chip" aria-pressed="false" data-i="You can cook, but the whole housing complex (dozens of people) shares the few induction burners in the Rec. At dinner rush you can easily lose half an hour waiting for a burner or the microwave, and sometimes people leave a mess behind.">Kitchen</button>
+      <button class="chip" aria-pressed="false" data-i="Ping pong table.">Ping pong</button>
+      <button class="chip" aria-pressed="false" data-i="Pool table.">Pool</button>
+      <button class="chip" aria-pressed="false" data-i="Basketball.">Basketball</button>
+      <button class="chip" aria-pressed="false" data-i="Air hockey.">Air hockey</button>
+      <button class="chip" aria-pressed="false" data-i="A small shop that sells drinks and microwave food.">Shop</button>
     </div>
-    <div class="info-box" id="recInfo" aria-live="polite">👆 Tap one.</div>
+    <div class="info-box" id="recInfo" aria-live="polite">Tap one.</div>
   </div>
 
   <div class="card">
-    <h3>🧺 Laundry room</h3>
+    <h3>Laundry room</h3>
     <p style="margin-top:0">There are washers and dryers, and both cost money:</p>
     <div class="versus">
-      <div class="vs"><small>🫧 One wash</small><b>$1.90</b></div>
-      <div class="vs"><small>🌀 One dry</small><b>$1.85</b></div>
+      <div class="vs"><small>One wash</small><b>$1.90</b></div>
+      <div class="vs"><small>One dry</small><b>$1.85</b></div>
     </div>
     <p style="margin:0.625rem 0 0">A full wash and dry is about <b>$3.75</b>.</p>
     <div class="alert" style="margin-bottom:0">
-      <b>💡 Pay with Paze: load $10, get $10 back</b><br>
+      <b>Pay with Paze: load $10, get $10 back</b><br>
       In 2026 there was a promo for paying with <b>Paze</b> (like Apple Pay, but you need a US bank account (Chase) with your SSN on file to link it). That basically made laundry free. The promo might not run every year, so check when you arrive.<br>
       <a href="#" class="go" data-go="bank">No US bank account yet? See the Banks page →</a>
     </div>
   </div>
 
   <div class="card shower">
-    <h3>🚿 Shower temperature lottery</h3>
+    <h3>Shower temperature lottery</h3>
     <p>The water is never very hot. Before you get in, you have to run each shower to see which one's usable. It's a lottery. Try your luck:</p>
     <span class="big" id="showerIcon" aria-hidden="true">🎁</span>
     <p id="showerResult" aria-live="polite"><b>Not drawn yet</b></p>
@@ -593,17 +594,17 @@ footer p{margin:0.25rem 0}
 <section class="panel" id="onboard" role="tabpanel">
   <h2>Onboarding</h2>
   <p class="lead">Go to <b>Kings Island Human Resources</b> (it's on Google Maps; about a 20-minute walk the first time). Someone walks you through everything, and it takes about 3 hours.</p>
-  <div class="alert"><b>📄 Bring your DS-2019!</b></div>
+  <div class="alert"><b>Bring your DS-2019!</b></div>
 
   <div class="card">
-    <h3>🗓️ Onboarding day (tap each stop)</h3>
+    <h3>Onboarding day (tap each stop)</h3>
     <div id="obLine"></div>
     <div class="info-box" id="obInfo" aria-live="polite"></div>
   </div>
 
   <div class="card">
     <div class="card-head">
-      <h3>🎽 Gear you'll get (tap to collect)</h3>
+      <h3>Gear you'll get (tap to collect)</h3>
       <span class="note" id="gearCount"></span>
     </div>
     <div class="gear" id="gear">
@@ -617,16 +618,16 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="card" style="border: 0.125rem solid var(--red);">
-    <h3 style="color: var(--red);">📭 Nobody tells you anything. Ask about everything.</h3>
+    <h3 style="color: var(--red);">Nobody tells you anything. Ask about everything.</h3>
     <p style="margin-top:0">A lot of HR's emails never arrive, so you have to ask about anything important yourself. Even for the SSN, you only find out by asking <b>the people who started the same day as you</b>.</p>
     <p>"Time to pick up your paycheck," "time to apply for your SSN," "you have a package": nobody will tell you, or the email just never shows up.</p>
-    <div style="display:flex;justify-content:space-between;margin-top:0.375rem"><b>❓ Things to ask about (check them off)</b><span id="askCount"></span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:0.375rem"><b>Things to ask about (check them off)</b><span id="askCount"></span></div>
     <div class="progress"><div id="askBar"></div></div>
     <div id="askList"></div>
   </div>
 
   <div class="card" id="payCard">
-    <h3>🧮 Biweekly paycheck simulator</h3>
+    <h3>Biweekly paycheck simulator</h3>
     <p class="note" style="margin-top:0">KI pays every two weeks, so this calculates one paycheck. Drag the sliders to see how much "no overtime pay" and "getting sent home" hurt.</p>
     <div class="field">
       <label for="wage">Hourly wage (USD)</label>
@@ -647,7 +648,7 @@ footer p{margin:0.25rem 0}
         <button id="rentHalf" aria-pressed="false">From 8/18: $84</button>
       </div>
     </div>
-    <button class="btn" id="thunder">⚡ Simulate a thunderstorm</button>
+    <button class="btn" id="thunder">Simulate a thunderstorm</button>
     <div class="pay-out">
       <div class="note">Estimated take-home for this paycheck (two weeks)</div>
       <div class="price" id="payOut" style="color:var(--green)">$0</div>
@@ -668,7 +669,7 @@ footer p{margin:0.25rem 0}
 
   <details class="cons" id="cons">
     <summary>
-      <span>⚠️ KI's five big downsides</span>
+      <span>KI's five big downsides</span>
       <span class="cons-hint"><span class="s-open">Tap to open</span><span class="s-close">Close</span></span>
     </summary>
     <div class="cons-body">
@@ -699,30 +700,30 @@ footer p{margin:0.25rem 0}
   </details>
 
   <div class="card" style="border-left:0.3125rem solid var(--ink)">
-    <h3>💭 Honestly</h3>
+    <h3>Honestly</h3>
     <p style="margin:0">It felt like I went there to be the lowest-level worker, and I'd have been better off working a part-time job at home. It's still a good experience, of course, and KI isn't truly terrible. I've seen worse. It's somewhere in the middle: worse than the best, better than the worst. If you can pick something better, pick something better.</p>
   </div>
 
-  <div class="swipe-hint" style="text-align: right; margin: 0 0 0.375rem 0;">👉 Swipe right for more positions</div>
+  <div class="swipe-hint" style="text-align: right; margin: 0 0 0.375rem 0;">Swipe right for more positions</div>
   <div class="jobs jobs-row no-swipe">
-    <div class="job"><span class="tag t-best">Best pick</span><h3>👨‍🍳 Line Cook</h3><p>Highest pay, and cooks at some restaurants can just eat the food. You have to go to resale and ask yourself; people from other countries have switched successfully.</p></div>
-    <div class="job"><span class="tag t-mid">My position</span><h3>🍟 Food</h3><p>You're not allowed to eat, so you sneak it. Getting a good restaurant makes a big difference.</p></div>
-    <div class="job"><span class="tag t-mid">Water park</span><h3>⛑️ Lifeguard</h3><p>Water park lifeguard; requires training and certification. You'll get very tan. <a href="https://www.instagram.com/reel/DbDnTkHu93o/" target="_blank" rel="noopener" class="ig-link">🎬 Video</a></p></div>
-    <div class="job"><span class="tag t-mid">Bag checks, patrols</span><h3>👮 Security</h3><p>Checks bags and patrols the park. <a href="https://www.instagram.com/reel/DcJJQyRuce4/" target="_blank" rel="noopener" class="ig-link">🎬 Video</a></p></div>
-    <div class="job"><span class="tag t-mid">Gift shops</span><h3>🛍️ Merchandise Sales Associate</h3><p>Sells merch in the park's gift shops.</p></div>
-    <div class="job"><span class="tag t-bad">Even worse, in my opinion</span><h3>🧹 Park Services / 🎢 Operator</h3><p>The worst, in my opinion.</p></div>
+    <div class="job"><span class="tag t-best">Best pick</span><h3>Line Cook</h3><p>Highest pay, and cooks at some restaurants can just eat the food. You have to go to resale and ask yourself; people from other countries have switched successfully.</p></div>
+    <div class="job"><span class="tag t-mid">My position</span><h3>Food</h3><p>You're not allowed to eat, so you sneak it. Getting a good restaurant makes a big difference.</p></div>
+    <div class="job"><span class="tag t-mid">Water park</span><h3>Lifeguard</h3><p>Water park lifeguard; requires training and certification. You'll get very tan. <a href="https://www.instagram.com/reel/DbDnTkHu93o/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Video</a></p></div>
+    <div class="job"><span class="tag t-mid">Bag checks, patrols</span><h3>Security</h3><p>Checks bags and patrols the park. <a href="https://www.instagram.com/reel/DcJJQyRuce4/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Video</a></p></div>
+    <div class="job"><span class="tag t-mid">Gift shops</span><h3>Merchandise Sales Associate</h3><p>Sells merch in the park's gift shops.</p></div>
+    <div class="job"><span class="tag t-bad">Even worse, in my opinion</span><h3>Park Services / Operator</h3><p>The worst, in my opinion.</p></div>
   </div>
 
   <details class="card fold" style="margin-top:1rem">
     <summary>
-      <span>🏆 2026 restaurant ranking</span>
+      <span>2026 restaurant ranking</span>
       <span class="fold-hint"><span class="s-open">Tap to open</span><span class="s-close">Close</span></span>
     </summary>
     <div class="fold-body">
     <p class="note" style="margin-top:0">Three things to check when picking a restaurant: air conditioning, how busy it is, and whether it has a dishwasher. Tap a name to expand.</p>
     <div class="rank" id="rank">
       <button aria-expanded="false" data-d="d1"><span class="pos">1</span><b>Festhaus (anything but front line)</b></button>
-      <div class="rank-detail" id="d1">The biggest restaurant in the park, with lots of staff, so it's easy to slack off. Best of all, it's easy to sneak food.<div class="danger" style="margin-bottom:0; margin-top:0.5rem;">⚠️ At your own risk: this breaks company rules, and if you're caught you could be fired. Be careful.</div></div>
+      <div class="rank-detail" id="d1">The biggest restaurant in the park, with lots of staff, so it's easy to slack off. Best of all, it's easy to sneak food.<div class="danger" style="margin-bottom:0; margin-top:0.5rem;">At your own risk: this breaks company rules, and if you're caught you could be fired. Be careful.</div></div>
       <button aria-expanded="false" data-d="d2"><span class="pos">2</span><b>Cinnabon</b></button>
       <div class="rank-detail" id="d2">Very easy, but the shifts are short. It has its own shirt and hat, so you can blend in and do things only guests get to do.</div>
       <button aria-expanded="false" data-d="d3"><span class="pos">3</span><b>Dippin' Dots at Ice Cream Zone</b></button>
@@ -745,7 +746,7 @@ footer p{margin:0.25rem 0}
 
   <details class="card fold fold-red" id="ptsCard">
     <summary>
-      <span>⚠️ Attendance and the point system</span>
+      <span>Attendance and the point system</span>
       <span class="fold-hint"><span class="s-open">Tap to open</span><span class="s-close">Close</span></span>
     </summary>
     <div class="fold-body">
@@ -756,18 +757,18 @@ footer p{margin:0.25rem 0}
       <li><b>Unpaid breaks:</b> daily breaks <b>don't count as hours worked</b> (you're not paid for them, so time spent in the park isn't the same as hours paid).</li>
     </ul>
 
-    <div class="hp-head"><b>🎮 Try it: points left</b><span><b id="ptsV">12</b> / 12</span></div>
+    <div class="hp-head"><b>Try it: points left</b><span><b id="ptsV">12</b> / 12</span></div>
     <div class="hp" id="hp" aria-hidden="true"></div>
     <p class="pts-msg" id="ptsMsg" aria-live="polite"></p>
     <div class="btn-row">
-      <button class="btn" id="bTardy">😴 Tardy −0.5</button>
-      <button class="btn" id="bCall">📵 Call off −1</button>
+      <button class="btn" id="bTardy">Tardy −0.5</button>
+      <button class="btn" id="bCall">Call off −1</button>
       <button class="btn" id="bReset">↺ Start over</button>
     </div>
     <ol class="pts-log" id="ptsLog"></ol>
 
     <div class="alert" style="margin-bottom:0;">
-      <b>💡 The tardy loophole</b>
+      <b>The tardy loophole</b>
       <div class="field" style="margin-bottom:0.375rem">
         <label for="late">You overslept and you're already <b id="lateV">5 min</b> late</label>
         <input type="range" id="late" min="0" max="9" value="0">
@@ -787,7 +788,7 @@ footer p{margin:0.25rem 0}
   <div class="card">
     <h3>Get ready for difficult guests</h3>
     <p style="margin-bottom:0.75rem">Lots of guests have season passes, and some of them think paying makes them the boss. This job takes a lot of emotional labor. And in Food, <b>every checkout has an upsell</b> (the souvenir bottle). Practice here:</p>
-    <p style="margin:0 0 0.75rem"><a href="https://www.instagram.com/reel/Db-xc57skWT/" target="_blank" rel="noopener">🎬 What an upsell actually looks like</a></p>
+    <p style="margin:0 0 0.75rem"><a href="https://www.instagram.com/reel/Db-xc57skWT/" target="_blank" rel="noopener">What an upsell actually looks like</a></p>
     <div class="quiz" id="karenQuiz"></div>
     <details class="more">
       <summary>Skip to the survival tips</summary>
@@ -803,51 +804,51 @@ footer p{margin:0.25rem 0}
 
 <!-- Second job -->
 <section class="panel" id="side" role="tabpanel">
-  <h2>🔥 The real strategy: get a second job</h2>
+  <h2>The real strategy: get a second job</h2>
   <p class="lead">Everything before this was the warm-up; this is the important part. Most people who landed second and third jobs were Spanish speakers, and nobody had written this down before.</p>
 
   <div class="alert">
-    <b>💡 My advice: after your first week, cut your Kings Island shifts to the minimum.</b><br>
+    <b>My advice: after your first week, cut your Kings Island shifts to the minimum.</b><br>
     KI really isn't good: you can't eat on the job, there are no tips, and there's <b>no overtime pay</b>. Go find a second job nearby.
   </div>
 
   <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>🗝️ Second-job roadmap</b><span id="sideCount">0 / 5</span></div>
+    <div style="display:flex;justify-content:space-between"><b>Second-job roadmap</b><span id="sideCount">0 / 5</span></div>
     <div class="progress"><div id="sideBar"></div></div>
     <div id="sideList"></div>
   </div>
 
   <div class="card">
-    <h3>📍 Second-job map (tap a category)</h3>
+    <h3>Second-job map (tap a category)</h3>
     <div class="chips" id="sideChips">
       <button class="chip" data-s="all" aria-pressed="true">All</button>
-      <button class="chip" data-s="near" aria-pressed="false">🏃 Closest</button>
-      <button class="chip" data-s="eat" aria-pressed="false">🍽️ You can eat</button>
-      <button class="chip" data-s="chain" aria-pressed="false">🍔 Chains</button>
+      <button class="chip" data-s="near" aria-pressed="false">Closest</button>
+      <button class="chip" data-s="eat" aria-pressed="false">You can eat</button>
+      <button class="chip" data-s="chain" aria-pressed="false">Chains</button>
     </div>
     <div class="places">
       <div class="card place side" data-s="near">
-        <h3>🐺 Great Wolf Lodge</h3>
+        <h3>Great Wolf Lodge</h3>
         <p>The closest option, right next to the housing. They drug test when you're hired, so be careful if you smoke weed.</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Great+Wolf+Lodge+Mason+OH" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
       <div class="card place side" data-s="eat">
-        <h3>🎾⛳ The tennis center and golf course across the road</h3>
+        <h3>The tennis center and golf course across the road</h3>
         <p><b>High pay, and you can eat.</b> I think this is the most worth asking about. But it's pretty far, and you'll have to figure out the way there yourself.</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Lindner+Family+Tennis+Center+Mason+OH" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
       <div class="card place side" data-s="eat">
-        <h3>🍣 Tokyo Grill (all-you-can-eat)</h3>
+        <h3>Tokyo Grill (all-you-can-eat)</h3>
         <p>An all-you-can-eat restaurant nearby.</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Tokyo+Grill+Mason+OH" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
       <div class="card place side" data-s="chain eat">
-        <h3>🌯 Chipotle</h3>
+        <h3>Chipotle</h3>
         <p>A chain nearby. Walk in and ask if they're hiring.</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Chipotle+Mason+OH" target="_blank" rel="noopener">Search in Google Maps</a>
       </div>
       <div class="card place side" data-s="chain eat">
-        <h3>🍔 Wendy's / Wings and Rings</h3>
+        <h3>Wendy's / Wings and Rings</h3>
         <p>Other well-known burger and wing chains nearby. Apply at a few if you're looking.</p>
         <a href="https://www.google.com/maps/search/?api=1&query=Wendy's+Mason+OH" target="_blank" rel="noopener">Search in Google Maps</a>
       </div>
@@ -855,7 +856,7 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="card">
-    <h3>🚶 How to apply</h3>
+    <h3>How to apply</h3>
     <div class="jobs">
       <div class="job"><span class="tag t-best">Works</span><h3>Walk in</h3><p>Walk into the store and ask if they're hiring. Fastest way.</p></div>
       <div class="job"><span class="tag t-bad">Not very useful</span><h3>Apply online / in apps</h3><p>Online applications mostly get no reply.</p></div>
@@ -870,9 +871,9 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="card">
-    <h3>🤝 A second job is also a good way to make friends</h3>
+    <h3>A second job is also a good way to make friends</h3>
     <p>If you just want to meet people, a second or third job is a great place to do it. Otherwise, you mostly only hang out with other J-1s back at the housing.</p>
-    <p style="margin:0"><b>🍱 Tip:</b> bring food home from your second job. Everyone at the housing will love you, and it's an easy way to make friends.</p>
+    <p style="margin:0"><b>Tip:</b> bring food home from your second job. Everyone at the housing will love you, and it's an easy way to make friends.</p>
   </div>
 </section>
 
@@ -882,7 +883,7 @@ footer p{margin:0.25rem 0}
   <p class="lead">Opening bank accounts gets you a lot of free bonus money. This is really important. Tap a bank card to mark it "opened"; it's saved on this device.</p>
 
   <div class="card">
-    <h3>📋 What to bring</h3>
+    <h3>What to bring</h3>
     <label class="check"><input type="checkbox" data-k="bk-ds"><span>DS-2019</span></label>
     <label class="check"><input type="checkbox" data-k="bk-phone"><span>A US phone number</span></label>
     <p class="note">You can open an account before you have your SSN and add it later.</p>
@@ -894,12 +895,12 @@ footer p{margin:0.25rem 0}
     <div class="phr" id="bankPhrases"></div>
   </div>
   <div class="card">
-    <h3>🏦 Recommended local banks <span class="note" id="bankCount"></span></h3>
+    <h3>Recommended local banks <span class="note" id="bankCount"></span></h3>
     <div class="banks" id="banks">
-      <button class="bank" data-b="chase"><b>Chase</b><small>📍 Do it on the Walmart trip; it's right next door. Or go downtown yourself. The group chats are full of referral codes.</small><small class="st"></small></button>
-      <button class="bank" data-b="hunt"><b>Huntington</b><small>📍 Easiest downtown. Tell the teller you want to open a bank account, and ask about any annual fee and direct deposit bonus.</small><small class="st"></small></button>
-      <button class="bank" data-b="53"><b>Fifth Third (53)</b><small>📍 Easiest downtown. Tell the teller you want to open a bank account, and ask about any annual fee and direct deposit bonus.</small><small>🔎 Google for a referral code (you enter your email to get one) and look for the highest bonus.</small><small class="st"></small></button>
-      <button class="bank" data-b="cap" data-cycle="1"><b>Capital One</b><small>💻 Fully online</small><small>⚠️ Needs an SSN. The first application usually gets rejected; wait a week or two and apply again.</small><small class="st"></small></button>
+      <button class="bank" data-b="chase"><b>Chase</b><small>Do it on the Walmart trip; it's right next door. Or go downtown yourself. The group chats are full of referral codes.</small><small class="st"></small></button>
+      <button class="bank" data-b="hunt"><b>Huntington</b><small>Easiest downtown. Tell the teller you want to open a bank account, and ask about any annual fee and direct deposit bonus.</small><small class="st"></small></button>
+      <button class="bank" data-b="53"><b>Fifth Third (53)</b><small>Easiest downtown. Tell the teller you want to open a bank account, and ask about any annual fee and direct deposit bonus.</small><small>Google for a referral code (you enter your email to get one) and look for the highest bonus.</small><small class="st"></small></button>
+      <button class="bank" data-b="cap" data-cycle="1"><b>Capital One</b><small>Fully online</small><small>Needs an SSN. The first application usually gets rejected; wait a week or two and apply again.</small><small class="st"></small></button>
     </div>
   <div class="alert">
     <b>The teller won't tell you to fill out a W-8. You have to ask for it yourself!</b>
@@ -907,7 +908,7 @@ footer p{margin:0.25rem 0}
   </div>
   </div>
     <div class="alert">
-    <b>⚡ As soon as your account is open, set up direct deposit in Dayforce!</b><br>
+    <b>As soon as your account is open, set up direct deposit in Dayforce!</b><br>
     Otherwise it takes KI two weeks to switch you from paper checks to direct deposit.
     <label class="check" style="margin-top:0.375rem"><input type="checkbox" data-k="bk-dayforce"><span>I've set up direct deposit in Dayforce</span></label>
   </div>
@@ -915,20 +916,20 @@ footer p{margin:0.25rem 0}
 
 <!-- The park -->
 <section class="panel" id="park" role="tabpanel">
-  <h2>🎢 Surviving and enjoying Kings Island</h2>
+  <h2>Surviving and enjoying Kings Island</h2>
   <p class="lead">The biggest employee perk is free entry on your days off (at Six Flags parks). Here are some tips for the park.</p>
 
   <div class="alert">
-    <b>🎟️ Free entry and employee perks</b><br>
+    <b>Free entry and employee perks</b><br>
     Your employee ID gets you into Kings Island and the Soak City water park next door for free. <br>Every so often there are Employee Ride Nights (the dates are posted on the wall outside HR).<br>
     <ul style="margin:0.5rem 0 0; padding-left:1.25rem; font-size:.93rem;">
-      <li style="margin-bottom:0.25rem"><b>🍔 25% off food:</b> show your employee ID when buying food in the park.</li>
-      <li><b>🥤 Drinks:</b> bring a cup and scan your employee ID to get one.</li>
+      <li style="margin-bottom:0.25rem"><b>25% off food:</b> show your employee ID when buying food in the park.</li>
+      <li><b>Drinks:</b> bring a cup and scan your employee ID to get one.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h3>👥 Weekday vs weekend: how long are the lines?</h3>
+    <h3>Weekday vs weekend: how long are the lines?</h3>
     <div class="seg" role="group" aria-label="Weekday or weekend">
       <button id="cWeekday" aria-pressed="true">Weekday</button>
       <button id="cWeekend" aria-pressed="false">Weekend</button>
@@ -938,7 +939,7 @@ footer p{margin:0.25rem 0}
   </div>
 
   <div class="card">
-    <h3>💡 Tips for getting around the park</h3>
+    <h3>Tips for getting around the park</h3>
     <ul style="margin:0; padding-left:1.25rem; font-size:.93rem; color:var(--ink);">
       <li style="margin-bottom:0.5rem"><b>Saving on food:</b> park food is really expensive. Your employee ID gets you 25% off, but it's still pricey. Try Cornerstone (the cafeteria), or eat at a J-1 friend's restaurant.</li>
       <li><b>What to carry:</b> <b>Orion</b> and <b>Banshee</b> require you to rent a locker, since no bags are allowed in line. On a day off, go empty-handed with just your phone and employee ID in a zipped pocket and skip the locker fee.</li>
@@ -952,13 +953,13 @@ footer p{margin:0.25rem 0}
   <p class="lead">Filter for the spots that work best for KI employees, tap 🤍 to save the ones you want, and tap the button to navigate.</p>
 
   <div class="alert" style="border-left-color: var(--red); background: var(--red-soft);">
-    <b style="color: var(--red);">🚗 Strongly recommended: get an International Driving Permit!</b><br>
+    <b style="color: var(--red);">Strongly recommended: get an International Driving Permit!</b><br>
     To visit cities further away (Chicago, Columbus) or do bigger shopping runs, renting a car is by far the easiest. <b>Get an International Driving Permit in your home country before you leave</b> (and bring your original driver's license with you too).<br>
     🚌 <b>Don't want to drive?</b> Greyhound buses go to Chicago and Indiana.
   </div>
 
   <div class="card" style="text-align:center">
-    <h3>🎲 No idea where to go?</h3>
+    <h3>No idea where to go?</h3>
     <p class="note" style="margin:0">Picks one from the category selected below.</p>
     <div class="pick-out" id="pickOut" aria-live="polite">?</div>
     <div class="btn-row" style="justify-content:center">
@@ -969,18 +970,18 @@ footer p{margin:0.25rem 0}
 
   <div class="chips" id="chips">
     <button class="chip" data-f="all" aria-pressed="true">All</button>
-    <button class="chip" data-f="fav" aria-pressed="false">❤️ Saved <span id="favCount"></span></button>
-    <button class="chip" data-f="local" aria-pressed="false">🛒 Errands & fun</button>
-    <button class="chip" data-f="shop" aria-pressed="false">🛍️ Shopping</button>
-    <button class="chip" data-f="food" aria-pressed="false">🍗 Food</button>
-    <button class="chip" data-f="sight" aria-pressed="false">🌉 Sights</button>
-    <button class="chip" data-f="city" aria-pressed="false">🏙️ Downtown</button>
-    <button class="chip" data-f="weed" aria-pressed="false">🌿 Cannabis</button>
+    <button class="chip" data-f="fav" aria-pressed="false">Saved <span id="favCount"></span></button>
+    <button class="chip" data-f="local" aria-pressed="false">Errands & fun</button>
+    <button class="chip" data-f="shop" aria-pressed="false">Shopping</button>
+    <button class="chip" data-f="food" aria-pressed="false">Food</button>
+    <button class="chip" data-f="sight" aria-pressed="false">Sights</button>
+    <button class="chip" data-f="city" aria-pressed="false">Downtown</button>
+    <button class="chip" data-f="weed" aria-pressed="false">Cannabis</button>
   </div>
   <div class="places">
     <!-- Everyday errands -->
     <div class="card place" data-c="local shop food" style="border: 0.125rem solid var(--ticket); background: var(--ticket-soft);">
-      <h3 style="margin-top:0;">🎯 Deerfield Towne Center</h3>
+      <h3 style="margin-top:0;">Deerfield Towne Center</h3>
       <p style="margin-bottom:0.5rem;">The go-to spot for errands and eating out.</p>
       <ul style="margin:0 0 0.75rem; padding-left:1.25rem; font-size:.93rem;">
         <li><b>Supplies:</b> a huge <b>Walmart Supercenter</b> <br>(from July to early August, the housing runs a free Walmart trip every day!)</li>
@@ -990,238 +991,238 @@ footer p{margin:0.25rem 0}
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🎬 Regal Deerfield Town Center</h3>
-      <p>Inside the Deerfield shopping center, with comfy recliner seats. The top pick for a movie on your day off.<br><a href="https://www.instagram.com/reel/Da-aiMZONJh/" target="_blank" rel="noopener" class="ig-link">🎬 Theater tour</a></p>
+      <h3>Regal Deerfield Town Center</h3>
+      <p>Inside the Deerfield shopping center, with comfy recliner seats. The top pick for a movie on your day off.<br><a href="https://www.instagram.com/reel/Da-aiMZONJh/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Theater tour</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Regal+Deerfield+Town+Center+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop city">
-      <h3>🛍️ Kenwood Towne Centre</h3>
+      <h3>Kenwood Towne Centre</h3>
       <p>The Cincinnati area's most popular indoor mall, with every major brand plus high-end and unique shops. A must for shopping on a day off.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Kenwood+Towne+Centre+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop local">
-      <h3>🥫 Mason Food Pantry</h3>
-      <p>Lots of free food and household supplies, but check the expiration dates when you take things. Fill a car with friends and go stock up together!<br><a href="https://www.instagram.com/reel/DaApPnWuxvY/" target="_blank" rel="noopener" class="ig-link">🎬 Video walkthrough</a></p>
+      <h3>Mason Food Pantry</h3>
+      <p>Lots of free food and household supplies, but check the expiration dates when you take things. Fill a car with friends and go stock up together!<br><a href="https://www.instagram.com/reel/DaApPnWuxvY/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Video walkthrough</a></p>
       <a href="https://maps.app.goo.gl/CpRzxSL9gbr8XZuw9" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop local">
-      <h3>💊 Dollar Tree & Walgreens</h3>
+      <h3>Dollar Tree & Walgreens</h3>
       <p>Your friends when you're broke. Everything at Dollar Tree is super cheap; Walgreens is handy for medicine and emergency supplies.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Dollar+Tree+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <!-- Food -->
     <div class="card place" data-c="food local">
-      <h3>🍝 Skyline Chili</h3>
+      <h3>Skyline Chili</h3>
       <p>The Cincinnati food you have to try, or you haven't really been to Ohio. Skyline Chili is what the city is famous for. Personally, I think the burrito is the best thing on the menu.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Skyline+Chili+Mason+OH" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍣 Lotus Thai and Sushi</h3>
+      <h3>Lotus Thai and Sushi</h3>
       <p>Thai food and sushi, one of the options downtown.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Lotus+Thai+and+Sushi+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food shop local">
-      <h3>🍰 The Cheesecake Factory</h3>
+      <h3>The Cheesecake Factory</h3>
       <p>The classic American chain: a menu as thick as a dictionary, huge portions, and cheesecake you have to order. (Inside Liberty Center.)</p>
       <a href="https://www.google.com/maps/search/?api=1&query=The+Cheesecake+Factory+Liberty+Center" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍕 Old Scratch Pizza</h3>
+      <h3>Old Scratch Pizza</h3>
       <p>A very highly rated wood-fired pizza place near Mason.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Old+Scratch+Pizza+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥩 Outback / Eli's Sports Bar</h3>
+      <h3>Outback / Eli's Sports Bar</h3>
       <p>An American steakhouse and a local sports bar. Treat yourself on payday, or see what watching a game in an American bar is like.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Outback+Steakhouse+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <!-- Sights and fun -->
     <div class="card place" data-c="sight city">
-      <h3>⚾ Great American Ball Park</h3>
+      <h3>Great American Ball Park</h3>
       <p>Home of the Cincinnati Reds. Go catch an MLB game.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Great+American+Ball+Park+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🦛 Cincinnati Zoo & Botanical Garden</h3>
-      <p>One of the oldest zoos in the US, and home of Fiona, the internet-famous hippo!<br><a href="https://www.instagram.com/reel/DdtpwByOhEI/" target="_blank" rel="noopener" class="ig-link">🎬 A day at the zoo</a></p>
+      <h3>Cincinnati Zoo & Botanical Garden</h3>
+      <p>One of the oldest zoos in the US, and home of Fiona, the internet-famous hippo!<br><a href="https://www.instagram.com/reel/DdtpwByOhEI/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>A day at the zoo</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Zoo+and+Botanical+Garden" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="sight local">
-      <h3>🏰 Loveland Castle Museum</h3>
+      <h3>Loveland Castle Museum</h3>
       <p>A little medieval European-style castle tucked away by a river in the suburbs, but no bus goes there.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Loveland+Castle+Museum" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="local city">
-      <h3>⛳ Five Iron Golf</h3>
+      <h3>Five Iron Golf</h3>
       <p>Indoor golf simulators with a bar and food. A fun place to go with friends.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Five+Iron+Golf+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="local shop">
-      <h3>🃏 Mavericks Mason</h3>
+      <h3>Mavericks Mason</h3>
       <p>A local trading card game shop. If you're into Pokémon cards, Magic: The Gathering and so on, drop by and hang out with the locals. You'll need a rideshare to get there.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Mavericks+Mason" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="local shop food sight">
-      <h3>🛒 Jungle Jim's International Market</h3>
+      <h3>Jungle Jim's International Market</h3>
       <p>Food from all over the world, including a huge Asian section, so you'll probably find a taste of home. The place is decorated like a theme park and is so big you can't finish it in half a day.<br>
-      <a href="https://www.instagram.com/reel/Dc05rU5sgqw/" target="_blank" rel="noopener" class="ig-link">🎬 Store tour, part 1</a>&nbsp;&nbsp;<a href="https://www.instagram.com/reel/Dc3cFycO6GT/" target="_blank" rel="noopener" class="ig-link">🎬 Part 2</a></p>
+      <a href="https://www.instagram.com/reel/Dc05rU5sgqw/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Store tour, part 1</a>&nbsp;&nbsp;<a href="https://www.instagram.com/reel/Dc3cFycO6GT/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Part 2</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Jungle+Jim's+International+Market+Fairfield" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop food local">
-      <h3>🛍️ Liberty Center</h3>
+      <h3>Liberty Center</h3>
       <p>A big, pretty outdoor shopping center close to Mason, with lots of clothing stores and restaurants. Great for shopping and eating well on a day off.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Liberty+Center+OH" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥘 Seoul Korean BBQ & Hotpot</h3>
-      <p>For when you miss Asian food: Korean BBQ and hotpot, near the Walmart.<br><a href="https://www.instagram.com/reel/DcBW3JpsxtT/" target="_blank" rel="noopener" class="ig-link">🎬 See the restaurant</a></p>
+      <h3>Seoul Korean BBQ & Hotpot</h3>
+      <p>For when you miss Asian food: Korean BBQ and hotpot, near the Walmart.<br><a href="https://www.instagram.com/reel/DcBW3JpsxtT/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>See the restaurant</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Seoul+Korean+BBQ+%26+Hotpot" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop local">
-      <h3>🛍️ Cincinnati Premium Outlets</h3>
-      <p>Fairly close to Mason. Ohio has a sales tax holiday in the summer that saves you the sales tax (around 7%), and stacked with outlet discounts it's a great deal. The dates change every year, so look them up.<br><a href="https://www.instagram.com/reel/DZ7gr6DuWG9/" target="_blank" rel="noopener" class="ig-link">🎬 Outlet shopping video</a></p>
+      <h3>Cincinnati Premium Outlets</h3>
+      <p>Fairly close to Mason. Ohio has a sales tax holiday in the summer that saves you the sales tax (around 7%), and stacked with outlet discounts it's a great deal. The dates change every year, so look them up.<br><a href="https://www.instagram.com/reel/DZ7gr6DuWG9/" target="_blank" rel="noopener" class="ig-link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Outlet shopping video</a></p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Premium+Outlets" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food sight city">
-      <h3>🎰 Hard Rock Casino Cincinnati</h3>
+      <h3>Hard Rock Casino Cincinnati</h3>
       <p>The food inside is pretty good. Take the 71X downtown on a day off and check out the atmosphere. You have to be 21 for the gaming floor, so bring your passport.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Hard+Rock+Casino+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="shop city weed">
-      <h3>🌿 Ascend Cannabis Dispensary</h3>
+      <h3>Ascend Cannabis Dispensary</h3>
       <p>Right next to the casino! Recreational cannabis is legal in Ohio, so you can take a look when you're downtown. <b>You must be 21 or older to buy, so bring your passport.</b> Keep in mind it's still illegal under US federal law, which is what governs your visa.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Ascend+Cannabis+Dispensary+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food sight local city">
-      <h3>🍗 Findlay Market</h3>
+      <h3>Findlay Market</h3>
       <p>In the Over-the-Rhine (OTR) neighborhood downtown, Ohio's oldest public market. Busy on weekends, with lots of local food and snack stands.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Findlay+Market+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🌉 Roebling Suspension Bridge</h3>
+      <h3>Roebling Suspension Bridge</h3>
       <p>Walk across the bridge to Kentucky, then stroll along Smale Riverfront Park and take in the skyline.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Roebling+Suspension+Bridge+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🖼️ Cincinnati Art Museum</h3>
+      <h3>Cincinnati Art Museum</h3>
       <p>Free entry to the permanent collection, with air conditioning and quiet. Walk around Eden Park next door while you're there.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Cincinnati+Art+Museum" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍦 Jeni's Splendid Ice Creams</h3>
+      <h3>Jeni's Splendid Ice Creams</h3>
       <p>A well-known ice cream chain, and really good.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Jeni's+Splendid+Ice+Creams" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="sight city">
-      <h3>🦋 Krohn Conservatory</h3>
+      <h3>Krohn Conservatory</h3>
       <p>A butterfly exhibit and beautiful plant displays.</p>
       <a href="https://maps.app.goo.gl/x96fpiitNFNFcz7W7" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🏃 Activate</h3>
+      <h3>Activate</h3>
       <p>A really fun indoor game arena. Great for burning off energy with friends on a day off.</p>
       <a href="https://www.google.com/maps/search/?api=1&query=Activate+Cincinnati" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥘 KTOWN BBQ & HOTPOT</h3>
+      <h3>KTOWN BBQ & HOTPOT</h3>
       <p>If you're craving hotpot, this one is better than the other hotpot places around here.</p>
       <a href="https://maps.app.goo.gl/EDpEy6Jtr6ThBVS87" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥐 Boosalis Baking</h3>
+      <h3>Boosalis Baking</h3>
       <p>A bakery with great croissants.</p>
       <a href="https://maps.app.goo.gl/iJ8xFAJac2SY23a99" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍜 Pho Kimmy</h3>
+      <h3>Pho Kimmy</h3>
       <p>Good Vietnamese pho.</p>
       <a href="https://maps.app.goo.gl/Jb8X2Tp1NtWR4eJh8" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🌮 Acapulco Mexican Restaurant</h3>
+      <h3>Acapulco Mexican Restaurant</h3>
       <p>A highly rated Mexican restaurant.</p>
       <a href="https://maps.app.goo.gl/9joVqjERA8aSpCg87" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food city">
-      <h3>🍸 Wiseguy Lounge - Pleasant Ridge</h3>
+      <h3>Wiseguy Lounge - Pleasant Ridge</h3>
       <p>A bar with great drinks, and the pizza downstairs is pretty good.</p>
       <a href="https://maps.app.goo.gl/9Mtfw51m4RM95M2Z7" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food city sight">
-      <h3>🍹 Somerset Bar</h3>
+      <h3>Somerset Bar</h3>
       <p>A bar with a fantastic atmosphere.</p>
       <a href="https://maps.app.goo.gl/q3TqgVqbRpAVgqZYA" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍕 Trophy Pizza - Evendale</h3>
+      <h3>Trophy Pizza - Evendale</h3>
       <p>Really, really good pizza.</p>
       <a href="https://maps.app.goo.gl/QdQWb4bu4faciTpx6" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥟 Corner Dumpling House</h3>
+      <h3>Corner Dumpling House</h3>
       <p>If you miss Asian food, their soup dumplings (xiaolongbao) are great.</p>
       <a href="https://maps.app.goo.gl/VLiiynBEpCAxoRzPA" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🥙 Brassica at Harpers Station</h3>
+      <h3>Brassica at Harpers Station</h3>
       <p>Mediterranean food.</p>
       <a href="https://maps.app.goo.gl/8RGymtAxvsKvevAd9" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food city">
-      <h3>🍛 Adeep India</h3>
+      <h3>Adeep India</h3>
       <p>Indian curry.</p>
       <a href="https://maps.app.goo.gl/UQCNexy2yY9EkDU69" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍜 Banh Lao & Thai Cuisine</h3>
+      <h3>Banh Lao & Thai Cuisine</h3>
       <p>The dynamic wings are great, and the noodle soup is good too.</p>
       <a href="https://maps.app.goo.gl/uicFeceGtUgm1EXY8" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="local sight">
-      <h3>🕹️ Arcade Legacy Sharonville</h3>
+      <h3>Arcade Legacy Sharonville</h3>
       <p>The drinks are so-so, but there are tons of arcade games.</p>
       <a href="https://maps.app.goo.gl/U3Nw755cijvbx35QA" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
 
     <div class="card place" data-c="food local">
-      <h3>🍜 Kung Fu Noodle North America</h3>
+      <h3>Kung Fu Noodle North America</h3>
       <p>Great hand-pulled noodles.</p>
       <a href="https://maps.app.goo.gl/yMQHzbJoYaRHsZNo9" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
@@ -1233,7 +1234,7 @@ footer p{margin:0.25rem 0}
   <h2>Leaving the US</h2>
   <p class="lead">Take care of these before you fly home. Check them off as you go; it's saved on this device.</p>
   <div class="card">
-    <div style="display:flex;justify-content:space-between"><b>🛫 Before you fly home</b><span id="leaveCount"></span></div>
+    <div style="display:flex;justify-content:space-between"><b>Before you fly home</b><span id="leaveCount"></span></div>
     <div class="progress"><div id="leaveBar"></div></div>
     <div id="leaveList"></div>
   </div>
@@ -1252,10 +1253,10 @@ footer p{margin:0.25rem 0}
     <p style="margin-top:0.75rem"><a href="https://www.dssass.com/">← Back to DSSASS home</a></p>
 </footer>
 
-<button class="fab" id="fab" aria-label="View survival achievements">🏅 <span id="fabCount">0</span></button>
+<button class="fab" id="fab" aria-label="View survival achievements"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 6 4-6M12 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 12v6"/></svg><span id="fabCount">0</span></button>
 <div class="sheet-bg" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet">
-    <div class="card-head"><h3 id="sheetTitle">🏅 Survival achievements</h3><button class="btn" id="sheetClose">Close</button></div>
+    <div class="card-head"><h3 id="sheetTitle">Survival achievements</h3><button class="btn" id="sheetClose">Close</button></div>
     <p class="note" style="margin-top:0">Unlock them by poking around the guide. Progress is saved on this device.</p>
     <div class="ach-grid" id="achGrid"></div>
     <div style="margin-top:0.875rem;text-align:right"><button class="btn" id="achReset">Reset achievements</button></div>
@@ -1976,7 +1977,7 @@ $('#cWeekend').onclick = () => setCrowd(true);
 setCrowd(false);
 
 // ===== fun =====
-let fav = store.get('ki-fav', []), funFilter = 'all';
+let fav = store.get('ki-fav', []).map(n => String(n).replace(/^[^\p{L}\p{N}]+/u, '')), funFilter = 'all';
 const funPlaces = $$('#fun .place');
 funPlaces.forEach(p => {
   const n = $('h3', p).textContent.trim(); p._name = n;
