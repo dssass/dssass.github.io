@@ -5107,22 +5107,11 @@ sheetBody.addEventListener('submit', async e => {
   acCancel();
   const v = e.target.elements.q.value.trim();
   if (!v || !cur()) return;
-  const low = v.toLowerCase();
-  
-  // 先找資料庫
-  const hit = Object.keys(PLACES).find(id => {
-    const p = PLACES[id];
-    return [p.name, p.title].filter(Boolean).some(x => x.toLowerCase().includes(low) || low.includes(shortName(x).toLowerCase()));
-  });
-  
+
+  // 名稱完全一樣，或只對到一個內建景點，才直接用內建的；打「富士山旁的餐廳」不會變成加入富士山
+  const found = builtinMatches(v).filter(x => x.rank < 3);
   const day = cur();
-  if (hit) {
-    if (day.stops.some(s => s.pid === hit)) { toast('這個景點已經在這天了'); return; }
-    day.stops.push(placeToStop(hit));
-    save(); render({ keepScroll: true });
-    toast(`已加入 · ${PLACES[hit].title || PLACES[hit].name}`);
-    return;
-  }
+  if (found.length && (found[0].rank === 0 || found.length === 1)) { addBuiltin(found[0].id); return; }
 
   // 找不到庫裡的，直接建一個全球自定義點
   const stop = { name: v, note: '', time: '', q: v, dur: 120 };
@@ -5140,6 +5129,32 @@ sheetBody.addEventListener('submit', async e => {
   const input = $('#quickAdd input');
   if (input) input.focus();
 });
+
+// 打字時對內建景點名稱：0 完全一樣、1 開頭一樣、2 名稱裡有、3 城市或國家；目的地國家的排前面，再看是不是必去
+function builtinMatches(v) {
+  const norm = x => String(x || '').toLowerCase().replace(/[\s·・]+/g, '');
+  const q = norm(v);
+  if (!q) return [];
+  const out = [];
+  for (const [id, p] of Object.entries(PLACES)) {
+    const names = [p.title, p.name].filter(Boolean);
+    const full = names.flatMap(x => [norm(x), norm(shortName(x))]);
+    const where = [...(p.city || []).filter(c => CITIES[c]).flatMap(c => [CITIES[c].name, CITIES[c].en]), ...p.cc.flatMap(c => [COUNTRIES[c].name, COUNTRIES[c].en])].map(norm);
+    const rank = full.includes(q) ? 0 : where.includes(q) ? 3 : full.some(x => x.startsWith(q)) ? 1
+      : (full.some(x => x.includes(q)) || placeAndName(p, q)) ? 2 : where.some(x => x.startsWith(q)) ? 3 : 9;
+    if (rank < 9) out.push({ id, rank, far: p.cc.some(c => state.cc.includes(c)) ? 0 : 1, star: p.star ? 0 : 1 });
+  }
+  const group = r => r === 0 ? 0 : r < 3 ? 1 : 2;
+  return out.sort((a, b) => group(a.rank) - group(b.rank) || a.far - b.far || a.rank - b.rank || a.star - b.star);
+}
+function addBuiltin(id) {
+  const day = cur();
+  if (!day) return;
+  if (day.stops.some(s => s.pid === id)) { toast('這個景點已經在這天了'); return; }
+  day.stops.push(placeToStop(id));
+  save(); render({ keepScroll: true });
+  toast(`已加入 · ${PLACES[id].title || PLACES[id].name}`);
+}
 
 async function nominatim(q, cc) {
   try {
@@ -5173,8 +5188,8 @@ async function geocode(q) {
 }
 
 // =====================================================
-//  搜尋地點：Google 自動完成建議清單（Places API New）
-//  打字時跳出建議，點一下就用 Google 的精確座標加入這天
+//  搜尋地點：打字時先列內建景點，Google 能用時再接上自動完成建議（Places API New）
+//  點一下就加入這天
 // =====================================================
 let placesOK = false;
 let acToken = null, acTimer = 0, acSeq = 0, acItems = [], acIndex = -1;
@@ -5205,12 +5220,29 @@ function acRender(preds) {
   if (!l || !i) return;
   acItems = preds; acIndex = -1;
   if (!preds.length) { acClose(); return; }
-  l.innerHTML = preds.map((p, k) => `<li role="option" id="ac${k}" data-ac="${k}" aria-selected="false">
-      <span aria-hidden="true">${ICO.pin}</span>
-      <div><b>${esc(p.mainText ? p.mainText.text : p.text.text)}</b>${p.secondaryText ? `<small>${esc(p.secondaryText.text)}</small>` : ''}</div>
-    </li>`).join('') + '<li class="pw" aria-hidden="true">Powered by Google</li>';
+  l.innerHTML = preds.map((p, k) => {
+    const b = p.pid && PLACES[p.pid];
+    const main = b ? b.title || b.name : p.mainText ? p.mainText.text : p.text.text;
+    const sub = b ? [(b.city || []).filter(c => CITIES[c]).map(c => CITIES[c].name.replace(/（.*/, ''))[0], b.cc.map(c => COUNTRIES[c].name).join('、')].filter((x, n, a) => x && a.indexOf(x) === n).join(' · ')
+      + (cur() && cur().stops.some(s => s.pid === p.pid) ? ' · 已在這天' : '') : p.secondaryText ? p.secondaryText.text : '';
+    return `<li role="option" id="ac${k}" data-ac="${k}" aria-selected="false">
+      <span aria-hidden="true">${ICO[b && b.star ? 'star' : 'pin']}</span>
+      <div><b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+    </li>`;
+  }).join('') + (preds.some(p => !p.pid) ? '<li class="pw" aria-hidden="true">Powered by Google</li>' : '');
   l.hidden = false;
   i.setAttribute('aria-expanded', 'true');
+  acPlace(l, i);
+}
+// 清單放在輸入框上面；上面不夠高就先往下捲出空間，還是不夠才改放下面，第一個建議才不會被蓋住
+function acPlace(l, i) {
+  l.style.cssText = '';
+  const top = sheetBody.getBoundingClientRect().top + 10;
+  const need = Math.min(l.scrollHeight + 6, 290);
+  let room = i.getBoundingClientRect().top - 8 - top;
+  if (room < need) { sheetBody.scrollTop -= need - room; room = i.getBoundingClientRect().top - 8 - top; }
+  if (room >= Math.min(need, 170)) l.style.maxHeight = Math.min(290, room) + 'px';
+  else { l.style.bottom = 'auto'; l.style.top = 'calc(100% + 10px)'; }
 }
 function acHighlight(k) {
   acIndex = k;
@@ -5229,14 +5261,16 @@ function acQueue(v) {
   v = v.trim();
   const seq = ++acSeq;
   if (!v || (v.length < 2 && !/[㐀-鿿぀-ヿ가-힯]/.test(v))) { acClose(); return; }
+  const own = builtinMatches(v).slice(0, placesOK ? 3 : 5).map(x => ({ pid: x.id }));
+  acRender(own);
+  if (!placesOK) return;
   acTimer = setTimeout(async () => {
     try {
       const preds = await acFetch(v);
-      if (seq === acSeq) acRender(preds);
+      if (seq === acSeq) acRender(own.concat(preds));
     } catch (err) {
       console.warn('Google 自動完成失敗（Places API (New) 有開啟嗎？）', err);
       placesOK = false;           // 之後直接用 OpenStreetMap，不再一直報錯
-      acClose();
     }
   }, 250);
 }
@@ -5245,6 +5279,7 @@ async function acPick(k) {
   const pred = acItems[k], day = cur();
   if (!pred || !day) return;
   acCancel();
+  if (pred.pid) { addBuiltin(pred.pid); return; }
   try {
     const place = pred.toPlace();
     await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] });
@@ -5337,10 +5372,10 @@ async function refineExtras() {
 // 事件都掛在 sheetBody 上（搜尋框每次重畫都會重建）
 const isAcInput = t => t && t.matches && t.matches('#quickAdd input[name="q"]');
 sheetBody.addEventListener('input', e => {
-  if (isAcInput(e.target) && placesOK && !e.isComposing) acQueue(e.target.value);
+  if (isAcInput(e.target) && !e.isComposing) acQueue(e.target.value);
 });
 sheetBody.addEventListener('compositionend', e => {   // 注音、倉頡等輸入法選完字才搜尋
-  if (isAcInput(e.target) && placesOK) acQueue(e.target.value);
+  if (isAcInput(e.target)) acQueue(e.target.value);
 });
 sheetBody.addEventListener('keydown', e => {
   if (!isAcInput(e.target) || !acItems.length || e.isComposing) return;
@@ -5852,8 +5887,8 @@ function matchesSearch(p) {
   return hay.includes(ui.search.toLowerCase()) || placeAndName(p);
 }
 // 「城市或國家＋景點」連著打也找得到，例如「巴黎鐵塔」「日本富士山」
-function placeAndName(p) {
-  const q = ui.search.toLowerCase().replace(/\s+/g, '');
+function placeAndName(p, text = ui.search) {
+  const q = text.toLowerCase().replace(/\s+/g, '');
   return [...p.cc.map(c => COUNTRIES[c].name), ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name.replace(/（.*/, '') : '')]
     .some(n => n && q.length > n.length + 1 && q.startsWith(n) && String(p.title || p.name).includes(q.slice(n.length)));
 }
