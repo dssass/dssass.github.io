@@ -28,6 +28,7 @@ function quiz(box, q, after) {
 }
 LIST.forEach(([id], n) => {
   const sec = $(id);
+  if (X.at[id]) sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="at"><a href="#system">${X.at[id]}</a></p>`);
   if (ASK[id]) {
     const d = document.createElement('div'); d.className = 'ask';
     d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
@@ -58,7 +59,7 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
 });
 
 /* ---------- 首頁走勢 ---------- */
-const TELL = [4,8,9,11,15,18].map((n, i) => [n, X.tell[i]]);
+const TELL = [4,5,7,8,9,10,12].map((n, i) => [n, X.tell[i]]);
 let step = TELL.length - 1;
 const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = TELL[step][1]; $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
 $('heroNext').onclick = () => { step = (step + 1) % TELL.length; hero(); };
@@ -97,6 +98,29 @@ fields('rrIn', [['en',100],['sl',97],['tp',109]].map((d, i) => [d[0], U.rr[i], d
   say(k < 1 ? U.rsay[2] : U.rwin(k.toFixed(2), Math.round(100 / (1 + k))));
 });
 
+// 方向：比較兩根已收盤的大 K 線
+fields('bsIn', [['bh1',120],['bl1',100],['bh2',124],['bl2',108],['bc2',116]].map((d, i) => [d[0], U.bs[i], d[1]]), 'bias', () => {
+  const [h1, l1, h2, l2, c2] = ['bh1','bl1','bh2','bl2','bc2'].map(val), say = n => $('bsSay').textContent = U.bsay[n]; out('bsOut', []);
+  if (![h1, l1, h2, l2, c2].every(Number.isFinite)) return say(0);
+  if (h1 <= l1 || h2 <= l2 || c2 > h2 || c2 < l2) return say(1);
+  const up = h2 > h1, dn = l2 < l1, k = c2 > h1 ? 5 : c2 < l1 ? 6 : up && dn ? 2 : up ? 3 : dn ? 4 : 7;
+  const bull = k === 4 || k === 5, bear = k === 3 || k === 6;
+  out('bsOut', [[U.bout[0], bull ? U.bout[1] : bear ? U.bout[2] : U.bout[3]], ...(bull || bear ? [[U.bout[4], num(bull ? h2 : l2)]] : []), ...(k === 3 || k === 4 ? [[U.bout[5], num(k === 3 ? h2 : l2)]] : [])]);
+  say(k);
+});
+
+/* ---------- 進場檢查器 ---------- */
+let ck = { r: 0, v: [], ...store.get('check', {}) };
+const check = () => { const C = U.ck, n = C.steps.length;
+  $('ckR').innerHTML = C.routes.map((r, i) => `<button aria-pressed="${ck.r === i}" data-r="${i}">${r}</button>`).join('');
+  $('ckL').innerHTML = C.steps.map((s, i) => `<label><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
+  const at = C.steps.findIndex((_, i) => !ck.v[i]), skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
+  $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('check', ck); };
+$('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[2] = ck.v[3] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
+$('ckL').onchange = e => { const i = +e.target.dataset.i; ck.v[i] = e.target.checked; check(); $('ckL').querySelectorAll('input')[i].focus(); };
+$('ckX').onclick = () => { ck.v = []; check(); };
+check();
+
 /* ---------- 練習場 ---------- */
 const PR = [
   { p: [95,64,74,62.5,72,56,69,60,76], cut: 7, box: [{a:1,b:4,hi:72,lo:64}], line: [{v:72,a:1,b:8,t:'72'},{v:64,a:1,b:8,t:'64'},{v:56,a:5,b:8,t:'56',m:1}], ok: 0 },
@@ -107,6 +131,10 @@ const PR = [
   { p: [90,40,70,48,76,56,75,65.5,73,57,74], cut: 7, box: [{a:4,b:10,hi:75,lo:56}], line: [{v:65.5,a:4,b:10,t:'中軸',m:1}], mark: [{i:1,t:'一買'},{i:3,t:'二買'}], ok: 1 },
   { p: [90,40,70,48,76,56,75,55,80], cut: 7, box: [{a:4,b:7,hi:75,lo:56}], line: [{v:75,a:4,b:8,t:'75'},{v:56,a:4,b:8,t:'56'}], mark: [{i:1,t:'一買'},{i:3,t:'二買'}], ok: 1 },
   { p: [100,74,84,46,66,58,70,38], cut: 6, hot: [[0,1],[2,3]], line: [{v:46,a:3,b:7,t:'前低 46',m:1}], ok: 0 },
+  { p: [60,90,70,100,78,104,84,70], cut: 5, line: [{v:100,a:3,b:7,t:'100'}], end: [5,98], ok: 1 },
+  { p: [300,215,262,222,258,190,228,180,240,196,262,244,300], cut: 9, box: [{a:1,b:4,hi:258,lo:222}], line: [{v:258,a:4,b:12,t:'258'},{v:180,a:7,b:12,t:'180',m:1}], ok: 0 },
+  { p: [100,60,84,68,92,70,80], cut: 3, ok: 1 },
+  { p: [120,205,165,200,170,280,222,330], cut: 6, box: [{a:1,b:4,hi:200,lo:170}], line: [{v:200,a:4,b:7,t:'ZG 200'},{v:280,a:5,b:7,t:'280',m:1}], ok: 1 },
 ];
 PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
 let pi = 0; const ans = {};
