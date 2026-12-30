@@ -63,6 +63,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
 const ICON = ['<path class="g" d="M32 5v30"/><rect class="gf" x="26" y="12" width="12" height="15"/>','<path class="g" d="M16 16v18M32 5v20M48 16v18"/><rect class="gf" x="12" y="20" width="8" height="10"/><rect class="gf" x="28" y="9" width="8" height="11"/><rect class="gf" x="44" y="20" width="8" height="10"/>','<path d="M12 34 52 6"/>','<path d="M6 35 22 17l9 9L56 5"/>','<rect class="z" x="14" y="13" width="36" height="14"/><path d="M4 36 16 11l10 18 10-18 10 18L60 5"/>','<rect class="z" x="8" y="23" width="20" height="11"/><rect class="z" x="36" y="7" width="20" height="11"/><path d="M4 38l8-16 7 13 7-13 12-16 7 13 7-13 6-2"/>','<path d="M6 4 24 27l10-11 12 19 12-9"/><path class="h" d="M6 4 24 27M34 16l12 19"/>','<path d="M4 6 18 34l10-14 8 9L48 8l6 7 6-9"/><circle cx="18" cy="34" r="4"/><circle cx="36" cy="29" r="4"/><circle cx="54" cy="15" r="4"/>','<path d="M8 20h48"/><circle cx="8" cy="20" r="5"/><circle cx="24" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="56" cy="20" r="5"/>'];
 $('path').innerHTML = X.path.map((p, i) => `<li><a href="#${p[0]}"><svg viewBox="0 0 64 40" aria-hidden="true">${ICON[i]}</svg><span><b>${p[1]}</b>${p[2]}</span></a></li>`).join('');
 
+/* ---------- 畫出來的例子 ---------- */
+const KIND = { '等': 'w', '算': 'w', '買': 'b', '賣': 's' };
+$('exs').innerHTML = X.exs.map(([pic, title, res, steps, name, to, lead = '這種叫']) => `<figure class="fig ex" data-p="${pic}"><figcaption><div class="exh"><h3>${title}</h3><b class="res-${res === '賺' ? 'g' : res === '不做' ? 'n' : 'l'}">${res}</b></div><ol>${steps.map(([k, t]) => `<li><i class="${KIND[k]}">${k}</i>${t}</li>`).join('')}</ol><a href="#${to}">${lead}「${name}」</a></figcaption></figure>`).join('');
+
 /* ---------- 圖 ---------- */
 const redraw = new Map();
 const ro = new ResizeObserver(es => es.forEach(e => redraw.get(e.target)?.()));
@@ -90,7 +94,7 @@ document.querySelectorAll('.fig[data-r]').forEach(fig => {
 // 流程、週期這類不是走勢的圖，資料在 pics.js
 document.querySelectorAll('.fig[data-p]').forEach(fig => {
   const cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent); fig.prepend(svg);
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', fig.querySelector('h3')?.textContent || cap.textContent); fig.prepend(svg);
   watch(svg, () => drawPic(svg, PIC[fig.dataset.p]));
 });
 
@@ -219,7 +223,7 @@ document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySel
 
 /* ---------- 標出名詞 ---------- */
 requestAnimationFrame(() => requestAnimationFrame(() => { // 等圖畫好，才讀得到圖上的字
-  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'demo', 'named', 'map', 'basic', 'words'].includes(sec.id)) return;
+  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'demo', 'examples', 'named', 'map', 'basic', 'words'].includes(sec.id)) return;
     const used = usedIn(sec);
     sec.querySelectorAll('.what dd').forEach(d => link(d, used));
     sec.querySelectorAll('.fig,.tool').forEach(f => { const tool = f.matches('.tool'), cap = tool ? null : f.querySelector('figcaption span') || f.querySelector('figcaption');

@@ -97,6 +97,33 @@ const PIC = {
     [[['方向', 'Direction'], ['兩派都偏多', 'Both lean up']], [['誰喊進場', 'Trigger'], ['結構派，三買', 'Structure, Buy 3']], [['進場', 'Entry'], ['2,006.9', '2,006.9']], [['止損', 'Stop'], ['1,972.4', '1,972.4']], [['第一目標', 'First target'], ['2,069.9', '2,069.9']], [['淨 R', 'Net R'], ['1.7', '1.7']], [['結果', 'Result'], ['−1R，有照規則做', '−1R, rules followed']]].forEach(([k, v], i) => { const y = 14 + i * 41.4;
       if (i) g.line(x, y, x + w, y, 'var(--grid)', '', 1.5); g.text(x + 14, y + 27, k, 'm', 'start'); g.text(x + (g.en ? 112 : 100), y + 27, v, i === 6 ? 'k' : 'b', 'start'); }); } },
 };
+// 畫出來的進出場例子：p 轉折價；box 來回的區塊；buy/out [位置,價]；stop/goal 價；綠色是看對賺的、紅色是看錯賠的；no 表示不做
+const trade = o => ({ h: () => 278, draw(g) {
+  const p = o.p, n = p.length, R = 62, T = 40, B = 238, lo = Math.min(...p, o.stop ?? 1e9), hi = Math.max(...p, o.goal ?? 0), L = 16;
+  const at = i => i + Math.max(0, i - n + 2) * 1.4, x = i => L + at(i) * (g.W - L - R - 6) / at(n - 1), y = v => T + (hi - v) / (hi - lo) * (B - T), end = x(n - 1);
+  const put = (tx, ty, t, c, a = 'middle') => { const w = tw(t, 16); g.text(a === 'middle' ? Math.max(w / 2 + 4, Math.min(g.W - w / 2 - 4, tx)) : tx, ty, [t], c, a); };
+  if (o.box) g.rect(x(o.box[0]), y(o.box[2]), x(o.box[1]) - x(o.box[0]), y(o.box[3]) - y(o.box[2]), 'var(--box)', 'var(--boxl)');
+  if (o.buy) { const [i, v] = o.buy, X = x(i), w = (o.out ? x(o.out[0]) : end) - X, area = (a, b, c) => g.rect(X, Math.min(y(a), y(b)), w, Math.abs(y(a) - y(b)), `color-mix(in srgb,${c} 24%,transparent)`, c);
+    area(v, o.goal, 'var(--up)'); area(v, o.stop, 'var(--dn)');
+    for (const [q, t] of [[o.goal, '目標價'], [o.stop, '認錯價']]) { g.line(X, y(q), end + 4, y(q), 'var(--mute)', '2 5'); g.text(end + 8, y(q) + 5, [t], 'm', 'start'); } }
+  if (o.line) g.line(x(o.line[1]), y(o.line[0]), x(o.line[2]), y(o.line[0]), 'var(--ink)', '7 4');
+  g.poly(p.map((v, i) => [x(i), y(v)]), 'var(--ink)', 2.8);
+  for (const [i, t, side] of o.say || []) { const low = side ? side > 0 : (p[i - 1] ?? p[i + 1]) > p[i]; g.dot(x(i), y(p[i])); put(x(i), y(p[i]) + (low ? 27 : -15), t, 'k'); }
+  const spot = (q, t) => { g.dot(x(q[0]), y(q[1])); put(x(q[0]) - 13, y(q[1]) + 5, t, 'k', 'end'); };
+  if (o.buy) spot(o.buy, o.short ? '先賣' : o.no ? '想買' : '買'); if (o.out) spot(o.out, o.short ? '買回來' : '賣');
+} });
+const UPS = { p: [100,160,120,158,122,240,172,192,176,250], box: [1,4,158,122], buy: [8.24,194], out: [8.86,240], stop: 170, goal: 240, say: [[5,'衝出去'],[6,'守住了']] };
+Object.assign(PIC, {
+  x1: trade(UPS),
+  x2: trade({ ...UPS, short: 1, p: UPS.p.map(v => 340 - v), box: [1,4,218,182], buy: [8.24,146], out: [8.86,100], stop: 170, goal: 100, say: [[5,'跌出去'],[6,'彈不回去']] }),
+  x3: trade({ p: [270,175,215,140,255,165,196,178,262], buy: [7.24,198], out: [7.92,255], stop: 163, goal: 255, say: [[3,'跌不動了'],[5,'沒再破底']] }),
+  x4: trade({ p: [220,150,188,138,192,168,232], line: [150,.6,4.2], buy: [5,168], out: [5.81,220], stop: 136, goal: 220, say: [[3,'跌破又拉回']] }),
+  x5: trade({ p: [258,110,200,135,198,155,199,168,270], line: [200,1.6,7.4], buy: [7.34,203], out: [7.88,258], stop: 166, goal: 258, say: [[2,'一'],[4,'二'],[6,'三']] }),
+  x6: trade({ p: [255,130,180,133,262], line: [180,1.5,3.5], buy: [3.39,183], out: [3.95,255], stop: 128, goal: 255, say: [[1,'第一隻腳'],[3,'第二隻腳']] }),
+  x7: trade({ p: [100,160,120,158,122,240,172,192,176,206,150], box: [1,4,158,122], buy: [8.6,194], out: [9.64,170], stop: 170, goal: 240, say: [[5,'衝出去']] }),
+  x8: trade({ no: 1, p: [100,160,120,158,122,220,138,170,118], box: [1,4,158,122], say: [[5,'衝出去'],[6,'掉回裡面']] }),
+  x9: trade({ no: 1, p: [100,160,120,158,122,212,168,204,172,210,184], box: [1,4,158,122], buy: [8.9,206], stop: 166, goal: 212, say: [[5,'衝出去']] }),
+});
 function drawPic(svg, P) {
   const W = svg.clientWidth; if (!W) return;
   const en = LANG === 'en', H = P.h(W); let s = '';

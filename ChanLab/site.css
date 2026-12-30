@@ -171,3 +171,11 @@ html[lang=en] .what div{grid-template-columns:6.6em minmax(0,1fr)}
 .pairs{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
 .pairs li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.pairs .chip{font-weight:700;min-height:44px}
 @media(max-width:640px){.walk .tell p{min-height:6.7em}}
+/* 畫出來的例子 */
+.ex figcaption{display:block;flex:1}.figs.exs svg{margin:0}
+.exh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 8px}.exh h3{margin:0;font-size:21px}
+.exh b{flex:none;padding:2px 12px;border-radius:6px;font-size:15px;color:var(--bg);background:var(--up)}.exh .res-l{background:var(--dn)}.exh .res-n{background:var(--mute)}
+.ex ol{list-style:none;padding:0;margin:0 0 6px}.ex li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;margin:7px 0;align-items:start;line-height:1.6}
+.ex i{font-style:normal;font-weight:700;font-size:15px;width:30px;height:30px;line-height:27px;text-align:center;border-radius:50%;border:1.5px solid var(--edge)}
+.ex .b{background:var(--btn);border-color:var(--btn);color:var(--bg)}.ex .s{background:var(--hl);border-color:var(--hl);color:#12201f}
+.ex figcaption a{display:inline-flex;align-items:center;min-height:44px;font-size:15.5px}
