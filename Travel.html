@@ -121,6 +121,11 @@ a { color: inherit; }
 .sp-dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes spDot { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
 
+/* 已經有行程的人：同一段動畫寫快一點，不用每次等 */
+.splash.quick .sp-word text { animation-duration: .8s, .2s; animation-delay: .05s, .75s; }
+.splash.quick .sp-pencil { animation-duration: .8s, .2s; animation-delay: .05s, .85s; }
+.splash.quick.out { transition-duration: .25s; }
+
 /* ---------- App shell ---------- */
 .app { height: 100%; display: flex; flex-direction: column; }
 
@@ -1254,6 +1259,7 @@ body, .picker, .modal, .tipbox, .splash {
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
+  <script>try { if (localStorage.getItem('global_trip_v1')) document.getElementById('splash').classList.add('quick'); } catch (e) {}</script>
   <svg class="sp-bg" width="100%" height="100%" focusable="false">
     <defs>
       <filter id="spWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
@@ -6675,8 +6681,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tipBox.hi
 // =====================================================
 //  啟動
 // =====================================================
-// 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒
+// 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒。
+// 已經有行程的人看快版：約 1.1 秒寫完，最多等 2.4 秒
 let splashOn = !!$('#splash'), mapReady = false;
+const [SPLASH_MIN, SPLASH_MAX] = splashOn && $('#splash').classList.contains('quick') ? [1100, 2400] : [3400, 4800];
 const splashT0 = performance.now();
 function hideSplash() {
   if (!splashOn) return;
@@ -6687,11 +6695,11 @@ function hideSplash() {
 }
 function trySplash() {
   const t = performance.now() - splashT0;
-  if (t < 3400) { setTimeout(trySplash, 3400 - t); return; }
+  if (t < SPLASH_MIN) { setTimeout(trySplash, SPLASH_MIN - t); return; }
   if (mapReady || !GMAPS_KEY || mapWrap.classList.contains('nomap')) hideSplash();
 }
-setTimeout(trySplash, 3400);
-setTimeout(hideSplash, 4800);
+setTimeout(trySplash, SPLASH_MIN);
+setTimeout(hideSplash, SPLASH_MAX);
 
 load();
 ui.overview = !state.days.length;
