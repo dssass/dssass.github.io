@@ -41,7 +41,7 @@ function drawReal(svg, S, o = {}) {
   }
   for (const [i, v, t, below, dy = 0] of [...S.mark || [], ...(upto === n - 1 && S.after || [])]) if (i <= upto) {
     const cx = x(i), cy = y(v), no = '①②③④⑤'.indexOf(t) + 1;
-    if (no) { later.push(() => { const Y = cy + (below ? 17 : -17) + dy; s += `<circle cx="${cx}" cy="${Y}" r="9" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${cx}" y="${Y + 4.5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; }); continue; }
+    if (no) { later.push(() => { const Y = cy + (below ? 17 : -17) + dy; s += `<circle cx="${cx}" cy="${Y}" r="9" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${cx}" y="${Y + 4.5}" text-anchor="middle" style="fill:#12201f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; }); continue; }
     later.push(() => { s += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/>`; text(cx, below ? cy + 22 + dy : cy - 11 + dy, tr(t), 'k'); });
   }
   for (const [i, v, t, a = 'middle'] of S.tag || []) if (i <= upto) later.push(() => text(x(i), y(v), tr(t), 'k', a));

@@ -159,7 +159,7 @@ function drawWave(svg, S, o = {}) {
     const c = Math.round(m.i), low = (p[c - 1] ?? p[c + 1]) > p[c];
     const no = '①②③④⑤⑥⑦'.indexOf(m.t) + 1;
     s += `<circle cx="${cx}" cy="${cy}" r="${no ? 9 : 6}" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>`;
-    if (no) { s += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; continue; }
+    if (no) { s += `<text x="${cx}" y="${cy + 4.5}" text-anchor="middle" style="fill:#12201f;stroke:none;font-size:12px;font-weight:700">${no}</text>`; continue; }
     later.push(() => m.side ? text(cx + m.side * 11, cy + 5, say(m.t), 'k', m.side > 0 ? 'start' : 'end') : text(cx, low ? cy + 25 : cy - 13, say(m.t), 'k'));
   }
   later.forEach(fn => fn());

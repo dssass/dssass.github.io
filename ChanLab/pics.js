@@ -77,7 +77,7 @@ function drawPic(svg, P) {
     arrow: (a, b, c, d) => { const t = Math.atan2(d - b, c - a), q = k => `${c - 7 * Math.cos(t + k)} ${d - 7 * Math.sin(t + k)}`; s += `<path d="M${a} ${b}L${c} ${d}M${q(.5)}L${c} ${d}L${q(-.5)}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`; },
     dot: (x, y) => { s += `<circle cx="${x}" cy="${y}" r="7" class="dot" fill="var(--hl)" stroke="var(--ink)" stroke-width="2"/>`; },
     cross: (x, y) => { s += `<path d="M${x - 6} ${y - 6}l12 12m0-12l-12 12" stroke="var(--dn)" stroke-width="3"/>`; },
-    num: (x, y, n) => { s += `<circle cx="${x}" cy="${y}" r="13" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#14161f;stroke:none;font-size:15px;font-weight:700">${'①②③④'.indexOf(n) + 1}</text>`; },
-    text: (x, y, t, c = '', a = 'middle') => { s += `<text x="${x}" y="${y}" text-anchor="${a}" class="${c === 'k' || c === 'm' ? c : ''}"${c === 'b' ? ' style="font-weight:700"' : c === 'd' ? ' style="fill:#14161f;stroke:none;font-weight:700;font-size:17px"' : ''}>${esc(en ? t[1] : t[0])}</text>`; } };
+    num: (x, y, n) => { s += `<circle cx="${x}" cy="${y}" r="13" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.6"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#12201f;stroke:none;font-size:15px;font-weight:700">${'①②③④'.indexOf(n) + 1}</text>`; },
+    text: (x, y, t, c = '', a = 'middle') => { s += `<text x="${x}" y="${y}" text-anchor="${a}" class="${c === 'k' || c === 'm' ? c : ''}"${c === 'b' ? ' style="font-weight:700"' : c === 'd' ? ' style="fill:#12201f;stroke:none;font-weight:700;font-size:17px"' : ''}>${esc(en ? t[1] : t[0])}</text>`; } };
   P.draw(g); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
 }
