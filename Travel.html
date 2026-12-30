@@ -413,7 +413,7 @@ a { color: inherit; }
   background: var(--tc, #f1e6cf);
   font-size: 1.9rem;
 }
-/* 景點照片（維基百科縮圖）蓋在 emoji 上面；沒有照片就維持 emoji */
+/* 景點照片（維基百科縮圖）蓋在圖示上面；沒有照片就維持圖示 */
 .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
 .pl-img { position: relative; }
 .tnum {
@@ -535,6 +535,10 @@ a { color: inherit; }
 .star .ic, .st .ic { fill: var(--gold); color: var(--ink); }
 .star .ic { fill: #fff; margin-right: 3px; }
 .st { margin-left: 5px; }
+.thumb > .ic, .sp-img > .ic, .pl-img > .ic, .poi > .ic { margin: 0; color: var(--ink); stroke-width: 1.7; }
+.thumb > .ic, .pl-img > .ic { width: 58%; height: 58%; }
+.sp-img > .ic { width: 54%; height: 54%; }
+.poi > .ic { width: 20px; height: 20px; stroke-width: 2; }
 [data-ico] { font-style: normal; display: contents; }
 .ib[data-ico] { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 12px; background: var(--c); }
 .ib .ic { width: 20px; height: 20px; margin: 0; color: var(--ink); }
@@ -1554,7 +1558,7 @@ const PLACES = {
   angkorwat: { name: 'Angkor Wat', title: '吳哥窟', tag: '🛕 柬埔寨', cats: ['asia', 'history'], star: true, desc: '世界上最大的宗教建築群，被叢林吞噬的古老高棉帝國遺跡。', q: 'Angkor Wat, Cambodia' },
   burjkhalifa: { name: 'Burj Khalifa', title: '哈里發塔', tag: '🏙️ 阿聯酋', cats: ['asia'], star: true, desc: '目前世界第一高樓，高達828公尺，位於杜拜，展現了極致的現代工程奇蹟。', q: 'Burj Khalifa, Dubai' },
   marinabay: { name: 'Marina Bay Sands', title: '濱海灣金沙酒店', tag: '🏨 新加坡', cats: ['asia'], desc: '由三座大樓托起巨大船型無邊際泳池的奢華酒店，新加坡的天際線代表。', q: 'Marina Bay Sands, Singapore' },
-  halongbay: { name: 'Ha Long Bay', title: '下龍灣', tag: '⛰️ 越南', cats: ['asia', 'nature'], desc: '數千座石灰岩島嶼矗立在翠綠的海水中，宛如海上桂林。', q: 'Ha Long Bay, Vietnam', noRoute: '⛴️ 需搭乘遊船' },
+  halongbay: { name: 'Ha Long Bay', title: '下龍灣', tag: '⛰️ 越南', cats: ['asia', 'nature'], desc: '數千座石灰岩島嶼矗立在翠綠的海水中，宛如海上桂林。', q: 'Ha Long Bay, Vietnam', noRoute: '需搭乘遊船' },
 
   // Europe
   eiffel: { name: 'Eiffel Tower', title: '艾菲爾鐵塔', tag: '🗼 法國', cats: ['europe'], star: true, desc: '巴黎的象徵，也是全世界最多人付費參觀的紀念建築。', q: 'Eiffel Tower, Paris, France' },
@@ -1572,7 +1576,7 @@ const PLACES = {
   grandcanyon: { name: 'Grand Canyon', title: '大峽谷', tag: '🏜️ 美國', cats: ['americas', 'nature'], star: true, desc: '科羅拉多河耗費數百萬年切割出的深邃峽谷，大自然最壯闊的畫布。', q: 'Grand Canyon Visitor Center, AZ' },
   timessquare: { name: 'Times Square', title: '時代廣場', tag: '🏙️ 美國', cats: ['americas'], desc: '紐約的十字路口，被巨型霓虹燈與百老匯劇院環繞的不夜城。', q: 'Times Square, New York, NY' },
   chichenitza: { name: 'Chichen Itza', title: '奇琴伊察', tag: '🛕 墨西哥', cats: ['americas', 'history'], desc: '馬雅文明最著名的遺跡，包含庫庫爾坎金字塔。', q: 'Chichen Itza, Mexico' },
-  machupicchu: { name: 'Machu Picchu', title: '馬丘比丘', tag: '⛰️ 秘魯', cats: ['americas', 'history'], star: true, desc: '失落的印加城市，隱藏於安地斯山脈的高處，是南美洲最具代表性的遺跡。', q: 'Machu Picchu, Peru', noRoute: '🚂 需搭乘高山火車' },
+  machupicchu: { name: 'Machu Picchu', title: '馬丘比丘', tag: '⛰️ 秘魯', cats: ['americas', 'history'], star: true, desc: '失落的印加城市，隱藏於安地斯山脈的高處，是南美洲最具代表性的遺跡。', q: 'Machu Picchu, Peru', noRoute: '需搭乘高山火車' },
   christredeemer: { name: 'Christ the Redeemer', title: '救世基督像', tag: '✝️ 巴西', cats: ['americas'], star: true, desc: '高聳於里約熱內盧的科科瓦多山頂，張開雙臂擁抱整座城市與海灣。', q: 'Christ the Redeemer, Rio de Janeiro, Brazil' },
   iguazu: { name: 'Iguazu Falls', title: '伊瓜蘇瀑布', tag: '💦 阿根廷/巴西', cats: ['americas', 'nature'], desc: '橫跨阿根廷與巴西的超大型瀑布群，氣勢磅礴，被列為世界新七大自然奇觀。', q: 'Iguazu Falls' },
   uyuni: { name: 'Salar de Uyuni', title: '烏尤尼鹽沼', tag: '🧂 玻利維亞', cats: ['americas', 'nature'], star: true, desc: '世界上最大的鹽湖，雨季時會形成映照天空的巨大「天空之鏡」。', q: 'Salar de Uyuni, Bolivia' },
@@ -1581,10 +1585,10 @@ const PLACES = {
   // Africa & Oceania
   pyramids: { name: 'Giza Pyramids', title: '吉薩金字塔群', tag: '🔺 埃及', cats: ['africa_oceania', 'history'], star: true, desc: '古代世界七大奇蹟中唯一僅存的建築，見證了古埃及法老的無上權力。', q: 'Giza Necropolis, Egypt' },
   tablemountain: { name: 'Table Mountain', title: '桌山', tag: '⛰️ 南非', cats: ['africa_oceania', 'nature'], desc: '開普敦的地標，山頂平坦如桌，常有雲瀑覆蓋，可搭乘纜車登頂俯瞰好望角。', q: 'Table Mountain, Cape Town' },
-  serengeti: { name: 'Serengeti National Park', title: '塞倫蓋提國家公園', tag: '🦁 坦尚尼亞', cats: ['africa_oceania', 'nature'], star: true, desc: '非洲最具代表性的野生動物保護區，見證百萬牛羚與斑馬的動物大遷徙。', q: 'Serengeti National Park, Tanzania', noRoute: '🚙 需搭乘 Safari 吉普車' },
+  serengeti: { name: 'Serengeti National Park', title: '塞倫蓋提國家公園', tag: '🦁 坦尚尼亞', cats: ['africa_oceania', 'nature'], star: true, desc: '非洲最具代表性的野生動物保護區，見證百萬牛羚與斑馬的動物大遷徙。', q: 'Serengeti National Park, Tanzania', noRoute: '需搭乘 Safari 吉普車' },
   victoriafalls: { name: 'Victoria Falls', title: '維多利亞瀑布', tag: '💦 尚比亞/辛巴威', cats: ['africa_oceania', 'nature'], desc: '非洲最大的瀑布，水霧高達數百公尺，當地人稱為「聲若雷鳴的雨煙」。', q: 'Victoria Falls' },
   sydneyopera: { name: 'Sydney Opera House', title: '雪梨歌劇院', tag: '🎵 澳洲', cats: ['africa_oceania'], star: true, desc: '帆船造型的現代建築經典，坐落於美麗的雪梨港畔。', q: 'Sydney Opera House, Australia' },
-  greatbarrier: { name: 'Great Barrier Reef', title: '大堡礁', tag: '🪸 澳洲', cats: ['africa_oceania', 'nature'], star: true, desc: '世界最大最長的珊瑚礁群，從外太空也能看見的生命體。', q: 'Great Barrier Reef, Australia', noRoute: '🛥️ 需搭乘出海遊船' },
+  greatbarrier: { name: 'Great Barrier Reef', title: '大堡礁', tag: '🪸 澳洲', cats: ['africa_oceania', 'nature'], star: true, desc: '世界最大最長的珊瑚礁群，從外太空也能看見的生命體。', q: 'Great Barrier Reef, Australia', noRoute: '需搭乘出海遊船' },
   milford: { name: 'Milford Sound', title: '米佛峽灣', tag: '🏞️ 紐西蘭', cats: ['africa_oceania', 'nature'], desc: '被冰河切割出的壯麗峽灣，懸崖峭壁與瀑布交織出魔戒般的奇幻美景。', q: 'Milford Sound, New Zealand' }
 };
 
@@ -3594,10 +3598,12 @@ function hav(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// 景點資料開頭的符號對應到哪個線條圖示；沒列到的用地點圖示
+const TAG_ICO = { '🗼': 'tower', '🗽': 'tower', '🔺': 'tower', '🍷': 'wine', '♨': 'spring', '🕌': 'mosque', '⛪': 'church', '✝': 'church', '🏘': 'town', '🚂': 'train', '🌉': 'bridge', '💦': 'fall', '🌋': 'volcano', '🧊': 'snow', '🏜': 'desert', '🧂': 'desert', '🏞': 'lake', '🏝': 'island', '🏖': 'island', '🪸': 'island', '🎢': 'wheel', '🎈': 'wheel', '🐾': 'paw', '🦁': 'paw', '🏛': 'column', '⛰': 'mount', '🏔': 'mount', '🪨': 'mount', '🛍': 'shop', '🖼': 'photo', '⛩': 'torii', '🛕': 'pagoda', '🏯': 'pagoda', '🏰': 'castle', '🏙': 'city', '🏨': 'city', '🌳': 'tree', '🌲': 'tree', '🕰': 'clock', '🎵': 'city' };
 const tagText = tag => String(tag || '').replace(/^\S+\s+/, '');   // 去掉開頭的圖示，只留地區文字
 function iconFromTag(tag) {
   const m = String(tag || '').match(/^\S+/);
-  return m ? m[0] : '🌍';
+  return ICO[TAG_ICO[m ? m[0].replace(/\uFE0F/g, '') : '']] || ICO.pin;
 }
 const placeColor = p => (p && CAT_COLOR[p.cats[0]]) || '#f1e6cf';
 const getArea = p => p.area || (p.cats.includes('nature') ? '大自然' : p.cats.includes('history') ? '歷史遺跡' : '全球地標');
@@ -3820,7 +3826,7 @@ function placeToStop(id, time) {
 }
 function routeToDay(r) {
   return {
-    title: r.emoji + ' ' + r.title,
+    title: r.title,
     tip: r.tip,
     start: r.stops[0][1] || '09:00',
     stops: r.stops.map(([id, time]) => placeToStop(id, time))
@@ -4753,6 +4759,20 @@ Object.entries({
   tree: '<path d="M12 3 6.500 10.500H9L5 16.500h14L15 10.500h2.500zM12 16.500v4.500"/>',
   camera: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11.500H4z"/><circle cx="12" cy="13" r="3.500"/>',
   bulb: '<path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM10 20.500h4"/>',
+  tower: '<path d="M12 3v4M9.800 7h4.400M10.300 7C10 13 8.500 17.500 6 21M13.700 7c.3 6 1.800 10.500 4.300 14M8.800 14h6.400M4.500 21h4M15.500 21h4M9 21c.5-2.500 5.500-2.500 6 0"/>',
+  wine: '<path d="M7.500 3.500h9c.5 5-1 9-4.500 9s-5-4-4.500-9zM12 12.500V20M8.500 20.500h7M7.500 7.500h9"/>',
+  spring: '<path d="M8 11c-1.500-2 1.500-3.500 0-6M12 11c-1.500-2 1.500-4 0-7M16 11c-1.500-2 1.500-3.500 0-6M5 13c-3 3 0 7 7 7s10-4 7-7"/>',
+  mosque: '<path d="M5.500 20.500v-7C5.500 10 9 9.500 12 6c3 3.500 6.500 4 6.500 7.500v7zM12 6V3.500M10 20.500V17a2 2 0 0 1 4 0v3.500M2.500 20.500h19"/>',
+  church: '<path d="M12 2.500v5M10 4.500h4M12 7.500l-4 4.500v8.500h8V12zM8 14l-4 2.500v4h4M16 14l4 2.500v4h-4M12 20.500V17"/>',
+  town: '<path d="M3 20.500V12l4.500-4 4.500 4v8.500zM12 13l4.500-4 4.500 4v7.500h-9M7.500 20.500V16M16.500 20.500V17"/>',
+  train: '<rect x="5.500" y="3.500" width="13" height="13.500" rx="3"/><path d="M5.500 11h13M9 14h.01M15 14h.01M8 17l-2 3.500M16 17l2 3.500"/>',
+  bridge: '<path d="M2.500 16.500h19M7 5v15M17 5v15M2.500 13C5 12 6.500 9 7 6c1.500 6 8.500 6 10 0 .5 3 2 6 4.500 7"/>',
+  fall: '<path d="M4 4h4.500v11M20 4h-4.500v11M12 4v9M4 20c1.500-1.500 2.500-1.500 4 0s2.500 1.500 4 0 2.500-1.500 4 0 2.500 1.500 4 0M12 16.500v.01"/>',
+  volcano: '<path d="M3 20.500 9 10h6l6 10.500zM9 10c1.500 2.500 2 0 3 2s2 0 3-2M12 7V3M8.500 6 7 4M15.500 6 17 4"/>',
+  snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>',
+  desert: '<path d="M2.500 19.500c5-5 8-5 11 0M10 16.500c3-3.500 7-3.500 11.500 3M2.500 19.500h19"/><circle cx="16.500" cy="7.500" r="2.800"/>',
+  lake: '<path d="M3 12.500 8.500 5l3.500 4.500L14.500 7l6.500 5.500zM4.500 16.500c2.500-1.500 5-1.500 7.500 0s5 1.500 7.500 0M7.500 20c1.500-1 3-1 4.500 0s3 1 4.500 0"/>',
+  island: '<path d="M12.500 17c-.5-4 0-7 1.500-9.500M14 7.500c-2-2.500-5-2.500-7 0 2.500-.5 4.500-.5 7 0zM14 7.500c1-3 4-3.500 6-1.500-2.500 0-4 .5-6 1.500zM14 7.500c2.500 0 4 2 4 4.500-1-2-2.500-3.500-4-4.500zM4 20.500c2-4.500 14-4.500 16 0z"/>',
   app: '<rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M12 8v5M9.500 10.500h5M11 18h2"/>'
 }).forEach(([k, d]) => { ICO[k] = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; });
 // 寫在 HTML 裡的圖示位置：<i data-ico="代號"></i>
@@ -4829,7 +4849,7 @@ function stopHTML(s, i, sch) {
       <button class="sw-del" type="button" data-act="delstop" data-i="${i}" tabindex="-1" aria-label="刪除這一站"><span>${ICO.trash}</span>刪除</button>
     </div>
     <div class="scard" data-act="focus" data-i="${i}">
-      <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : '📍'}<span class="tnum">${i + 1}</span></div>
+      <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : ICO.pin}<span class="tnum">${i + 1}</span></div>
       <div class="sinfo">
         <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtT(x.t)}</span></div>
         <div class="pills">
@@ -6228,7 +6248,7 @@ function plHTML(it) {
   ].filter(Boolean).join(' · ');
   const desc = it.desc || it.addr || '';
   return `<button class="pl" type="button" data-pk="${esc(it.key)}" aria-pressed="${wz.sel.has(it.key)}">
-    <span class="pl-img"${!it.img && it.pid ? ` data-img="${esc(it.pid)}"` : ''}>${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : imgTag(it.pid) + (it.emoji || '📍')}</span>
+    <span class="pl-img"${!it.img && it.pid ? ` data-img="${esc(it.pid)}"` : ''}>${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : imgTag(it.pid) + (it.emoji || ICO.pin)}</span>
     <span class="pl-txt">
       <strong>${esc(it.name)}</strong>
       ${desc ? `<small>${esc(desc)}</small>` : ''}
