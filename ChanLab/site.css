@@ -162,3 +162,12 @@ html[lang=en] .what div{grid-template-columns:6.6em minmax(0,1fr)}
 .path .g{stroke:var(--up)}.path .gf{fill:var(--up);stroke:var(--up)}.path .z{fill:var(--box);stroke:var(--boxl);stroke-width:1.5}.path .h{stroke:var(--hot);stroke-width:4}.path circle{fill:var(--hot);stroke:none}
 .tap{font-weight:500}
 @media(max-width:640px){.what div,html[lang=en] .what div{grid-template-columns:minmax(0,1fr)}.what dt{font-size:14px;line-height:1.6}}
+/* 開頭的流程圖與實例 */
+.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:26px 56px;align-items:center}
+.open h1{margin-bottom:14px}.open .btn{margin-top:20px}.hero svg{--up:#4ade80;--dn:#ff8f85}.hero svg text{font-size:15px}.hero svg .m{font-size:14px}
+.walk{background:var(--card);border-radius:12px;margin:18px 0 0;padding-bottom:14px}.walk svg{display:block;width:100%;--bg:var(--card);--hl:#fb923c}
+.walk .tell{padding:0 16px}.walk .tell p{font-size:18px;line-height:1.65;margin:0;min-height:5em}.walk .tell div{align-items:center}.walk .tell span{color:var(--mute);font-variant-numeric:tabular-nums}
+.src{font-size:13px;color:var(--mute);margin:10px 16px 0}
+.pairs{list-style:none;padding:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 32px}
+.pairs li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:9px 0;border-bottom:1px solid var(--line)}.pairs .chip{font-weight:700;min-height:44px}
+@media(max-width:640px){.walk .tell p{min-height:6.7em}}

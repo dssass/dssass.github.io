@@ -94,13 +94,19 @@ document.querySelectorAll('.fig[data-p]').forEach(fig => {
   watch(svg, () => drawPic(svg, PIC[fig.dataset.p]));
 });
 
-/* ---------- 首頁走勢 ---------- */
-const TELL = [4,5,6,8,9,9,9].map((n, i) => [n, X.tell[i]]);
-let step = TELL.length - 1, fresh = true;
-const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = fresh ? X.hi : TELL[step][1]; link($('heroText'), new Set()); $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
-$('heroNext').onclick = () => { fresh = false; step = (step + 1) % TELL.length; hero(); };
-$('heroBack').onclick = () => { fresh = false; step = Math.max(0, step - 1); hero(); };
-watch($('heroSvg'), hero);
+/* ---------- 開頭：流程圖與實例 ---------- */
+watch($('heroSvg'), () => drawPic($('heroSvg'), PIC.start));
+// 每一步：畫到第幾根，再加上哪些標記
+const LN = { hi: [85579, 38, 55, '目標價', 1], go: [84372, 45, 55, '這條線'], no: [83905, 45, 55, '認錯價', 1] }, DEMO = [
+  [29], [38, [], [[38, 85579, '衝出去']]], [45, [], [[45, 83905, '守住了', true]]], [46, [LN.go], [[46, 84426, '越過了']]], [46, [LN.go, LN.no, LN.hi], [[46, 84426, '買']]], [55, [LN.go, LN.no, LN.hi], [[46, 84426, '買'], [52, 85579, '賣']]] ];
+let step = 0;
+const demo = () => { const [upto, line = [], mark = []] = DEMO[step], end = step === DEMO.length - 1;
+  drawReal($('dSvg'), { ...REAL.demo, steady: 1, pad: '認錯價', box: [[6, 29, 83943, 82544, '一直來回']], line, mark }, { upto });
+  $('dText').textContent = X.demo[step]; $('dNo').textContent = `${step + 1} / ${DEMO.length}`; $('dBack').disabled = step === 0; $('dNext').textContent = end ? U.replay : U.step; };
+$('dNext').onclick = () => { step = (step + 1) % DEMO.length; demo(); };
+$('dBack').onclick = () => { step = Math.max(0, step - 1); demo(); };
+$('dSrc').textContent = U.real('BTC', '1h', REAL.demo.date); watch($('dSvg'), demo);
+$('pairs').append(...X.named.map(([a, t]) => { const li = document.createElement('li'), s = document.createElement('span'); s.textContent = a; li.append(s, word(X.gl.find(g => g[0] === t), t.split('／')[0], 'chip')); return li; }));
 
 /* ---------- 背馳滑桿 ---------- */
 const bc = () => { const L = +$('bcR').value, low = 250 - L;
@@ -213,7 +219,7 @@ document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySel
 
 /* ---------- 標出名詞 ---------- */
 requestAnimationFrame(() => requestAnimationFrame(() => { // 等圖畫好，才讀得到圖上的字
-  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'basic', 'words', 'map'].includes(sec.id)) return;
+  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'demo', 'named', 'map', 'basic', 'words'].includes(sec.id)) return;
     const used = usedIn(sec);
     sec.querySelectorAll('.what dd').forEach(d => link(d, used));
     sec.querySelectorAll('.fig,.tool').forEach(f => { const tool = f.matches('.tool'), cap = tool ? null : f.querySelector('figcaption span') || f.querySelector('figcaption');
@@ -243,11 +249,6 @@ const jump = () => { const t = location.hash.length > 1 && $(location.hash.slice
 let mine = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { mine = true; }, { once: true, passive: true }));
 const settle = new ResizeObserver(() => { if (!mine) jump(); });
 if (location.hash.length > 1) { settle.observe(document.querySelector('main')); setTimeout(() => settle.disconnect(), 4000); }
-/* ---------- 語言 ---------- */
 document.title = X.title; document.querySelector('meta[name=description]').content = X.desc;
-document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => {
-  if (b.dataset.lang === LANG) return;
-  store.set('lang', b.dataset.lang);
-  const u = new URL(location); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u); location.reload(); }; });
 where();
 }

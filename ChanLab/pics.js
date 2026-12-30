@@ -21,6 +21,16 @@ const PIC = {
       g.text(o + h / 2, 34, up ? ['做多', 'Long'] : ['做空', 'Short'], 'k'); g.poly(P, 'var(--ink)', 2.8); g.dot(...P[0]); g.dot(...P[3]);
       g.text(a, up ? 200 : 64, up ? ['先買', 'Buy'] : ['先賣', 'Sell'], 'b'); g.text(b, up ? 66 : 196, up ? ['再賣', 'Sell'] : ['買回來', 'Buy back'], 'b');
       g.text(o + h / 2, 230, up ? ['漲了就賺', 'Gain if it rises'] : ['跌了就賺', 'Gain if it falls'], 'm'); }); } },
+  // 開頭的流程圖，全部用白話
+  start: { h: () => 510, draw(g) {
+    const w = Math.min(g.W - 8, 520), x = (g.W - w) / 2, m = w * .62, sx = x + w * .73, sw = w * .27, c = x + m / 2;
+    [[['大圖是往上的嗎？'], ['不是'], ['先不買']], [['衝出去再回頭，守住了嗎？'], ['沒有'], ['繼續等']], [['又開始往上了嗎？'], ['還沒'], ['再等等']], [['賺的比賠的多嗎？'], ['沒有'], ['放掉']]].forEach(([q, n, a], i) => { const y = 6 + i * 78;
+      g.rect(x, y, m, 50, 'var(--box)', 'var(--boxl)'); g.text(c, y + 31, q, 'b'); g.arrow(x + m, y + 25, sx - 3, y + 25); g.text((x + m + sx) / 2 - 2, y + 17, n, 'm');
+      g.rect(sx, y + 5, sw, 40, 'none', 'var(--mute)'); g.text(sx + sw / 2, y + 30, a, 'm'); g.arrow(c, y + 50, c, y + 76); g.text(c + 12, y + 69, ['是'], 'm', 'start'); });
+    g.rect(x, 318, m, 50, 'var(--hl)', 'var(--ink)'); g.text(c, 349, ['買，寫好兩個價格'], 'd');
+    const h = (w - 14) / 2, l = x + h / 2, q = x + w - h / 2; g.line(c, 368, c, 386, 'var(--ink)', '', 1.8); g.line(l, 386, q, 386, 'var(--ink)', '', 1.8); g.arrow(l, 386, l, 410); g.arrow(q, 386, q, 410);
+    [[x, l, 'var(--up)', ['漲到目標價'], ['賣掉，賺錢收工']], [x + w - h, q, 'var(--dn)', ['跌到認錯價'], ['賣掉，賠一點就走']]].forEach(([a, b, k, t, u]) => { g.rect(a, 412, h, 66, `color-mix(in srgb,${k} 20%,transparent)`, k); g.text(b, 439, t, 'b'); g.text(b, 463, u, 'm'); });
+    g.text(g.W / 2, 502, ['覺得會跌的時候，全部反過來做'], 'm'); } },
   // 四步流程
   flow: { h: () => 384, draw(g) {
     const R = [['①', ['兩派站同一邊？', 'Both agree?'], ['先等', 'Wait']], ['②', ['有一派說可以進？', 'One trigger?'], ['繼續等', 'Wait more']], ['③', ['扣掉手續費還划算？', 'Worth it?'], ['放掉', 'Let it go']], ['④', ['止損、目標寫好了？', 'Exits set?'], ['先寫好', 'Write them']]];

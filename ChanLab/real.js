@@ -5,10 +5,10 @@ const fmtP = v => v.toLocaleString('en-US', { maximumFractionDigits: v < 1000 ? 
 function drawReal(svg, S, o = {}) {
   const W = svg.clientWidth; if (!W) return;
   const n = S.k.length, upto = o.upto ?? S.show ?? n - 1, m = S.macd ? 74 : 0, H = Math.round(Math.min(400, Math.max(300, W * .5))) + m;
-  const lines = (S.line || []).filter(l => l[1] <= upto), R = Math.max(50, ...lines.map(l => tw(tr(l[3]), 13) + 12)), L = 8, T = 32, B = 46 + m;
+  const lines = (S.line || []).filter(l => l[1] <= upto), R = Math.max(50, S.pad ? tw(S.pad, 13) + 12 : 0, ...lines.map(l => tw(tr(l[3]), 13) + 12)), L = 8, T = 32, B = 46 + m;
   const cw = (W - L - R) / n, x = i => L + (i + .5) * cw;
-  const seen = S.k.slice(0, upto + 1), lv = lines.map(l => l[0]); // 練習題只用看得到的部分定比例，不洩漏後面
-  const lo = Math.min(...seen.map(k => k[2]), ...lv), hi = Math.max(...seen.map(k => k[1]), ...lv);
+  const seen = S.k.slice(0, upto + 1), all = S.steady ? S.k : seen, lv = lines.map(l => l[0]); // 練習題只用看得到的部分定比例，不洩漏後面；steady 讓每一步的比例不變
+  const lo = Math.min(...all.map(k => k[2]), ...lv), hi = Math.max(...all.map(k => k[1]), ...lv);
   const y = v => T + (hi - v) / (hi - lo) * (H - T - B);
   let s = '';
   const text = (tx, ty, t, c = '', a = 'middle') => {
