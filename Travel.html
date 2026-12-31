@@ -761,6 +761,11 @@ a { color: inherit; }
 .form textarea { min-height: 80px; resize: vertical; line-height: 1.55; }
 .form small { display: block; margin-top: 4px; font-size: .74rem; font-weight: 700; color: var(--muted); }
 
+/* 用鍵盤操作時看得到現在在哪一個；滑鼠和手指點不會出現 */
+:where(a, button, select, summary, label, [tabindex]):focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.search:focus-within { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.mpanel:focus, .pk-top h2:focus, .tip-card:focus { outline: 0; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 3500;
@@ -4081,7 +4086,7 @@ function osmEngine(L) {
       this.content = o.content; this._z = o.zIndex || 0;
       const box = document.createElement('div');
       box.className = 'osm-pin'; box.appendChild(o.content);
-      this.m = L.marker(at(o.position), { icon: L.divIcon({ html: box, className: 'osm-ic', iconSize: [0, 0] }), title: o.title || '', alt: o.title || '', zIndexOffset: this._z * 1000 });
+      this.m = L.marker(at(o.position), { icon: L.divIcon({ html: box, className: 'osm-ic', iconSize: [0, 0] }), title: o.title || '', alt: o.title || '', zIndexOffset: this._z * 1000, keyboard: this._z >= 1000 });   // 按 Tab 只停在自己的行程站，不用經過上百個景點
       this.map = o.map;
     }
     set map(v) { if (v) this.m.addTo(v.l); else this.m.remove(); }
@@ -6997,6 +7002,28 @@ $('#tipDone button').addEventListener('click', () => {
 $('#tipTry').addEventListener('click', () => { dismissCoach(); setSheet('min'); });   // 面板收下去，地圖整個露出來給他點
 tipBox.addEventListener('click', e => { if (e.target === tipBox) dismissCoach(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tipBox.hidden) dismissCoach(); });
+
+// =====================================================
+//  視窗的鍵盤焦點：打開時移進視窗、Tab 不會跑到後面的畫面、關掉後回到原本的按鈕
+// =====================================================
+let dlgTop = null, dlgBack = null;
+const dlgBox = { modal: mpanel, picker: $('#pkTitle'), tipBox: $('.tip-card', tipBox) };
+const dlgOpen = () => !tipBox.hidden ? tipBox : modal.classList.contains('show') ? modal : !picker.hidden ? picker : null;
+Object.values(dlgBox).forEach(el => { el.tabIndex = -1; });
+document.addEventListener('focusin', e => { if (!e.target.closest('.modal, .picker, .tipbox, .toast')) dlgBack = e.target; });
+function syncDialog() {
+  const top = dlgOpen();
+  if (top === dlgTop) return;
+  dlgTop = top;
+  [...document.body.children].forEach(el => { if (!['SCRIPT', 'STYLE'].includes(el.tagName) && el.id !== 'toast' && el.id !== 'splash') el.inert = !!top && el !== top; });
+  if (top) {
+    if (!top.contains(document.activeElement)) dlgBox[top.id].focus({ preventScroll: true });
+  } else if ((document.activeElement === document.body || document.activeElement.closest('.modal, .picker, .tipbox')) && dlgBack && dlgBack.isConnected && !dlgBack.matches('input, textarea')) {
+    dlgBack.focus({ preventScroll: true });        // 輸入框不還，手機才不會突然跳出鍵盤
+  }
+}
+const dlgWatch = new MutationObserver(syncDialog);
+[modal, picker, tipBox].forEach(el => dlgWatch.observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] }));
 
 // =====================================================
 //  啟動
