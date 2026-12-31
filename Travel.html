@@ -27,7 +27,9 @@
 <meta name="description" content="全球自由行行程規劃：挑好國家、城市和景點，自動分天並排成順路的順序。看地圖、查插座和時差、列打包清單，也能把行程連結傳給旅伴。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- 字型不擋畫面：連不到 Google 字型時（例如在中國）也能馬上看到內容 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap"></noscript>
 <style>
 :root {
   --bg: #fbf6ec;
@@ -1286,7 +1288,7 @@ body, .picker, .modal, .tipbox, .splash {
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
-  <script>try { if (localStorage.getItem('global_trip_v1')) document.getElementById('splash').classList.add('quick'); } catch (e) {}</script>
+  <script>try { if (localStorage.getItem('global_trip_v1') || location.hash.startsWith('#t=')) document.getElementById('splash').classList.add('quick'); } catch (e) {}</script>
   <svg class="sp-bg" width="100%" height="100%" focusable="false">
     <defs>
       <filter id="spWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
@@ -6966,7 +6968,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tipBox.hi
 //  啟動
 // =====================================================
 // 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒。
-// 已經有行程的人看快版：約 1.1 秒寫完，最多等 2.4 秒
+// 已經有行程、或點朋友分享連結進來的人看快版：約 1.1 秒寫完，最多等 2.4 秒
 let splashOn = !!$('#splash'), mapReady = false;
 const [SPLASH_MIN, SPLASH_MAX] = splashOn && $('#splash').classList.contains('quick') ? [1100, 2400] : [3400, 4800];
 const splashT0 = performance.now();
@@ -6984,6 +6986,7 @@ function trySplash() {
 }
 setTimeout(trySplash, SPLASH_MIN);
 setTimeout(hideSplash, SPLASH_MAX);
+if (splashOn) $('#splash').addEventListener('click', hideSplash);      // 等不及的人點一下就直接進去
 
 load();
 ui.overview = !state.days.length;
