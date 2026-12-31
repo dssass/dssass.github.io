@@ -6828,6 +6828,33 @@ function sortedRoutes() {
   return ROUTES.slice().sort((a, b) => hit(b) - hit(a));
 }
 
+// 一天還有空檔就補上附近的景點：離當天某一站 12 km 內、插進去繞最少路的位置，最多 4 站、18:00 前結束
+const FILL_KM = 12, FILL_END = 18 * 60;
+function fillDay(stops, spare) {
+  const ll = s => PLACES[s.pid].ll;
+  for (;;) {
+    if (stops.length >= 4) return stops;
+    const near = spare
+      .map(id => ({ id, km: Math.min(...stops.map(s => hav(ll(s), PLACES[id].ll))) }))
+      .filter(x => x.km <= FILL_KM).sort((a, b) => a.km - b.km);
+    let best = null;
+    for (const { id } of near) {
+      const at = PLACES[id].ll;
+      let pos = stops.length, add = hav(ll(stops[stops.length - 1]), at);
+      stops.forEach((s, i) => {
+        const cost = i ? hav(ll(stops[i - 1]), at) + hav(at, ll(s)) - hav(ll(stops[i - 1]), ll(s)) : hav(at, ll(s));
+        if (cost < add) { add = cost; pos = i; }
+      });
+      const next = stops.slice(0, pos).concat(placeToStop(id), stops.slice(pos));
+      const d = { start: '09:00', stops: next };
+      if (dayEnd(d, schedule(d, dayLegs(d))) <= FILL_END) { best = { id, next }; break; }
+    }
+    if (!best) return stops;
+    spare.splice(spare.indexOf(best.id), 1);
+    stops = best.next;
+  }
+}
+
 // 依選好的國家自動排：每國挑 8 個景點（精選優先），60 km 內的排在一起，再依時間切成幾天；各區照遠近接著走
 function autoDays() {
   const seen = new Set();
@@ -6837,6 +6864,7 @@ function autoDays() {
     let pool = placesIn(c).filter(id => PLACES[id].ll && !seen.has(id));
     pool.forEach(id => seen.add(id));
     pool.sort((a, b) => placeRank(b) - placeRank(a));
+    const spare = pool.slice(8);
     pool = pool.slice(0, 8);
     const groups = [];
     while (pool.length) {
@@ -6858,7 +6886,7 @@ function autoDays() {
       const g = at ? near(at, rest, o => PLACES[o[0]].ll) : rest[0];
       rest = rest.filter(o => o !== g);
       at = PLACES[g[g.length - 1]].ll;
-      splitDays(g.map(id => placeToStop(id))).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
+      splitDays(g.map(id => placeToStop(id))).map(a => fillDay(a, spare)).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
     }
     return { x, days };
   }).filter(o => o.days.length);
