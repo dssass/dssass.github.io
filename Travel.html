@@ -452,6 +452,8 @@ a { color: inherit; }
 .shut { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0 0; color: var(--alert); font-size: .82rem; font-weight: 800; line-height: 1.45; }
 .shut .ic { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; color: var(--alert); }
 .shut span { flex: 0 1 auto; min-width: 0; }
+.shut.easier { margin: 12px 0 -2px; color: var(--ink-2); }
+.shut.easier .ic { color: var(--teal-ink); }
 .shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
 .shut button::after { content: ""; position: absolute; inset: -8px -10px; }
 .ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
@@ -3960,7 +3962,7 @@ function dayLegs(d) {
     if (cached && cached.legs && cached.legs[k]) {
       legs[a] = { dur: cached.legs[k].dur, dist: cached.legs[k].dist, est: false };
     } else {
-      const km = hav(lls[k], lls[k + 1]) * 1.3;
+      const km = hav(lls[k], lls[k + 1]) * DETOUR;
       // 跨國/跨洲距離大，用 800km/h 飛機速度粗估，短距用汽車
       const kmh = km > 1000 ? 800 : (km > 100 ? 100 : 45);
       legs[a] = { dur: km / kmh * 3600 + 180, dist: km * 1000, est: true };
@@ -3996,6 +3998,47 @@ function splitDays(stops) {
   for (let k = 0, i = 0; k < n; k++) { const size = Math.ceil((stops.length - i) / (n - k)); even.push(stops.slice(i, i + size)); i += size; }
   return even.every(a => a.length && fits(a)) ? even : greedy;
 }
+// 找出一天裡最不繞路的順序。第一站不動（多半是飯店或車站）；最後一站和第一站同一處時也不動；
+// 自己定了時間的站留在原本的位置。回傳新的站和少走的公里數，已經順路就回傳 null
+const DETOUR = 1.3;                                          // 直線換成路程的粗估，和交通時間用同一個倍數
+function smoothOrder(stops) {
+  const n = stops.length;
+  if (n < 3 || n > 11) return null;
+  const ll = stops.map(stopLL);
+  if (ll.some(x => !x)) return null;
+  const km = ll.map(a => ll.map(b => hav(a, b)));
+  const locked = stops.map((s, i) => i === 0 || !!s.time || (i === n - 1 && km[0][i] < 0.3));
+  if (locked.filter(x => !x).length < 2) return null;
+  // best[已走過的站][最後一站] = [最短距離, 前一站]
+  const best = new Map([[1, [[0, 0, -1]]]]);
+  for (let k = 1; k < n; k++) {
+    const next = new Map();
+    best.forEach((ends, mask) => ends.forEach(([last, d]) => {
+      for (let j = 1; j < n; j++) {
+        if (mask & (1 << j) || (locked[k] ? j !== k : locked[j])) continue;
+        const m = mask | (1 << j), list = next.get(m) || next.set(m, []).get(m);
+        const hit = list.find(e => e[0] === j), nd = d + km[last][j];
+        if (!hit) list.push([j, nd, last]);
+        else if (nd < hit[1]) { hit[1] = nd; hit[2] = last; }
+      }
+    }));
+    next.forEach((v, m) => best.set(m, v));
+  }
+  let mask = (1 << n) - 1, end = best.get(mask).reduce((a, b) => b[1] < a[1] ? b : a);
+  const short = end[1], order = [];
+  while (end) {
+    order.unshift(end[0]);
+    const prev = mask & ~(1 << end[0]), from = end[2];
+    end = from < 0 ? null : best.get(prev).find(e => e[0] === from);
+    mask = prev;
+  }
+  const now = km.reduce((a, row, i) => i < n - 1 ? a + row[i + 1] : a, 0);
+  if (now - short < 1e-6) return null;
+  return { stops: order.map(i => stops[i]), saved: (now - short) * DETOUR, ratio: (now - short) / now };
+}
+// 差距夠大才值得提醒：少走 2 km 以上，而且省下一成五以上
+const smoothHint = d => { const s = smoothOrder(d.stops); return s && s.saved >= 2 && s.ratio >= .15 ? s : null; };
+const smooth = stops => { const s = smoothOrder(stops); return s ? s.stops : stops; };
 const legText = l => l
   ? `${l.est && l.dist > 1e6 ? ICO.plane : ICO.car}${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
   : ICO.car + '移動';
@@ -5066,6 +5109,11 @@ function dayHTML() {
     ).join('')}<small>跨距過長或跨國時，Google Maps 可能無法產生完整路線，建議分段開啟或改搭跨國航班。</small></div>`;
   }
 
+  const easier = smoothHint(d);
+  if (easier) {
+    h += `<p class="shut easier">${ICO.car}<span>這天的順序有點繞，換個順序約少走 ${fmtKm(easier.saved * 1000)}</span><button type="button" data-act="smooth">排順路</button></p>`;
+  }
+
   if (n) {
     h += `<ol class="tl" id="tl">` + d.stops.map((s, k) =>
       stopHTML(s, k, sch) + (k < n - 1
@@ -5271,6 +5319,15 @@ function handleAct(b) {
       const left = closedTotal(state.days);
       save(); render({ keepScroll: true });
       toast(left ? `已對調日期，休館的站從 ${was} 個變成 ${left} 個` : '已對調日期，避開休館日了', false, undo);
+      return;
+    }
+    case 'smooth': {
+      const d = cur(), s = smoothOrder(d.stops);
+      if (!s) return;
+      const undo = undoTrip();
+      d.stops = s.stops;
+      save(); render({ keepScroll: true });
+      toast(`D${state.active + 1} 已排成順路，約少走 ${fmtKm(s.saved * 1000)}`, false, undo);
       return;
     }
     case 'share': share(); return;
@@ -6718,7 +6775,7 @@ function daysFromPicks(tight) {       // tight：天數快超過 14 天上限時
     }
     const all = ord.map(itemToStop);
     const parts = tight ? Array.from({ length: Math.ceil(all.length / 4) }, (_, k) => all.slice(k * 4, k * 4 + 4)) : splitDays(all);
-    parts.forEach((stops, k) => days.push({
+    parts.map(smooth).forEach((stops, k) => days.push({
       title: `${flag} ${c.name}${parts.length > 1 ? `（${k + 1}）` : ''}`,
       tip: '', start: '09:00', stops
     }));
@@ -6924,7 +6981,7 @@ function autoDays() {
       const g = at ? near(at, rest, o => PLACES[o[0]].ll) : rest[0];
       rest = rest.filter(o => o !== g);
       at = PLACES[g[g.length - 1]].ll;
-      splitDays(g.map(id => placeToStop(id))).map(a => fillDay(a, spare)).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
+      splitDays(g.map(id => placeToStop(id))).map(a => smooth(fillDay(a, spare))).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
     }
     return { x, days };
   }).filter(o => o.days.length);
