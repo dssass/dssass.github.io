@@ -27,7 +27,9 @@
 <meta name="description" content="全球自由行行程規劃：挑好國家、城市和景點，自動分天並排成順路的順序。看地圖、查插座和時差、列打包清單，也能把行程連結傳給旅伴。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<!-- 字型不擋畫面：連不到 Google 字型時（例如在中國）也能馬上看到內容 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700;800&family=Noto+Color+Emoji&family=Caveat:wght@700&display=swap"></noscript>
 <style>
 :root {
   --bg: #fbf6ec;
@@ -35,11 +37,12 @@
   --card: #ffffff;
   --ink: #1d1a16;
   --ink-2: #4d473f;
-  --muted: #8b8478;
+  --muted: #6e675b;   /* 在米色底上對比 4.5 以上，戶外看手機也清楚 */
   --soft: #f3ecdc;
   --dash: #bdb4a4;
   --teal: #6ccfc7;
   --teal-ink: #1f6f69;
+  --alert: #a8403a;
   --coral: #ee9a95;
   --gold: #f3c05a;
   --bw: 2.5px;
@@ -120,6 +123,11 @@ a { color: inherit; }
 .sp-dots i:nth-child(2) { animation-delay: .15s; }
 .sp-dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes spDot { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-4px); opacity: 1; } }
+
+/* 已經有行程的人：同一段動畫寫快一點，不用每次等 */
+.splash.quick .sp-word text { animation-duration: .8s, .2s; animation-delay: .05s, .75s; }
+.splash.quick .sp-pencil { animation-duration: .8s, .2s; animation-delay: .05s, .85s; }
+.splash.quick.out { transition-duration: .25s; }
 
 /* ---------- App shell ---------- */
 .app { height: 100%; display: flex; flex-direction: column; }
@@ -303,16 +311,15 @@ a { color: inherit; }
 .sheet-body { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 16px 30px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 /* ---------- Day header ---------- */
-.dhead { display: flex; align-items: flex-start; gap: 14px; margin: 6px 0 12px; }
-.dhead-date b { display: block; font: 800 2rem/1 "Outfit", sans-serif; letter-spacing: -.5px; }
-.dhead-date span { display: block; margin-top: 5px; font-weight: 900; }
-.linkish {
-  margin-top: 6px; padding: 0;
-  border: 0; background: none;
-  color: var(--teal-ink); font-size: .78rem; font-weight: 800;
-  text-decoration: underline;
-}
-.dhead-chips { flex: 1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dhead { display: grid; gap: 10px; margin: 6px 0 12px; }
+.dhead-date { position: relative; justify-self: start; display: flex; align-items: center; gap: 10px; min-height: 44px; border-radius: 12px; cursor: pointer; }
+.dhead-date b { font: 800 2rem/1 "Outfit", sans-serif; letter-spacing: -.5px; }
+.dhead-date span { display: flex; align-items: center; gap: 10px; font-weight: 900; }
+.dhead-date em { display: inline-flex; align-items: center; gap: 5px; color: var(--teal-ink); font-size: .82rem; font-weight: 800; font-style: normal; }
+.dhead-date em .ic { width: 17px; height: 17px; }
+.dhead-date input { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.dhead-date:focus-within { outline: 3px solid var(--teal); outline-offset: 3px; }
+.dhead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-o {
   height: 42px; padding: 0 13px;
   display: inline-flex; align-items: center; gap: 6px;
@@ -327,6 +334,8 @@ a { color: inherit; }
 
 .dtitle { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; }
 .dtitle h2 { margin: 0; font-size: 1.25rem; font-weight: 900; line-height: 1.3; }
+.dtitle input { flex: 1; min-width: 0; height: 46px; padding: 0 12px; border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 1.1rem; font-weight: 900; }
+.ico .ic { width: 18px; height: 18px; vertical-align: middle; }
 .ico { width: 32px; height: 32px; flex: 0 0 auto; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-size: 1rem; }
 .ico:hover { background: var(--soft); }
 .tip {
@@ -345,7 +354,7 @@ a { color: inherit; }
   flex: 0 0 26px; height: 48px; padding: 0;
   display: grid; place-items: center;
   border: 0; background: transparent;
-  color: #a39b8c; cursor: grab; touch-action: pan-y;   /* 手指快速捲動經過這裡時照常捲，按住 0.2 秒才開始拖 */
+  color: #857d6f; cursor: grab; touch-action: pan-y;   /* 手指快速捲動經過這裡時照常捲，按住 0.2 秒才開始拖 */
   transition: transform .15s ease, color .15s ease;
 }
 .handle svg { width: 14px; height: 22px; }
@@ -382,6 +391,7 @@ a { color: inherit; }
 .mvday b { flex: 0 0 auto; min-width: 42px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--dc, var(--teal)); font: 800 .95rem "Outfit", sans-serif; }
 .mvday span { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mvday small { flex: 0 0 auto; font-size: .76rem; font-weight: 700; color: var(--muted); }
+.mvday small.no { color: var(--alert); font-weight: 900; }
 .mvday:disabled { opacity: .45; border-style: dashed; }
 .mvday.new { border-style: dashed; background: transparent; }
 .mvday.new b { background: #efe9dd; }
@@ -413,7 +423,7 @@ a { color: inherit; }
   background: var(--tc, #f1e6cf);
   font-size: 1.9rem;
 }
-/* 景點照片（維基百科縮圖）蓋在 emoji 上面；沒有照片就維持 emoji */
+/* 景點照片（維基百科縮圖）蓋在圖示上面；沒有照片就維持圖示 */
 .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
 .pl-img { position: relative; }
 .tnum {
@@ -439,6 +449,17 @@ a { color: inherit; }
   text-decoration: none; white-space: nowrap;
 }
 .pill.nav { border-color: var(--ink); color: var(--ink); }
+.shut { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0 0; color: var(--alert); font-size: .82rem; font-weight: 800; line-height: 1.45; }
+.shut .ic { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; color: var(--alert); }
+.shut span { flex: 0 1 auto; min-width: 0; }
+.shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+.shut button::after { content: ""; position: absolute; inset: -8px -10px; }
+.ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
+.sh-cap { margin: 16px 2px 6px; font-size: .82rem; font-weight: 800; color: var(--muted); }
+.sh-text { max-height: 220px; margin: 0; padding: 12px 14px; overflow: auto; border: 2px dashed var(--dash); border-radius: 16px; background: var(--card); color: var(--ink-2); font: inherit; font-size: .86rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.dodge { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border: var(--bw) dashed var(--alert); border-radius: 18px; }
+.dodge p { flex: 1; min-width: 0; text-wrap: balance; margin: 0; font-size: .88rem; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+.dodge .btn { flex: 0 0 auto; min-height: 44px; }
 .snote {
   margin: 7px 0 0;
   font-size: .8rem; line-height: 1.5; color: var(--muted);
@@ -530,6 +551,16 @@ a { color: inherit; }
 .p-globe { position: absolute; right: 12px; top: 5px; width: 76px; height: 57px; }
 .ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.24em; margin-right: 7px; color: var(--teal-ink); }
 .btn .ic, .sw-acts .ic { margin: 0; color: inherit; }
+.chip .ic, .pill .ic, .sp-tags .ic, .mf-chip .ic, .star .ic, .leg .ic, .st .ic { margin-right: 5px; }
+.chip .ic, .star .ic, .leg .ic, .mnote .ic { color: inherit; }
+.empty .btn { color: var(--ink); }
+.star .ic, .st .ic { fill: var(--gold); color: var(--ink); }
+.star .ic { fill: #fff; margin-right: 3px; }
+.st { margin-left: 5px; }
+.thumb > .ic, .sp-img > .ic, .pl-img > .ic, .poi > .ic { margin: 0; color: var(--ink); stroke-width: 1.7; }
+.thumb > .ic, .pl-img > .ic { width: 58%; height: 58%; }
+.sp-img > .ic { width: 54%; height: 54%; }
+.poi > .ic { width: 20px; height: 20px; stroke-width: 2; }
 [data-ico] { font-style: normal; display: contents; }
 .ib[data-ico] { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 12px; background: var(--c); }
 .ib .ic { width: 20px; height: 20px; margin: 0; color: var(--ink); }
@@ -596,7 +627,7 @@ a { color: inherit; }
   background: var(--card);
   font-size: .84rem; font-weight: 900;
 }
-.chip span { margin-left: 4px; opacity: .5; font-family: "Outfit", sans-serif; }
+.chip span { margin-left: 4px; opacity: .72; font-family: "Outfit", sans-serif; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .rcount { margin: 6px 0 10px; font-size: .8rem; font-weight: 800; color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
@@ -661,8 +692,17 @@ a { color: inherit; }
 }
 .pack input:checked { background: var(--teal); }
 .pack input:checked::after { content: "✓"; font-size: .85rem; font-weight: 900; }
+.pack label small { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; font-weight: 600; }
 .pack li.done span { color: var(--muted); text-decoration: line-through; }
-.pack .x { border: 0; background: none; color: var(--muted); font-size: 1.1rem; }
+.pack .x { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 1.25rem; }
+.pack .x:hover { background: var(--soft); color: var(--ink); }
+
+/* 小按鈕：看起來一樣大，手指可以按的範圍放大到約 44px */
+.ico, .pill.nav { position: relative; }
+.ico::after, .more::after, .pill.nav::after, .dtab-delete::after { content: ""; position: absolute; inset: -6px; }
+.pill.nav::after { inset: -8px -2px; }
+.dtab-delete::after { inset: -8px -4px -8px -2px; }
+#tripMeta { padding: 10px 14px; margin: -10px 0; }
 
 /* ---------- Bottom nav ---------- */
 .bnav {
@@ -722,10 +762,15 @@ a { color: inherit; }
 .form textarea { min-height: 80px; resize: vertical; line-height: 1.55; }
 .form small { display: block; margin-top: 4px; font-size: .74rem; font-weight: 700; color: var(--muted); }
 
+/* 用鍵盤操作時看得到現在在哪一個；滑鼠和手指點不會出現 */
+:where(a, button, select, summary, label, [tabindex]):focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.search:focus-within { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.mpanel:focus, .pk-top h2:focus, .tip-card:focus { outline: 0; }
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 3500;
-  max-width: calc(100% - 28px);
+  width: max-content; max-width: min(520px, calc(100% - 28px));
   display: flex; align-items: center; gap: 10px;
   padding: 10px 12px 10px 16px;
   border-radius: 14px;
@@ -736,13 +781,16 @@ a { color: inherit; }
   transition: .2s ease;
 }
 .toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.toast span { min-width: 0; }
-.toast button { flex: 0 0 auto; white-space: nowrap; border: 0; border-radius: 9px; padding: 6px 10px; background: var(--teal); color: var(--ink); font-weight: 900; }
+.toast span { min-width: 0; padding-right: 4px; text-wrap: pretty; }
+.toast button::after { content: ""; position: absolute; inset: -8px -10px; }
+.toast button { position: relative; flex: 0 0 auto; white-space: nowrap; border: 0; border-radius: 9px; padding: 6px 10px; background: var(--teal); color: var(--ink); font-weight: 900; }
 
 /* ---------- Map markers (Google Maps) ---------- */
 .gm-style { font-family: "Noto Sans TC", sans-serif; }
 /* 備援地圖（Leaflet）：圓心對準座標、底圖調成跟頁面同一個暖色調 */
 .osm-pin { position: absolute; transform: translate(-50%, -50%); }
+/* Google 地圖還沒確定能用之前先不露出來，被拒絕時訪客才不會看到錯誤視窗 */
+.map-wrap.gm-wait #map { opacity: 0; }
 .map-wrap.osm .gpin, .map-wrap.osm .me-dot { transform: none; }
 .map-wrap.osm .leaflet-container { background: #f6efe3; font: inherit; z-index: 0; }
 .map-wrap.osm .leaflet-tile-pane { filter: sepia(.28) saturate(.82) brightness(1.03); }
@@ -765,6 +813,8 @@ a { color: inherit; }
   font-size: .82rem; font-weight: 900; color: var(--ink);
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
 }
+.pin span.left { left: auto; right: calc(100% + 7px); }
+.pin span.off { display: none; }
 .pin.hot b { animation: bounce .6s ease 2; }
 @keyframes bounce { 50% { transform: translateY(-9px); } }
 
@@ -828,6 +878,7 @@ a { color: inherit; }
   pointer-events: none;
   transition: opacity .18s ease;
 }
+.map-wrap.osm .mfloat { padding-bottom: 30px; }      /* 不蓋住地圖的版權文字 */
 .mfloat > * { pointer-events: auto; }
 .mfloat.away { opacity: 0; }
 .mfloat.away > * { pointer-events: none; }
@@ -930,6 +981,10 @@ a { color: inherit; }
   font-size: 1.32rem; font-weight: 900; line-height: 1.5;
   background: linear-gradient(transparent 62%, var(--teal) 62%);   /* 螢光筆底線 */
 }
+.tip-done { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: .9rem; font-weight: 700; color: var(--ink-2); }
+.tip-done[hidden] { display: none; }
+.tip-done span { flex: 1 1 auto; min-width: 0; }
+.tip-done button { flex: 0 0 auto; min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--card); color: var(--ink); font-weight: 900; }
 .tip-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; counter-reset: tip; }
 .tip-list li {
   counter-increment: tip;
@@ -994,6 +1049,7 @@ a { color: inherit; }
 .pk-body > * { max-width: 1088px; margin-left: auto; margin-right: auto; }
 .pk-reg { margin-top: 18px; margin-bottom: 10px; font-size: .95rem; font-weight: 900; }
 .ccgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 600px) { .ccgrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 .cc {
   position: relative; min-height: 104px; padding: 12px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
@@ -1167,7 +1223,7 @@ a { color: inherit; }
 .facts dd { margin: 0; color: var(--ink-2); }
 .facts small { font-size: .74rem; color: var(--muted); font-weight: 700; }
 .facts em { font-style: normal; font-size: .78rem; font-weight: 800; color: var(--teal-ink); }
-.facts em.warn, .notice em.warn { color: #9a6a12; }
+.facts em.warn, .notice em.warn { color: #86590a; }
 .plug {
   display: inline-grid; place-items: center;
   min-width: 26px; height: 26px; padding: 0 6px; margin: 0 4px 2px 0;
@@ -1205,7 +1261,6 @@ a { color: inherit; }
   .map-wrap { position: relative; inset: auto; flex: 1; }
   #map { bottom: 0; }
   .peek { display: none; }
-  .ccgrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
   .bnav { width: 420px; margin: 8px auto 10px; }
   .modal { align-items: center; }
   .mpanel { border-bottom: var(--bw) solid var(--ink); border-radius: 26px; }
@@ -1213,7 +1268,6 @@ a { color: inherit; }
 
 @media (max-width: 440px) {
   .chip-o.drive { display: none; }
-  .dhead { gap: 10px; }
   .dhead-date b { font-size: 1.7rem; }
   .chip-o { height: 40px; padding: 0 11px; font-size: .84rem; }
 }
@@ -1239,10 +1293,22 @@ body, .picker, .modal, .tipbox, .splash {
   .pk-foot { padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .pk-sel { min-height: 24px; margin-bottom: 6px; }
 }
+@media (max-height: 480px) and (min-width: 560px) {
+  .pk-top { max-height: none; }
+  .pk-top .lead, .pk-top .kicker { display: none; }
+  .pk-top h2 { font-size: 1.15rem; }
+  .pk-top .search { margin-top: 6px; }
+  .pk-foot { display: flex; align-items: center; gap: 12px; }
+  .pk-foot > * { margin: 0; }
+  .pk-foot .pk-sel { flex: 1; min-width: 0; }
+  .pk-foot .pk-btns { flex: 0 0 auto; }
+  .pk-foot .pk-btns .btn { flex: 0 0 auto; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
+  <script>try { if (localStorage.getItem('global_trip_v1') || location.hash.startsWith('#t=')) document.getElementById('splash').classList.add('quick'); } catch (e) {}</script>
   <svg class="sp-bg" width="100%" height="100%" focusable="false">
     <defs>
       <filter id="spWob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
@@ -1384,26 +1450,26 @@ body, .picker, .modal, .tipbox, .splash {
           </div>
         </div>
 
-        <div class="notice">
+        <div class="notice" id="tipCross">
           <strong><i data-ico="plane"></i>跨國與跨洲小提醒：</strong>全球景點跨距極大，地圖路線若是「跨越海洋」會以虛線顯示。請務必確認跨國簽證要求、航班轉機與當地貨幣。
         </div>
 
         <div class="info-grid">
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f6b8cb" data-ico="passport"></i>護照與簽證</h3>
-            <p>確認護照效期超過 6 個月。美國需 ESTA，歐洲申根區即將實施 ETIAS，前往其他大洲前請務必至外交部查詢簽證規定。</p>
+            <p id="tipPass">確認護照效期超過 6 個月。美國要先申請 ESTA，英國 ETA，加拿大 eTA，澳洲 ETA，紐西蘭 NZeTA。歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。規定會變，出發前請到外交部領事局再查一次。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f8d67f" data-ico="plug"></i>萬用轉接頭</h3>
-            <p>各國電壓與插座皆不同（如歐洲的雙圓孔、英國的三方孔、美國的雙扁孔），強烈建議準備帶有多個 USB 埠的萬用轉接頭。</p>
+            <p id="tipPlug">各國電壓與插座皆不同（如歐洲的雙圓孔、英國的三方孔、美國的雙扁孔），強烈建議準備帶有多個 USB 埠的萬用轉接頭。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#a6def0" data-ico="wifi"></i>網路與通訊</h3>
-            <p>跨國旅遊推薦使用 eSIM（如不需換實體卡的虛擬網卡），可以一次買涵蓋多國/全歐洲的方案，落地即刻上網。</p>
+            <p id="tipNet">跨國旅遊推薦使用 eSIM（如不需換實體卡的虛擬網卡），可以一次買涵蓋多國/全歐洲的方案，落地即刻上網。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#94e0d7" data-ico="card"></i>支付與貨幣</h3>
-            <p>建議攜帶至少兩張不同發卡組織（VISA/Mastercard）的免海外手續費信用卡，並準備少許當地貨幣應付小費與路邊攤。</p>
+            <p id="tipPay">建議攜帶至少兩張不同發卡組織（VISA/Mastercard）的免海外手續費信用卡，並準備少許當地貨幣應付小費與路邊攤。</p>
           </div>
         </div>
 
@@ -1469,6 +1535,7 @@ body, .picker, .modal, .tipbox, .splash {
   <div class="tip-card">
     <p class="kicker">QUICK TIPS</p>
     <h3 id="tipTitle">開始規劃前的小技巧</h3>
+    <div class="tip-done" id="tipDone" hidden><span></span><button type="button" hidden></button></div>
     <ol class="tip-list" id="tipList"></ol>
     <div class="tip-btns">
       <button class="btn teal" type="button" id="tipTry">去點地圖試試</button>
@@ -1547,7 +1614,7 @@ const PLACES = {
   angkorwat: { name: 'Angkor Wat', title: '吳哥窟', tag: '🛕 柬埔寨', cats: ['asia', 'history'], star: true, desc: '世界上最大的宗教建築群，被叢林吞噬的古老高棉帝國遺跡。', q: 'Angkor Wat, Cambodia' },
   burjkhalifa: { name: 'Burj Khalifa', title: '哈里發塔', tag: '🏙️ 阿聯酋', cats: ['asia'], star: true, desc: '目前世界第一高樓，高達828公尺，位於杜拜，展現了極致的現代工程奇蹟。', q: 'Burj Khalifa, Dubai' },
   marinabay: { name: 'Marina Bay Sands', title: '濱海灣金沙酒店', tag: '🏨 新加坡', cats: ['asia'], desc: '由三座大樓托起巨大船型無邊際泳池的奢華酒店，新加坡的天際線代表。', q: 'Marina Bay Sands, Singapore' },
-  halongbay: { name: 'Ha Long Bay', title: '下龍灣', tag: '⛰️ 越南', cats: ['asia', 'nature'], desc: '數千座石灰岩島嶼矗立在翠綠的海水中，宛如海上桂林。', q: 'Ha Long Bay, Vietnam', noRoute: '⛴️ 需搭乘遊船' },
+  halongbay: { name: 'Ha Long Bay', title: '下龍灣', tag: '⛰️ 越南', cats: ['asia', 'nature'], desc: '數千座石灰岩島嶼矗立在翠綠的海水中，宛如海上桂林。', q: 'Ha Long Bay, Vietnam', noRoute: '需搭乘遊船' },
 
   // Europe
   eiffel: { name: 'Eiffel Tower', title: '艾菲爾鐵塔', tag: '🗼 法國', cats: ['europe'], star: true, desc: '巴黎的象徵，也是全世界最多人付費參觀的紀念建築。', q: 'Eiffel Tower, Paris, France' },
@@ -1565,7 +1632,7 @@ const PLACES = {
   grandcanyon: { name: 'Grand Canyon', title: '大峽谷', tag: '🏜️ 美國', cats: ['americas', 'nature'], star: true, desc: '科羅拉多河耗費數百萬年切割出的深邃峽谷，大自然最壯闊的畫布。', q: 'Grand Canyon Visitor Center, AZ' },
   timessquare: { name: 'Times Square', title: '時代廣場', tag: '🏙️ 美國', cats: ['americas'], desc: '紐約的十字路口，被巨型霓虹燈與百老匯劇院環繞的不夜城。', q: 'Times Square, New York, NY' },
   chichenitza: { name: 'Chichen Itza', title: '奇琴伊察', tag: '🛕 墨西哥', cats: ['americas', 'history'], desc: '馬雅文明最著名的遺跡，包含庫庫爾坎金字塔。', q: 'Chichen Itza, Mexico' },
-  machupicchu: { name: 'Machu Picchu', title: '馬丘比丘', tag: '⛰️ 秘魯', cats: ['americas', 'history'], star: true, desc: '失落的印加城市，隱藏於安地斯山脈的高處，是南美洲最具代表性的遺跡。', q: 'Machu Picchu, Peru', noRoute: '🚂 需搭乘高山火車' },
+  machupicchu: { name: 'Machu Picchu', title: '馬丘比丘', tag: '⛰️ 秘魯', cats: ['americas', 'history'], star: true, desc: '失落的印加城市，隱藏於安地斯山脈的高處，是南美洲最具代表性的遺跡。', q: 'Machu Picchu, Peru', noRoute: '需搭乘高山火車' },
   christredeemer: { name: 'Christ the Redeemer', title: '救世基督像', tag: '✝️ 巴西', cats: ['americas'], star: true, desc: '高聳於里約熱內盧的科科瓦多山頂，張開雙臂擁抱整座城市與海灣。', q: 'Christ the Redeemer, Rio de Janeiro, Brazil' },
   iguazu: { name: 'Iguazu Falls', title: '伊瓜蘇瀑布', tag: '💦 阿根廷/巴西', cats: ['americas', 'nature'], desc: '橫跨阿根廷與巴西的超大型瀑布群，氣勢磅礴，被列為世界新七大自然奇觀。', q: 'Iguazu Falls' },
   uyuni: { name: 'Salar de Uyuni', title: '烏尤尼鹽沼', tag: '🧂 玻利維亞', cats: ['americas', 'nature'], star: true, desc: '世界上最大的鹽湖，雨季時會形成映照天空的巨大「天空之鏡」。', q: 'Salar de Uyuni, Bolivia' },
@@ -1574,10 +1641,10 @@ const PLACES = {
   // Africa & Oceania
   pyramids: { name: 'Giza Pyramids', title: '吉薩金字塔群', tag: '🔺 埃及', cats: ['africa_oceania', 'history'], star: true, desc: '古代世界七大奇蹟中唯一僅存的建築，見證了古埃及法老的無上權力。', q: 'Giza Necropolis, Egypt' },
   tablemountain: { name: 'Table Mountain', title: '桌山', tag: '⛰️ 南非', cats: ['africa_oceania', 'nature'], desc: '開普敦的地標，山頂平坦如桌，常有雲瀑覆蓋，可搭乘纜車登頂俯瞰好望角。', q: 'Table Mountain, Cape Town' },
-  serengeti: { name: 'Serengeti National Park', title: '塞倫蓋提國家公園', tag: '🦁 坦尚尼亞', cats: ['africa_oceania', 'nature'], star: true, desc: '非洲最具代表性的野生動物保護區，見證百萬牛羚與斑馬的動物大遷徙。', q: 'Serengeti National Park, Tanzania', noRoute: '🚙 需搭乘 Safari 吉普車' },
+  serengeti: { name: 'Serengeti National Park', title: '塞倫蓋提國家公園', tag: '🦁 坦尚尼亞', cats: ['africa_oceania', 'nature'], star: true, desc: '非洲最具代表性的野生動物保護區，見證百萬牛羚與斑馬的動物大遷徙。', q: 'Serengeti National Park, Tanzania', noRoute: '需搭乘 Safari 吉普車' },
   victoriafalls: { name: 'Victoria Falls', title: '維多利亞瀑布', tag: '💦 尚比亞/辛巴威', cats: ['africa_oceania', 'nature'], desc: '非洲最大的瀑布，水霧高達數百公尺，當地人稱為「聲若雷鳴的雨煙」。', q: 'Victoria Falls' },
   sydneyopera: { name: 'Sydney Opera House', title: '雪梨歌劇院', tag: '🎵 澳洲', cats: ['africa_oceania'], star: true, desc: '帆船造型的現代建築經典，坐落於美麗的雪梨港畔。', q: 'Sydney Opera House, Australia' },
-  greatbarrier: { name: 'Great Barrier Reef', title: '大堡礁', tag: '🪸 澳洲', cats: ['africa_oceania', 'nature'], star: true, desc: '世界最大最長的珊瑚礁群，從外太空也能看見的生命體。', q: 'Great Barrier Reef, Australia', noRoute: '🛥️ 需搭乘出海遊船' },
+  greatbarrier: { name: 'Great Barrier Reef', title: '大堡礁', tag: '🪸 澳洲', cats: ['africa_oceania', 'nature'], star: true, desc: '世界最大最長的珊瑚礁群，從外太空也能看見的生命體。', q: 'Great Barrier Reef, Australia', noRoute: '需搭乘出海遊船' },
   milford: { name: 'Milford Sound', title: '米佛峽灣', tag: '🏞️ 紐西蘭', cats: ['africa_oceania', 'nature'], desc: '被冰河切割出的壯麗峽灣，懸崖峭壁與瀑布交織出魔戒般的奇幻美景。', q: 'Milford Sound, New Zealand' }
 };
 
@@ -1646,7 +1713,7 @@ const COUNTRIES = {
   IN: { name: '印度', en: 'India', flag: '🇮🇳', region: 'asia', plugs: ['C', 'D', 'M'], volt: '230V', cur: '印度盧比 INR', tz: 'Asia/Kolkata', sos: '112', drive: '左' },
   AE: { name: '阿聯酋', en: 'UAE', flag: '🇦🇪', region: 'asia', plugs: ['G'], plugNote: '部分為 C / D', volt: '230V', cur: '迪拉姆 AED', tz: 'Asia/Dubai', sos: '999 警察 · 998 救護', drive: '右' },
 
-  GB: { name: '英國', en: 'United Kingdom', flag: '🇬🇧', region: 'europe', plugs: ['G'], volt: '230V', cur: '英鎊 GBP', tz: 'Europe/London', sos: '999 / 112', drive: '左' },
+  GB: { name: '英國', en: 'United Kingdom', flag: '🇬🇧', region: 'europe', plugs: ['G'], volt: '230V', cur: '英鎊 GBP', tz: 'Europe/London', sos: '999 / 112', entry: '持台灣護照免簽，要先線上申請 ETA', drive: '左' },
   FR: { name: '法國', en: 'France', flag: '🇫🇷', region: 'europe', plugs: ['C', 'E'], volt: '230V', cur: '歐元 EUR', tz: 'Europe/Paris', sos: '112', drive: '右' },
   DE: { name: '德國', en: 'Germany', flag: '🇩🇪', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '歐元 EUR', tz: 'Europe/Berlin', sos: '112', drive: '右' },
   CH: { name: '瑞士', en: 'Switzerland', flag: '🇨🇭', region: 'europe', plugs: ['J'], plugNote: '歐規雙圓孔 C 型也插得進', volt: '230V', cur: '瑞士法郎 CHF', tz: 'Europe/Zurich', sos: '112 · 117 警察 · 144 救護', drive: '右' },
@@ -1659,24 +1726,24 @@ const COUNTRIES = {
   TR: { name: '土耳其', en: 'Türkiye', flag: '🇹🇷', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '土耳其里拉 TRY', tz: 'Europe/Istanbul', sos: '112', drive: '右' },
   IS: { name: '冰島', en: 'Iceland', flag: '🇮🇸', region: 'europe', plugs: ['C', 'F'], volt: '230V', cur: '冰島克朗 ISK', tz: 'Atlantic/Reykjavik', sos: '112', drive: '右' },
 
-  US: { name: '美國', en: 'United States', flag: '🇺🇸', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD', tz: 'America/New_York', tzNote: '以美東計；美西再慢 3 小時', sos: '911', drive: '右' },
-  CA: { name: '加拿大', en: 'Canada', flag: '🇨🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '加幣 CAD', tz: 'America/Edmonton', tzNote: '以班夫所在的亞伯達省計；各省不同', sos: '911', drive: '右' },
+  US: { name: '美國', en: 'United States', flag: '🇺🇸', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD', tz: 'America/New_York', tzNote: '以美東計；美西再慢 3 小時', sos: '911', entry: '持台灣護照免簽，要先線上申請 ESTA', drive: '右' },
+  CA: { name: '加拿大', en: 'Canada', flag: '🇨🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '加幣 CAD', tz: 'America/Edmonton', tzNote: '以班夫所在的亞伯達省計；各省不同', sos: '911', entry: '持台灣護照免簽，搭飛機要先線上申請 eTA', drive: '右' },
   MX: { name: '墨西哥', en: 'Mexico', flag: '🇲🇽', region: 'americas', plugs: ['A', 'B'], volt: '127V', cur: '墨西哥披索 MXN', tz: 'America/Merida', tzNote: '以奇琴伊察所在的猶加敦州計；各州不同', sos: '911', drive: '右' },
   PE: { name: '秘魯', en: 'Peru', flag: '🇵🇪', region: 'americas', plugs: ['A', 'C'], volt: '220V', cur: '索爾 PEN', tz: 'America/Lima', sos: '105 警察 · 106 救護', drive: '右' },
-  BO: { name: '玻利維亞', en: 'Bolivia', flag: '🇧🇴', region: 'americas', plugs: ['A', 'C'], volt: '230V', cur: '玻利維亞諾 BOB', tz: 'America/La_Paz', sos: '110 警察', drive: '右' },
+  BO: { name: '玻利維亞', en: 'Bolivia', flag: '🇧🇴', region: 'americas', plugs: ['A', 'C'], volt: '230V', cur: '玻利維亞諾 BOB', tz: 'America/La_Paz', sos: '110 警察 · 118 救護', drive: '右' },
   BR: { name: '巴西', en: 'Brazil', flag: '🇧🇷', region: 'americas', plugs: ['N', 'C'], volt: '127V / 220V（依城市）', cur: '巴西雷亞爾 BRL', tz: 'America/Sao_Paulo', tzNote: '以里約／聖保羅計', sos: '190 警察 · 192 救護', drive: '右' },
   AR: { name: '阿根廷', en: 'Argentina', flag: '🇦🇷', region: 'americas', plugs: ['I', 'C'], volt: '220V', cur: '阿根廷披索 ARS', tz: 'America/Argentina/Buenos_Aires', sos: '911 警察 · 107 救護', drive: '右' },
 
   EG: { name: '埃及', en: 'Egypt', flag: '🇪🇬', region: 'africa', plugs: ['C', 'F'], volt: '220V', cur: '埃及鎊 EGP', tz: 'Africa/Cairo', sos: '122 警察 · 123 救護', drive: '右' },
-  TZ: { name: '坦尚尼亞', en: 'Tanzania', flag: '🇹🇿', region: 'africa', plugs: ['D', 'G'], volt: '230V', cur: '坦尚尼亞先令 TZS', tz: 'Africa/Dar_es_Salaam', drive: '左' },
+  TZ: { name: '坦尚尼亞', en: 'Tanzania', flag: '🇹🇿', region: 'africa', plugs: ['D', 'G'], volt: '230V', cur: '坦尚尼亞先令 TZS', tz: 'Africa/Dar_es_Salaam', sos: '112', drive: '左' },
   ZA: { name: '南非', en: 'South Africa', flag: '🇿🇦', region: 'africa', plugs: ['M', 'N', 'C'], volt: '230V', cur: '南非蘭特 ZAR', tz: 'Africa/Johannesburg', sos: '10111 警察 · 10177 救護', drive: '左' },
-  ZM: { name: '尚比亞', en: 'Zambia', flag: '🇿🇲', region: 'africa', plugs: ['C', 'D', 'G'], volt: '230V', cur: '尚比亞克瓦查 ZMW', tz: 'Africa/Lusaka', drive: '左' },
-  ZW: { name: '辛巴威', en: 'Zimbabwe', flag: '🇿🇼', region: 'africa', plugs: ['D', 'G'], volt: '220V', cur: 'ZiG（美元普遍通用）', tz: 'Africa/Harare', drive: '左' },
+  ZM: { name: '尚比亞', en: 'Zambia', flag: '🇿🇲', region: 'africa', plugs: ['C', 'D', 'G'], volt: '230V', cur: '尚比亞克瓦查 ZMW', tz: 'Africa/Lusaka', sos: '991 警察 · 992 救護', drive: '左' },
+  ZW: { name: '辛巴威', en: 'Zimbabwe', flag: '🇿🇼', region: 'africa', plugs: ['D', 'G'], volt: '220V', cur: 'ZiG（美元普遍通用）', tz: 'Africa/Harare', sos: '112', drive: '左' },
 
-  AU: { name: '澳洲', en: 'Australia', flag: '🇦🇺', region: 'oceania', plugs: ['I'], volt: '230V', cur: '澳幣 AUD', tz: 'Australia/Sydney', tzNote: '以雪梨計；各州不同', sos: '000', drive: '左' },
-  NZ: { name: '紐西蘭', en: 'New Zealand', flag: '🇳🇿', region: 'oceania', plugs: ['I'], volt: '230V', cur: '紐幣 NZD', tz: 'Pacific/Auckland', sos: '111', drive: '左' }
+  AU: { name: '澳洲', en: 'Australia', flag: '🇦🇺', region: 'oceania', plugs: ['I'], volt: '230V', cur: '澳幣 AUD', tz: 'Australia/Sydney', tzNote: '以雪梨計；各州不同', sos: '000', entry: '持台灣護照要先用 AustralianETA App 申請 ETA', drive: '左' },
+  NZ: { name: '紐西蘭', en: 'New Zealand', flag: '🇳🇿', region: 'oceania', plugs: ['I'], volt: '230V', cur: '紐幣 NZD', tz: 'Pacific/Auckland', sos: '111', entry: '持台灣護照免簽，要先線上申請 NZeTA', drive: '左' }
 };
-const REGIONS = [['asia', '🌏 亞洲'], ['europe', '🏰 歐洲'], ['americas', '🗽 美洲'], ['africa', '🦁 非洲'], ['oceania', '🦘 大洋洲']];
+const REGIONS = [['asia', '亞洲', 'pagoda'], ['europe', '歐洲', 'castle'], ['americas', '美洲', 'torch'], ['africa', '非洲', 'paw'], ['oceania', '大洋洲', 'island']];
 const VISA_URL = 'https://www.boca.gov.tw/cp-37-220-9f130-1.html';
 const cleanCC = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && COUNTRIES[c]))].slice(0, 40) : [];
 const inMine = p => !state.cc.length || p.cc.some(c => state.cc.includes(c));
@@ -1716,23 +1783,23 @@ const COUNTRY_EXTRA = {
   PL: { name: '波蘭', en: 'Poland', flag: '🇵🇱', region: 'europe', plugs: ['C', 'E'], volt: '230V', cur: '茲羅提 PLN', tz: 'Europe/Warsaw', sos: '112', drive: '右' },
 
   CR: { name: '哥斯大黎加', en: 'Costa Rica', flag: '🇨🇷', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '科朗 CRC', tz: 'America/Costa_Rica', sos: '911', drive: '右' },
-  GT: { name: '瓜地馬拉', en: 'Guatemala', flag: '🇬🇹', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '格查爾 GTQ', tz: 'America/Guatemala', drive: '右' },
+  GT: { name: '瓜地馬拉', en: 'Guatemala', flag: '🇬🇹', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '格查爾 GTQ', tz: 'America/Guatemala', sos: '110 警察 · 122 救護', drive: '右' },
   PA: { name: '巴拿馬', en: 'Panama', flag: '🇵🇦', region: 'americas', plugs: ['A', 'B'], volt: '120V', cur: '美元 USD（巴波亞）', tz: 'America/Panama', sos: '911', drive: '右' },
   CL: { name: '智利', en: 'Chile', flag: '🇨🇱', region: 'americas', plugs: ['C', 'L'], volt: '220V', cur: '智利披索 CLP', tz: 'America/Santiago', tzNote: '以聖地亞哥計；復活節島再慢 2 小時', sos: '133 警察 · 131 救護', drive: '右' },
   CO: { name: '哥倫比亞', en: 'Colombia', flag: '🇨🇴', region: 'americas', plugs: ['A', 'B'], volt: '110V', cur: '哥倫比亞披索 COP', tz: 'America/Bogota', sos: '123', drive: '右' },
-  CU: { name: '古巴', en: 'Cuba', flag: '🇨🇺', region: 'americas', plugs: ['A', 'B', 'C', 'L'], volt: '110V / 220V', cur: '古巴披索 CUP', tz: 'America/Havana', drive: '右' },
+  CU: { name: '古巴', en: 'Cuba', flag: '🇨🇺', region: 'americas', plugs: ['A', 'B', 'C', 'L'], volt: '110V / 220V', cur: '古巴披索 CUP', tz: 'America/Havana', sos: '106 警察 · 104 救護', drive: '右' },
 
-  FJ: { name: '斐濟', en: 'Fiji', flag: '🇫🇯', region: 'oceania', plugs: ['I'], volt: '240V', cur: '斐濟幣 FJD', tz: 'Pacific/Fiji', drive: '左' },
-  WS: { name: '薩摩亞', en: 'Samoa', flag: '🇼🇸', region: 'oceania', plugs: ['I'], volt: '230V', cur: '塔拉 WST', tz: 'Pacific/Apia', drive: '左' },
-  PF: { name: '法屬玻里尼西亞', en: 'French Polynesia', flag: '🇵🇫', region: 'oceania', plugs: ['C', 'E'], volt: '220V', cur: '太平洋法郎 XPF', tz: 'Pacific/Tahiti', drive: '右' },
+  FJ: { name: '斐濟', en: 'Fiji', flag: '🇫🇯', region: 'oceania', plugs: ['I'], volt: '240V', cur: '斐濟幣 FJD', tz: 'Pacific/Fiji', sos: '917 警察 · 911 救護', drive: '左' },
+  WS: { name: '薩摩亞', en: 'Samoa', flag: '🇼🇸', region: 'oceania', plugs: ['I'], volt: '230V', cur: '塔拉 WST', tz: 'Pacific/Apia', sos: '911', drive: '左' },
+  PF: { name: '法屬玻里尼西亞', en: 'French Polynesia', flag: '🇵🇫', region: 'oceania', plugs: ['C', 'E'], volt: '220V', cur: '太平洋法郎 XPF', tz: 'Pacific/Tahiti', sos: '17 警察 · 15 救護', drive: '右' },
 
   MA: { name: '摩洛哥', en: 'Morocco', flag: '🇲🇦', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '迪拉姆 MAD', tz: 'Africa/Casablanca', sos: '19 警察 · 15 救護', drive: '右' },
-  NA: { name: '納米比亞', en: 'Namibia', flag: '🇳🇦', region: 'africa', plugs: ['D', 'M'], volt: '220V', cur: '納米比亞元 NAD', tz: 'Africa/Windhoek', drive: '左' },
+  NA: { name: '納米比亞', en: 'Namibia', flag: '🇳🇦', region: 'africa', plugs: ['D', 'M'], volt: '220V', cur: '納米比亞元 NAD', tz: 'Africa/Windhoek', sos: '10111 / 112', drive: '左' },
   KE: { name: '肯亞', en: 'Kenya', flag: '🇰🇪', region: 'africa', plugs: ['G'], volt: '240V', cur: '肯亞先令 KES', tz: 'Africa/Nairobi', sos: '999 / 112', drive: '左' },
-  UG: { name: '烏干達', en: 'Uganda', flag: '🇺🇬', region: 'africa', plugs: ['G'], volt: '240V', cur: '烏干達先令 UGX', tz: 'Africa/Kampala', drive: '左' },
+  UG: { name: '烏干達', en: 'Uganda', flag: '🇺🇬', region: 'africa', plugs: ['G'], volt: '240V', cur: '烏干達先令 UGX', tz: 'Africa/Kampala', sos: '999', drive: '左' },
   RW: { name: '盧安達', en: 'Rwanda', flag: '🇷🇼', region: 'africa', plugs: ['C', 'J'], volt: '230V', cur: '盧安達法郎 RWF', tz: 'Africa/Kigali', sos: '112', drive: '右' },
-  BW: { name: '波札那', en: 'Botswana', flag: '🇧🇼', region: 'africa', plugs: ['D', 'G', 'M'], volt: '230V', cur: '普拉 BWP', tz: 'Africa/Gaborone', drive: '左' },
-  MG: { name: '馬達加斯加', en: 'Madagascar', flag: '🇲🇬', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '阿里亞里 MGA', tz: 'Indian/Antananarivo', drive: '右' },
+  BW: { name: '波札那', en: 'Botswana', flag: '🇧🇼', region: 'africa', plugs: ['D', 'G', 'M'], volt: '230V', cur: '普拉 BWP', tz: 'Africa/Gaborone', sos: '999 警察 · 997 救護', drive: '左' },
+  MG: { name: '馬達加斯加', en: 'Madagascar', flag: '🇲🇬', region: 'africa', plugs: ['C', 'E'], volt: '220V', cur: '阿里亞里 MGA', tz: 'Indian/Antananarivo', sos: '117（市話打 17）', drive: '右' },
   MU: { name: '模里西斯', en: 'Mauritius', flag: '🇲🇺', region: 'africa', plugs: ['C', 'G'], volt: '230V', cur: '模里西斯盧比 MUR', tz: 'Indian/Mauritius', sos: '999', drive: '左' },
   SC: { name: '塞席爾', en: 'Seychelles', flag: '🇸🇨', region: 'africa', plugs: ['G'], volt: '240V', cur: '塞席爾盧比 SCR', tz: 'Indian/Mahe', sos: '999', drive: '左' }
 };
@@ -3337,6 +3404,15 @@ EXTRA_RAW.SC = `
 
 // 景點類型：依名稱關鍵字判斷圖示與分類（由上往下，第一個符合的算數）
 const TYPE_RULES = [
+  // 名字裡的字會讓下面的規則認錯的，先在這裡指定
+  [/多佛白崖|米佛峽灣|棉堡|匹蘭斯堡|德拉肯斯堡/, '⛰️', '自然景觀', 'nature'],
+  [/波拉波拉/, '🏝️', '海灘／海島', 'nature'],
+  [/麗池公園/, '🌳', '公園／花園', 'nature'],
+  [/雁鴨池/, '🏛️', '古蹟遺跡', 'history'],
+  [/^明洞|格蘭佛島/, '🛍️', '逛街／市集', ''],
+  [/傑佛遜紀念堂|胡佛水壩|國會山莊|白宮$/, '🗼', '地標建築', ''],
+  [/機械島|太陽城/, '🎢', '主題樂園', ''],
+  [/^(平遙|麗江|鳳凰|大理|清邁|希瓦|托雷多)古城|老城$|舊城$|石頭城$|白城$|坎城|史特拉斯堡|雷根斯堡|羅騰堡|紐倫堡/, '🏘️', '老城／小鎮', 'history'],
   [/酒莊|酒廠|納帕|巴羅莎|獵人谷/, '🍷', '酒莊', ''],
   [/溫泉|泥漿/, '♨️', '溫泉', 'nature'],
   [/迪士尼|環球影城|樂園|世界之窗|海洋王國|六福村|劍湖山|九族|樂天世界|愛寶|海洋世界|蒂沃利|Xcaret|華納|富士急|豪斯登堡|民俗村|砂拉越文化村|微縮/, '🎢', '主題樂園', ''],
@@ -3509,11 +3585,36 @@ EXTRA_IDS.forEach(id => {
 });
 const cleanCities = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && CITIES[c]))].slice(0, 60) : [];
 
+// 停留時間（分鐘）是抓個大概，讓行程先排得合理；每一站都可以自己改
 const DUR = {
   taipei101: 120, fuji: 300, eiffel: 180, louvre: 240, colosseum: 150, sagrada: 120,
   machupicchu: 300, pyramids: 180, tajmahal: 180, grandcanyon: 300, greatwall: 240,
   sydneyopera: 120, greatbarrier: 360, fushimi: 120
 };
+const DUR_OLD = { ...DUR };                                 // 以前的預設：分享連結用它省略停留時間，不能改
+Object.assign(DUR, {
+  tokyotower: 90, sensoji: 90, angkorwat: 240, burjkhalifa: 120, marinabay: 120, halongbay: 360, bigben: 60, acropolis: 150,
+  stonehenge: 120, santorini: 300, statueliberty: 240, timessquare: 60, christredeemer: 120, iguazu: 300, uyuni: 360, banff: 360,
+  serengeti: 480, milford: 360, gyeongbok: 120, nseoul: 90, grandpalace: 120, watarun: 60, jungfrau: 360, matterhorn: 240,
+  hagiasophia: 90, cappadocia: 360, goldengate: 60, southbeach: 120
+});
+const DUR_RULES = [
+  [/民俗村|砂拉越文化村|微縮|蒂沃利|機械島|野生動物園|復活節島|長江三峽|紫禁城|凡爾賽宮/, 240],
+  [/列車|快車|國家公園|馬賽馬拉|安博塞利|察沃|恩戈羅|塔蘭吉雷|禁獵區/, 300],
+  [/故宮博物院|梵蒂岡博物館|大都會藝術|大英博物館|史密森尼|太空中心|頤和園/, 180],
+  [/大學|學院|圖書館|書店|故居|瞻星台|魚尾獅|最後的晚餐/, 60],
+  [/像$|柱$|噴泉|紀念碑$|方尖碑|十字架|十字路口|小童|小美人魚|標誌|自由鐘|真理之口|裹屍布|凱旋門|印度門|布蘭登堡門|牌坊|車站/, 45]
+];
+const DUR_KIND = {
+  '主題樂園': 480, '動物／生態': 180, '博物館／文化': 120, '古蹟遺跡': 120, '城堡／宮殿': 120, '老城／小鎮': 150, '城市／小鎮': 180,
+  '寺廟': 90, '神社': 90, '教堂／聖地': 60, '清真寺': 60, '地標建築': 90, '地標／街區': 90, '城市街區': 60, '橋樑': 45,
+  '逛街／市集': 120, '公園／花園': 90, '湖泊／河川': 120, '瀑布': 90, '溫泉': 120, '酒莊': 120, '交通／體驗': 90,
+  '海灘／海島': 180, '自然景觀': 180, '峽谷／沙漠': 180, '火山': 180, '冰雪': 180
+};
+Object.entries(PLACES).forEach(([id, p]) => {
+  const name = p.title || p.name, rule = DUR_RULES.find(([re]) => re.test(name));
+  p.mins = DUR[id] || (rule && rule[1]) || DUR_KIND[p.kind || classifyPlace(name).label] || 120;
+});
 
 const ROUTES = [
   { id: 'euro', emoji: '🏰', title: '歐洲三國精華', badge: '歐洲',
@@ -3536,7 +3637,7 @@ const ROUTES = [
 const FULL_IDS = ['euro', 'asia', 'wonders'];
 
 const CATS = [
-  ['star', '⭐ 精選'], ['all', '全部'], ['asia', '🌏 亞洲'], ['europe', '🏰 歐洲'], ['americas', '🗽 美洲'], ['africa_oceania', '🦁 非/大洋'], ['nature', '🌲 自然'], ['history', '🏛️ 歷史']
+  ['star', '精選', 'star'], ['all', '全部'], ['asia', '亞洲', 'pagoda'], ['europe', '歐洲', 'castle'], ['americas', '美洲', 'torch'], ['africa_oceania', '非/大洋', 'paw'], ['nature', '自然', 'tree'], ['history', '歷史', 'column']
 ];
 const CAT_COLOR = { asia: '#f6b8cb', europe: '#a6def0', americas: '#f8d67f', africa_oceania: '#e0e0e0', nature: '#94e0d7', history: '#cbbcf2' };
 const DAY_COLORS = ['#ee9a95', '#7fd3cb', '#f3c46a', '#b3a5ef', '#f2a3c7', '#8fbcef', '#b9cf7a'];
@@ -3587,22 +3688,18 @@ function hav(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+// 景點資料開頭的符號對應到哪個線條圖示；沒列到的用地點圖示
+const TAG_ICO = { '🗼': 'tower', '🗽': 'tower', '🔺': 'tower', '🍷': 'wine', '♨': 'spring', '🕌': 'mosque', '⛪': 'church', '✝': 'church', '🏘': 'town', '🚂': 'train', '🌉': 'bridge', '💦': 'fall', '🌋': 'volcano', '🧊': 'snow', '🏜': 'desert', '🧂': 'desert', '🏞': 'lake', '🏝': 'island', '🏖': 'island', '🪸': 'island', '🎢': 'wheel', '🎈': 'wheel', '🐾': 'paw', '🦁': 'paw', '🏛': 'column', '⛰': 'mount', '🏔': 'mount', '🪨': 'mount', '🛍': 'shop', '🖼': 'photo', '⛩': 'torii', '🛕': 'pagoda', '🏯': 'pagoda', '🏰': 'castle', '🏙': 'city', '🏨': 'city', '🌳': 'tree', '🌲': 'tree', '🕰': 'clock', '🎵': 'city' };
+const tagText = tag => String(tag || '').replace(/^\S+\s+/, '');   // 去掉開頭的圖示，只留地區文字
 function iconFromTag(tag) {
   const m = String(tag || '').match(/^\S+/);
-  return m ? m[0] : '🌍';
+  return ICO[TAG_ICO[m ? m[0].replace(/\uFE0F/g, '') : '']] || ICO.pin;
 }
 const placeColor = p => (p && CAT_COLOR[p.cats[0]]) || '#f1e6cf';
 const getArea = p => p.area || (p.cats.includes('nature') ? '大自然' : p.cats.includes('history') ? '歷史遺跡' : '全球地標');
-const getDuration = p => p.duration || '2–4 小時';
-
-function durOf(id) {
-  if (DUR[id]) return DUR[id];
-  const s = getDuration(PLACES[id]);
-  const nums = (s.match(/\d+(\.\d+)?/g) || ['120']).map(Number);
-  let v = nums.length > 1 ? (nums[0] + nums[1]) / 2 : nums[0];
-  if (/小時/.test(s)) v *= 60;
-  return Math.max(15, Math.round(v / 15) * 15);
-}
+const getDuration = p => '約 ' + fmtDur(p.mins);
+const durOf = id => PLACES[id].mins;
+const durOld = id => DUR_OLD[id] || 180;
 const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q) || null;
 
 // =====================================================
@@ -3627,7 +3724,7 @@ function cleanStop(s) {
     note: String(s.note || '').slice(0, 400),
     time: isTime(s.time) ? s.time : '',
     q,
-    dur: d >= 5 && d <= 720 ? Math.round(d) : (pid ? durOf(pid) : 60)
+    dur: d >= 5 && d <= 720 ? Math.round(d) : (pid ? durOld(pid) : 60)
   };
   if (pid) out.pid = pid;
   else if (isFinite(s.lat) && isFinite(s.lng) && s.lat !== null) { out.lat = +s.lat; out.lng = +s.lng; }
@@ -3680,7 +3777,7 @@ function compactTrip() {
     d: state.days.map(d => [d.title, d.tip || '', d.start, d.stops.map(x => {
       const p = x.pid && PLACES[x.pid];
       if (p) {
-        const a = [x.pid, x.time || '', x.dur === durOf(x.pid) ? 0 : x.dur];
+        const a = [x.pid, x.time || '', x.dur === durOld(x.pid) ? 0 : x.dur];
         if ((x.note || '') !== (p.note || '')) a.push(x.note || '');
         else while (a.length > 1 && !a[a.length - 1]) a.pop();
         return a;
@@ -3705,7 +3802,7 @@ function expandTrip(c) {
           const [pid, t, u, o] = x;
           if (!PLACES[pid]) return null;
           const st = placeToStop(pid, t || '');
-          if (u) st.dur = u;
+          st.dur = u || durOld(pid);
           if (o !== undefined) st.note = o;
           return st;
         }
@@ -3812,7 +3909,7 @@ function placeToStop(id, time) {
 }
 function routeToDay(r) {
   return {
-    title: r.emoji + ' ' + r.title,
+    title: r.title,
     tip: r.tip,
     start: r.stops[0][1] || '09:00',
     stops: r.stops.map(([id, time]) => placeToStop(id, time))
@@ -3887,8 +3984,8 @@ function splitDays(stops) {
   return even.every(a => a.length && fits(a)) ? even : greedy;
 }
 const legText = l => l
-  ? `${l.est && l.dist > 1e6 ? '✈️' : '🚗'} ${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
-  : '🚗/✈️ 移動';
+  ? `${l.est && l.dist > 1e6 ? ICO.plane : ICO.car}${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
+  : ICO.car + '移動';
 
 function mapsUrl(origin, list) {
   if (!Array.isArray(list) || !list.length || !list[list.length - 1]?.q) {
@@ -3943,7 +4040,7 @@ const GM_FIX = {
     <ol><li>到 Google Cloud →「API 和服務」→「憑證」→ 點這把金鑰</li>
     <li>「網站限制」加入 <code>https://dssass.com/*</code> 和 <code>https://*.dssass.com/*</code></li>
     <li>儲存後等 1～5 分鐘再重新整理</li></ol>
-    ${location.protocol === 'file:' ? '<small>⚠️ 你是直接在電腦上打開檔案（file://），這種網址不能用金鑰。請上傳到網站後再看。</small>' : ''}`,
+    ${location.protocol === 'file:' ? '<small>你是直接在電腦上打開檔案（file://），這種網址不能用金鑰。請上傳到網站後再看。</small>' : ''}`,
   ApiNotActivatedMapError: () => `<b>專案還沒啟用 Maps JavaScript API</b>到 Google Cloud →「API 和服務」→「程式庫」，搜尋 Maps JavaScript API 並按「啟用」。`,
   ApiTargetBlockedMapError: () => `<b>金鑰的「API 限制」沒有勾 Maps JavaScript API</b>到「憑證」→ 這把金鑰 →「API 限制」，把 <b style="display:inline">Maps JavaScript API</b> 和 <b style="display:inline">Places API (New)</b> 都勾起來。`,
   InvalidKeyMapError: () => `<b>金鑰貼錯了</b>檔案裡 <code>GMAPS_KEY</code> 的值跟 Google Cloud 上的金鑰不一樣：檢查有沒有少字、多了空白或換行。`,
@@ -3953,6 +4050,16 @@ const GM_FIX = {
   BillingNotEnabledMapError: () => `<b>專案還沒綁定帳單</b>Google 地圖一定要綁信用卡才能用（每月有免費額度，個人網站通常用不完）。到 Google Cloud →「帳單」綁定。`
 };
 let gmCode = '';
+// Google 因為帳單或金鑰拒絕時記 12 小時：這段時間再來就直接開備援地圖，不必先等 Google 失敗一次。
+// 帳單或金鑰修好後，最慢 12 小時所有人都會回到 Google 地圖。網路斷線不記。
+const GMNO_KEY = 'global_gmaps_refused_v1', GMNO_MS = 12 * 3600e3;
+function gmRefused() {
+  try { localStorage.setItem(GMNO_KEY, String(Date.now())); } catch (e) {}
+  useOsm();
+}
+function gmRefusedLately() {
+  try { const ago = Date.now() - Number(localStorage.getItem(GMNO_KEY)); return ago >= 0 && ago < GMNO_MS; } catch (e) { return false; }
+}
 ['error', 'warn'].forEach(k => {
   const orig = console[k];
   console[k] = function (...args) {
@@ -3962,7 +4069,7 @@ let gmCode = '';
         gmCode = m[1];
         const fix = GM_FIX[gmCode];       // 修法只寫在主控台給站長看，訪客看到的是備援地圖
         if (fix) orig.call(console, '[給站長] ' + fix().replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
-        useOsm();
+        gmRefused();
       }
     } catch (e) {}
     return orig.apply(this, args);
@@ -4007,7 +4114,7 @@ function osmEngine(L) {
       this.content = o.content; this._z = o.zIndex || 0;
       const box = document.createElement('div');
       box.className = 'osm-pin'; box.appendChild(o.content);
-      this.m = L.marker(at(o.position), { icon: L.divIcon({ html: box, className: 'osm-ic', iconSize: [0, 0] }), title: o.title || '', alt: o.title || '', zIndexOffset: this._z * 1000 });
+      this.m = L.marker(at(o.position), { icon: L.divIcon({ html: box, className: 'osm-ic', iconSize: [0, 0] }), title: o.title || '', alt: o.title || '', zIndexOffset: this._z * 1000, keyboard: this._z >= 1000 });   // 按 Tab 只停在自己的行程站，不用經過上百個景點
       this.map = o.map;
     }
     set map(v) { if (v) this.m.addTo(v.l); else this.m.remove(); }
@@ -4066,7 +4173,7 @@ async function useOsm() {
     el.removeAttribute('style');
     old.replaceWith(el);
     markerPool.clear(); linePool.clear(); meMk = null;
-    mapWrap.classList.remove('nomap'); mapWrap.classList.add('osm');
+    mapWrap.classList.remove('nomap', 'gm-wait'); mapWrap.classList.add('osm');
     G = osmEngine(window.L);
     initMap();
     drawMap();
@@ -4082,7 +4189,8 @@ async function useOsm() {
 // 非同步載入 Google Maps（官方建議的 loading=async 寫法，不會擋住頁面）
 function loadGoogleMaps() {
   if (!GMAPS_KEY) { useOsm(); return; }
-  window.gm_authFailure = () => useOsm();
+  if (gmRefusedLately()) { console.info('[給站長] Google 地圖上次因為帳單或金鑰被拒絕，12 小時內先用備援地圖'); useOsm(); return; }
+  window.gm_authFailure = gmRefused;
   if (location.protocol === 'file:') { gmCode = 'RefererNotAllowedMapError'; }   // 直接開檔案一定會被擋，先講清楚
   window.__gmapsReady = async () => {
     if (osmOn) return;
@@ -4090,11 +4198,21 @@ function loadGoogleMaps() {
       await Promise.all(['core', 'maps', 'marker'].map(n => google.maps.importLibrary(n)));
       if (osmOn) return;                 // 等待期間 Google 已經拒絕，改用備援地圖了
       G = google.maps;
+      mapWrap.classList.add('gm-wait');
       initMap();
       drawMap();
-      mapReady = true;
-      trySplash();
-      setTimeout(maybeShowCoach, 600);
+      // 底圖畫好後再等半秒（Google 的拒絕訊息通常這時才到）；一直沒畫好，最多等 3 秒
+      let shown = false;
+      const show = () => {
+        if (shown || osmOn) return;
+        shown = true;
+        mapWrap.classList.remove('gm-wait');
+        mapReady = true;
+        trySplash();
+        setTimeout(maybeShowCoach, 600);
+      };
+      G.event.addListenerOnce(map, 'tilesloaded', () => setTimeout(show, 500));
+      setTimeout(show, 3000);
       // 地點搜尋（Places API New）；載入失敗也不影響地圖，會自動退回 OpenStreetMap 搜尋
       google.maps.importLibrary('places').then(() => { if (osmOn) return; placesOK = true; refineExtras(); }).catch(() => {});
     } catch (e) { useOsm(); }
@@ -4124,6 +4242,7 @@ function initMap() {
 
   // 點地圖上的商家／景點（Google 底圖內建的 POI）→ 直接加入目前這天
   const busy = new Set();
+  if (osmOn) map.l.on('zoomend', tidyLabels); else map.addListener('idle', tidyLabels);
   map.addListener('click', async e => {
     if (!e.placeId) { hideCard(); setFilterOpen(false); return; }   // 點到空白處：收起小卡和篩選
     e.stop();                            // 不跳出 Google 預設的資訊視窗
@@ -4168,6 +4287,24 @@ function useMarker(keep, key, ll, html, o = {}) {
 function useLine(keep, key, path, o) {
   if (!linePool.has(key)) linePool.set(key, new G.Polyline({ map, path, clickable: false, ...o }));
   keep.add(key);
+}
+// 站名太擠時：右邊放不下就換到左邊，兩邊都會疊到就先不顯示（點編號還是看得到）
+let tidyT;
+function tidyLabels() { clearTimeout(tidyT); tidyT = setTimeout(tidyNow, 140); }
+function tidyNow() {
+  const pins = $$('#map .pin'), edge = $('#map').getBoundingClientRect().right;
+  const taken = pins.map(p => $('b', p).getBoundingClientRect());
+  const hits = (r, own) => taken.some(t => t !== own && r.left < t.right - 2 && r.right > t.left + 2 && r.top < t.bottom - 4 && r.bottom > t.top + 4);
+  pins.forEach((p, i) => {
+    const l = $('span', p);
+    if (!l) return;
+    for (const c of ['', 'left', 'off']) {
+      l.className = c;
+      if (c === 'off') break;
+      const r = l.getBoundingClientRect();
+      if (r.right < edge && !hits(r, taken[i])) { taken.push(r); break; }
+    }
+  });
 }
 function pruneMap(keepM, keepL) {
   markerPool.forEach((mk, k) => { if (!keepM.has(k)) { mk.map = null; markerPool.delete(k); } });
@@ -4240,6 +4377,7 @@ function drawMap(opts = {}) {
   updateFilterHead(poiTotal);
 
   pruneMap(keepM, keepL);
+  tidyLabels();
   markSel();
   if (opts.fit !== false) fitMap();
 }
@@ -4488,20 +4626,20 @@ $('#poiBtn').addEventListener('click', e => {
 const kindOf = p => p.kind || (p.kind = classifyPlace(p.title || p.name).label);
 const kinds = (...ks) => p => ks.includes(kindOf(p));
 const FILTERS = [
-  ['star', '⭐ 精選', p => !!p.star],
-  ['nature', '⛰️ 自然', p => p.cats.includes('nature')],
-  ['history', '🏛️ 古蹟', p => p.cats.includes('history')],
-  ['city', '🏙️ 城市地標', kinds('地標建築', '地標／街區', '城市街區', '橋樑', '城市／小鎮', '老城／小鎮')],
-  ['museum', '🖼️ 博物館', kinds('博物館／文化')],
-  ['faith', '⛩️ 寺廟教堂', kinds('寺廟', '神社', '教堂／聖地', '清真寺')],
-  ['shop', '🛍️ 逛街市集', kinds('逛街／市集', '酒莊')],
-  ['fun', '🎢 樂園動物', kinds('主題樂園', '動物／生態')],
-  ['sea', '🏝️ 海灘溫泉', kinds('海灘／海島', '溫泉')]
+  ['star', '精選', 'star', p => !!p.star],
+  ['nature', '自然', 'mount', p => p.cats.includes('nature')],
+  ['history', '古蹟', 'column', p => p.cats.includes('history')],
+  ['city', '城市地標', 'city', kinds('地標建築', '地標／街區', '城市街區', '橋樑', '城市／小鎮', '老城／小鎮')],
+  ['museum', '博物館', 'photo', kinds('博物館／文化')],
+  ['faith', '寺廟教堂', 'torii', kinds('寺廟', '神社', '教堂／聖地', '清真寺')],
+  ['shop', '逛街市集', 'shop', kinds('逛街／市集', '酒莊')],
+  ['fun', '樂園動物', 'wheel', kinds('主題樂園', '動物／生態')],
+  ['sea', '海灘溫泉', 'wave', kinds('海灘／海島', '溫泉')]
 ];
 ui.mf = new Set();
 function passFilter(p) {
   if (!ui.mf.size) return true;
-  return FILTERS.some(([k, , fn]) => ui.mf.has(k) && fn(p));
+  return FILTERS.some(([k, , , fn]) => ui.mf.has(k) && fn(p));
 }
 function poiPool() {
   const ccWithCity = new Set(state.cities.map(c => CITIES[c].cc));
@@ -4514,9 +4652,9 @@ function updateFilterHead(n) {
 }
 function renderChips() {
   const pool = poiPool().map(([, p]) => p);
-  $('#mfChips').innerHTML = FILTERS.map(([k, label, fn]) => {
+  $('#mfChips').innerHTML = FILTERS.map(([k, label, ic, fn]) => {
     const n = pool.filter(fn).length;
-    return `<button type="button" class="mf-chip" data-mf="${k}" aria-pressed="${ui.mf.has(k)}"${n || ui.mf.has(k) ? '' : ' disabled'}>${label}<small>${n}</small></button>`;
+    return `<button type="button" class="mf-chip" data-mf="${k}" aria-pressed="${ui.mf.has(k)}"${n || ui.mf.has(k) ? '' : ' disabled'}><span>${ICO[ic]}${label}</span><small>${n}</small></button>`;
   }).join('');
 }
 function setFilterOpen(open) {
@@ -4580,9 +4718,9 @@ function showPlaceCard(id) {
   pcard.innerHTML = `
     <div class="sp-img" data-img="${esc(id)}" style="--tc:${placeColor(p)}">${imgTag(id)}${iconFromTag(p.tag)}</div>
     <div class="sp-txt">
-      <strong>${esc(p.title || p.name)}${p.star ? ' ⭐' : ''}</strong>
-      <small>${esc(where || p.tag)}</small>
-      <span class="sp-tags"><em>${esc(kindOf(p))}</em><em>⏱ ${esc(getDuration(p))}</em></span>
+      <strong>${esc(p.title || p.name)}${p.star ? '<i class="st" role="img" aria-label="精選">' + ICO.star + '</i>' : ''}</strong>
+      <small>${esc(where || tagText(p.tag))}</small>
+      <span class="sp-tags"><em>${esc(kindOf(p))}</em><em>${ICO.clock}${esc(getDuration(p))}</em></span>
     </div>
     ${p.noRoute ? '' : inDay ? `<span class="sp-add done">✓ ${target}</span>` : `<button class="sp-add" type="button" data-pcadd="${esc(id)}">＋ ${target}</button>`}`;
   pcard.hidden = false;
@@ -4645,7 +4783,7 @@ function renderHeader() {
   const s = state.days.reduce((a, d) => a + d.stops.length, 0);
   const flags = state.cc.length
     ? `<span class="flag">${flagsOf(state.cc.slice(0, 6))}</span>${state.cc.length > 6 ? ' +' + (state.cc.length - 6) : ''}`
-    : '🌍 選目的地';
+    : ICO.globe + '選目的地';
   $('#tripMeta').innerHTML = `${flags} · ${n ? `${n} 天 · ${s} 站` : '還沒開始排'} <span class="caret">▾</span>`;
   $('#dayTripMeta').innerHTML = $('#tripMeta').innerHTML;
   const d = cur();
@@ -4689,6 +4827,8 @@ const ICO = {
   trash: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>'
 };
 Object.entries({
+  warn: '<path d="M12 4 21 19.500H3z"/><path d="M12 10v4.500M12 17v.200"/>',
+  pen: '<path d="M4 20l1-4.200L16.200 4.600a1.800 1.800 0 0 1 2.600 0l.600.600a1.800 1.800 0 0 1 0 2.600L8.200 19 4 20z"/><path d="M14.500 6.500l3 3"/>',
   plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3.500a5.500 5.500 0 0 1-11 0zM12 17v4"/>',
   bolt: '<path d="M13 3 5.500 13.500H12L11 21l7.500-10.500H12z"/>',
   clock: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
@@ -4708,6 +4848,36 @@ Object.entries({
   pin: '<path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/>',
   map: '<path d="M3.500 6.500 9 4l6 2.500L20.500 4v13.500L15 20l-6-2.500L3.500 20zM9 4v13.500M15 6.500V20"/>',
   hand: '<path d="M8 12V6.500a1.500 1.500 0 0 1 3 0V11M11 10.500V5a1.500 1.500 0 0 1 3 0v5.500M14 10.500V6.500a1.500 1.500 0 0 1 3 0V14c0 4-2 6.500-5.500 6.500-3 0-4.300-1.500-5.700-4l-1.600-3a1.400 1.400 0 0 1 2.300-1.500L8 13.500"/>',
+  star: '<path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.900-5.200 2.900 1-5.900L3.500 9.700l5.900-.8z"/>',
+  mount: '<path d="M2.500 19 9 7l4 7 2.500-4 6 9zM7.300 10.200 9 12l1.700-1.800"/>',
+  column: '<path d="M3.500 9 12 4l8.500 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.500 20h17M4.500 17h15"/>',
+  city: '<path d="M3.500 20.500h17M5 20.500V10h5v10.500M10 20.500V4h6v16.500M16 11h3.500v9.500M13 8v.01M13 12v.01M13 16v.01M7.500 14v.01"/>',
+  photo: '<rect x="3.500" y="4.500" width="17" height="15" rx="2.500"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17 5-4 3.500 2.500L16 11.500l4.500 4"/>',
+  torii: '<path d="M3 5c6 1.500 12 1.500 18 0M5 10h14M7.500 6v14.500M16.500 6v14.500M12 6.200V10"/>',
+  shop: '<path d="M5 8.500h14l1 12H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>',
+  wheel: '<circle cx="12" cy="10.500" r="7"/><path d="M12 3.500v14M5 10.500h14M9.500 17 8 21h8l-1.500-4"/>',
+  wave: '<path d="M3 9c3-3 5-3 7.500 0s4.500 3 10.500 0M3 14c3-3 5-3 7.500 0s4.500 3 10.500 0M3 19c3-3 5-3 7.500 0s4.500 3 10.500 0"/>',
+  castle: '<path d="M4 20.500V6h3v2.500h3V6h4v2.500h3V6h3v14.500zM10 20.500V16a2 2 0 0 1 4 0v4.500"/>',
+  torch: '<path d="M9 11h6l-1.500 10h-3zM12 3c3 2.500 3 5 1.500 8h-3C9 8 11 6.500 12 3z"/>',
+  paw: '<path d="M12 12c3 0 5.500 3 5.500 5.500S15.500 20 12 19.500 6.500 20 6.500 17.500 9 12 12 12z"/><circle cx="5" cy="11.500" r="1.500"/><circle cx="9" cy="6.500" r="1.700"/><circle cx="15" cy="6.500" r="1.700"/><circle cx="19" cy="11.500" r="1.500"/>',
+  pagoda: '<path d="M12 3v2.500M4.500 9.500C8 9 10.500 7.500 12 5.500c1.500 2 4 3.500 7.500 4M7.500 9.500V13M16.500 9.500V13M3.500 17c4-.3 6.500-1.800 8.500-4 2 2.200 4.500 3.700 8.500 4M6.500 17v3.500h11V17"/>',
+  tree: '<path d="M12 3 6.500 10.500H9L5 16.500h14L15 10.500h2.500zM12 16.500v4.500"/>',
+  camera: '<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20v11.500H4z"/><circle cx="12" cy="13" r="3.500"/>',
+  bulb: '<path d="M9 17c0-2-3-3.500-3-7.500a6 6 0 0 1 12 0c0 4-3 5.500-3 7.500zM10 20.500h4"/>',
+  tower: '<path d="M12 3v4M9.800 7h4.400M10.300 7C10 13 8.500 17.500 6 21M13.700 7c.3 6 1.800 10.500 4.300 14M8.800 14h6.400M4.500 21h4M15.500 21h4M9 21c.5-2.500 5.500-2.500 6 0"/>',
+  wine: '<path d="M7.500 3.500h9c.5 5-1 9-4.500 9s-5-4-4.500-9zM12 12.500V20M8.500 20.500h7M7.500 7.500h9"/>',
+  spring: '<path d="M8 11c-1.500-2 1.500-3.500 0-6M12 11c-1.500-2 1.500-4 0-7M16 11c-1.500-2 1.500-3.500 0-6M5 13c-3 3 0 7 7 7s10-4 7-7"/>',
+  mosque: '<path d="M5.500 20.500v-7C5.500 10 9 9.500 12 6c3 3.500 6.500 4 6.500 7.500v7zM12 6V3.500M10 20.500V17a2 2 0 0 1 4 0v3.500M2.500 20.500h19"/>',
+  church: '<path d="M12 2.500v5M10 4.500h4M12 7.500l-4 4.500v8.500h8V12zM8 14l-4 2.500v4h4M16 14l4 2.500v4h-4M12 20.500V17"/>',
+  town: '<path d="M3 20.500V12l4.500-4 4.500 4v8.500zM12 13l4.500-4 4.500 4v7.500h-9M7.500 20.500V16M16.500 20.500V17"/>',
+  train: '<rect x="5.500" y="3.500" width="13" height="13.500" rx="3"/><path d="M5.500 11h13M9 14h.01M15 14h.01M8 17l-2 3.500M16 17l2 3.500"/>',
+  bridge: '<path d="M2.500 16.500h19M7 5v15M17 5v15M2.500 13C5 12 6.500 9 7 6c1.500 6 8.500 6 10 0 .5 3 2 6 4.500 7"/>',
+  fall: '<path d="M4 4h4.500v11M20 4h-4.500v11M12 4v9M4 20c1.500-1.500 2.500-1.500 4 0s2.500 1.500 4 0 2.500-1.500 4 0 2.500 1.500 4 0M12 16.500v.01"/>',
+  volcano: '<path d="M3 20.500 9 10h6l6 10.500zM9 10c1.500 2.500 2 0 3 2s2 0 3-2M12 7V3M8.500 6 7 4M15.500 6 17 4"/>',
+  snow: '<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>',
+  desert: '<path d="M2.500 19.500c5-5 8-5 11 0M10 16.500c3-3.500 7-3.500 11.500 3M2.500 19.500h19"/><circle cx="16.500" cy="7.500" r="2.800"/>',
+  lake: '<path d="M3 12.500 8.500 5l3.500 4.500L14.500 7l6.500 5.500zM4.500 16.500c2.500-1.500 5-1.500 7.500 0s5 1.500 7.500 0M7.500 20c1.500-1 3-1 4.500 0s3 1 4.500 0"/>',
+  island: '<path d="M12.500 17c-.5-4 0-7 1.500-9.500M14 7.500c-2-2.500-5-2.500-7 0 2.500-.5 4.500-.5 7 0zM14 7.500c1-3 4-3.500 6-1.500-2.500 0-4 .5-6 1.500zM14 7.500c2.500 0 4 2 4 4.500-1-2-2.500-3.500-4-4.500zM4 20.500c2-4.500 14-4.500 16 0z"/>',
   app: '<rect x="6.500" y="3" width="11" height="18" rx="2.500"/><path d="M12 8v5M9.500 10.500h5M11 18h2"/>'
 }).forEach(([k, d]) => { ICO[k] = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; });
 // 寫在 HTML 裡的圖示位置：<i data-ico="代號"></i>
@@ -4756,10 +4926,12 @@ function overviewHTML() {
           <strong>${esc(d.title)}</strong>
           <small>${dt ? esc(dt.short) + ' · ' : ''}${d.stops.length} 站</small>
           <p>${names.length ? esc(names.join(' → ')) : '還沒有景點'}</p>
+          ${closedCount(i) ? `<small class="ovshut">有 ${closedCount(i)} 站遇到休館日</small>` : ''}
         </div>
         <span class="chev">›</span>
       </button>`;
-    }).join('') + `</div>
+    }).join('') + `</div>${closedTotal(dodgeClosed(state.days)) < closedTotal(state.days)
+      ? `<div class="dodge"><p>${closedTotal(dodgeClosed(state.days)) ? '對調同一區的兩天，可以少遇到休館日' : '對調同一區的兩天，就能避開休館日'}</p><button class="btn sm" type="button" data-act="dodge">幫我對調</button></div>` : ''}
     <div class="row" style="margin-top:12px">
       <button class="btn teal" data-act="share">${ICO.share}分享給旅伴</button>
       <button class="btn danger" data-act="clear">${ICO.trash}全部清空</button>
@@ -4771,7 +4943,58 @@ function overviewHTML() {
   return h;
 }
 
+// 固定休館日：wd 是星期幾（0＝日），off 是每年固定不開的日子（月日），hol＝遇到當地國定假日會照常開放。
+// 只放查得到官方資料的（2026-12-31 查），沒列的不代表天天開。
+const CLOSED = {
+  louvre: { wd: 2, off: '0101 0501 1225' }, x_FR_0: { wd: 1, off: '0101 0501 1225' }, x_FR_6: { wd: 1, off: '0501 1225' },
+  x_FR_8: { wd: 2, off: '0101 0501 1225' }, x_FR_29: { wd: 2 },
+  x_IT_0: { wd: 0, lastOpen: true, off: '0101 0106 0211 0319 0501 0629 1101 1208 1225 1226' },
+  x_IT_12: { wd: 1, off: '0101 1225' }, x_IT_32: { wd: 1, off: '0101 1225' },
+  gyeongbok: { wd: 2, hol: true }, x_KR_30: { wd: 1, hol: true }, x_JP_12: { wd: 1, hol: true },
+  x_CN_0: { wd: 1, hol: true }, x_TW_9: { wd: 3 }, x_TW_15: { wd: 1, hol: true },
+  tajmahal: { wd: 5 }, x_TR_4: { wd: 2 }, x_AE_5: { wd: 1 }, x_DE_16: { wd: 1 }, x_US_22: { wd: 3, off: '0101 1225' }
+};
+// 這個景點在第 di 天有沒有開；沒設日期或沒資料就回傳空字串
+function closedText(pid, di) {
+  const c = CLOSED[pid];
+  if (!c || !state.start) return '';
+  const ymd = shiftDate(state.start, di), dt = new Date(ymd + 'T00:00:00Z'), md = ymd.slice(5).replace('-', '');
+  if ((c.off || '').split(' ').includes(md)) return `${+md.slice(0, 2)} 月 ${+md.slice(2)} 日休館`;
+  if (dt.getUTCDay() !== c.wd) return '';
+  if (c.lastOpen && new Date(shiftDate(ymd, 7) + 'T00:00:00Z').getUTCMonth() !== dt.getUTCMonth()) return '每月最後一個星期日只開到下午 2 點';
+  return `星期${DOW[c.wd]}固定休館` + (c.hol ? '，遇到當地假日可能照開' : '');
+}
+// 把同一區（60 公里內）的兩天對調，讓休館的站變少；days 是要調的那幾天，at 是第一天排在整趟的第幾天
+const shutIn = (d, di) => d.stops.filter(s => closedText(s.pid, di).includes('休館')).length;
+function dodgeClosed(days, at = 0) {
+  const out = days.slice();
+  if (!state.start) return out;
+  const spot = d => { const s = d.stops.find(x => stopLL(x)); return s ? stopLL(s) : null; };
+  const near = (a, b) => { const p = spot(a), q = spot(b); return !!p && !!q && hav(p, q) < 60; };
+  for (let round = 0; round < out.length; round++) {
+    let best = null;
+    for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) {
+      const gain = shutIn(out[i], at + i) + shutIn(out[j], at + j) - shutIn(out[i], at + j) - shutIn(out[j], at + i);
+      if (gain > 0 && (!best || gain > best.gain) && near(out[i], out[j])) best = { i, j, gain };
+    }
+    if (!best) break;
+    const a = out[best.i], b = out[best.j], no = /第 \d+ 天|（\d+）$/;
+    const na = (a.title.match(no) || [])[0], nb = (b.title.match(no) || [])[0];     // 名稱裡的「第 1 天」要跟著新的順序
+    out[best.i] = { ...b, title: na && nb ? b.title.replace(no, na) : b.title };
+    out[best.j] = { ...a, title: na && nb ? a.title.replace(no, nb) : a.title };
+  }
+  return out;
+}
+const closedTotal = days => days.reduce((n, d, i) => n + shutIn(d, i), 0);
+// 自動排出來的行程：對調後說明文字留在第一天
+function dodgeNew(days, at = 0) {
+  const tips = days.map(d => d.tip);
+  return dodgeClosed(days, at).map((d, i) => ({ ...d, tip: tips[i] }));
+}
+const closedCount = di => state.days[di].stops.filter(s => closedText(s.pid, di).includes('休館')).length;
+
 function stopHTML(s, i, sch) {
+  const shut = closedText(s.pid, state.active);
   const p = s.pid ? PLACES[s.pid] : null;
   const x = sch[i];
   return `<li class="stop" data-i="${i}">
@@ -4784,13 +5007,14 @@ function stopHTML(s, i, sch) {
       <button class="sw-del" type="button" data-act="delstop" data-i="${i}" tabindex="-1" aria-label="刪除這一站"><span>${ICO.trash}</span>刪除</button>
     </div>
     <div class="scard" data-act="focus" data-i="${i}">
-      <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : '📍'}<span class="tnum">${i + 1}</span></div>
+      <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : ICO.pin}<span class="tnum">${i + 1}</span></div>
       <div class="sinfo">
         <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtT(x.t)}</span></div>
         <div class="pills">
           <span class="pill">${fmtDur(s.dur)}</span>
           <a class="pill nav" href="${esc(mapsUrl(null, [s]))}" target="_blank" rel="noopener">導航到這裡</a>
         </div>
+        ${shut ? `<p class="shut">${ICO.warn}<span>${shut}</span>${state.days.length > 1 ? `<button type="button" data-act="movestop" data-i="${i}">移到別天</button>` : ''}</p>` : ''}
         ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
       </div>
       <button class="more" type="button" data-act="edit" data-i="${i}" aria-label="編輯這一站">⋯</button>
@@ -4799,22 +5023,28 @@ function stopHTML(s, i, sch) {
   </li>`;
 }
 
+// 日期往後（或往前）幾天，用 UTC 算才不會被時區、夏令時間影響
+function shiftDate(ymd, n) {
+  const d = new Date(ymd + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+const titleHTML = d => `<h2>${esc(d.title)}</h2><button class="ico" data-act="rename" aria-label="修改這一天的名稱">${ICO.pen}</button>`;
 function dayHTML() {
   const i = state.active, d = cur(), n = d.stops.length;
   const legs = dayLegs(d), sch = schedule(d, legs), dt = dateOf(i);
   const segs = n ? segments(d.stops) : [];
 
   let h = `<div class="dhead">
-    <div class="dhead-date">${dt
-      ? `<b>${dt.md}</b><span>${dt.dow}</span>`
-      : `<b>Day ${i + 1}</b><button class="linkish" data-act="overview">設定出發日期</button>`}</div>
+    <label class="dhead-date"><b>${dt ? dt.md : `Day ${i + 1}`}</b><span>${dt ? dt.dow : ''}<em>${ICO.cal}${dt ? '改日期' : '設定日期'}</em></span>
+      <input type="date" id="dayDate" value="${dt ? shiftDate(state.start, i) : ''}" aria-label="第 ${i + 1} 天的日期"></label>
     <div class="dhead-chips">
       <span class="chip-o drive">${ICO.car}自駕/交通</span>
       <label class="chip-o" title="這天出發時間"><input type="time" id="dayStart" value="${esc(d.start)}" aria-label="出發時間"><span class="num" id="dayEnd">–${fmtT(dayEnd(d, sch))}</span></label>
       ${n ? `<a class="chip-o teal" href="${esc(segs[0].url)}" target="_blank" rel="noopener">Google 路線</a>` : ''}
     </div>
   </div>
-  <div class="dtitle"><h2>${esc(d.title)}</h2><button class="ico" data-act="rename" aria-label="重新命名">✎</button></div>
+  <div class="dtitle">${titleHTML(d)}</div>
   ${d.tip ? `<p class="tip">${esc(d.tip)}</p>` : ''}`;
 
   if (segs.length > 1) {
@@ -4861,7 +5091,7 @@ function updateTimes() {
     el.textContent = (x.fixed ? '' : '≈ ') + fmtT(x.t);
     el.classList.toggle('est', !x.fixed);
   });
-  $$('[data-leg]', sheetBody).forEach(el => { el.textContent = legText(legs[+el.dataset.leg]); });
+  $$('[data-leg]', sheetBody).forEach(el => { el.innerHTML = legText(legs[+el.dataset.leg]); });
   const end = $('#dayEnd');
   if (end) end.textContent = '–' + fmtT(dayEnd(d, sch));
 }
@@ -4888,7 +5118,20 @@ function goDay(i) {
   render();
 }
 
+// 換掉、刪除、清空行程之前先記下來，提示上就能按「復原」
+function undoTrip() {
+  const before = JSON.stringify(state);
+  return { label: '復原', ms: 9000, fn: () => {
+    state = JSON.parse(before);
+    ui.overview = !state.days.length;
+    ui.cat = state.cc.length ? 'mine' : 'star';
+    save(); render();
+    toast('已換回原本的行程');
+  } };
+}
+
 function applyPreset(r) {
+  const undo = state.days.length ? undoTrip() : null;
   const day = routeToDay(r);
   const d = cur();
   if (!ui.overview && d && !d.stops.length) state.days[state.active] = day;
@@ -4896,12 +5139,13 @@ function applyPreset(r) {
   ui.overview = false;
   save();
   render();
-  toast(`已套用「${r.title}」到 D${state.active + 1}`);
+  toast(`已套用「${r.title}」到 D${state.active + 1}`, false, undo);
   tipsAfterNewTrip();
 }
 
 function removeDay(i) {
   if (!Number.isInteger(i) || i < 0 || i >= state.days.length) return false;
+  const undo = undoTrip();
   const removed = state.days[i];
   const activeDay = cur();
   state.days.splice(i, 1);
@@ -4915,7 +5159,7 @@ function removeDay(i) {
     state.active = Math.max(0, state.days.indexOf(activeDay));
   }
   save(); render();
-  toast(`已刪除 D${i + 1} · ${removed.title}`);
+  toast(`已刪除 D${i + 1} · ${removed.title}`, false, undo);
   return true;
 }
 
@@ -4952,10 +5196,26 @@ function handleAct(b) {
       break;
     case 'delday': requestDeleteDay(i); return;
     case 'rename': {
-      const v = prompt('這一天的名稱', cur().title);
-      if (v === null || !v.trim()) return;
-      cur().title = v.trim().slice(0, 60);
-      save(); renderSheet(true); return;
+      const box = $('.dtitle', sheetBody), day = cur();
+      box.innerHTML = '<input type="text" maxlength="60" enterkeyhint="done" autocomplete="off" aria-label="這一天的名稱">';
+      const inp = box.firstElementChild;
+      let over = false;
+      const end = keep => {
+        if (over) return;
+        over = true;
+        const v = inp.value.trim();
+        if (keep && v && v !== day.title) { day.title = v.slice(0, 60); save(); setTimeout(() => { renderDayTabs(); renderExplore(); }, 250); }
+        if (box.isConnected) box.innerHTML = titleHTML(day);       // 只換這一列，接著點別的按鈕才不會落空
+      };
+      inp.value = day.title;
+      inp.addEventListener('blur', () => end(true));
+      inp.addEventListener('keydown', ev => {
+        if (ev.isComposing) return;            // 注音選字時的 Enter 不算完成
+        if (ev.key === 'Enter') { ev.preventDefault(); end(true); }
+        if (ev.key === 'Escape') { ev.stopPropagation(); end(false); }
+      });
+      inp.focus(); inp.select();
+      return;
     }
     case 'focus': focusStop(i); return;
     case 'edit': openStopEditor(i); return;
@@ -4964,36 +5224,51 @@ function handleAct(b) {
       if (r) applyPreset(r);
       return;
     }
-    case 'full':
+    case 'full': {
       if (state.days.some(x => x.stops.length) && !confirm('這會取代目前的行程，確定嗎？')) return;
+      const undo = state.days.length ? undoTrip() : null;
       // 用預設的三個行程代表環遊世界的演示
       state.days = FULL_IDS.map(id => routeToDay(ROUTES.find(r => r.id === id)));
       state.active = 0;
       ui.overview = false;
       save(); render();
-      toast('已套用環球奇觀行程示範');
+      toast('已套用環球奇觀行程示範', false, undo);
       tipsAfterNewTrip();
       return;
+    }
     case 'auto': {
-      const days = autoDays();
+      const days = dodgeNew(autoDays());
       if (!days.length) return;
       if (state.days.some(x => x.stops.length) && !confirm('用目的地自動排的草稿「取代」目前的行程嗎？')) return;
+      const undo = state.days.length ? undoTrip() : null;
       state.days = days;
       state.active = 0;
       ui.overview = false;
       save(); render();
-      toast(`已排好 ${days.length} 天草稿，可以拖曳調整`);
+      toast(`已排好 ${days.length} 天草稿，可以拖曳調整`, false, undo);
       tipsAfterNewTrip();
       return;
     }
     case 'pickcc': openPicker(false); return;
     case 'movestop': openMoveSheet(i); return;
     case 'delstop': { const c = b.closest('.sw') && b.closest('.sw').querySelector('.scard'); if (c) removeStopAnimated(i, c); return; }
+    case 'dodge': {
+      const undo = undoTrip(), was = closedTotal(state.days);
+      state.days = dodgeClosed(state.days);
+      const left = closedTotal(state.days);
+      save(); render({ keepScroll: true });
+      toast(left ? `已對調日期，休館的站從 ${was} 個變成 ${left} 個` : '已對調日期，避開休館日了', false, undo);
+      return;
+    }
     case 'share': share(); return;
-    case 'clear':
+    case 'clear': {
       if (!confirm('確定要清空所有行程嗎？')) return;
+      const undo = undoTrip();
       state.days = []; state.active = 0; ui.overview = true;
-      break;
+      save(); render();
+      toast('已清空所有行程', false, undo);
+      return;
+    }
     default: return;
   }
   save();
@@ -5014,6 +5289,12 @@ sheetBody.addEventListener('change', e => {
     state.start = cleanDate(e.target.value);
     save(); renderExplore();
   }
+  if (e.target.id === 'dayDate') {        // 選的是這一天的日期，出發日往前推
+    const v = cleanDate(e.target.value);
+    state.start = v ? shiftDate(v, -state.active) : '';
+    save(); render({ keepScroll: true, fit: false });
+    if (v && state.days.length > 1) toast('日期設好了，其他天也跟著排好');
+  }
   if (e.target.id === 'dayStart' && cur()) {
     cur().start = isTime(e.target.value) ? e.target.value : '09:00';
     save(); updateTimes();
@@ -5027,22 +5308,11 @@ sheetBody.addEventListener('submit', async e => {
   acCancel();
   const v = e.target.elements.q.value.trim();
   if (!v || !cur()) return;
-  const low = v.toLowerCase();
-  
-  // 先找資料庫
-  const hit = Object.keys(PLACES).find(id => {
-    const p = PLACES[id];
-    return [p.name, p.title].filter(Boolean).some(x => x.toLowerCase().includes(low) || low.includes(shortName(x).toLowerCase()));
-  });
-  
+
+  // 名稱完全一樣，或只對到一個內建景點，才直接用內建的；打「富士山旁的餐廳」不會變成加入富士山
+  const found = builtinMatches(v).filter(x => x.rank < 3);
   const day = cur();
-  if (hit) {
-    if (day.stops.some(s => s.pid === hit)) { toast('這個景點已經在這天了'); return; }
-    day.stops.push(placeToStop(hit));
-    save(); render({ keepScroll: true });
-    toast(`已加入 · ${PLACES[hit].name}`);
-    return;
-  }
+  if (found.length && (found[0].rank === 0 || found.length === 1)) { addBuiltin(found[0].id); return; }
 
   // 找不到庫裡的，直接建一個全球自定義點
   const stop = { name: v, note: '', time: '', q: v, dur: 120 };
@@ -5060,6 +5330,32 @@ sheetBody.addEventListener('submit', async e => {
   const input = $('#quickAdd input');
   if (input) input.focus();
 });
+
+// 打字時對內建景點名稱：0 完全一樣、1 開頭一樣、2 名稱裡有、3 城市或國家；目的地國家的排前面，再看是不是必去
+function builtinMatches(v) {
+  const norm = x => String(x || '').toLowerCase().replace(/[\s·・]+/g, '');
+  const q = norm(v);
+  if (!q) return [];
+  const out = [];
+  for (const [id, p] of Object.entries(PLACES)) {
+    const names = [p.title, p.name].filter(Boolean);
+    const full = names.flatMap(x => [norm(x), norm(shortName(x))]);
+    const where = [...(p.city || []).filter(c => CITIES[c]).flatMap(c => [CITIES[c].name, CITIES[c].en]), ...p.cc.flatMap(c => [COUNTRIES[c].name, COUNTRIES[c].en])].map(norm);
+    const rank = full.includes(q) ? 0 : where.includes(q) ? 3 : full.some(x => x.startsWith(q)) ? 1
+      : (full.some(x => x.includes(q)) || placeAndName(p, q)) ? 2 : where.some(x => x.startsWith(q)) ? 3 : 9;
+    if (rank < 9) out.push({ id, rank, far: p.cc.some(c => state.cc.includes(c)) ? 0 : 1, star: p.star ? 0 : 1 });
+  }
+  const group = r => r === 0 ? 0 : r < 3 ? 1 : 2;
+  return out.sort((a, b) => group(a.rank) - group(b.rank) || a.far - b.far || a.rank - b.rank || a.star - b.star);
+}
+function addBuiltin(id) {
+  const day = cur();
+  if (!day) return;
+  if (day.stops.some(s => s.pid === id)) { toast('這個景點已經在這天了'); return; }
+  day.stops.push(placeToStop(id));
+  save(); render({ keepScroll: true });
+  toast(`已加入 · ${PLACES[id].title || PLACES[id].name}`);
+}
 
 async function nominatim(q, cc) {
   try {
@@ -5093,8 +5389,8 @@ async function geocode(q) {
 }
 
 // =====================================================
-//  搜尋地點：Google 自動完成建議清單（Places API New）
-//  打字時跳出建議，點一下就用 Google 的精確座標加入這天
+//  搜尋地點：打字時先列內建景點，Google 能用時再接上自動完成建議（Places API New）
+//  點一下就加入這天
 // =====================================================
 let placesOK = false;
 let acToken = null, acTimer = 0, acSeq = 0, acItems = [], acIndex = -1;
@@ -5125,12 +5421,29 @@ function acRender(preds) {
   if (!l || !i) return;
   acItems = preds; acIndex = -1;
   if (!preds.length) { acClose(); return; }
-  l.innerHTML = preds.map((p, k) => `<li role="option" id="ac${k}" data-ac="${k}" aria-selected="false">
-      <span aria-hidden="true">📍</span>
-      <div><b>${esc(p.mainText ? p.mainText.text : p.text.text)}</b>${p.secondaryText ? `<small>${esc(p.secondaryText.text)}</small>` : ''}</div>
-    </li>`).join('') + '<li class="pw" aria-hidden="true">Powered by Google</li>';
+  l.innerHTML = preds.map((p, k) => {
+    const b = p.pid && PLACES[p.pid];
+    const main = b ? b.title || b.name : p.mainText ? p.mainText.text : p.text.text;
+    const sub = b ? [(b.city || []).filter(c => CITIES[c]).map(c => CITIES[c].name.replace(/（.*/, ''))[0], b.cc.map(c => COUNTRIES[c].name).join('、')].filter((x, n, a) => x && a.indexOf(x) === n).join(' · ')
+      + (cur() && cur().stops.some(s => s.pid === p.pid) ? ' · 已在這天' : '') : p.secondaryText ? p.secondaryText.text : '';
+    return `<li role="option" id="ac${k}" data-ac="${k}" aria-selected="false">
+      <span aria-hidden="true">${ICO[b && b.star ? 'star' : 'pin']}</span>
+      <div><b>${esc(main)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>
+    </li>`;
+  }).join('') + (preds.some(p => !p.pid) ? '<li class="pw" aria-hidden="true">Powered by Google</li>' : '');
   l.hidden = false;
   i.setAttribute('aria-expanded', 'true');
+  acPlace(l, i);
+}
+// 清單放在輸入框上面；上面不夠高就先往下捲出空間，還是不夠才改放下面，第一個建議才不會被蓋住
+function acPlace(l, i) {
+  l.style.cssText = '';
+  const top = sheetBody.getBoundingClientRect().top + 10;
+  const need = Math.min(l.scrollHeight + 6, 290);
+  let room = i.getBoundingClientRect().top - 8 - top;
+  if (room < need) { sheetBody.scrollTop -= need - room; room = i.getBoundingClientRect().top - 8 - top; }
+  if (room >= Math.min(need, 170)) l.style.maxHeight = Math.min(290, room) + 'px';
+  else { l.style.bottom = 'auto'; l.style.top = 'calc(100% + 10px)'; }
 }
 function acHighlight(k) {
   acIndex = k;
@@ -5149,14 +5462,16 @@ function acQueue(v) {
   v = v.trim();
   const seq = ++acSeq;
   if (!v || (v.length < 2 && !/[㐀-鿿぀-ヿ가-힯]/.test(v))) { acClose(); return; }
+  const own = builtinMatches(v).slice(0, placesOK ? 3 : 5).map(x => ({ pid: x.id }));
+  acRender(own);
+  if (!placesOK) return;
   acTimer = setTimeout(async () => {
     try {
       const preds = await acFetch(v);
-      if (seq === acSeq) acRender(preds);
+      if (seq === acSeq) acRender(own.concat(preds));
     } catch (err) {
       console.warn('Google 自動完成失敗（Places API (New) 有開啟嗎？）', err);
       placesOK = false;           // 之後直接用 OpenStreetMap，不再一直報錯
-      acClose();
     }
   }, 250);
 }
@@ -5165,6 +5480,7 @@ async function acPick(k) {
   const pred = acItems[k], day = cur();
   if (!pred || !day) return;
   acCancel();
+  if (pred.pid) { addBuiltin(pred.pid); return; }
   try {
     const place = pred.toPlace();
     await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] });
@@ -5257,10 +5573,14 @@ async function refineExtras() {
 // 事件都掛在 sheetBody 上（搜尋框每次重畫都會重建）
 const isAcInput = t => t && t.matches && t.matches('#quickAdd input[name="q"]');
 sheetBody.addEventListener('input', e => {
-  if (isAcInput(e.target) && placesOK && !e.isComposing) acQueue(e.target.value);
+  if (isAcInput(e.target) && !e.isComposing) acQueue(e.target.value);
+});
+// 電腦上點日期的文字也要打開月曆（手機本來就會）
+sheetBody.addEventListener('click', e => {
+  if (e.target.id === 'dayDate' && e.target.showPicker) try { e.target.showPicker(); } catch (err) {}
 });
 sheetBody.addEventListener('compositionend', e => {   // 注音、倉頡等輸入法選完字才搜尋
-  if (isAcInput(e.target) && placesOK) acQueue(e.target.value);
+  if (isAcInput(e.target)) acQueue(e.target.value);
 });
 sheetBody.addEventListener('keydown', e => {
   if (!isAcInput(e.target) || !acItems.length || e.isComposing) return;
@@ -5467,8 +5787,9 @@ function openMoveSheet(i) {
   if (!s) return;
   const rows = state.days.map((d, j) => {
     const color = DAY_COLORS[j % DAY_COLORS.length];
+    const shut = j !== from && closedText(s.pid, j).includes('休館');
     return `<button class="mvday" type="button" data-mvto="${j}" style="--dc:${color}" ${j === from ? 'disabled' : ''}>
-      <b>D${j + 1}</b><span>${esc(d.title || '自由行程')}</span><small>${j === from ? '目前在這天' : d.stops.length + ' 站'}</small>
+      <b>D${j + 1}</b><span>${esc(d.title || '自由行程')}</span><small${shut ? ' class="no"' : ''}>${j === from ? '目前在這天' : shut ? '那天休館' : d.stops.length + ' 站'}</small>
     </button>`;
   }).join('');
   openModal(`
@@ -5622,6 +5943,7 @@ const modal = $('#modal');
 const mpanel = $('#mpanel');
 
 function openModal(html) {
+  if (!toastAction) hideToast();        // 沒有按鈕的提示不要蓋住視窗
   mpanel.innerHTML = `<div class="mgrab"></div>` + html;
   hydrateImages(mpanel);
   modal.classList.add('show');
@@ -5634,10 +5956,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 mpanel.addEventListener('click', e => {
   const b = e.target.closest('[data-shared]');
   if (!b || !sharedObj) return;
-  const obj = sharedObj, how = b.dataset.shared, before = JSON.stringify(state);
+  const obj = sharedObj, how = b.dataset.shared, undo = undoTrip();
   sharedObj = null;
   closeModal();
-  const undo = { label: '復原', ms: 9000, fn: () => { state = JSON.parse(before); ui.overview = !state.days.length; ui.cat = state.cc.length ? 'mine' : 'star'; save(); render(); toast('已換回原本的行程'); } };
   if (how === 'replace') { useShared(obj, '已換成朋友的行程', undo); return; }
   clearHash();
   if (how !== 'add') return;
@@ -5665,7 +5986,7 @@ function openPlace(id) {
 
   openModal(`
     <div class="mhead">
-      <div><small>${esc(p.tag)}</small><h2 id="mTitle">${esc(p.title || p.name)}</h2></div>
+      <div><small>${esc(tagText(p.tag))}</small><h2 id="mTitle">${esc(p.title || p.name)}</h2></div>
       <button class="mclose" type="button" data-close aria-label="關閉">×</button>
     </div>
     <div class="mcover">
@@ -5673,7 +5994,8 @@ function openPlace(id) {
       <div><strong>${esc(getArea(p))}</strong><span>建議停留 ${esc(getDuration(p))}</span></div>
     </div>
     <p class="mdesc">${esc(p.desc || '')}</p>
-    ${p.note ? `<div class="mnote">💡 ${esc(p.note)}</div>` : ''}
+    ${p.note ? `<div class="mnote">${ICO.bulb}${esc(p.note)}</div>` : ''}
+    ${CLOSED[id] ? `<div class="mnote">${ICO.clock}每週${DOW[CLOSED[id].wd]}固定休館${CLOSED[id].lastOpen ? '，每月最後一個星期日開到下午 2 點' : CLOSED[id].hol ? '，遇到當地假日可能照開' : ''}。出發前再看一次官網。</div>` : ''}
     <div class="mact">
       ${p.noRoute ? `<span class="pill">${esc(p.noRoute)}</span>` :
         inDay ? `<span class="btn">✓ 已在 ${target}</span>` :
@@ -5767,30 +6089,54 @@ function inCat(p, c) {
 }
 function matchesSearch(p) {
   if (!ui.search) return true;
-  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en)].join(' ').toLowerCase();
-  return hay.includes(ui.search.toLowerCase());
+  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+    ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase();
+  return hay.includes(ui.search.toLowerCase()) || placeAndName(p);
+}
+// 「城市或國家＋景點」連著打也找得到，例如「巴黎鐵塔」「日本富士山」
+function placeAndName(p, text = ui.search) {
+  const q = text.toLowerCase().replace(/\s+/g, '');
+  return [...p.cc.map(c => COUNTRIES[c].name), ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name.replace(/（.*/, '') : '')]
+    .some(n => n && q.length > n.length + 1 && q.startsWith(n) && String(p.title || p.name).includes(q.slice(n.length)));
 }
 const filteredPlaces = () => Object.entries(PLACES).filter(([, p]) => inCat(p, ui.cat) && matchesSearch(p));
+// 名稱、城市、國家對到的排前面，只在介紹裡提到的排後面（搜「巴黎」先看到巴黎的景點，不是東京鐵塔）
+function nameHit(p) {
+  const q = ui.search.toLowerCase();
+  return [p.name, p.title, tagText(p.tag), p.area, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+    ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase().includes(q) || placeAndName(p);
+}
+// 目前的分類裡沒有對到名稱的，就改列全部分類（目的地選日本，也搜得到巴黎）；more 是其他分類還有幾個
+function explorePlaces() {
+  const mine = filteredPlaces();
+  if (!ui.search) return { list: mine, wide: false, more: 0 };
+  const rank = a => a.map(x => [x, nameHit(x[1]) ? 0 : 1]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  const all = Object.entries(PLACES).filter(([, p]) => matchesSearch(p));
+  const wide = ui.cat !== 'all' && all.length > mine.length && !mine.some(([, p]) => nameHit(p)) && (!mine.length || all.some(([, p]) => nameHit(p)));
+  return { list: rank(wide ? all : mine), wide, more: wide ? 0 : all.length - mine.length };
+}
 
 function renderExplore() {
   const sel = $('#addTarget');
   sel.innerHTML = state.days.length
     ? state.days.map((d, i) => {
         const dt = dateOf(i);
-        return `<option value="${i}" ${i === state.active ? 'selected' : ''}>D${i + 1}${dt ? ' ' + dt.md : ''} · ${esc(shortName(d.title.replace(/^\S+\s/, '')) || d.title)}</option>`;
+        return `<option value="${i}" ${i === state.active ? 'selected' : ''}>D${i + 1}${dt ? ' ' + dt.md : ''} · ${esc(shortName(d.title.replace(/^[^\p{L}\p{N}]+/u, '')) || d.title)}</option>`;
       }).join('')
     : '<option>D1（會自動建立）</option>';
 
-  $('#chips').innerHTML = (state.cc.length ? [['mine', '📌 我的目的地']] : []).concat(CATS).map(([id, label]) => {
+  $('#chips').innerHTML = (state.cc.length ? [['mine', '我的目的地', 'pin']] : []).concat(CATS).map(([id, label, ic]) => {
     const n = Object.values(PLACES).filter(p => inCat(p, id)).length;
-    return `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === ui.cat}">${label}<span>${n}</span></button>`;
+    return `<button class="chip" type="button" data-cat="${id}" aria-pressed="${id === ui.cat}">${ic ? ICO[ic] : ''}${label}<span>${n}</span></button>`;
   }).join('');
 
-  const results = filteredPlaces();
-  $('#resultCount').textContent = `找到 ${results.length} 個景點`;
+  const { list: results, wide, more } = explorePlaces();
+  const catName = ui.cat === 'mine' ? '我的目的地' : (CATS.find(c => c[0] === ui.cat) || [])[1];
+  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個` : `找到 ${results.length} 個景點`;
   const grid = $('#cardGrid');
   if (!results.length) {
-    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>找不到符合的預設景點</strong>你可以直接到「行程」頁面，手動搜尋並加入全球的任何地點！</div>`;
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>${ui.search ? `內建景點沒有「${esc(ui.search)}」` : '找不到符合的內建景點'}</strong>行程頁可以搜尋並加入全世界的地點。
+      <div style="margin-top:12px"><button class="btn teal" type="button" data-goadd>${ui.search ? '到行程頁搜尋這個地點' : '到行程頁搜尋'}</button></div></div>`;
     return;
   }
 
@@ -5805,14 +6151,14 @@ function renderExplore() {
     return `<article class="pcard">
       <div class="pc-top">
         <div class="thumb" data-img="${esc(id)}" style="--tc:${placeColor(p)}">${imgTag(id)}${iconFromTag(p.tag)}</div>
-        <div><div class="pc-tag">${esc(p.tag)}</div><h3>${esc(p.title || p.name)}</h3></div>
-        ${p.star ? '<span class="star">⭐ 精選</span>' : ''}
+        <div><div class="pc-tag">${esc(tagText(p.tag))}</div><h3>${esc(p.title || p.name)}</h3></div>
+        ${p.star ? `<span class="star">${ICO.star}精選</span>` : ''}
       </div>
       <div class="pc-body">
         <p>${esc(p.desc)}</p>
         <div class="pc-meta">
-          <span class="pill">📍 ${esc(getArea(p))}</span>
-          <span class="pill">⏱ ${esc(getDuration(p))}</span>
+          <span class="pill">${ICO.pin}${esc(getArea(p))}</span>
+          <span class="pill">${ICO.clock}${esc(getDuration(p))}</span>
         </div>
         <div class="pc-act">
           ${action}
@@ -5823,7 +6169,7 @@ function renderExplore() {
     </article>`;
   }).join('') + (results.length > ui.exLimit
     ? `<button class="btn block" type="button" data-more style="grid-column:1/-1">顯示更多（還有 ${results.length - ui.exLimit} 個）</button>`
-    : '');
+    : more ? `<button class="btn block" type="button" data-allcat style="grid-column:1/-1">其他分類還有 ${more} 個，看全部</button>` : '');
   hydrateImages(grid);
 }
 
@@ -5840,13 +6186,29 @@ function addPlace(id) {
   ui.overview = false;
   save();
   render({ fit: ui.view === 'plan' });
-  toast(`已加入 D${state.active + 1} · ${p.name}`, true);
+  toast(`已加入 D${state.active + 1} · ${p.title || p.name}`, true);
 }
 
+// 帶著剛才打的字到行程頁的搜尋框，由使用者自己按「加入」
+function searchInPlan(q) {
+  if (!state.days.length) {
+    state.days = [{ title: '自由行程', tip: '', start: '09:00', stops: [] }];
+    state.active = 0;
+    save();
+  }
+  ui.overview = false;
+  showView('plan');
+  render();
+  if (!mq.matches) setSheet('max');
+  const input = acInput();
+  if (input) { input.value = q; input.focus({ preventScroll: true }); input.scrollIntoView({ block: 'center' }); }
+}
 $('#view-explore').addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) { ui.cat = chip.dataset.cat; ui.exLimit = 60; renderExplore(); return; }
   if (e.target.closest('[data-more]')) { ui.exLimit += 60; renderExplore(); return; }
+  if (e.target.closest('[data-allcat]')) { ui.cat = 'all'; ui.exLimit = 60; renderExplore(); $('#view-explore').scrollTop = 0; return; }
+  if (e.target.closest('[data-goadd]')) { searchInPlan(ui.search); return; }
   const add = e.target.closest('[data-place]');
   if (add) { addPlace(add.dataset.place); return; }
   const det = e.target.closest('[data-detail]');
@@ -5863,7 +6225,7 @@ $('#addTarget').addEventListener('change', e => {
   }
 });
 $('#randomBtn').addEventListener('click', () => {
-  const pool = filteredPlaces();
+  const pool = explorePlaces().list;
   const src = pool.length ? pool : Object.entries(PLACES);
   openPlace(src[Math.floor(Math.random() * src.length)][0]);
 });
@@ -5878,10 +6240,12 @@ try { pack = JSON.parse(localStorage.getItem(PACK_KEY)) || []; } catch (e) {}
 if (!Array.isArray(pack) || !pack.length) pack = PACK_DEFAULT.map(t => ({ t, done: false }));
 const savePack = () => { try { localStorage.setItem(PACK_KEY, JSON.stringify(pack)); } catch (e) {} cloudDirty(); };
 
+const PLUG_ITEM = PACK_DEFAULT[2];
 function renderPack() {
+  const noPlug = state.cc.length && !plugNeed().length;      // 這趟插座都能直接用：清單不刪，只在旁邊註明
   $('#packList').innerHTML = pack.map((x, i) => `
     <li class="${x.done ? 'done' : ''}">
-      <label><input type="checkbox" data-pi="${i}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label>
+      <label><input type="checkbox" data-pi="${i}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}${noPlug && x.t === PLUG_ITEM ? '<small>這趟不一定要帶轉接頭</small>' : ''}</span></label>
       <button class="x" type="button" data-px="${i}" aria-label="刪除">×</button>
     </li>`).join('');
 }
@@ -5890,6 +6254,8 @@ $('#packList').addEventListener('change', e => {
   if (i === undefined) return;
   pack[+i].done = e.target.checked;
   savePack(); renderPack();
+  const box = $(`#packList [data-pi="${i}"]`);
+  if (box) box.focus({ preventScroll: true });              // 重畫後留在原本那一項，鍵盤才接得下去
 });
 $('#packList').addEventListener('click', e => {
   const b = e.target.closest('[data-px]');
@@ -5939,29 +6305,72 @@ function toast(msg, withView, action) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { $('#toast').classList.remove('show'); toastAction = null; }, toastAction ? (toastAction.ms || 4500) : 3200);
 }
-$('#toastBtn').addEventListener('click', () => {
-  const a = toastAction;
+function hideToast() {
   toastAction = null;
   clearTimeout(toastTimer);
   $('#toast').classList.remove('show');
+}
+$('#toastBtn').addEventListener('click', () => {
+  const a = toastAction;
+  hideToast();
   if (a) a.fn();
 });
 
-async function share() {
-  if (!state.days.length) { toast('先排一點行程再分享吧'); return; }
-  const url = location.origin + location.pathname + '#t=' + await packTrip();
-  try {
-    if (navigator.share) {
-      await navigator.share({ title: '我們的環球行程', text: '我排好的世界自由行行程，點開就能看 👇', url });
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    toast('連結已複製，貼給旅伴就能直接看到行程！');
-  } catch (err) {
-    if (err && err.name === 'AbortError') return;
-    prompt('複製這個連結分享給旅伴：', url);
-  }
+// 這趟行程的名字，用在分享的訊息裡，例如「東京、京都 4 天行程」
+function tripName() {
+  const where = state.cities.filter(c => CITIES[c]).map(c => CITIES[c].name.replace(/（.*/, ''));
+  const names = where.length ? where : state.cc.map(c => COUNTRIES[c].name);
+  return (names.length ? names.slice(0, 3).join('、') + (names.length > 3 ? '等地' : '') + ' ' : '') + `${state.days.length} 天行程`;
 }
+// 文字版行程：貼到 LINE、記事本，不用開網頁也看得懂
+function tripText() {
+  return tripName() + '\n\n' + state.days.map((d, i) => {
+    const dt = dateOf(i), sch = schedule(d, dayLegs(d));
+    return `D${i + 1}${dt ? ' ' + dt.short : ''} ${d.title}\n` + (d.stops.length
+      ? d.stops.map((s, k) => `${fmtT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
+      : '還沒排景點');
+  }).join('\n\n');
+}
+async function copyText(text, ok) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) {            // 有些 App 裡開的網頁不給用剪貼簿，改用舊的方法
+    const t = document.createElement('textarea');
+    t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    t.remove();
+    if (!done) { toast('這裡不能自動複製，請長按文字自己複製'); return; }
+  }
+  closeModal();
+  toast(ok);
+}
+let shareUrl = '';
+async function share() {
+  if (!state.days.some(d => d.stops.length)) { toast('先排一點行程再分享吧'); return; }
+  shareUrl = location.origin + location.pathname + '#t=' + await packTrip();
+  openModal(`
+    <div class="mhead">
+      <div><small>分享給旅伴</small><h2 id="mTitle">${esc(tripName())}</h2></div>
+      <button class="mclose" type="button" data-close aria-label="關閉">×</button>
+    </div>
+    <div class="cl-pick">
+      <button type="button" class="cl-opt" data-share="link"><b>${navigator.share ? '傳送連結' : '複製連結'}</b><span>點開就能看地圖和每天的順序，也能自己改。</span></button>
+      <button type="button" class="cl-opt" data-share="text"><b>複製文字行程</b><span>貼到 LINE 或記事本，不用開網頁也看得到。</span></button>
+    </div>
+    <p class="sh-cap">文字版長這樣</p>
+    <pre class="sh-text" tabindex="0">${esc(tripText())}</pre>`);
+}
+mpanel.addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]');
+  if (!b) return;
+  if (b.dataset.share === 'text') { copyText(tripText(), '文字行程已複製，可以貼給旅伴了'); return; }
+  if (navigator.share) {
+    try { await navigator.share({ title: tripName(), text: `${tripName()}，點開看每天怎麼走`, url: shareUrl }); closeModal(); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  copyText(shareUrl, '連結已複製，貼給旅伴就能直接看到行程');
+});
 $('#shareBtn').addEventListener('click', share);
 $('#shareBtn2').addEventListener('click', share);
 
@@ -6080,7 +6489,7 @@ function openExample(id) {
 function renderStepCountries() {
   const q = $('#pkSearch').value.trim().toLowerCase();
   let html = q ? '' : examplesHTML();
-  REGIONS.forEach(([r, label]) => {
+  REGIONS.forEach(([r, label, ic]) => {
     const list = Object.keys(COUNTRIES).filter(c => {
       const x = COUNTRIES[c];
       if (x.region !== r) return false;
@@ -6089,7 +6498,7 @@ function renderStepCountries() {
         ...Object.keys(CITIES).filter(k => CITIES[k].cc === c).map(k => CITIES[k].name + ' ' + CITIES[k].en)].join(' ').toLowerCase().includes(q);
     });
     if (!list.length) return;
-    html += `<div class="pk-reg">${label}</div><div class="ccgrid">` + list.map(c => {
+    html += `<div class="pk-reg">${ICO[ic]}${label}</div><div class="ccgrid">` + list.map(c => {
       const x = COUNTRIES[c];
       const cities = Object.keys(CITIES).filter(k => CITIES[k].cc === c).map(k => CITIES[k].name.replace(/（.*）/, ''));
       return `<button class="cc" type="button" data-cc="${c}" aria-pressed="${wz.cc.includes(c)}">
@@ -6177,18 +6586,18 @@ async function cityPlaces(cid) {
 const fmtCount = n => n >= 10000 ? (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 萬' : String(n);
 function plHTML(it) {
   const meta = [
-    it.star ? '⭐ 精選' : '',
+    it.star ? '精選' : '',
     it.rating ? `★ ${it.rating.toFixed(1)}${it.count ? `（${fmtCount(it.count)} 則評論）` : ''}` : '',
     it.type || ''
   ].filter(Boolean).join(' · ');
   const desc = it.desc || it.addr || '';
   return `<button class="pl" type="button" data-pk="${esc(it.key)}" aria-pressed="${wz.sel.has(it.key)}">
-    <span class="pl-img"${!it.img && it.pid ? ` data-img="${esc(it.pid)}"` : ''}>${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : imgTag(it.pid) + (it.emoji || '📍')}</span>
+    <span class="pl-img"${!it.img && it.pid ? ` data-img="${esc(it.pid)}"` : ''}>${it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy">` : imgTag(it.pid) + (it.emoji || ICO.pin)}</span>
     <span class="pl-txt">
       <strong>${esc(it.name)}</strong>
       ${desc ? `<small>${esc(desc)}</small>` : ''}
       ${meta ? `<em>${esc(meta)}</em>` : ''}
-      ${it.credit ? `<em>📷 ${esc(it.credit)}</em>` : ''}
+      ${it.credit ? `<em>照片：${esc(it.credit)}</em>` : ''}
     </span>
     <span class="ck" aria-hidden="true">✓</span>
   </button>`;
@@ -6285,13 +6694,14 @@ function finishWizard(withPlaces) {
   state.picked = true;
   ui.cat = state.cc.length ? 'mine' : (ui.cat === 'mine' ? 'star' : ui.cat);
   let added = 0, lost = 0;
+  const undo = withPlaces && state.days.some(d => d.stops.length) ? undoTrip() : null;
   if (withPlaces && wz.sel.size) {
     const keep = isUntouchedExample() ? [] : state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面；沒動過的範例就換掉
     let days = daysFromPicks();
     if (keep.length + days.length > 14) days = daysFromPicks(true);
     lost = countStops(days.slice(Math.max(0, 14 - keep.length)));
     if (lost && days[0]) days[0].tip = `一趟最多排 14 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
-    state.days = keep.concat(days).slice(0, 14);
+    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, 14);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
     ui.overview = false;
@@ -6299,7 +6709,7 @@ function finishWizard(withPlaces) {
   save();
   closePicker();
   render();
-  if (added) toast(`已建立 ${added} 天行程，可以拖曳調整順序`);
+  if (added) toast(`已建立 ${added} 天行程，可以拖曳調整順序`, false, undo);
   if (added) tipsAfterNewTrip();
   else if (state.cc.length && !state.days.some(d => d.stops.length)) toast('可以一鍵自動排出草稿，或到「探索」挑景點');
 }
@@ -6418,6 +6828,33 @@ function sortedRoutes() {
   return ROUTES.slice().sort((a, b) => hit(b) - hit(a));
 }
 
+// 一天還有空檔就補上附近的景點：離當天某一站 12 km 內、插進去繞最少路的位置，最多 4 站、18:00 前結束
+const FILL_KM = 12, FILL_END = 18 * 60;
+function fillDay(stops, spare) {
+  const ll = s => PLACES[s.pid].ll;
+  for (;;) {
+    if (stops.length >= 4) return stops;
+    const near = spare
+      .map(id => ({ id, km: Math.min(...stops.map(s => hav(ll(s), PLACES[id].ll))) }))
+      .filter(x => x.km <= FILL_KM).sort((a, b) => a.km - b.km);
+    let best = null;
+    for (const { id } of near) {
+      const at = PLACES[id].ll;
+      let pos = stops.length, add = hav(ll(stops[stops.length - 1]), at);
+      stops.forEach((s, i) => {
+        const cost = i ? hav(ll(stops[i - 1]), at) + hav(at, ll(s)) - hav(ll(stops[i - 1]), ll(s)) : hav(at, ll(s));
+        if (cost < add) { add = cost; pos = i; }
+      });
+      const next = stops.slice(0, pos).concat(placeToStop(id), stops.slice(pos));
+      const d = { start: '09:00', stops: next };
+      if (dayEnd(d, schedule(d, dayLegs(d))) <= FILL_END) { best = { id, next }; break; }
+    }
+    if (!best) return stops;
+    spare.splice(spare.indexOf(best.id), 1);
+    stops = best.next;
+  }
+}
+
 // 依選好的國家自動排：每國挑 8 個景點（精選優先），60 km 內的排在一起，再依時間切成幾天；各區照遠近接著走
 function autoDays() {
   const seen = new Set();
@@ -6427,6 +6864,7 @@ function autoDays() {
     let pool = placesIn(c).filter(id => PLACES[id].ll && !seen.has(id));
     pool.forEach(id => seen.add(id));
     pool.sort((a, b) => placeRank(b) - placeRank(a));
+    const spare = pool.slice(8);
     pool = pool.slice(0, 8);
     const groups = [];
     while (pool.length) {
@@ -6448,7 +6886,7 @@ function autoDays() {
       const g = at ? near(at, rest, o => PLACES[o[0]].ll) : rest[0];
       rest = rest.filter(o => o !== g);
       at = PLACES[g[g.length - 1]].ll;
-      splitDays(g.map(id => placeToStop(id))).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
+      splitDays(g.map(id => placeToStop(id))).map(a => fillDay(a, spare)).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
     }
     return { x, days };
   }).filter(o => o.days.length);
@@ -6493,18 +6931,51 @@ function tzDiff(tz) {
 const highVolt = v => /2[0-4]\dV/.test(v);
 const hasAB = x => x.plugs.some(p => p === 'A' || p === 'B');
 
+// 目的地的插座裡，台灣雙扁插頭完全插不進去的型號
+function plugNeed() {
+  const need = new Set();
+  state.cc.forEach(c => { const x = COUNTRIES[c]; if (!hasAB(x)) x.plugs.forEach(p => need.add(p)); });
+  return [...need].sort();
+}
+const SCHENGEN = ['FR', 'DE', 'CH', 'AT', 'CZ', 'NL', 'IT', 'ES', 'GR', 'IS'];
+const TIP_IDS = ['tipPass', 'tipPlug', 'tipNet', 'tipPay'];
+const TIP_ALL = Object.fromEntries(TIP_IDS.map(id => [id, $('#' + id).textContent]));   // 還沒選國家時顯示的通用說法
+// 通用提醒跟著目的地改：只講這趟用得到的，不和上面的速查卡互相矛盾
+function renderPrepTips() {
+  const cc = state.cc, abroad = cc.filter(c => c !== 'TW');
+  const t = { ...TIP_ALL };
+  if (abroad.length) {
+    const apply = abroad.filter(c => COUNTRIES[c].entry).map(c => `${COUNTRIES[c].name}：${COUNTRIES[c].entry}。`);
+    t.tipPass = '確認護照效期超過 6 個月。' + apply.join('')
+      + (abroad.some(c => SCHENGEN.includes(c)) ? '歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。' : '')
+      + '規定會變，出發前請到外交部領事局再查一次。';
+    const need = plugNeed();
+    t.tipPlug = need.length
+      ? `${abroad.filter(c => !hasAB(COUNTRIES[c])).map(c => COUNTRIES[c].name).join('、')}的插座是 ${need.join('、')} 型，台灣插頭插不進去。建議帶有多個 USB 埠的萬用轉接頭。`
+      : '這趟的國家都有能插台灣雙扁插頭的插座，轉接頭可以不帶。三孔插頭的電器，遇到只有兩孔的插座時還是要用轉接頭。';
+    if (abroad.length === 1) t.tipNet = `推薦使用 eSIM（不需換實體卡的虛擬網卡），出發前買好${COUNTRIES[abroad[0]].name}的方案，落地即刻上網。`;
+  }
+  TIP_IDS.forEach(id => {
+    const p = $('#' + id);
+    p.textContent = t[id];
+    p.closest('.icard').hidden = !!cc.length && !abroad.length;      // 只在台灣玩：不用護照、轉接頭和外幣
+  });
+  $('#tipCross').hidden = cc.length === 1;
+}
+
 function renderCountryInfo() {
   const el = $('#ccInfo');
   if (!el) return;
+  renderPrepTips();
+  renderPack();
   if (!state.cc.length) {
     el.innerHTML = `<div class="notice"><strong>${ICO.compass}還沒選目的地：</strong>選好國家後，這裡會列出每個國家的插座、電壓、貨幣、時差和緊急電話。
       <div style="margin-top:10px"><button class="btn sm teal" type="button" data-pick>選擇目的地</button></div></div>`;
     return;
   }
-  const need = new Set();
-  state.cc.forEach(c => { const x = COUNTRIES[c]; if (!hasAB(x)) x.plugs.forEach(p => need.add(p)); });
-  const adapter = need.size
-    ? `這趟會遇到 ${[...need].sort().map(p => `<b class="plug">${p}</b>`).join('')}型插座，建議帶萬用轉接頭。`
+  const need = plugNeed();
+  const adapter = need.length
+    ? `這趟會遇到 ${need.map(p => `<b class="plug">${p}</b>`).join('')}型插座，建議帶萬用轉接頭。`
     : '所有目的地都有台灣的雙扁（A / B 型）插座，可以不用帶轉接頭。';
   const hv = state.cc.some(c => highVolt(COUNTRIES[c].volt))
     ? '<br><em class="warn">有 220–240V 的國家：</em>手機、筆電充電器多半標示 100–240V 可直接用；吹風機、電棒捲、快煮壺請先確認，避免燒壞。'
@@ -6518,7 +6989,8 @@ function renderCountryInfo() {
       [ICO.clock + '時差', tzDiff(x.tz) + (x.tzNote ? `<br><small>${esc(x.tzNote)}</small>` : '')],
       [ICO.coin + '貨幣', esc(x.cur)],
       [ICO.car + '行車', `靠${x.drive}行駛`],
-      x.sos ? [ICO.phone + '緊急', esc(x.sos)] : null
+      x.sos ? [ICO.phone + '緊急', esc(x.sos)] : null,
+      x.entry ? [ICO.passport + '入境', esc(x.entry)] : null
     ].filter(Boolean);
     return `<div class="icard ccard">
       <h3><span class="flag">${x.flag}</span>${esc(x.name)} <small>${esc(x.en)}</small></h3>
@@ -6594,24 +7066,65 @@ function showTips(force) {
     ${homeScreenTip()}
     <li><div><b>${ICO.hand}調整行程</b><p>往左滑可以移到別天或刪除；按住 <em>⋮⋮</em> 拖曳可以換順序</p></div></li>`;
   $('#tipTry').hidden = !hasMap;
+  // 剛跳出的提示會被這個視窗蓋住，把那句話和「復原」搬進來；關掉視窗後再出現一次，看過行程還能反悔
+  const done = $('#tipDone'), shown = $('#toast').classList.contains('show');
+  tipUndo = shown && toastAction ? { msg: $('#toastMsg').textContent, action: toastAction } : null;
+  done.hidden = !shown;
+  $('span', done).textContent = shown ? $('#toastMsg').textContent : '';
+  $('button', done).hidden = !tipUndo;
+  if (tipUndo) $('button', done).textContent = tipUndo.action.label;
+  if (shown) hideToast();
   tipBox.hidden = false;
 }
+let tipUndo = null;
 function maybeShowCoach() { showTips(false); }
 function tipsAfterNewTrip() { setTimeout(() => showTips(true), 650); }   // 等提示訊息和畫面先出來
 function dismissCoach() {
   tipBox.hidden = true;
+  if (tipUndo) toast(tipUndo.msg, false, tipUndo.action);
+  tipUndo = null;
   try { localStorage.setItem(COACH_KEY, '1'); } catch (e) {}
 }
 $('#tipOk').addEventListener('click', dismissCoach);
+$('#tipDone button').addEventListener('click', () => {
+  const a = tipUndo && tipUndo.action;
+  tipUndo = null;
+  dismissCoach();
+  if (a) a.fn();
+});
 $('#tipTry').addEventListener('click', () => { dismissCoach(); setSheet('min'); });   // 面板收下去，地圖整個露出來給他點
 tipBox.addEventListener('click', e => { if (e.target === tipBox) dismissCoach(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tipBox.hidden) dismissCoach(); });
 
 // =====================================================
+//  視窗的鍵盤焦點：打開時移進視窗、Tab 不會跑到後面的畫面、關掉後回到原本的按鈕
+// =====================================================
+let dlgTop = null, dlgBack = null;
+const dlgBox = { modal: mpanel, picker: $('#pkTitle'), tipBox: $('.tip-card', tipBox) };
+const dlgOpen = () => !tipBox.hidden ? tipBox : modal.classList.contains('show') ? modal : !picker.hidden ? picker : null;
+Object.values(dlgBox).forEach(el => { el.tabIndex = -1; });
+document.addEventListener('focusin', e => { if (!e.target.closest('.modal, .picker, .tipbox, .toast')) dlgBack = e.target; });
+function syncDialog() {
+  const top = dlgOpen();
+  if (top === dlgTop) return;
+  dlgTop = top;
+  [...document.body.children].forEach(el => { if (!['SCRIPT', 'STYLE'].includes(el.tagName) && el.id !== 'toast' && el.id !== 'splash') el.inert = !!top && el !== top; });
+  if (top) {
+    if (!top.contains(document.activeElement)) dlgBox[top.id].focus({ preventScroll: true });
+  } else if ((document.activeElement === document.body || document.activeElement.closest('.modal, .picker, .tipbox')) && dlgBack && dlgBack.isConnected && !dlgBack.matches('input, textarea')) {
+    dlgBack.focus({ preventScroll: true });        // 輸入框不還，手機才不會突然跳出鍵盤
+  }
+}
+const dlgWatch = new MutationObserver(syncDialog);
+[modal, picker, tipBox].forEach(el => dlgWatch.observe(el, { attributes: true, attributeFilter: ['class', 'hidden'] }));
+
+// =====================================================
 //  啟動
 // =====================================================
-// 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒
+// 載入畫面：至少讓鉛筆慢慢寫完（約 3.4 秒）；有地圖就等地圖好，最多 4.8 秒。
+// 已經有行程、或點朋友分享連結進來的人看快版：約 1.1 秒寫完，最多等 2.4 秒
 let splashOn = !!$('#splash'), mapReady = false;
+const [SPLASH_MIN, SPLASH_MAX] = splashOn && $('#splash').classList.contains('quick') ? [1100, 2400] : [3400, 4800];
 const splashT0 = performance.now();
 function hideSplash() {
   if (!splashOn) return;
@@ -6622,11 +7135,12 @@ function hideSplash() {
 }
 function trySplash() {
   const t = performance.now() - splashT0;
-  if (t < 3400) { setTimeout(trySplash, 3400 - t); return; }
+  if (t < SPLASH_MIN) { setTimeout(trySplash, SPLASH_MIN - t); return; }
   if (mapReady || !GMAPS_KEY || mapWrap.classList.contains('nomap')) hideSplash();
 }
-setTimeout(trySplash, 3400);
-setTimeout(hideSplash, 4800);
+setTimeout(trySplash, SPLASH_MIN);
+setTimeout(hideSplash, SPLASH_MAX);
+if (splashOn) $('#splash').addEventListener('click', hideSplash);      // 等不及的人點一下就直接進去
 
 load();
 ui.overview = !state.days.length;
@@ -6664,10 +7178,11 @@ $('#bkFile').addEventListener('change', async e => {
     const obj = raw && raw.v === 6 ? expandTrip(raw) : raw;      // 新格式或舊的完整格式都吃
     if (!cleanDays(obj && obj.days) || !cleanDays(obj.days).length) throw new Error('empty');
     if (state.days.some(d => d.stops.length) && !confirm('用備份檔「取代」目前的行程嗎？')) return;
+    const undo = state.days.length ? undoTrip() : null;
     adoptTrip(obj);
     render();
     showView('plan');
-    toast(`已還原 ${state.days.length} 天行程`);
+    toast(`已還原 ${state.days.length} 天行程`, false, undo);
   } catch (err) {
     toast('這個檔案讀不出來，確定是這裡下載的備份檔嗎？');
   }
