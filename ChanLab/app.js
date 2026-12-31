@@ -2,22 +2,18 @@
 const $ = id => document.getElementById(id);
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('chanlab-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('chanlab-' + k, JSON.stringify(v)); } catch {} } };
 
-/* ---------- 課程目錄 ---------- */
+/* ---------- 順序與目錄 ---------- */
 const X = TEXT[LANG], U = X.ui;
 const UNITS = X.units;
 const LIST = UNITS.flatMap(u => u[2]);
-const done = new Set(store.get('done', []));
-$('units').innerHTML = UNITS.map(u => `<section class="unit"><div><h3>${u[0]}</h3><p>${u[1]}</p></div><ol>${u[2].map(c => `<li><a href="#${c[0]}" data-id="${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></a></li>`).join('')}</ol></section>`).join('');
-$('toc').innerHTML = UNITS.map(u => `<b>${u[0]}</b>` + u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')).join('');
-const paintDone = () => {
-  document.querySelectorAll('[data-id]').forEach(a => { a.classList.toggle('done', done.has(a.dataset.id)); a.dataset.done = U.done; });
-  const next = LIST.find(c => !done.has(c[0]));
-  if (done.size && next) { $('start').href = '#' + next[0]; $('start').textContent = U.go + next[1]; }
-};
+// 一頁讀到底：補充的部分接在術語表前面
+const EXTRA = UNITS.at(-1)[2], TAIL = ['terms', 'limits'];
+const FLOW = [...LIST.filter(c => !EXTRA.includes(c) && !TAIL.includes(c[0])), ...EXTRA, ...LIST.filter(c => TAIL.includes(c[0]))].map(c => c[0]);
+document.querySelector('main').append(...FLOW.map($));
+$('toc').innerHTML = [...UNITS.slice(0, -2), UNITS.at(-1), UNITS.at(-2)].map(u => `<div><b>${u[0]}</b>${u[2].map(c => `<a href="#${c[0]}" data-id="${c[0]}">${c[1]}</a>`).join('')}</div>`).join('');
 
-/* ---------- 每章一題 ---------- */
+/* ---------- 選擇題（練習場用） ---------- */
 // [題目, 選項, 正確答案索引, 解釋]
-const ASK = X.ask;
 function quiz(box, q, after) {
   const [t, opts, ok, why] = q;
   box.innerHTML = '';
@@ -26,20 +22,50 @@ function quiz(box, q, after) {
     after(i === ok, (i === ok ? U.right : U.wrong) + why);
   }; box.append(b); });
 }
-LIST.forEach(([id], n) => {
-  const sec = $(id);
-  if (X.at[id]) sec.querySelector('h2').insertAdjacentHTML('afterend', `<p class="at"><a href="#system">${X.at[id]}</a></p>`);
-  if (ASK[id]) {
-    const d = document.createElement('div'); d.className = 'ask';
-    d.innerHTML = `<h3>${U.think}</h3><p>${ASK[id][0]}</p><div class="opts"></div><p class="why" aria-live="polite"></p>`;
-    quiz(d.querySelector('.opts'), ASK[id], (_, t) => d.querySelector('.why').textContent = t);
-    sec.append(d);
-  }
-  if (id !== 'practice') { const p = LIST[n - 1], x = LIST[n + 1], nav = document.createElement('div'); nav.className = 'pn';
-    nav.innerHTML = (p ? `<a class="btn alt" href="#${p[0]}">${U.prev}${p[1]}</a>` : '') + (x ? `<a class="btn" href="#${x[0]}" data-from="${id}">${U.next}${x[1]}</a>` : `<a class="btn" href="#home">${U.back}</a>`);
-    sec.append(nav); }
+// 四步進度列：① 方向 → ② 進場 → ③ 算價格 → ④ 出場，名稱沿用 X.at
+const STEP = {};
+Object.entries(X.at).forEach(([id, t]) => { const n = t.match(/[①②③④]/)[0]; STEP[n] ??= [id, t.split(/[：:]/).pop().trim()]; });
+const rail = now => `<ol class="rail">${Object.keys(STEP).sort().map(n => `<li><a href="#${STEP[n][0]}"${n === now ? ' aria-current="step"' : ''}><i>${n}</i>${STEP[n][1]}</a></li>`).join('')}</ol>`;
+let lastStep = '';
+FLOW.forEach(id => {
+  const sec = $(id), n = X.at[id]?.match(/[①②③④]/)[0];
+  if (n && n !== lastStep) { sec.querySelector('h2').insertAdjacentHTML('beforebegin', rail(n)); lastStep = n; } // 只在換步驟時出現
 });
-document.addEventListener('click', e => { const a = e.target.closest('[data-from]'); if (a) { done.add(a.dataset.from); store.set('done', [...done]); paintDone(); } });
+
+/* ---------- 名詞：點一下看解釋 ---------- */
+// 同一段裡每個詞只標第一次；這一段正在教的詞不標
+const ALIAS = X.gl.flatMap(g => (X.alias[g[0]] || g[0].split(LANG === 'zh' ? '／' : ' / ').map(a => LANG === 'zh' ? a : a.toLowerCase())).map(a => [a, g])).sort((a, b) => b[0].length - a[0].length);
+const reg = a => { const e = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return LANG === 'zh' ? e : '\\b' + (/^[a-z]/.test(e) ? `[${e[0]}${e[0].toUpperCase()}]${e.slice(1)}` : e) + (/[a-z]$/.test(e) ? 's?' : '') + '\\b'; };
+const WORDS = new RegExp(ALIAS.map(a => `(${reg(a[0])})`).join('|'), 'g');
+const found = m => ALIAS[m.slice(1).findIndex(x => x != null)][1];
+const USED = {};
+const usedIn = sec => USED[sec.id] ??= new Set([...(sec.querySelector('h2').textContent + ' ' + (sec.querySelector('.what')?.textContent || '')).matchAll(WORDS)].map(found).filter(g => g[1] === sec.id));
+const word = (g, t, c) => { const b = document.createElement('button'); b.type = 'button'; b.className = c; b.textContent = t; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => tip(b, g); return b; };
+const link = (el, used) => { const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('a,button,label,small') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT), all = []; while (walk.nextNode()) all.push(walk.currentNode);
+  all.forEach(n => { const s = n.data, out = []; let at = 0; for (const m of s.matchAll(WORDS)) { const g = found(m); if (used.has(g)) continue; used.add(g); out.push(s.slice(at, m.index), word(g, m[0], 't')); at = m.index + m[0].length; } if (at) n.replaceWith(...out, s.slice(at)); }); };
+// 圖上出現、下面那句話沒提到的詞，列在圖的下方
+const chips = (text, used, title) => { const gs = new Set(); for (const m of text.matchAll(WORDS)) { const g = found(m); if (!used.has(g)) { used.add(g); gs.add(g); } }
+  if (!gs.size) return null; const d = document.createElement('div'); d.className = 'chips'; d.append(Object.assign(document.createElement('span'), { textContent: title }), ...[...gs].map(g => word(g, g[0], 'chip'))); return d; };
+const box = document.createElement('div'); box.id = 'tip'; box.hidden = true; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-labelledby', 'tipT'); document.body.append(box);
+let from = null;
+const shut = back => { if (box.hidden) return; box.hidden = true; from?.classList.remove('on'); if (back) from?.focus({ preventScroll: true }); from = null; };
+const tip = (b, g) => { const same = from === b; shut(); if (same) return; from = b; b.classList.add('on');
+  const here = b.closest('.ch')?.id === g[1];
+  box.innerHTML = `<b id="tipT">${g[0]}</b><p>${g[2]}</p><div>${here ? '' : `<a href="#${g[1]}">${U.see}</a>`}<button type="button">${U.close}</button></div>`; box.hidden = false;
+  box.querySelector('button').onclick = () => shut(true); box.querySelector('a')?.addEventListener('click', () => shut());
+  box.style.cssText = ''; if (innerWidth > 640) { const r = b.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, up = r.bottom + h + 16 > innerHeight;
+    box.style.cssText = `position:absolute;bottom:auto;right:auto;left:${Math.max(16, Math.min(document.documentElement.clientWidth - w - 16, r.left))}px;top:${scrollY + (up ? r.top - h - 8 : r.bottom + 8)}px`; }
+  box.focus({ preventScroll: true }); };
+addEventListener('click', e => { if (from && !box.contains(e.target) && !from.contains(e.target)) shut(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') shut(true); });
+
+/* ---------- 學習順序 ---------- */
+const ICON = ['<path class="g" d="M32 5v30"/><rect class="gf" x="26" y="12" width="12" height="15"/>','<path class="g" d="M16 16v18M32 5v20M48 16v18"/><rect class="gf" x="12" y="20" width="8" height="10"/><rect class="gf" x="28" y="9" width="8" height="11"/><rect class="gf" x="44" y="20" width="8" height="10"/>','<path d="M12 34 52 6"/>','<path d="M6 35 22 17l9 9L56 5"/>','<rect class="z" x="14" y="13" width="36" height="14"/><path d="M4 36 16 11l10 18 10-18 10 18L60 5"/>','<rect class="z" x="8" y="23" width="20" height="11"/><rect class="z" x="36" y="7" width="20" height="11"/><path d="M4 38l8-16 7 13 7-13 12-16 7 13 7-13 6-2"/>','<path d="M6 4 24 27l10-11 12 19 12-9"/><path class="h" d="M6 4 24 27M34 16l12 19"/>','<path d="M4 6 18 34l10-14 8 9L48 8l6 7 6-9"/><circle cx="18" cy="34" r="4"/><circle cx="36" cy="29" r="4"/><circle cx="54" cy="15" r="4"/>','<path d="M8 20h48"/><circle cx="8" cy="20" r="5"/><circle cx="24" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="56" cy="20" r="5"/>'];
+$('path').innerHTML = X.path.map((p, i) => `<li><a href="#${p[0]}"><svg viewBox="0 0 64 40" aria-hidden="true">${ICON[i]}</svg><span><b>${p[1]}</b>${p[2]}</span></a></li>`).join('');
+
+/* ---------- 畫出來的例子 ---------- */
+const KIND = { '等': 'w', '算': 'w', '買': 'b', '賣': 's' };
+$('exs').innerHTML = X.exs.map(([pic, title, res, steps, name, to, lead = '這種叫']) => `<figure class="fig ex" data-p="${pic}"><figcaption><div class="exh"><h3>${title}</h3><b class="res-${res === '賺' ? 'g' : res === '不做' ? 'n' : 'l'}">${res}</b></div><ol>${steps.map(([k, t]) => `<li><i class="${KIND[k]}">${k}</i>${t}</li>`).join('')}</ol><a href="#${to}">${lead}「${name}」</a></figcaption></figure>`).join('');
 
 /* ---------- 圖 ---------- */
 const redraw = new Map();
@@ -54,17 +80,37 @@ document.querySelectorAll('.fig[data-w],.fig[data-c]').forEach(fig => {
   const base = split(html), turned = fig.dataset.flip ? split(fig.dataset.flip) : mirror(base); let flip = false; cap.firstChild.innerHTML = base;
   const draw = () => (wave ? drawWave : drawCandles)(svg, S, { flip });
   if ('flip' in fig.dataset) { const b = document.createElement('button'); b.className = 'flip'; b.textContent = U.flip; b.setAttribute('aria-pressed', 'false');
-    b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); draw(); }; cap.append(b); }
+    b.onclick = () => { flip = !flip; b.setAttribute('aria-pressed', flip); cap.firstChild.innerHTML = flip ? turned : base; svg.setAttribute('aria-label', U.chart + cap.firstChild.textContent); link(cap.firstChild, new Set()); draw(); }; cap.append(b); }
   watch(svg, draw);
 });
 
-/* ---------- 首頁走勢 ---------- */
-const TELL = [4,5,6,8,9,9,9].map((n, i) => [n, X.tell[i]]);
-let step = TELL.length - 1;
-const hero = () => { drawWave($('heroSvg'), FIG.hero, { upto: TELL[step][0] }); $('heroText').textContent = TELL[step][1]; $('heroBack').disabled = step === 0; $('heroNext').textContent = step === TELL.length - 1 ? U.replay : U.step; };
-$('heroNext').onclick = () => { step = (step + 1) % TELL.length; hero(); };
-$('heroBack').onclick = () => { step = Math.max(0, step - 1); hero(); };
-watch($('heroSvg'), hero);
+document.querySelectorAll('.fig[data-r]').forEach(fig => {
+  const S = REAL[fig.dataset.r], cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', cap.textContent);
+  cap.innerHTML = `<span>${cap.innerHTML}<small>${U.real(S.s, S.tf, S.date)}</small></span>`; fig.prepend(svg);
+  watch(svg, () => drawReal(svg, S));
+});
+
+// 流程、週期這類不是走勢的圖，資料在 pics.js
+document.querySelectorAll('.fig[data-p]').forEach(fig => {
+  const cap = fig.querySelector('figcaption'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', fig.querySelector('h3')?.textContent || cap.textContent); fig.prepend(svg);
+  watch(svg, () => drawPic(svg, PIC[fig.dataset.p]));
+});
+
+/* ---------- 開頭：流程圖與實例 ---------- */
+watch($('heroSvg'), () => drawPic($('heroSvg'), PIC.start));
+// 每一步：畫到第幾根，再加上哪些標記
+const LN = { hi: [85579, 38, 55, '目標價', 1], go: [84372, 45, 55, '這條線'], no: [83905, 45, 55, '認錯價', 1] }, DEMO = [
+  [29], [38, [], [[38, 85579, '衝出去']]], [45, [], [[45, 83905, '守住了', true]]], [46, [LN.go], [[46, 84426, '越過了']]], [46, [LN.go, LN.no, LN.hi], [[46, 84426, '買']]], [55, [LN.go, LN.no, LN.hi], [[46, 84426, '買'], [52, 85579, '賣']]] ];
+let step = 0;
+const demo = () => { const [upto, line = [], mark = []] = DEMO[step], end = step === DEMO.length - 1;
+  drawReal($('dSvg'), { ...REAL.demo, steady: 1, pad: '認錯價', box: [[6, 29, 83943, 82544, '一直來回']], line, mark }, { upto });
+  $('dText').textContent = X.demo[step]; $('dNo').textContent = `${step + 1} / ${DEMO.length}`; $('dBack').disabled = step === 0; $('dNext').textContent = end ? U.replay : U.step; };
+$('dNext').onclick = () => { step = (step + 1) % DEMO.length; demo(); };
+$('dBack').onclick = () => { step = Math.max(0, step - 1); demo(); };
+$('dSrc').textContent = U.real('BTC', '1h', REAL.demo.date); watch($('dSvg'), demo);
+$('pairs').append(...X.named.map(([a, t]) => { const li = document.createElement('li'), s = document.createElement('span'); s.textContent = a; li.append(s, word(X.gl.find(g => g[0] === t), t.split('／')[0], 'chip')); return li; }));
 
 /* ---------- 背馳滑桿 ---------- */
 const bc = () => { const L = +$('bcR').value, low = 250 - L;
@@ -122,10 +168,11 @@ agree();
 
 /* ---------- 進場檢查表 ---------- */
 let ck = { r: 0, v: [], ...store.get('flow', {}) };
-const check = () => { const C = U.ck, n = C.steps.length;
+const check = () => { const C = U.ck, n = C.steps.length, at = C.steps.findIndex((_, i) => !ck.v[i]);
   $('ckR').innerHTML = C.routes.map((r, i) => `<button aria-pressed="${ck.r === i}" data-r="${i}">${r}</button>`).join('');
-  $('ckL').innerHTML = C.steps.map((s, i) => `<label><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
-  const at = C.steps.findIndex((_, i) => !ck.v[i]), skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
+  const yes = C.steps.filter((_, i) => ck.v[i]).length;
+  $('ckL').innerHTML = `<div class="crumb"><span>${yes} / ${n}</span><i style="--p:${yes / n}"></i></div>` + C.steps.map((s, i) => `<label${i === at ? ' class="now"' : ''}><input type="checkbox" data-i="${i}"${ck.v[i] ? ' checked' : ''}><span>${Array.isArray(s) ? s[ck.r] : s}</span></label>`).join('');
+  const skip = at >= 0 && ck.v.slice(at + 1).some(Boolean), w = at < 0 ? C.ok : C.wait[at];
   $('ckSay').textContent = (Array.isArray(w) ? w[ck.r] : w) + (skip ? C.skip : ''); store.set('flow', ck); };
 $('ckR').onclick = e => { const b = e.target.closest('button'); if (b) { const r = +b.dataset.r; if (r !== ck.r) { ck.r = r; ck.v[1] = ck.v[2] = ck.v[4] = false; } check(); $('ckR').children[r].focus(); } };
 $('ckL').onchange = e => { const i = +e.target.dataset.i; ck.v[i] = e.target.checked; check(); $('ckL').querySelectorAll('input')[i].focus(); };
@@ -150,11 +197,13 @@ const PR = [
   { p: [60,150,110,172,130,196,150,120], cut: 6, ok: 1 },
   { p: [92,110,100,109.5,101,109.6,103], cut: 5, line: [{v:110,a:1,b:6,t:'110',m:1},{v:104.9,a:4,b:6,t:'104.9',m:1},{v:99.9,a:4,b:6,t:'99.9',m:1}], ok: 1 },
   { p: [300,215,262,220,258,180,208,196,266], cut: 7, box: [{a:1,b:4,hi:258,lo:220}], line: [{v:258,a:4,b:8,t:'258'},{v:220,a:4,b:8,t:'220'},{v:196,a:7,b:8,t:'196',m:1}], end: [7,224], ok: 2 },
+  { r: 'q1', ok: 1 }, { r: 'q2', ok: 1 }, { r: 'q3', ok: 1 }, { r: 'q4', ok: 1 }, { r: 'q5', ok: 0 }, { r: 'q6', ok: 1 },
 ];
 PR.forEach((s, i) => { const [info, t, opts, why] = X.pr[i]; s.info = info; s.q = [t, opts, s.ok, why]; });
 let pi = 0; const ans = {};
 const prac = () => { const s = PR[pi], a = ans[pi];
-  if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
+  if (s.r) drawReal($('pSvg'), REAL[s.r], a == null ? { upto: REAL[s.r].cut } : {});
+  else if (a == null && s.end) { const k = s.end[0]; drawWave($('pSvg'), { ...s, p: [...s.p.slice(0, k + 1), s.end[1]] , line: s.line }, {}); }
   else drawWave($('pSvg'), s, { upto: a == null ? s.cut : s.p.length - 1 }); };
 const showP = () => { const s = PR[pi], a = ans[pi];
   $('pInfo').textContent = s.info; $('pQ').textContent = U.q(pi + 1, s.q[0]); $('pWhy').textContent = a ? a[1] : '';
@@ -172,24 +221,38 @@ const gl = () => { const q = $('q').value.trim().toLowerCase(), r = GL.filter(g 
 $('q').oninput = gl; gl();
 document.querySelectorAll('table.stack').forEach(t => { const h = [...t.querySelectorAll('th')].map(x => x.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => c.dataset.l = h[i])); });
 
-/* ---------- 切換章節 ---------- */
-const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; };
-$('menu').onclick = () => { if ($('shell').hidden) { $('shell').hidden = false; $('homeview').hidden = true; } menu(!$('toc').classList.contains('open')); if (!$('toc').classList.contains('open')) route(false); };
+/* ---------- 標出名詞 ---------- */
+requestAnimationFrame(() => requestAnimationFrame(() => { // 等圖畫好，才讀得到圖上的字
+  FLOW.map($).forEach(sec => { if (['practice', 'terms', 'demo', 'examples', 'named', 'map', 'basic', 'words'].includes(sec.id)) return;
+    const used = usedIn(sec);
+    sec.querySelectorAll('.what dd').forEach(d => link(d, used));
+    sec.querySelectorAll('.fig,.tool').forEach(f => { const tool = f.matches('.tool'), cap = tool ? null : f.querySelector('figcaption span') || f.querySelector('figcaption');
+      if (cap) link(cap, used); else f.querySelectorAll('p:not([aria-live])').forEach(p => link(p, used));
+      const c = chips(tool ? f.innerText : [...f.querySelectorAll('svg text')].map(t => t.textContent).join('\n'), used, tool ? U.inbox : U.inpic); if (c) f.append(c); }); });
+}));
+
+/* ---------- 目錄、閱讀位置 ---------- */
+const menu = open => { $('toc').classList.toggle('open', open); $('menu').setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : ''; if (open) $('toc').querySelector('[aria-current]')?.scrollIntoView({ block: 'center' }); };
+$('menu').onclick = () => menu(!$('toc').classList.contains('open'));
 $('toc').onclick = e => { if (e.target.closest('a')) menu(false); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { menu(false); route(false); } });
-function route(move = true) {
-  const id = location.hash.slice(1), hit = LIST.find(c => c[0] === id);
-  $('homeview').hidden = !!hit; $('shell').hidden = !hit;
-  document.querySelectorAll('.ch').forEach(s => s.classList.toggle('on', !!hit && s.id === id));
-  document.querySelectorAll('#toc a').forEach(a => a.dataset.id === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (move) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)); if (hit) { const h = $(id).querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true }); } }
-}
-addEventListener('hashchange', () => { menu(false); route(); });
-/* ---------- 語言 ---------- */
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('toc').classList.contains('open')) { menu(false); $('menu').focus(); } });
+// 上次讀到哪裡，下次從那裡繼續
+const last = store.get('last', ''), seen = LIST.find(c => c[0] === last);
+if (seen && last !== FLOW[0]) { $('start').href = '#' + last; $('start').textContent = U.go + seen[1]; }
+const bar = document.createElement('i'); bar.className = 'read'; bar.setAttribute('aria-hidden', 'true'); document.querySelector('.top').append(bar);
+let here = '', tick = 0;
+const where = () => { tick = 0;
+  bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+  let now = ''; for (const id of FLOW) { if ($(id).getBoundingClientRect().top > innerHeight * .4) break; now = id; }
+  if (now === here) return; here = now;
+  document.querySelectorAll('#toc a').forEach(a => a.dataset.id === now ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  if (now) store.set('last', now); };
+addEventListener('scroll', () => { tick ||= requestAnimationFrame(where); }, { passive: true });
+// 圖和題目是後來才放進去的，帶著 #段落 打開時要再對一次位置，直到使用者自己捲動
+const jump = () => { const t = location.hash.length > 1 && $(location.hash.slice(1)); if (t) t.scrollIntoView(); };
+let mine = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(e => addEventListener(e, () => { mine = true; }, { once: true, passive: true }));
+const settle = new ResizeObserver(() => { if (!mine) jump(); });
+if (location.hash.length > 1) { settle.observe(document.querySelector('main')); setTimeout(() => settle.disconnect(), 4000); }
 document.title = X.title; document.querySelector('meta[name=description]').content = X.desc;
-document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => {
-  if (b.dataset.lang === LANG) return;
-  store.set('lang', b.dataset.lang);
-  const u = new URL(location); u.searchParams.set('lang', b.dataset.lang); history.replaceState(null, '', u); location.reload(); }; });
-paintDone(); route();
+where();
 }
