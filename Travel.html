@@ -3577,11 +3577,19 @@ Object.keys(PLACES).forEach(id => {
   }).filter(Boolean);
 });
 // 擴充景點的簡介與導航關鍵字（要等城市歸類完）
+const NEAR_CITY = 30;
 EXTRA_IDS.forEach(id => {
   const p = PLACES[id], country = COUNTRIES[p.cc[0]];
   const c = p.city[0] && CITIES[p.city[0]];
-  p.desc = `${country.name}${c ? '・' + c.name.replace(/（.*）/, '') : ''}的${p.kind}。`;
-  if (c) p.q = `${p.name}, ${c.en}`;
+  if (!c) { p.desc = `${country.name}的${p.kind}。`; return; }
+  const city = c.name.replace(/（.*）/, ''), km = hav(c.ll, p.ll);
+  p.qOld = `${p.name}, ${c.en}`;                            // 以前的導航關鍵字，已存的行程會用到
+  if (km <= NEAR_CITY) {
+    p.desc = `${country.name}・${city}的${p.kind}。`;
+    p.q = p.qOld;
+  } else {                                                  // 最近的城市也有段距離：不寫成在那個城市裡
+    p.desc = `${country.name}的${p.kind}，離${city}直線約 ${km < 100 ? Math.round(km / 5) * 5 : Math.round(km / 10) * 10} 公里。`;
+  }
 });
 const cleanCities = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && CITIES[c]))].slice(0, 60) : [];
 
@@ -3700,7 +3708,7 @@ const getArea = p => p.area || (p.cats.includes('nature') ? '大自然' : p.cats
 const getDuration = p => '約 ' + fmtDur(p.mins);
 const durOf = id => PLACES[id].mins;
 const durOld = id => DUR_OLD[id] || 180;
-const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q) || null;
+const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q || PLACES[id].qOld === q) || null;
 
 // =====================================================
 //  狀態與儲存
@@ -3716,8 +3724,9 @@ function cleanStop(s) {
   if (!s) return null;
   const name = String(s.name || '').slice(0, 120);
   if (!name) return null;
-  const q = String(s.q || name).slice(0, 200);
+  let q = String(s.q || name).slice(0, 200);
   const pid = (s.pid && PLACES[s.pid]) ? s.pid : pidFromQ(q);
+  if (pid && q === PLACES[pid].qOld) q = PLACES[pid].q;      // 舊關鍵字帶到別的城市的，換成新的
   const d = Number(s.dur);
   const out = {
     name,
@@ -6089,7 +6098,7 @@ function inCat(p, c) {
 }
 function matchesSearch(p) {
   if (!ui.search) return true;
-  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, p.qOld, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
     ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase();
   return hay.includes(ui.search.toLowerCase()) || placeAndName(p);
 }
