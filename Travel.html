@@ -692,6 +692,7 @@ a { color: inherit; }
 }
 .pack input:checked { background: var(--teal); }
 .pack input:checked::after { content: "✓"; font-size: .85rem; font-weight: 900; }
+.pack label small { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; font-weight: 600; }
 .pack li.done span { color: var(--muted); text-decoration: line-through; }
 .pack .x { flex: none; width: 44px; height: 44px; margin: -10px -12px -10px 0; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: 1.25rem; }
 .pack .x:hover { background: var(--soft); color: var(--ink); }
@@ -1449,26 +1450,26 @@ body, .picker, .modal, .tipbox, .splash {
           </div>
         </div>
 
-        <div class="notice">
+        <div class="notice" id="tipCross">
           <strong><i data-ico="plane"></i>跨國與跨洲小提醒：</strong>全球景點跨距極大，地圖路線若是「跨越海洋」會以虛線顯示。請務必確認跨國簽證要求、航班轉機與當地貨幣。
         </div>
 
         <div class="info-grid">
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f6b8cb" data-ico="passport"></i>護照與簽證</h3>
-            <p>確認護照效期超過 6 個月。美國要先申請 ESTA，英國 ETA，加拿大 eTA，澳洲 ETA，紐西蘭 NZeTA。歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。規定會變，出發前請到外交部領事局再查一次。</p>
+            <p id="tipPass">確認護照效期超過 6 個月。美國要先申請 ESTA，英國 ETA，加拿大 eTA，澳洲 ETA，紐西蘭 NZeTA。歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。規定會變，出發前請到外交部領事局再查一次。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#f8d67f" data-ico="plug"></i>萬用轉接頭</h3>
-            <p>各國電壓與插座皆不同（如歐洲的雙圓孔、英國的三方孔、美國的雙扁孔），強烈建議準備帶有多個 USB 埠的萬用轉接頭。</p>
+            <p id="tipPlug">各國電壓與插座皆不同（如歐洲的雙圓孔、英國的三方孔、美國的雙扁孔），強烈建議準備帶有多個 USB 埠的萬用轉接頭。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#a6def0" data-ico="wifi"></i>網路與通訊</h3>
-            <p>跨國旅遊推薦使用 eSIM（如不需換實體卡的虛擬網卡），可以一次買涵蓋多國/全歐洲的方案，落地即刻上網。</p>
+            <p id="tipNet">跨國旅遊推薦使用 eSIM（如不需換實體卡的虛擬網卡），可以一次買涵蓋多國/全歐洲的方案，落地即刻上網。</p>
           </div>
           <div class="icard">
             <h3 class="ih"><i class="ib" style="--c:#94e0d7" data-ico="card"></i>支付與貨幣</h3>
-            <p>建議攜帶至少兩張不同發卡組織（VISA/Mastercard）的免海外手續費信用卡，並準備少許當地貨幣應付小費與路邊攤。</p>
+            <p id="tipPay">建議攜帶至少兩張不同發卡組織（VISA/Mastercard）的免海外手續費信用卡，並準備少許當地貨幣應付小費與路邊攤。</p>
           </div>
         </div>
 
@@ -6212,10 +6213,12 @@ try { pack = JSON.parse(localStorage.getItem(PACK_KEY)) || []; } catch (e) {}
 if (!Array.isArray(pack) || !pack.length) pack = PACK_DEFAULT.map(t => ({ t, done: false }));
 const savePack = () => { try { localStorage.setItem(PACK_KEY, JSON.stringify(pack)); } catch (e) {} cloudDirty(); };
 
+const PLUG_ITEM = PACK_DEFAULT[2];
 function renderPack() {
+  const noPlug = state.cc.length && !plugNeed().length;      // 這趟插座都能直接用：清單不刪，只在旁邊註明
   $('#packList').innerHTML = pack.map((x, i) => `
     <li class="${x.done ? 'done' : ''}">
-      <label><input type="checkbox" data-pi="${i}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}</span></label>
+      <label><input type="checkbox" data-pi="${i}" ${x.done ? 'checked' : ''}><span>${esc(x.t)}${noPlug && x.t === PLUG_ITEM ? '<small>這趟不一定要帶轉接頭</small>' : ''}</span></label>
       <button class="x" type="button" data-px="${i}" aria-label="刪除">×</button>
     </li>`).join('');
 }
@@ -6224,6 +6227,8 @@ $('#packList').addEventListener('change', e => {
   if (i === undefined) return;
   pack[+i].done = e.target.checked;
   savePack(); renderPack();
+  const box = $(`#packList [data-pi="${i}"]`);
+  if (box) box.focus({ preventScroll: true });              // 重畫後留在原本那一項，鍵盤才接得下去
 });
 $('#packList').addEventListener('click', e => {
   const b = e.target.closest('[data-px]');
@@ -6871,18 +6876,51 @@ function tzDiff(tz) {
 const highVolt = v => /2[0-4]\dV/.test(v);
 const hasAB = x => x.plugs.some(p => p === 'A' || p === 'B');
 
+// 目的地的插座裡，台灣雙扁插頭完全插不進去的型號
+function plugNeed() {
+  const need = new Set();
+  state.cc.forEach(c => { const x = COUNTRIES[c]; if (!hasAB(x)) x.plugs.forEach(p => need.add(p)); });
+  return [...need].sort();
+}
+const SCHENGEN = ['FR', 'DE', 'CH', 'AT', 'CZ', 'NL', 'IT', 'ES', 'GR', 'IS'];
+const TIP_IDS = ['tipPass', 'tipPlug', 'tipNet', 'tipPay'];
+const TIP_ALL = Object.fromEntries(TIP_IDS.map(id => [id, $('#' + id).textContent]));   // 還沒選國家時顯示的通用說法
+// 通用提醒跟著目的地改：只講這趟用得到的，不和上面的速查卡互相矛盾
+function renderPrepTips() {
+  const cc = state.cc, abroad = cc.filter(c => c !== 'TW');
+  const t = { ...TIP_ALL };
+  if (abroad.length) {
+    const apply = abroad.filter(c => COUNTRIES[c].entry).map(c => `${COUNTRIES[c].name}：${COUNTRIES[c].entry}。`);
+    t.tipPass = '確認護照效期超過 6 個月。' + apply.join('')
+      + (abroad.some(c => SCHENGEN.includes(c)) ? '歐洲申根區的 ETIAS 還沒上路，歐盟目前預計 2027 年第二季開始。' : '')
+      + '規定會變，出發前請到外交部領事局再查一次。';
+    const need = plugNeed();
+    t.tipPlug = need.length
+      ? `${abroad.filter(c => !hasAB(COUNTRIES[c])).map(c => COUNTRIES[c].name).join('、')}的插座是 ${need.join('、')} 型，台灣插頭插不進去。建議帶有多個 USB 埠的萬用轉接頭。`
+      : '這趟的國家都有能插台灣雙扁插頭的插座，轉接頭可以不帶。三孔插頭的電器，遇到只有兩孔的插座時還是要用轉接頭。';
+    if (abroad.length === 1) t.tipNet = `推薦使用 eSIM（不需換實體卡的虛擬網卡），出發前買好${COUNTRIES[abroad[0]].name}的方案，落地即刻上網。`;
+  }
+  TIP_IDS.forEach(id => {
+    const p = $('#' + id);
+    p.textContent = t[id];
+    p.closest('.icard').hidden = !!cc.length && !abroad.length;      // 只在台灣玩：不用護照、轉接頭和外幣
+  });
+  $('#tipCross').hidden = cc.length === 1;
+}
+
 function renderCountryInfo() {
   const el = $('#ccInfo');
   if (!el) return;
+  renderPrepTips();
+  renderPack();
   if (!state.cc.length) {
     el.innerHTML = `<div class="notice"><strong>${ICO.compass}還沒選目的地：</strong>選好國家後，這裡會列出每個國家的插座、電壓、貨幣、時差和緊急電話。
       <div style="margin-top:10px"><button class="btn sm teal" type="button" data-pick>選擇目的地</button></div></div>`;
     return;
   }
-  const need = new Set();
-  state.cc.forEach(c => { const x = COUNTRIES[c]; if (!hasAB(x)) x.plugs.forEach(p => need.add(p)); });
-  const adapter = need.size
-    ? `這趟會遇到 ${[...need].sort().map(p => `<b class="plug">${p}</b>`).join('')}型插座，建議帶萬用轉接頭。`
+  const need = plugNeed();
+  const adapter = need.length
+    ? `這趟會遇到 ${need.map(p => `<b class="plug">${p}</b>`).join('')}型插座，建議帶萬用轉接頭。`
     : '所有目的地都有台灣的雙扁（A / B 型）插座，可以不用帶轉接頭。';
   const hv = state.cc.some(c => highVolt(COUNTRIES[c].volt))
     ? '<br><em class="warn">有 220–240V 的國家：</em>手機、筆電充電器多半標示 100–240V 可直接用；吹風機、電棒捲、快煮壺請先確認，避免燒壞。'
