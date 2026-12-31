@@ -96,6 +96,7 @@
         .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, var(--gold) 45%, var(--ember)); box-shadow: 0 0 14px rgba(226, 184, 107, 0.8); animation: corePulseSm 4s ease-in-out infinite; }
         @keyframes corePulseSm { 50% { box-shadow: 0 0 22px rgba(240, 179, 92, 1); } }
         .nav-links { display: flex; align-items: center; gap: 6px; }
+        .nav-a, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
         .nav-a { font-size: 14px; font-weight: 600; color: var(--dim); padding: 12px 14px; border-radius: 999px; transition: color 0.3s; }
         .nav-a:hover { color: var(--gold-hi); }
         .nav-cta { font-size: 14px; font-weight: 600; padding: 10px 20px; border-radius: 999px; background: rgba(239, 233, 221, 0.06); border: 1px solid rgba(239, 233, 221, 0.12); transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.5s var(--ease-out); }
@@ -186,9 +187,10 @@
         .planet:hover::before, .planet:focus-visible::before { animation: ripple 1.4s var(--ease-out) infinite; }
         @keyframes ripple { from { transform: scale(0.9); opacity: 0.9; } to { transform: scale(2); opacity: 0; } }
         .planet:hover .planet-body, .planet:focus-visible .planet-body { transform: rotate(14deg) scale(1.28); box-shadow: 0 0 40px var(--c1), inset -6px -8px 14px rgba(0, 0, 0, 0.35); }
-        .p-label { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%) rotate(14deg) translateY(6px); white-space: nowrap; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: rgba(8, 9, 15, 0.88); border: 1px solid rgba(226, 184, 107, 0.3); color: var(--gold-hi); opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.35s var(--ease-out); }
-        .planet:hover .p-label, .planet:focus-visible .p-label { opacity: 1; transform: translateX(-50%) rotate(14deg) translateY(0); }
-
+        /* 名字放在星球下方；轉到前面、旁邊有空位時由 JS 加上 .lit */
+        .p-label { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(14deg) translateY(calc(var(--s) / 2 + 20px)); white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.4; padding: 6px 12px; border-radius: 999px; background: rgba(8, 9, 15, 0.82); border: 1px solid rgba(226, 184, 107, 0.3); color: var(--gold-hi); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+        .planet.lit .p-label, .planet:hover .p-label, .planet:focus-visible .p-label { opacity: 1; }
+        .js:not(.loaded) .p-label { opacity: 0; }
         /* 載入前先暫停所有進場動畫，等字型好了一起開始 */
         .js:not(.loaded) .core, .js:not(.loaded) .planet-body, .js:not(.loaded) .orbits ellipse { animation-play-state: paused; }
 
@@ -278,7 +280,7 @@
         .tile:hover .tile-go { transform: rotate(0deg) scale(1.08); background: var(--gold-hi); }
 
         /* ================= 更多支線（小工具） ================= */
-        .more { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 120px; scroll-margin-top: 90px; }
+        .more { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 60px; scroll-margin-top: 90px; }
         .finder { display: flex; gap: 12px; margin-bottom: 22px; }
         .finder-box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 18px; border-radius: 999px; color: var(--dim); background: rgba(239, 233, 221, 0.05); border: 1px solid rgba(239, 233, 221, 0.12); cursor: text; transition: border-color 0.3s, background 0.3s, box-shadow 0.3s; }
         .finder-box:focus-within { border-color: rgba(226, 184, 107, 0.6); background: rgba(226, 184, 107, 0.06); box-shadow: 0 0 0 4px rgba(226, 184, 107, 0.1); }
@@ -291,23 +293,28 @@
         .finder-dice .i { font-size: 18px; transition: rotate 0.6s var(--spring); }
         .finder-dice:hover .i { rotate: 180deg; }
         .finder-empty { padding: 48px 0; text-align: center; color: var(--dim); }
-        .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+        .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
         .cat { padding: 22px 22px 10px; border-radius: 24px; background: rgba(14, 16, 24, 0.72); border: 1px solid rgba(239, 233, 221, 0.12); }
         .cat summary { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; list-style: none; pointer-events: none; }
         .cat summary::-webkit-details-marker { display: none; }
         .cat summary b { font-size: 21px; font-weight: 700; line-height: 1.35; color: var(--gold-hi); }
         .cat summary span { font-size: 14px; color: var(--dim); font-variant-numeric: tabular-nums; }
         .cat summary small, .cat summary .i { display: none; }
-        .cat ul { list-style: none; }
-        .cat li + li { border-top: 1px solid var(--line); }
+        .cat ul { list-style: none; display: grid; column-gap: 36px; overflow: hidden; }
+        .cat li { border-top: 1px solid var(--line); margin-top: -1px; min-width: 0; }   /* 第一列的線藏在 ul 上緣外 */
+        /* 桌機四欄格：項目多的卡片寬一點、裡面再分欄，每一列高度才會齊 */
+        .cat-travel, .cat-habit, .cat-life { grid-column: span 2; }
+        .cat-science { grid-column: 1 / -1; }
+        .cat-travel ul, .cat-habit ul, .cat-life:has(li:nth-child(3)) ul { grid-template-columns: 1fr 1fr; }
+        .cat-science ul { grid-template-columns: repeat(3, 1fr); }
         .cat-link { display: flex; align-items: center; gap: 14px; min-height: 66px; padding: 10px 0; transition: color 0.3s; }
         .cat-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.7), transparent 38%), linear-gradient(135deg, var(--c1), var(--c2)); transition: transform 0.45s var(--spring); }
         .cat-link b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
-        .cat-link small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
+        .cat-link small { text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
         .cat-link:hover { color: var(--gold-hi); }
         .cat-link:hover .cat-dot { transform: scale(1.18); }
         .cat [hidden], .cat[hidden] { display: none; }
-        @media (max-width: 1024px) { .cats { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 1024px) { .cats { grid-template-columns: 1fr 1fr; } .cat-science ul { grid-template-columns: 1fr 1fr; } }
 
         /* ================= 接續上次（最近開過的網站，只存在這台裝置） ================= */
         .resume { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 50px 0 0; }
@@ -342,11 +349,22 @@
 
         /* ================= Footer ================= */
         /* ================= 聯絡 ================= */
-        .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 16px 60px; }
-        .contact .btn-ghost { gap: 10px; padding: 0 24px; min-height: 52px; }
-        .contact .i { color: var(--gold); font-size: 18px; }
-
-        footer { padding: 40px 24px 36px; overflow: hidden; text-align: center; }
+        .contact { position: relative; z-index: 2; padding: 150px 24px 0; text-align: center; scroll-margin-top: 0; }
+        .contact h2 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 6vw, 80px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+        .contact-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 38px; }
+        .contact .btn-ghost { gap: 10px; padding: 0 26px; min-height: 58px; background: rgba(8, 9, 15, 0.5); }
+        .contact .i { font-size: 19px; }
+        .contact .btn-ghost .i { color: var(--gold); }
+        .btn-mail { padding: 0 32px; min-height: 58px; font-size: 17px; gap: 12px; }
+        .mail-copy { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px; min-height: 44px; margin-top: 18px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--text); background: none; border: 0; cursor: pointer; }
+        .mail-copy span { color: var(--gold); text-decoration: underline; text-underline-offset: 5px; }
+        .mail-copy:hover span { color: var(--gold-hi); }
+        /* 頁尾的星球地平線：太陽從後面升起 */
+        .dawn { position: relative; z-index: 1; margin-top: -40px; overflow: hidden; padding-top: 190px; }
+        .dawn::before { content: ''; position: absolute; left: 50%; top: 0; width: min(1100px, 150vw); height: 380px; translate: -50% 0; background: radial-gradient(50% 50% at 50% 50%, rgba(255, 232, 184, 0.75), rgba(240, 179, 92, 0.42) 22%, rgba(217, 119, 63, 0.2) 48%, transparent 72%); animation: breathe 7s ease-in-out infinite; }
+        .dawn::after { content: ''; position: absolute; left: 50%; top: 186px; width: max(1700px, 190vw); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, #05060a 97%, #0a0b12 99.4%, #1a130c 100%); box-shadow: 0 -1px 0 rgba(246, 214, 150, 0.55), 0 -3px 12px rgba(240, 179, 92, 0.38), 0 -14px 60px rgba(217, 119, 63, 0.22); }
+        .dawn footer { position: relative; z-index: 2; }
+        footer { padding: 90px 24px 36px; overflow: hidden; text-align: center; }
         .footer-big { font-family: var(--display); font-weight: 700; font-size: clamp(80px, 21vw, 300px); line-height: 0.85; letter-spacing: -0.04em; user-select: none; white-space: nowrap; }
         .footer-big span { display: inline-block; color: transparent; -webkit-text-stroke: 1px rgba(226, 184, 107, 0.3); transition: transform 1.3s var(--ease-out) calc(var(--i) * 0.07s), opacity 1s ease calc(var(--i) * 0.07s), color 0.5s, -webkit-text-stroke-color 0.5s; }
         .js .footer-big span { transform: translateY(55%); opacity: 0; }
@@ -382,7 +400,7 @@
             .btn-primary .arrow { width: 34px; height: 34px; }
             .btn-ghost { min-height: 52px; padding: 0 20px; font-size: 14px; }
             .system { max-width: 380px; margin-top: 10px; }
-            .p-label { display: none; }
+            .p-label { font-size: 12px; padding: 5px 10px; }
 
             .marquee-wrap { padding: 40px 0 20px; }
             .band { padding: 13px 0; }
@@ -416,8 +434,14 @@
             .tile:not(.wide):not(.big) .tile-title { padding-right: 40px; text-wrap: balance; }
 
             .more { width: calc(100% - 32px); padding-bottom: 70px; }
-            .contact .btn-ghost { flex: 1 1 40%; justify-content: center; padding: 0 16px; }
-            .contact .btn-ghost:first-child { flex-basis: 100%; }
+            .contact { padding: 60px 16px 0; }
+            .contact-row { gap: 10px; margin-top: 28px; }
+            .contact .btn-mail { flex: 1 1 100%; justify-content: center; }
+            .contact .btn-ghost { flex: 1 1 40%; justify-content: center; padding: 0 12px; font-size: 15px; }
+            .dawn { padding-top: 130px; margin-top: -20px; }
+            .dawn::before { height: 260px; }
+            .dawn::after { top: 128px; width: 300vw; }
+            footer { padding-top: 60px; }
             .finder { gap: 8px; margin-bottom: 14px; }
             .finder-box, .finder-dice { height: 48px; }
             .finder-box { padding: 0 14px; gap: 9px; }
@@ -432,6 +456,8 @@
             .cat[open] summary .i { rotate: 180deg; }
             .cat summary small { display: block; grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--dim); }
             .cat[open] summary small { display: none; }
+            .cat { grid-column: auto; }
+            .cat .cat-list { grid-template-columns: 1fr; }
             .cat ul { border-top: 1px solid var(--line); padding-bottom: 6px; }
         }
 
@@ -466,7 +492,7 @@
 
     <nav id="nav">
         <a href="#" class="logo"><span class="logo-dot"></span>DSSASS</a>
-        <div class="nav-links"><a href="#projects" class="nav-a">作品</a><a href="#more" class="nav-cta magnetic">分類找</a></div>
+        <div class="nav-links"><a href="#projects" class="nav-a">作品</a><a href="#more" class="nav-a">分類找</a><a href="#contact" class="nav-cta magnetic">聯絡</a></div>
     </nav>
 
     <main>
@@ -521,13 +547,13 @@
                        data-r="0.33" data-speed="0.26" data-start="4.4" style="--s: 54px; --c1: #4facfe; --c2: #00f2fe">
                         <span class="planet-body"></span><span class="p-label">Stock Analysis</span>
                     </a>
-                    <a class="planet ringed" href="https://www.dssass.com/Kingsisland" target="_blank" rel="noopener"
+                    <a class="planet ringed" href="https://www.dssass.com/Kingsisland" target="_blank" rel="noopener" aria-label="Kings Island 美打生存指南"
                        data-r="0.40" data-speed="0.2" data-start="1.3" style="--s: 58px; --c1: #c8202f; --c2: #f6c343">
-                        <span class="planet-body"></span><span class="p-label">Kings Island 美打生存指南</span>
+                        <span class="planet-body"></span><span class="p-label" aria-hidden="true">Kings Island</span>
                     </a>
-                    <a class="planet" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener"
+                    <a class="planet" href="https://www.dssass.com/WorkAndTravelUSA" target="_blank" rel="noopener" aria-label="Work and Travel USA Guide"
                        data-r="0.47" data-speed="0.15" data-start="3.6" style="--s: 62px; --c1: #b8322a; --c2: #1c2a44">
-                        <span class="planet-body"></span><span class="p-label">Work and Travel USA Guide</span>
+                        <span class="planet-body"></span><span class="p-label" aria-hidden="true">Work and Travel</span>
                     </a>
                     <a class="planet ringed" href="https://www.dssass.com/Games/" target="_blank" rel="noopener"
                        data-r="0.54" data-speed="0.11" data-start="5.2" style="--s: 66px; --c1: #ffd166; --c2: #3a4599">
@@ -546,8 +572,8 @@
                 <span class="fill">Travel</span><svg class="spark"><use href="#i-spark"/></svg><span>Food &amp; Life</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">J-1 Guide</span><svg class="spark"><use href="#i-spark"/></svg><span>Interactive Guide</span><svg class="spark"><use href="#i-spark"/></svg><span class="fill">Investment</span><svg class="spark"><use href="#i-spark"/></svg><span>Side Quests</span><svg class="spark"><use href="#i-spark"/></svg>
             </div></div>
             <div class="band band-b"><div class="track">
-                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
-                <span>旅行</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>生活</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">作息運動</span><svg class="spark"><use href="#i-spark"/></svg><span>遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">學習理財</span><svg class="spark"><use href="#i-spark"/></svg><span>支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span>旅行與留學</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>投資理財</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">科學</span><svg class="spark"><use href="#i-spark"/></svg><span>健康與習慣</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span>生活工具</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
+                <span>旅行與留學</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">美食</span><svg class="spark"><use href="#i-spark"/></svg><span>投資理財</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">科學</span><svg class="spark"><use href="#i-spark"/></svg><span>健康與習慣</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">遊戲</span><svg class="spark"><use href="#i-spark"/></svg><span>生活工具</span><svg class="spark"><use href="#i-spark"/></svg><span class="out">支線任務</span><svg class="spark"><use href="#i-spark"/></svg>
             </div></div>
         </div>
 
@@ -584,7 +610,7 @@
                     <span class="shot" aria-hidden="true"><img src="/assets/home/wat.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">J-1 Guide</span>
                     <h3 class="tile-title">Work and Travel USA Guide</h3>
-                    <p class="tile-text">美國打工度假（J-1）完整指南。出發前、到美國、回台灣三階段待辦清單，附進度蓋章、App 與銀行整理、工作地點比較。</p>
+                    <p class="tile-text">美國打工度假（J-1）完整指南，出發前到回台灣的 20 項待辦。</p>
                     <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
                 </a>
 
@@ -594,7 +620,7 @@
                     <span class="shot" aria-hidden="true"><img src="/assets/home/ki.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">J-1 Guide</span>
                     <h3 class="tile-title">Kings Island 美打生存指南</h3>
-                    <p class="tile-text">寫給來俄亥俄州 Kings Island 打工的 J-1 學生。交通、宿舍、薪水真相、找二工、放假去哪，全部做成可以點、可以玩的互動指南。</p>
+                    <p class="tile-text">交通、宿舍、薪水真相、找二工，寫給 J-1 學生。</p>
                     <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
                 </a>
 
@@ -604,7 +630,7 @@
                     <span class="shot" aria-hidden="true"><img src="/assets/home/food.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">Food &amp; Life</span>
                     <h3 class="tile-title">台南美食</h3>
-                    <p class="tile-text">在地整理的一百多間口袋名單：國華街小吃、溫體牛肉湯、深夜咖啡廳和成大周邊。</p>
+                    <p class="tile-text">278 家口袋名單：小吃、牛肉湯、深夜咖啡廳。</p>
                     <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
                 </a>
 
@@ -614,7 +640,7 @@
                     <span class="shot" aria-hidden="true"><img src="/assets/home/stock.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">Investment</span>
                     <h3 class="tile-title">Stock Analysis</h3>
-                    <p class="tile-text">Alpha-Sim 股票量化分析工作台：個股圖表與 SMC、籌碼判讀、比較、投資組合、估值與情境模擬。</p>
+                    <p class="tile-text">Alpha-Sim 股票量化分析工作台：K&nbsp;線、籌碼、估值和模擬下單。</p>
                     <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
                 </a>
 
@@ -624,7 +650,7 @@
                     <span class="shot" aria-hidden="true"><img src="/assets/home/games.webp" alt="" width="880" height="550" loading="lazy" decoding="async"></span>
                     <span class="tile-tag">每日遊戲</span>
                     <h3 class="tile-title">遊戲廳</h3>
-                    <p class="tile-text">關燈、1A2B、美國 50 州、手指碰碰、腦力測驗，每天各一關，過關就點亮一盞燈。</p>
+                    <p class="tile-text">關燈、1A2B、美國 50 州等五個小遊戲，每天各一關。</p>
                     <span class="tile-go" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span>
                 </a>
             </div>
@@ -647,45 +673,51 @@
             <p class="finder-empty" hidden>找不到符合的支線，換個關鍵字試試。</p>
         </section>
         <!-- ===== 聯絡 ===== -->
-        <div class="contact reveal">
-            <a href="mailto:dss4129889@gmail.com" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>寫信給我</a>
-            <a href="https://www.instagram.com/wayne7ft/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
-            <a href="https://www.facebook.com/zhu.zhen.jun.917365/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
-        </div>
+        <section class="contact reveal" id="contact" aria-labelledby="contactTitle">
+            <h2 id="contactTitle">想一起做點什麼？</h2>
+            <div class="contact-row">
+                <a href="mailto:dss4129889@gmail.com" class="btn-primary btn-mail magnetic"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>寫信給我</a>
+                <a href="https://www.instagram.com/wayne7ft/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+                <a href="https://www.facebook.com/zhu.zhen.jun.917365/" target="_blank" rel="noopener" class="btn-ghost magnetic"><svg class="i" aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+            </div>
+            <button type="button" class="mail-copy" id="mailCopy">dss4129889@gmail.com<span role="status">複製</span></button>
+        </section>
     </main>
 
+    <div class="dawn">
     <footer id="footer">
         <div class="footer-big" aria-hidden="true">DSSASS</div>
         <p class="footer-text">© <span id="year">2026</span> DSSASS　<a href="/privacy/">隱私權</a></p>
     </footer>
+    </div>
 
     <script>
         /* ---------- 分類小站：新增網站時在 MORE 加一行，cat 填下面的代號 ---------- */
         const MORE_CATS = [
-            ['travel', '旅行'], ['food', '美食'], ['play', '好奇心'],
-            ['learn', '學習理財'], ['rhythm', '作息習慣'], ['life', '生活工具']
+            ['travel', '旅行與留學'], ['food', '美食'], ['money', '投資理財'],
+            ['science', '科學'], ['habit', '健康與習慣'], ['life', '生活工具']
         ];
         const MORE = [
-            { cat: 'travel', href: '/Timezone', title: '跨時區約時間', text: '找出台灣、美國、歐洲都醒著的時段', c1: '#8b6cff', c2: '#c6f432', kw: '時差 會議 開會 timezone' },
-            { cat: 'learn', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
             { cat: 'travel', href: '/TravelKit/', title: '旅行準備', text: '時差、插頭、小費、打包清單、旅伴分帳', c1: '#e0a800', c2: '#556b2f', kw: '選好目的地和日期，一次看完時差、插頭電壓、日出日落、小費、打包清單，旅伴分帳也在這裡。' },
+            { cat: 'travel', href: '/Timezone', title: '跨時區約時間', text: '找出台灣、美國、歐洲都醒著的時段', c1: '#8b6cff', c2: '#c6f432', kw: '時差 會議 開會 timezone' },
             { cat: 'travel', href: '/SunTimes/', title: '世界日出日落', text: '各城市的日出日落和日照長短', c1: '#f2a541', c2: '#1b2340', kw: '看各城市的日出日落時間，以及一年裡日照長短怎麼變。' },
+            { cat: 'travel', href: '/VocabRPG', title: '留學單字冒險', text: '跟著留學故事闖關背單字', c1: '#2cc4b0', c2: '#f2b84b', kw: '英文 英語 單字 遊戲 托福 雅思 vocab' },
             { cat: 'food', href: '/GongguanEat/', title: '公館吃什麼', text: '公館到大安 412 家店，抽一家就出發', c1: '#feca57', c2: '#e8603c', kw: '公館到大安 412 家店，選時段、類別和距離，抽一家就出發。' },
             { cat: 'food', href: '/BobaOrder/', title: '珍奶點餐助手', text: '選好甜度冰塊，組出一句中文點餐', c1: '#f6d6a8', c2: '#8b5a2b', kw: '選飲料、甜度、冰塊和配料，組出一句完整的中文點餐。' },
+            { cat: 'money', href: '/ChanLab/', title: '纏論走勢教室', text: '用真實走勢學看圖，四個步驟搞懂買賣點', c1: '#fdba74', c2: '#0b3b3a', isNew: true, kw: '纏論 缠论 chan 中樞 背馳 買賣點 k線 技術分析 股票 加密貨幣 交易 trading 掃流動性 fvg 裸k smc 形態學 w底 m頭 三推 獵犬 走勢結構、SMC 和形態學合成四步，一頁從頭讀到尾，有真實比特幣和以太幣走勢、進場檢查表、淨 R 計算器和練習場。' },
+            { cat: 'money', href: '/MoneyKit/', title: '理財試算', text: '發薪日存錢、複利、貸款、目標反推', c1: '#e2b86b', c2: '#5a2c12', isNew: true, kw: '複利 房貸 利息 存錢 薪水 發薪 預備金 compound loan 發薪日先存多少、定期定額複利、貸款還款、存錢目標反推，還能比較先還貸款還是投資。' },
+            { cat: 'science', href: '/SciLab/', title: '理化看得見', text: '國中理化 18 個單元的互動圖解', c1: '#e98a4b', c2: '#17694f', isNew: true, kw: '國中 理化 自然 會考 物理 化學 光 力 電 磁 酸鹼 公式 迷思 國中理化 18 個單元的互動圖解：拉滑桿看透鏡成像、浮力、酸鹼滴定、電路和電磁感應怎麼變。' },
+            { cat: 'science', href: '/ADCLab/', title: 'ADC 互動實驗室', text: '調參數看取樣、量化、SAR 和 ΔΣ', c1: '#ff8a47', c2: '#004f4d', isNew: true, kw: 'adc 類比數位轉換器 ic 設計 電路 電子 取樣 量化 頻譜 fft sar 類比電壓怎麼變成數字：調參數看取樣、量化、SAR 和 ΔΣ 當場模擬，還有故障診斷和計算題。' },
+            { cat: 'science', href: '/SolarScale/', title: '口袋太陽系', text: '行星真實的大小和距離', c1: '#f3a712', c2: '#1c2a44', kw: '把太陽縮成一顆球，看行星真實的大小和距離。' },
+            { cat: 'science', href: '/EarthYear/', title: '地球的一年', text: '把 45.4 億年壓成一年', c1: '#6fb1ff', c2: '#0f2a2e', isNew: true, kw: '地球歷史 earth 把 45.4 億年壓成一年：恐龍在 12 月 26 日消失，人類在跨年前 35 分鐘才出現。' },
+            { cat: 'science', href: '/BirthdayOdds/', title: '生日巧合計算', text: '幾個人裡就可能有兩人同一天生日？', c1: '#fecfef', c2: '#ff7e8a', kw: '幾個人聚在一起，就很可能有兩個人同一天生日？' },
+            { cat: 'science', href: '/ThunderCount/', title: '閃電離你多遠', text: '從閃光到雷聲的秒數算出距離', c1: '#ffe27a', c2: '#232a4d', isNew: true, kw: '打雷 雷雨 lightning thunder 看到閃光按一下、聽到雷聲再按一下，算出距離和雷雨是否正在靠近。' },
+            { cat: 'habit', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },
+            { cat: 'habit', href: '/RunPace/', title: '跑步配速', text: '配速、距離、完賽時間互換，附每公里分段', c1: '#ff8a5c', c2: '#14181f', kw: '換算配速、距離和完賽時間，附每公里分段。' },
+            { cat: 'habit', href: '/daily.html', title: '每日修行', text: '每天的任務和習慣，還有決定期限', c1: '#f472b6', c2: '#7c3aed', isNew: true, kw: '決定 選擇 猶豫 期限 習慣 每天的任務和習慣一頁記下來；拿不定主意的事，寫下條件、設好期限再選。' },
+            { cat: 'habit', href: '/LifeWeeks/', title: '人生週曆', text: '把人生畫成一格一格的星期', c1: '#e5e5e5', c2: '#2a2a2a', kw: '把人生畫成一格一格的星期，標出走過的重要時刻。' },
             { cat: 'life', href: '/LifeKit/', title: '生活小幫手', text: '買菜比價、冰箱保存期限、電視尺寸、倒數日', c1: '#ffd84d', c2: '#3a6ea5', kw: '買菜比價（台斤也能比）、坪斤台尺換算、紙張尺寸、洗衣標籤、煮蛋計時。冰箱保存期限 冷藏 冷凍 fridge 剩菜、肉、海鮮和蛋各能放幾天。電視該買幾吋 電視 尺寸 觀看距離 tv。倒數日 倒數 countdown 日期 還有幾天。' },
-            { cat: 'rhythm', href: '/Rhythm/', title: '今晚怎麼睡', text: '從起床時間倒推咖啡、呼吸和上床時間', c1: '#a5a5ff', c2: '#2a2d7a', kw: '輸入明天幾點起床，排出最後一杯咖啡、睡前呼吸和上床時間。' },
-            { cat: 'rhythm', href: '/RunPace/', title: '跑步配速', text: '配速、距離、完賽時間互換，附每公里分段', c1: '#ff8a5c', c2: '#14181f', kw: '換算配速、距離和完賽時間，附每公里分段。' },
-            { cat: 'rhythm', href: '/LifeWeeks/', title: '人生週曆', text: '把人生畫成一格一格的星期', c1: '#e5e5e5', c2: '#2a2a2a', kw: '把人生畫成一格一格的星期，標出走過的重要時刻。' },
-            { cat: 'rhythm', href: '/daily.html', title: '每日修行', text: '每天的任務和習慣，還有決定期限', c1: '#f472b6', c2: '#7c3aed', isNew: true, kw: '決定 選擇 猶豫 期限 習慣 每天的任務和習慣一頁記下來；拿不定主意的事，寫下條件、設好期限再選。' },
-            { cat: 'play', href: '/BirthdayOdds/', title: '生日巧合計算', text: '幾個人裡就可能有兩人同一天生日？', c1: '#fecfef', c2: '#ff7e8a', kw: '幾個人聚在一起，就很可能有兩個人同一天生日？' },
-            { cat: 'play', href: '/SolarScale/', title: '口袋太陽系', text: '行星真實的大小和距離', c1: '#f3a712', c2: '#1c2a44', kw: '把太陽縮成一顆球，看行星真實的大小和距離。' },
-            { cat: 'learn', href: '/MoneyKit/', title: '理財試算', text: '發薪日存錢、複利、貸款、目標反推', c1: '#e2b86b', c2: '#5a2c12', isNew: true, kw: '複利 房貸 利息 存錢 薪水 發薪 預備金 compound loan 發薪日先存多少、定期定額複利、貸款還款、存錢目標反推，還能比較先還貸款還是投資。' },
-            { cat: 'learn', href: '/SciLab/', title: '理化看得見', text: '國中理化 18 個單元的互動圖解', c1: '#e98a4b', c2: '#17694f', isNew: true, kw: '國中 理化 自然 會考 物理 化學 光 力 電 磁 酸鹼 公式 迷思 國中理化 18 個單元的互動圖解：拉滑桿看透鏡成像、浮力、酸鹼滴定、電路和電磁感應怎麼變。' },
-            { cat: 'learn', href: '/ADCLab/', title: 'ADC 互動實驗室', text: '調參數看取樣、量化、SAR 和 ΔΣ', c1: '#ff8a47', c2: '#004f4d', isNew: true, kw: 'adc 類比數位轉換器 ic 設計 電路 電子 取樣 量化 頻譜 fft sar 類比電壓怎麼變成數字：調參數看取樣、量化、SAR 和 ΔΣ 當場模擬，還有故障診斷和計算題。' },
-            { cat: 'play', href: '/EarthYear/', title: '地球的一年', text: '把 45.4 億年壓成一年', c1: '#6fb1ff', c2: '#0f2a2e', isNew: true, kw: '地球歷史 earth 把 45.4 億年壓成一年：恐龍在 12 月 26 日消失，人類在跨年前 35 分鐘才出現。' },
-            { cat: 'life', href: '/ThunderCount/', title: '閃電離你多遠', text: '從閃光到雷聲的秒數算出距離', c1: '#ffe27a', c2: '#232a4d', isNew: true, kw: '打雷 雷雨 lightning thunder 看到閃光按一下、聽到雷聲再按一下，算出距離和雷雨是否正在靠近。' },
-            { cat: 'life', href: '/CPRBeat/', title: 'CPR 節拍器', text: '按壓節拍和計數，附徒手 CPR 四步驟', c1: '#ff8f8f', c2: '#3a0d14', isNew: true, kw: '急救 心肺復甦 每分鐘 100 到 120 下的按壓節拍和計數，附徒手 CPR 四步驟。' },
-            { cat: 'learn', href: '/ChanLab/', title: '纏論走勢教室', text: '用真實走勢學看圖，四個步驟搞懂買賣點', c1: '#fdba74', c2: '#0b3b3a', isNew: true, kw: '纏論 缠论 chan 中樞 背馳 買賣點 k線 技術分析 股票 加密貨幣 交易 trading 掃流動性 fvg 裸k smc 形態學 w底 m頭 三推 獵犬 走勢結構、SMC 和形態學合成四步，一頁從頭讀到尾，有真實比特幣和以太幣走勢、進場檢查表、淨 R 計算器和練習場。' }
+            { cat: 'life', href: '/CPRBeat/', title: 'CPR 節拍器', text: '按壓節拍和計數，附徒手 CPR 四步驟', c1: '#ff8f8f', c2: '#3a0d14', isNew: true, kw: '急救 心肺復甦 每分鐘 100 到 120 下的按壓節拍和計數，附徒手 CPR 四步驟。' }
         ];
         (() => {
             const box = document.getElementById('cats'), phone = matchMedia('(max-width: 640px)');
@@ -693,9 +725,9 @@
             const norm = t => t.toLowerCase().replace(/\s+/g, '');
             box.innerHTML = MORE_CATS.map(([id, name]) => {
                 const list = MORE.filter(m => m.cat === id);
-                return `<details class="cat reveal" open>
+                return `<details class="cat cat-${id} reveal" open>
                     <summary><b>${name}</b><span>${list.length}</span><svg class="i" aria-hidden="true"><use href="#i-chev"/></svg><small>${list.map(m => esc(m.title)).join('、')}</small></summary>
-                    <ul>${list.map(m => `<li data-find="${esc(norm(name + m.title + m.text + m.href + (m.kw || '')))}"><a class="cat-link" href="${m.href}" target="_blank" rel="noopener" style="--c1:${m.c1};--c2:${m.c2}"><span class="cat-dot" aria-hidden="true"></span><span><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></a></li>`).join('')}</ul>
+                    <ul class="cat-list">${list.map(m => `<li data-find="${esc(norm(name + m.title + m.text + m.href + (m.kw || '')))}"><a class="cat-link" href="${m.href}" target="_blank" rel="noopener" style="--c1:${m.c1};--c2:${m.c2}"><span class="cat-dot" aria-hidden="true"></span><span><b>${esc(m.title)}</b><small>${esc(m.text)}</small></span></a></li>`).join('')}</ul>
                 </details>`;
             }).join('');
             document.getElementById('moreCount').textContent = MORE.length;
@@ -770,6 +802,13 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+        /* ---------- 複製信箱（沒有設定郵件程式的人也能聯絡） ---------- */
+        document.getElementById('mailCopy').addEventListener('click', async e => {
+            const tip = e.currentTarget.lastElementChild;
+            try { await navigator.clipboard.writeText('dss4129889@gmail.com'); tip.textContent = '已複製'; }
+            catch { tip.textContent = '請長按選取信箱'; }
+            setTimeout(() => tip.textContent = '複製', 2500);
+        });
         const root = document.documentElement;
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -870,7 +909,7 @@
         const heroCopy = document.getElementById('heroCopy');
         const planets = [...document.querySelectorAll('.planet')].map((el, i) => {
             el.querySelector('.planet-body').style.setProperty('--d', (1.0 + i * 0.12).toFixed(2) + 's');
-            return { el, r: +el.dataset.r, speed: +el.dataset.speed, a: +el.dataset.start, hover: false };
+            return { el, label: el.querySelector('.p-label'), r: +el.dataset.r, speed: +el.dataset.speed, a: +el.dataset.start, hover: false };
         });
         let globalSlow = 1;
         planets.forEach(p => {
@@ -897,6 +936,27 @@
             }
         }
 
+        /* 名字不要疊在一起，也不要蓋到太陽或別的星球：前面的星球優先，放得下才亮 */
+        const TILT = -14 * Math.PI / 180;
+        function lightLabels() {
+            const S = system.clientWidth, c = S / 2, edge = system.getBoundingClientRect(), taken = [];
+            const at = p => {
+                const x = p.r * S * Math.cos(p.a), y = p.r * S * 0.43 * Math.sin(p.a), k = 0.72 + 0.19 * (Math.sin(p.a) + 1), d = p.el.offsetWidth * k / 2;
+                return { p, k, d, x: c + x * Math.cos(TILT) - y * Math.sin(TILT), y: c + x * Math.sin(TILT) + y * Math.cos(TILT) };
+            };
+            const all = planets.map(at), hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+            const disc = (x, y, d) => ({ l: x - d, r: x + d, t: y - d, b: y + d });
+            const sun = disc(c, c, S * 0.1);
+            all.sort((a, b) => b.k - a.k).forEach(q => {
+                const w = q.p.label.offsetWidth * q.k / 2, h = q.p.label.offsetHeight * q.k / 2, y = q.y + q.d + 20 * q.k;
+                const pad = q.p.el.classList.contains('lit') ? 0 : 5;      // 已經亮的寬鬆一點，免得閃爍
+                const box = { l: q.x - w - pad, r: q.x + w + pad, t: y - h - pad, b: y + h + pad };
+                const ok = q.k > 0.82 && edge.left + box.l > 6 && edge.left + box.r < innerWidth - 6 && !hit(box, sun)
+                    && !taken.some(t => hit(box, t)) && !all.some(o => o !== q && hit(box, disc(o.x, o.y, o.d)));
+                q.p.el.classList.toggle('lit', ok);
+                if (ok) taken.push(box);
+            });
+        }
         /* ---------- 捲動：Hero 太陽系往後退、跑馬燈跟著捲動速度加速／反向 ---------- */
         document.querySelectorAll('.track').forEach(t => {
             const n = Math.ceil(innerWidth * 1.15 / (t.scrollWidth / 2)), kids = [...t.children];
@@ -933,13 +993,13 @@
             [heroEl, document.querySelector('.marquee-wrap'), ...document.querySelectorAll('.tile'), document.getElementById('footer')].forEach(el => vis.observe(el));
         }
 
-        let last = performance.now();
+        let last = performance.now(), tick = 0;
         function loop(now) {
             if (document.hidden) { last = now; requestAnimationFrame(loop); return; }
             const dt = Math.min((now - last) / 1000, 0.05); last = now;
             onFrameScroll();
             drawStars();
-            if (heroOn) placePlanets(dt);
+            if (heroOn) { placePlanets(dt); if (++tick % 12 === 0) lightLabels(); }
             if (finePointer && !reduce) {
                 gx += (gtx - gx) * 0.12; gy += (gty - gy) * 0.12;
                 glow.style.transform = `translate(${gx}px, ${gy}px)`;
