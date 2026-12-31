@@ -617,6 +617,10 @@ a { color: inherit; }
   background: var(--card);
 }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; }
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-left: 6px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%231d1a16' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 8l10 10M18 8L8 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .target { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .86rem; font-weight: 800; color: var(--ink-2); }
 .target select { height: 36px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); font-weight: 900; max-width: 60vw; }
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 4px; padding: 2px 16px 6px; scrollbar-width: none; }
@@ -6116,8 +6120,30 @@ function nameHit(p) {
     ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase().includes(q) || placeAndName(p);
 }
 // 目前的分類裡沒有對到名稱的，就改列全部分類（目的地選日本，也搜得到巴黎）；more 是其他分類還有幾個
+// 「我的目的地」離這一天的景點近的排前面；這天還空著就看選了哪些城市。
+// 人在探索頁時順序先固定住，加入景點後清單才不會在手指下跳動；換天或換目的地才重排
+let exNear = { key: '', km: null, label: '' };
+function nearToday() {
+  const key = [state.active, state.cc, state.cities].join('|');
+  if (ui.view === 'explore' && exNear.key === key) return exNear;
+  const d = cur();
+  const day = d ? d.stops.map(stopLL).filter(Boolean) : [];
+  const from = day.length ? day : state.cities.map(c => CITIES[c].ll);
+  exNear = { key, km: null, label: day.length ? ` D${state.active + 1} ` : '所選城市' };
+  if (from.length) {
+    exNear.km = new Map(Object.entries(PLACES).filter(([, p]) => p.ll && inCat(p, 'mine'))
+      .map(([id, p]) => [id, Math.min(...from.map(ll => hav(ll, p.ll)))]));
+  }
+  return exNear;
+}
+const kmText = km => km < 1 ? '1 km 內' : `約 ${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+
 function explorePlaces() {
-  const mine = filteredPlaces();
+  let mine = filteredPlaces();
+  if (ui.cat === 'mine') {
+    const { km } = nearToday();
+    if (km) mine = mine.slice().sort((a, b) => (km.get(a[0]) ?? 1e9) - (km.get(b[0]) ?? 1e9));
+  }
   if (!ui.search) return { list: mine, wide: false, more: 0 };
   const rank = a => a.map(x => [x, nameHit(x[1]) ? 0 : 1]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   const all = Object.entries(PLACES).filter(([, p]) => matchesSearch(p));
@@ -6140,8 +6166,10 @@ function renderExplore() {
   }).join('');
 
   const { list: results, wide, more } = explorePlaces();
+  const near = ui.cat === 'mine' && !wide && exNear.km ? exNear : null;
   const catName = ui.cat === 'mine' ? '我的目的地' : (CATS.find(c => c[0] === ui.cat) || [])[1];
-  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個` : `找到 ${results.length} 個景點`;
+  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個`
+    : `找到 ${results.length} 個景點${near && results.length ? `，離${near.label}近的排前面` : ''}`;
   const grid = $('#cardGrid');
   if (!results.length) {
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>${ui.search ? `內建景點沒有「${esc(ui.search)}」` : '找不到符合的內建景點'}</strong>行程頁可以搜尋並加入全世界的地點。
@@ -6168,6 +6196,7 @@ function renderExplore() {
         <div class="pc-meta">
           <span class="pill">${ICO.pin}${esc(getArea(p))}</span>
           <span class="pill">${ICO.clock}${esc(getDuration(p))}</span>
+          ${near && !inDay && near.km.has(id) ? `<span class="pill">${ICO.compass}離${near.label}${kmText(near.km.get(id))}</span>` : ''}
         </div>
         <div class="pc-act">
           ${action}
