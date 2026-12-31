@@ -452,6 +452,8 @@ a { color: inherit; }
 .shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
 .shut button::after { content: ""; position: absolute; inset: -8px -10px; }
 .ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
+.sh-cap { margin: 16px 2px 6px; font-size: .82rem; font-weight: 800; color: var(--muted); }
+.sh-text { max-height: 220px; margin: 0; padding: 12px 14px; overflow: auto; border: 2px dashed var(--dash); border-radius: 16px; background: var(--card); color: var(--ink-2); font: inherit; font-size: .86rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
 .snote {
   margin: 7px 0 0;
   font-size: .8rem; line-height: 1.5; color: var(--muted);
@@ -6199,21 +6201,61 @@ $('#toastBtn').addEventListener('click', () => {
   if (a) a.fn();
 });
 
-async function share() {
-  if (!state.days.length) { toast('先排一點行程再分享吧'); return; }
-  const url = location.origin + location.pathname + '#t=' + await packTrip();
-  try {
-    if (navigator.share) {
-      await navigator.share({ title: '我們的環球行程', text: '我排好的世界自由行行程，點開就能看', url });
-      return;
-    }
-    await navigator.clipboard.writeText(url);
-    toast('連結已複製，貼給旅伴就能直接看到行程！');
-  } catch (err) {
-    if (err && err.name === 'AbortError') return;
-    prompt('複製這個連結分享給旅伴：', url);
-  }
+// 這趟行程的名字，用在分享的訊息裡，例如「東京、京都 4 天行程」
+function tripName() {
+  const where = state.cities.filter(c => CITIES[c]).map(c => CITIES[c].name.replace(/（.*/, ''));
+  const names = where.length ? where : state.cc.map(c => COUNTRIES[c].name);
+  return (names.length ? names.slice(0, 3).join('、') + (names.length > 3 ? '等地' : '') + ' ' : '') + `${state.days.length} 天行程`;
 }
+// 文字版行程：貼到 LINE、記事本，不用開網頁也看得懂
+function tripText() {
+  return tripName() + '\n\n' + state.days.map((d, i) => {
+    const dt = dateOf(i), sch = schedule(d, dayLegs(d));
+    return `D${i + 1}${dt ? ' ' + dt.short : ''} ${d.title}\n` + (d.stops.length
+      ? d.stops.map((s, k) => `${fmtT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
+      : '還沒排景點');
+  }).join('\n\n');
+}
+async function copyText(text, ok) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (err) {            // 有些 App 裡開的網頁不給用剪貼簿，改用舊的方法
+    const t = document.createElement('textarea');
+    t.value = text; t.readOnly = true; t.style.cssText = 'position:fixed;left:0;top:0;opacity:0';
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, text.length);
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    t.remove();
+    if (!done) { toast('這裡不能自動複製，請長按文字自己複製'); return; }
+  }
+  closeModal();
+  toast(ok);
+}
+let shareUrl = '';
+async function share() {
+  if (!state.days.some(d => d.stops.length)) { toast('先排一點行程再分享吧'); return; }
+  shareUrl = location.origin + location.pathname + '#t=' + await packTrip();
+  openModal(`
+    <div class="mhead">
+      <div><small>分享給旅伴</small><h2 id="mTitle">${esc(tripName())}</h2></div>
+      <button class="mclose" type="button" data-close aria-label="關閉">×</button>
+    </div>
+    <div class="cl-pick">
+      <button type="button" class="cl-opt" data-share="link"><b>${navigator.share ? '傳送連結' : '複製連結'}</b><span>點開就能看地圖和每天的順序，也能自己改。</span></button>
+      <button type="button" class="cl-opt" data-share="text"><b>複製文字行程</b><span>貼到 LINE 或記事本，不用開網頁也看得到。</span></button>
+    </div>
+    <p class="sh-cap">文字版長這樣</p>
+    <pre class="sh-text" tabindex="0">${esc(tripText())}</pre>`);
+}
+mpanel.addEventListener('click', async e => {
+  const b = e.target.closest('[data-share]');
+  if (!b) return;
+  if (b.dataset.share === 'text') { copyText(tripText(), '文字行程已複製，可以貼給旅伴了'); return; }
+  if (navigator.share) {
+    try { await navigator.share({ title: tripName(), text: `${tripName()}，點開看每天怎麼走`, url: shareUrl }); closeModal(); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  copyText(shareUrl, '連結已複製，貼給旅伴就能直接看到行程');
+});
 $('#shareBtn').addEventListener('click', share);
 $('#shareBtn2').addEventListener('click', share);
 
