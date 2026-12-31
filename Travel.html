@@ -807,6 +807,8 @@ a { color: inherit; }
   font-size: .82rem; font-weight: 900; color: var(--ink);
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff;
 }
+.pin span.left { left: auto; right: calc(100% + 7px); }
+.pin span.off { display: none; }
 .pin.hot b { animation: bounce .6s ease 2; }
 @keyframes bounce { 50% { transform: translateY(-9px); } }
 
@@ -870,6 +872,7 @@ a { color: inherit; }
   pointer-events: none;
   transition: opacity .18s ease;
 }
+.map-wrap.osm .mfloat { padding-bottom: 30px; }      /* 不蓋住地圖的版權文字 */
 .mfloat > * { pointer-events: auto; }
 .mfloat.away { opacity: 0; }
 .mfloat.away > * { pointer-events: none; }
@@ -1040,6 +1043,7 @@ a { color: inherit; }
 .pk-body > * { max-width: 1088px; margin-left: auto; margin-right: auto; }
 .pk-reg { margin-top: 18px; margin-bottom: 10px; font-size: .95rem; font-weight: 900; }
 .ccgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 600px) { .ccgrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
 .cc {
   position: relative; min-height: 104px; padding: 12px;
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
@@ -1251,7 +1255,6 @@ a { color: inherit; }
   .map-wrap { position: relative; inset: auto; flex: 1; }
   #map { bottom: 0; }
   .peek { display: none; }
-  .ccgrid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
   .bnav { width: 420px; margin: 8px auto 10px; }
   .modal { align-items: center; }
   .mpanel { border-bottom: var(--bw) solid var(--ink); border-radius: 26px; }
@@ -1283,6 +1286,17 @@ body, .picker, .modal, .tipbox, .splash {
   .pk-nav { margin-bottom: 6px; }
   .pk-foot { padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
   .pk-sel { min-height: 24px; margin-bottom: 6px; }
+}
+@media (max-height: 480px) and (min-width: 560px) {
+  .pk-top { max-height: none; }
+  .pk-top .lead, .pk-top .kicker { display: none; }
+  .pk-top h2 { font-size: 1.15rem; }
+  .pk-top .search { margin-top: 6px; }
+  .pk-foot { display: flex; align-items: center; gap: 12px; }
+  .pk-foot > * { margin: 0; }
+  .pk-foot .pk-sel { flex: 1; min-width: 0; }
+  .pk-foot .pk-btns { flex: 0 0 auto; }
+  .pk-foot .pk-btns .btn { flex: 0 0 auto; white-space: nowrap; }
 }
 </style>
 </head>
@@ -4195,6 +4209,7 @@ function initMap() {
 
   // 點地圖上的商家／景點（Google 底圖內建的 POI）→ 直接加入目前這天
   const busy = new Set();
+  if (osmOn) map.l.on('zoomend', tidyLabels); else map.addListener('idle', tidyLabels);
   map.addListener('click', async e => {
     if (!e.placeId) { hideCard(); setFilterOpen(false); return; }   // 點到空白處：收起小卡和篩選
     e.stop();                            // 不跳出 Google 預設的資訊視窗
@@ -4239,6 +4254,24 @@ function useMarker(keep, key, ll, html, o = {}) {
 function useLine(keep, key, path, o) {
   if (!linePool.has(key)) linePool.set(key, new G.Polyline({ map, path, clickable: false, ...o }));
   keep.add(key);
+}
+// 站名太擠時：右邊放不下就換到左邊，兩邊都會疊到就先不顯示（點編號還是看得到）
+let tidyT;
+function tidyLabels() { clearTimeout(tidyT); tidyT = setTimeout(tidyNow, 140); }
+function tidyNow() {
+  const pins = $$('#map .pin'), edge = $('#map').getBoundingClientRect().right;
+  const taken = pins.map(p => $('b', p).getBoundingClientRect());
+  const hits = (r, own) => taken.some(t => t !== own && r.left < t.right - 2 && r.right > t.left + 2 && r.top < t.bottom - 4 && r.bottom > t.top + 4);
+  pins.forEach((p, i) => {
+    const l = $('span', p);
+    if (!l) return;
+    for (const c of ['', 'left', 'off']) {
+      l.className = c;
+      if (c === 'off') break;
+      const r = l.getBoundingClientRect();
+      if (r.right < edge && !hits(r, taken[i])) { taken.push(r); break; }
+    }
+  });
 }
 function pruneMap(keepM, keepL) {
   markerPool.forEach((mk, k) => { if (!keepM.has(k)) { mk.map = null; markerPool.delete(k); } });
@@ -4311,6 +4344,7 @@ function drawMap(opts = {}) {
   updateFilterHead(poiTotal);
 
   pruneMap(keepM, keepL);
+  tidyLabels();
   markSel();
   if (opts.fit !== false) fitMap();
 }
@@ -6054,7 +6088,7 @@ function renderExplore() {
   sel.innerHTML = state.days.length
     ? state.days.map((d, i) => {
         const dt = dateOf(i);
-        return `<option value="${i}" ${i === state.active ? 'selected' : ''}>D${i + 1}${dt ? ' ' + dt.md : ''} · ${esc(shortName(d.title.replace(/^\S+\s/, '')) || d.title)}</option>`;
+        return `<option value="${i}" ${i === state.active ? 'selected' : ''}>D${i + 1}${dt ? ' ' + dt.md : ''} · ${esc(shortName(d.title.replace(/^[^\p{L}\p{N}]+/u, '')) || d.title)}</option>`;
       }).join('')
     : '<option>D1（會自動建立）</option>';
 
