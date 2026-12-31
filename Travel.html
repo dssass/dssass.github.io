@@ -3404,6 +3404,15 @@ EXTRA_RAW.SC = `
 
 // 景點類型：依名稱關鍵字判斷圖示與分類（由上往下，第一個符合的算數）
 const TYPE_RULES = [
+  // 名字裡的字會讓下面的規則認錯的，先在這裡指定
+  [/多佛白崖|米佛峽灣|棉堡|匹蘭斯堡|德拉肯斯堡/, '⛰️', '自然景觀', 'nature'],
+  [/波拉波拉/, '🏝️', '海灘／海島', 'nature'],
+  [/麗池公園/, '🌳', '公園／花園', 'nature'],
+  [/雁鴨池/, '🏛️', '古蹟遺跡', 'history'],
+  [/^明洞|格蘭佛島/, '🛍️', '逛街／市集', ''],
+  [/傑佛遜紀念堂|胡佛水壩|國會山莊|白宮$/, '🗼', '地標建築', ''],
+  [/機械島|太陽城/, '🎢', '主題樂園', ''],
+  [/^(平遙|麗江|鳳凰|大理|清邁|希瓦|托雷多)古城|老城$|舊城$|石頭城$|白城$|坎城|史特拉斯堡|雷根斯堡|羅騰堡|紐倫堡/, '🏘️', '老城／小鎮', 'history'],
   [/酒莊|酒廠|納帕|巴羅莎|獵人谷/, '🍷', '酒莊', ''],
   [/溫泉|泥漿/, '♨️', '溫泉', 'nature'],
   [/迪士尼|環球影城|樂園|世界之窗|海洋王國|六福村|劍湖山|九族|樂天世界|愛寶|海洋世界|蒂沃利|Xcaret|華納|富士急|豪斯登堡|民俗村|砂拉越文化村|微縮/, '🎢', '主題樂園', ''],
@@ -3576,11 +3585,36 @@ EXTRA_IDS.forEach(id => {
 });
 const cleanCities = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && CITIES[c]))].slice(0, 60) : [];
 
+// 停留時間（分鐘）是抓個大概，讓行程先排得合理；每一站都可以自己改
 const DUR = {
   taipei101: 120, fuji: 300, eiffel: 180, louvre: 240, colosseum: 150, sagrada: 120,
   machupicchu: 300, pyramids: 180, tajmahal: 180, grandcanyon: 300, greatwall: 240,
   sydneyopera: 120, greatbarrier: 360, fushimi: 120
 };
+const DUR_OLD = { ...DUR };                                 // 以前的預設：分享連結用它省略停留時間，不能改
+Object.assign(DUR, {
+  tokyotower: 90, sensoji: 90, angkorwat: 240, burjkhalifa: 120, marinabay: 120, halongbay: 360, bigben: 60, acropolis: 150,
+  stonehenge: 120, santorini: 300, statueliberty: 240, timessquare: 60, christredeemer: 120, iguazu: 300, uyuni: 360, banff: 360,
+  serengeti: 480, milford: 360, gyeongbok: 120, nseoul: 90, grandpalace: 120, watarun: 60, jungfrau: 360, matterhorn: 240,
+  hagiasophia: 90, cappadocia: 360, goldengate: 60, southbeach: 120
+});
+const DUR_RULES = [
+  [/民俗村|砂拉越文化村|微縮|蒂沃利|機械島|野生動物園|復活節島|長江三峽|紫禁城|凡爾賽宮/, 240],
+  [/列車|快車|國家公園|馬賽馬拉|安博塞利|察沃|恩戈羅|塔蘭吉雷|禁獵區/, 300],
+  [/故宮博物院|梵蒂岡博物館|大都會藝術|大英博物館|史密森尼|太空中心|頤和園/, 180],
+  [/大學|學院|圖書館|書店|故居|瞻星台|魚尾獅|最後的晚餐/, 60],
+  [/像$|柱$|噴泉|紀念碑$|方尖碑|十字架|十字路口|小童|小美人魚|標誌|自由鐘|真理之口|裹屍布|凱旋門|印度門|布蘭登堡門|牌坊|車站/, 45]
+];
+const DUR_KIND = {
+  '主題樂園': 480, '動物／生態': 180, '博物館／文化': 120, '古蹟遺跡': 120, '城堡／宮殿': 120, '老城／小鎮': 150, '城市／小鎮': 180,
+  '寺廟': 90, '神社': 90, '教堂／聖地': 60, '清真寺': 60, '地標建築': 90, '地標／街區': 90, '城市街區': 60, '橋樑': 45,
+  '逛街／市集': 120, '公園／花園': 90, '湖泊／河川': 120, '瀑布': 90, '溫泉': 120, '酒莊': 120, '交通／體驗': 90,
+  '海灘／海島': 180, '自然景觀': 180, '峽谷／沙漠': 180, '火山': 180, '冰雪': 180
+};
+Object.entries(PLACES).forEach(([id, p]) => {
+  const name = p.title || p.name, rule = DUR_RULES.find(([re]) => re.test(name));
+  p.mins = DUR[id] || (rule && rule[1]) || DUR_KIND[p.kind || classifyPlace(name).label] || 120;
+});
 
 const ROUTES = [
   { id: 'euro', emoji: '🏰', title: '歐洲三國精華', badge: '歐洲',
@@ -3663,16 +3697,9 @@ function iconFromTag(tag) {
 }
 const placeColor = p => (p && CAT_COLOR[p.cats[0]]) || '#f1e6cf';
 const getArea = p => p.area || (p.cats.includes('nature') ? '大自然' : p.cats.includes('history') ? '歷史遺跡' : '全球地標');
-const getDuration = p => p.duration || '2–4 小時';
-
-function durOf(id) {
-  if (DUR[id]) return DUR[id];
-  const s = getDuration(PLACES[id]);
-  const nums = (s.match(/\d+(\.\d+)?/g) || ['120']).map(Number);
-  let v = nums.length > 1 ? (nums[0] + nums[1]) / 2 : nums[0];
-  if (/小時/.test(s)) v *= 60;
-  return Math.max(15, Math.round(v / 15) * 15);
-}
+const getDuration = p => '約 ' + fmtDur(p.mins);
+const durOf = id => PLACES[id].mins;
+const durOld = id => DUR_OLD[id] || 180;
 const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q) || null;
 
 // =====================================================
@@ -3697,7 +3724,7 @@ function cleanStop(s) {
     note: String(s.note || '').slice(0, 400),
     time: isTime(s.time) ? s.time : '',
     q,
-    dur: d >= 5 && d <= 720 ? Math.round(d) : (pid ? durOf(pid) : 60)
+    dur: d >= 5 && d <= 720 ? Math.round(d) : (pid ? durOld(pid) : 60)
   };
   if (pid) out.pid = pid;
   else if (isFinite(s.lat) && isFinite(s.lng) && s.lat !== null) { out.lat = +s.lat; out.lng = +s.lng; }
@@ -3750,7 +3777,7 @@ function compactTrip() {
     d: state.days.map(d => [d.title, d.tip || '', d.start, d.stops.map(x => {
       const p = x.pid && PLACES[x.pid];
       if (p) {
-        const a = [x.pid, x.time || '', x.dur === durOf(x.pid) ? 0 : x.dur];
+        const a = [x.pid, x.time || '', x.dur === durOld(x.pid) ? 0 : x.dur];
         if ((x.note || '') !== (p.note || '')) a.push(x.note || '');
         else while (a.length > 1 && !a[a.length - 1]) a.pop();
         return a;
@@ -3775,7 +3802,7 @@ function expandTrip(c) {
           const [pid, t, u, o] = x;
           if (!PLACES[pid]) return null;
           const st = placeToStop(pid, t || '');
-          if (u) st.dur = u;
+          st.dur = u || durOld(pid);
           if (o !== undefined) st.note = o;
           return st;
         }
