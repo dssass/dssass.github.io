@@ -40,6 +40,7 @@
   --dash: #bdb4a4;
   --teal: #6ccfc7;
   --teal-ink: #1f6f69;
+  --alert: #a8403a;
   --coral: #ee9a95;
   --gold: #f3c05a;
   --bw: 2.5px;
@@ -445,6 +446,12 @@ a { color: inherit; }
   text-decoration: none; white-space: nowrap;
 }
 .pill.nav { border-color: var(--ink); color: var(--ink); }
+.shut { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0 0; color: var(--alert); font-size: .82rem; font-weight: 800; line-height: 1.45; }
+.shut .ic { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; color: var(--alert); }
+.shut span { flex: 0 1 auto; min-width: 0; }
+.shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+.shut button::after { content: ""; position: absolute; inset: -8px -10px; }
+.ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
 .snote {
   margin: 7px 0 0;
   font-size: .8rem; line-height: 1.5; color: var(--muted);
@@ -4745,6 +4752,7 @@ const ICO = {
   trash: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13h9l1-13M10 11v5.500M14 11v5.500"/></svg>'
 };
 Object.entries({
+  warn: '<path d="M12 4 21 19.500H3z"/><path d="M12 10v4.500M12 17v.200"/>',
   pen: '<path d="M4 20l1-4.200L16.200 4.600a1.800 1.800 0 0 1 2.600 0l.600.600a1.800 1.800 0 0 1 0 2.600L8.200 19 4 20z"/><path d="M14.500 6.500l3 3"/>',
   plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3.500a5.500 5.500 0 0 1-11 0zM12 17v4"/>',
   bolt: '<path d="M13 3 5.500 13.500H12L11 21l7.500-10.500H12z"/>',
@@ -4843,6 +4851,7 @@ function overviewHTML() {
           <strong>${esc(d.title)}</strong>
           <small>${dt ? esc(dt.short) + ' · ' : ''}${d.stops.length} 站</small>
           <p>${names.length ? esc(names.join(' → ')) : '還沒有景點'}</p>
+          ${closedCount(i) ? `<small class="ovshut">有 ${closedCount(i)} 站遇到休館日</small>` : ''}
         </div>
         <span class="chev">›</span>
       </button>`;
@@ -4858,7 +4867,31 @@ function overviewHTML() {
   return h;
 }
 
+// 固定休館日：wd 是星期幾（0＝日），off 是每年固定不開的日子（月日），hol＝遇到當地國定假日會照常開放。
+// 只放查得到官方資料的（2026-12-31 查），沒列的不代表天天開。
+const CLOSED = {
+  louvre: { wd: 2, off: '0101 0501 1225' }, x_FR_0: { wd: 1, off: '0101 0501 1225' }, x_FR_6: { wd: 1, off: '0501 1225' },
+  x_FR_8: { wd: 2, off: '0101 0501 1225' }, x_FR_29: { wd: 2 },
+  x_IT_0: { wd: 0, lastOpen: true, off: '0101 0106 0211 0319 0501 0629 1101 1208 1225 1226' },
+  x_IT_12: { wd: 1, off: '0101 1225' }, x_IT_32: { wd: 1, off: '0101 1225' },
+  gyeongbok: { wd: 2, hol: true }, x_KR_30: { wd: 1, hol: true }, x_JP_12: { wd: 1, hol: true },
+  x_CN_0: { wd: 1, hol: true }, x_TW_9: { wd: 3 }, x_TW_15: { wd: 1, hol: true },
+  tajmahal: { wd: 5 }, x_TR_4: { wd: 2 }, x_AE_5: { wd: 1 }, x_DE_16: { wd: 1 }, x_US_22: { wd: 3, off: '0101 1225' }
+};
+// 這個景點在第 di 天有沒有開；沒設日期或沒資料就回傳空字串
+function closedText(pid, di) {
+  const c = CLOSED[pid];
+  if (!c || !state.start) return '';
+  const ymd = shiftDate(state.start, di), dt = new Date(ymd + 'T00:00:00Z'), md = ymd.slice(5).replace('-', '');
+  if ((c.off || '').split(' ').includes(md)) return `${+md.slice(0, 2)} 月 ${+md.slice(2)} 日休館`;
+  if (dt.getUTCDay() !== c.wd) return '';
+  if (c.lastOpen && new Date(shiftDate(ymd, 7) + 'T00:00:00Z').getUTCMonth() !== dt.getUTCMonth()) return '每月最後一個星期日只開到下午 2 點';
+  return `星期${DOW[c.wd]}固定休館` + (c.hol ? '，遇到當地假日可能照開' : '');
+}
+const closedCount = di => state.days[di].stops.filter(s => closedText(s.pid, di).includes('休館')).length;
+
 function stopHTML(s, i, sch) {
+  const shut = closedText(s.pid, state.active);
   const p = s.pid ? PLACES[s.pid] : null;
   const x = sch[i];
   return `<li class="stop" data-i="${i}">
@@ -4878,6 +4911,7 @@ function stopHTML(s, i, sch) {
           <span class="pill">${fmtDur(s.dur)}</span>
           <a class="pill nav" href="${esc(mapsUrl(null, [s]))}" target="_blank" rel="noopener">導航到這裡</a>
         </div>
+        ${shut ? `<p class="shut">${ICO.warn}<span>${shut}</span>${state.days.length > 1 ? `<button type="button" data-act="movestop" data-i="${i}">移到別天</button>` : ''}</p>` : ''}
         ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
       </div>
       <button class="more" type="button" data-act="edit" data-i="${i}" aria-label="編輯這一站">⋯</button>
@@ -5848,6 +5882,7 @@ function openPlace(id) {
     </div>
     <p class="mdesc">${esc(p.desc || '')}</p>
     ${p.note ? `<div class="mnote">${ICO.bulb}${esc(p.note)}</div>` : ''}
+    ${CLOSED[id] ? `<div class="mnote">${ICO.clock}每週${DOW[CLOSED[id].wd]}固定休館${CLOSED[id].lastOpen ? '，每月最後一個星期日開到下午 2 點' : CLOSED[id].hol ? '，遇到當地假日可能照開' : ''}。出發前再看一次官網。</div>` : ''}
     <div class="mact">
       ${p.noRoute ? `<span class="pill">${esc(p.noRoute)}</span>` :
         inDay ? `<span class="btn">✓ 已在 ${target}</span>` :
