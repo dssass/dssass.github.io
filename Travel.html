@@ -389,6 +389,7 @@ a { color: inherit; }
 .mvday b { flex: 0 0 auto; min-width: 42px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--dc, var(--teal)); font: 800 .95rem "Outfit", sans-serif; }
 .mvday span { flex: 1; min-width: 0; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mvday small { flex: 0 0 auto; font-size: .76rem; font-weight: 700; color: var(--muted); }
+.mvday small.no { color: var(--alert); font-weight: 900; }
 .mvday:disabled { opacity: .45; border-style: dashed; }
 .mvday.new { border-style: dashed; background: transparent; }
 .mvday.new b { background: #efe9dd; }
@@ -454,6 +455,9 @@ a { color: inherit; }
 .ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
 .sh-cap { margin: 16px 2px 6px; font-size: .82rem; font-weight: 800; color: var(--muted); }
 .sh-text { max-height: 220px; margin: 0; padding: 12px 14px; overflow: auto; border: 2px dashed var(--dash); border-radius: 16px; background: var(--card); color: var(--ink-2); font: inherit; font-size: .86rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.dodge { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 14px; border: var(--bw) dashed var(--alert); border-radius: 18px; }
+.dodge p { flex: 1; min-width: 0; text-wrap: balance; margin: 0; font-size: .88rem; font-weight: 700; line-height: 1.5; color: var(--ink-2); }
+.dodge .btn { flex: 0 0 auto; min-height: 44px; }
 .snote {
   margin: 7px 0 0;
   font-size: .8rem; line-height: 1.5; color: var(--muted);
@@ -4857,7 +4861,8 @@ function overviewHTML() {
         </div>
         <span class="chev">›</span>
       </button>`;
-    }).join('') + `</div>
+    }).join('') + `</div>${closedTotal(dodgeClosed(state.days)) < closedTotal(state.days)
+      ? `<div class="dodge"><p>${closedTotal(dodgeClosed(state.days)) ? '對調同一區的兩天，可以少遇到休館日' : '對調同一區的兩天，就能避開休館日'}</p><button class="btn sm" type="button" data-act="dodge">幫我對調</button></div>` : ''}
     <div class="row" style="margin-top:12px">
       <button class="btn teal" data-act="share">${ICO.share}分享給旅伴</button>
       <button class="btn danger" data-act="clear">${ICO.trash}全部清空</button>
@@ -4889,6 +4894,33 @@ function closedText(pid, di) {
   if (dt.getUTCDay() !== c.wd) return '';
   if (c.lastOpen && new Date(shiftDate(ymd, 7) + 'T00:00:00Z').getUTCMonth() !== dt.getUTCMonth()) return '每月最後一個星期日只開到下午 2 點';
   return `星期${DOW[c.wd]}固定休館` + (c.hol ? '，遇到當地假日可能照開' : '');
+}
+// 把同一區（60 公里內）的兩天對調，讓休館的站變少；days 是要調的那幾天，at 是第一天排在整趟的第幾天
+const shutIn = (d, di) => d.stops.filter(s => closedText(s.pid, di).includes('休館')).length;
+function dodgeClosed(days, at = 0) {
+  const out = days.slice();
+  if (!state.start) return out;
+  const spot = d => { const s = d.stops.find(x => stopLL(x)); return s ? stopLL(s) : null; };
+  const near = (a, b) => { const p = spot(a), q = spot(b); return !!p && !!q && hav(p, q) < 60; };
+  for (let round = 0; round < out.length; round++) {
+    let best = null;
+    for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) {
+      const gain = shutIn(out[i], at + i) + shutIn(out[j], at + j) - shutIn(out[i], at + j) - shutIn(out[j], at + i);
+      if (gain > 0 && (!best || gain > best.gain) && near(out[i], out[j])) best = { i, j, gain };
+    }
+    if (!best) break;
+    const a = out[best.i], b = out[best.j], no = /第 \d+ 天|（\d+）$/;
+    const na = (a.title.match(no) || [])[0], nb = (b.title.match(no) || [])[0];     // 名稱裡的「第 1 天」要跟著新的順序
+    out[best.i] = { ...b, title: na && nb ? b.title.replace(no, na) : b.title };
+    out[best.j] = { ...a, title: na && nb ? a.title.replace(no, nb) : a.title };
+  }
+  return out;
+}
+const closedTotal = days => days.reduce((n, d, i) => n + shutIn(d, i), 0);
+// 自動排出來的行程：對調後說明文字留在第一天
+function dodgeNew(days, at = 0) {
+  const tips = days.map(d => d.tip);
+  return dodgeClosed(days, at).map((d, i) => ({ ...d, tip: tips[i] }));
 }
 const closedCount = di => state.days[di].stops.filter(s => closedText(s.pid, di).includes('休館')).length;
 
@@ -5136,7 +5168,7 @@ function handleAct(b) {
       return;
     }
     case 'auto': {
-      const days = autoDays();
+      const days = dodgeNew(autoDays());
       if (!days.length) return;
       if (state.days.some(x => x.stops.length) && !confirm('用目的地自動排的草稿「取代」目前的行程嗎？')) return;
       const undo = state.days.length ? undoTrip() : null;
@@ -5151,6 +5183,14 @@ function handleAct(b) {
     case 'pickcc': openPicker(false); return;
     case 'movestop': openMoveSheet(i); return;
     case 'delstop': { const c = b.closest('.sw') && b.closest('.sw').querySelector('.scard'); if (c) removeStopAnimated(i, c); return; }
+    case 'dodge': {
+      const undo = undoTrip(), was = closedTotal(state.days);
+      state.days = dodgeClosed(state.days);
+      const left = closedTotal(state.days);
+      save(); render({ keepScroll: true });
+      toast(left ? `已對調日期，休館的站從 ${was} 個變成 ${left} 個` : '已對調日期，避開休館日了', false, undo);
+      return;
+    }
     case 'share': share(); return;
     case 'clear': {
       if (!confirm('確定要清空所有行程嗎？')) return;
@@ -5678,8 +5718,9 @@ function openMoveSheet(i) {
   if (!s) return;
   const rows = state.days.map((d, j) => {
     const color = DAY_COLORS[j % DAY_COLORS.length];
+    const shut = j !== from && closedText(s.pid, j).includes('休館');
     return `<button class="mvday" type="button" data-mvto="${j}" style="--dc:${color}" ${j === from ? 'disabled' : ''}>
-      <b>D${j + 1}</b><span>${esc(d.title || '自由行程')}</span><small>${j === from ? '目前在這天' : d.stops.length + ' 站'}</small>
+      <b>D${j + 1}</b><span>${esc(d.title || '自由行程')}</span><small${shut ? ' class="no"' : ''}>${j === from ? '目前在這天' : shut ? '那天休館' : d.stops.length + ' 站'}</small>
     </button>`;
   }).join('');
   openModal(`
@@ -5833,6 +5874,7 @@ const modal = $('#modal');
 const mpanel = $('#mpanel');
 
 function openModal(html) {
+  if (!toastAction) hideToast();        // 沒有按鈕的提示不要蓋住視窗
   mpanel.innerHTML = `<div class="mgrab"></div>` + html;
   hydrateImages(mpanel);
   modal.classList.add('show');
@@ -6586,7 +6628,7 @@ function finishWizard(withPlaces) {
     if (keep.length + days.length > 14) days = daysFromPicks(true);
     lost = countStops(days.slice(Math.max(0, 14 - keep.length)));
     if (lost && days[0]) days[0].tip = `一趟最多排 14 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
-    state.days = keep.concat(days).slice(0, 14);
+    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, 14);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
     ui.overview = false;
