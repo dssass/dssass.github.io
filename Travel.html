@@ -452,6 +452,9 @@ a { color: inherit; }
 .shut { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0 0; color: var(--alert); font-size: .82rem; font-weight: 800; line-height: 1.45; }
 .shut .ic { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; color: var(--alert); }
 .shut span { flex: 0 1 auto; min-width: 0; }
+.shut[hidden] { display: none; }
+.shut.easier { margin: 12px 0 -2px; color: var(--ink-2); }
+.shut.easier .ic { color: var(--teal-ink); }
 .shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
 .shut button::after { content: ""; position: absolute; inset: -8px -10px; }
 .ovday .ovshut { display: block; margin-top: 2px; color: var(--alert); font-weight: 800; }
@@ -617,6 +620,10 @@ a { color: inherit; }
   background: var(--card);
 }
 .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; }
+.search input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin-left: 6px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%231d1a16' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 8l10 10M18 8L8 18'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .target { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: .86rem; font-weight: 800; color: var(--ink-2); }
 .target select { height: 36px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); font-weight: 900; max-width: 60vw; }
 .chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 4px; padding: 2px 16px 6px; scrollbar-width: none; }
@@ -3577,11 +3584,19 @@ Object.keys(PLACES).forEach(id => {
   }).filter(Boolean);
 });
 // 擴充景點的簡介與導航關鍵字（要等城市歸類完）
+const NEAR_CITY = 30;
 EXTRA_IDS.forEach(id => {
   const p = PLACES[id], country = COUNTRIES[p.cc[0]];
   const c = p.city[0] && CITIES[p.city[0]];
-  p.desc = `${country.name}${c ? '・' + c.name.replace(/（.*）/, '') : ''}的${p.kind}。`;
-  if (c) p.q = `${p.name}, ${c.en}`;
+  if (!c) { p.desc = `${country.name}的${p.kind}。`; return; }
+  const city = c.name.replace(/（.*）/, ''), km = hav(c.ll, p.ll);
+  p.qOld = `${p.name}, ${c.en}`;                            // 以前的導航關鍵字，已存的行程會用到
+  if (km <= NEAR_CITY) {
+    p.desc = `${country.name}・${city}的${p.kind}。`;
+    p.q = p.qOld;
+  } else {                                                  // 最近的城市也有段距離：不寫成在那個城市裡
+    p.desc = `${country.name}的${p.kind}，離${city}直線約 ${km < 100 ? Math.round(km / 5) * 5 : Math.round(km / 10) * 10} 公里。`;
+  }
 });
 const cleanCities = a => Array.isArray(a) ? [...new Set(a.filter(c => typeof c === 'string' && CITIES[c]))].slice(0, 60) : [];
 
@@ -3654,6 +3669,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const pad = n => String(n).padStart(2, '0');
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : 540; };
 const fmtT = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+// 排到半夜以後要看得出是隔天，不能只寫 01:20
+const fmtDayT = m => { const k = Math.floor(Math.round(m) / 1440); return (k < 1 ? '' : k === 1 ? '隔天 ' : `第 ${k + 1} 天 `) + fmtT(m); };
 const isTime = t => {
   const m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
   if (!m) return false;
@@ -3700,7 +3717,7 @@ const getArea = p => p.area || (p.cats.includes('nature') ? '大自然' : p.cats
 const getDuration = p => '約 ' + fmtDur(p.mins);
 const durOf = id => PLACES[id].mins;
 const durOld = id => DUR_OLD[id] || 180;
-const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q) || null;
+const pidFromQ = q => Object.keys(PLACES).find(id => PLACES[id].q === q || PLACES[id].qOld === q) || null;
 
 // =====================================================
 //  狀態與儲存
@@ -3716,8 +3733,9 @@ function cleanStop(s) {
   if (!s) return null;
   const name = String(s.name || '').slice(0, 120);
   if (!name) return null;
-  const q = String(s.q || name).slice(0, 200);
+  let q = String(s.q || name).slice(0, 200);
   const pid = (s.pid && PLACES[s.pid]) ? s.pid : pidFromQ(q);
+  if (pid && q === PLACES[pid].qOld) q = PLACES[pid].q;      // 舊關鍵字帶到別的城市的，換成新的
   const d = Number(s.dur);
   const out = {
     name,
@@ -3731,13 +3749,15 @@ function cleanStop(s) {
   return out;
 }
 
+// 一趟最多幾天、一天最多幾站。讀取行程時超過的會被丟掉，所以加的時候就要先擋
+const MAX_DAYS = 31, MAX_STOPS = 30;
 function cleanDays(days) {
   if (!Array.isArray(days)) return null;
-  return days.slice(0, 14).map(d => ({
+  return days.slice(0, MAX_DAYS).map(d => ({
     title: String((d && d.title) || '自由行程').slice(0, 60),
     tip: String((d && d.tip) || '').slice(0, 300),
     start: isTime(d && d.start) ? d.start : '09:00',
-    stops: (Array.isArray(d && d.stops) ? d.stops : []).slice(0, 30).map(cleanStop).filter(Boolean)
+    stops: (Array.isArray(d && d.stops) ? d.stops : []).slice(0, MAX_STOPS).map(cleanStop).filter(Boolean)
   }));
 }
 
@@ -3882,7 +3902,7 @@ function receiveTrip(obj) {
   if (JSON.stringify(theirs) === JSON.stringify(mine)) { clearHash(); toast('這份行程已經在你這裡了'); return; }
   if (!mine.some(d => d.stops.length) || isUntouchedExample()) { useShared(obj, '已載入朋友分享的行程'); return; }
   sharedObj = obj;
-  const a = tripPeek(theirs), b = tripPeek(mine), canAdd = mine.length + theirs.length <= 14;
+  const a = tripPeek(theirs), b = tripPeek(mine), canAdd = mine.length + theirs.length <= MAX_DAYS;
   openModal(`
     <div class="mhead">
       <div><small>朋友分享的行程</small><h2 id="mTitle">你已經有自己的行程了</h2></div>
@@ -3947,7 +3967,7 @@ function dayLegs(d) {
     if (cached && cached.legs && cached.legs[k]) {
       legs[a] = { dur: cached.legs[k].dur, dist: cached.legs[k].dist, est: false };
     } else {
-      const km = hav(lls[k], lls[k + 1]) * 1.3;
+      const km = hav(lls[k], lls[k + 1]) * DETOUR;
       // 跨國/跨洲距離大，用 800km/h 飛機速度粗估，短距用汽車
       const kmh = km > 1000 ? 800 : (km > 100 ? 100 : 45);
       legs[a] = { dur: km / kmh * 3600 + 180, dist: km * 1000, est: true };
@@ -3959,12 +3979,19 @@ function dayLegs(d) {
 function schedule(d, legs) {
   let t = toMin(d.start);
   return d.stops.map((s, i) => {
-    let fixed = false;
-    if (s.time) { t = toMin(s.time); fixed = true; }
+    let fixed = false, late = 0;
+    if (s.time) {
+      const day = Math.floor(t / 1440) * 1440, far = i > 0 && legs[i - 1] && legs[i - 1].dist > 1e6;
+      let at = day + toMin(s.time);
+      // 晚上的行程接凌晨的時間，或中間要搭飛機，才當成隔天；其他就是前面排太滿，來不及
+      if (i && at < t && (far || (t - day >= 1080 && at - day < 360))) at += 1440;
+      if (i && t - at >= 10 && !(legs[i - 1] && legs[i - 1].dist > 2e5)) late = t;    // 跨城市的交通時間估得粗，不提醒
+      t = at; fixed = true;
+    }
     const at = t;
     t += s.dur;
     if (i < d.stops.length - 1) t += legs[i] ? Math.round(legs[i].dur / 60) : 20;
-    return { t: at, fixed };
+    return { t: at, fixed, late };
   });
 }
 const dayEnd = (d, sch) => d.stops.length ? sch[sch.length - 1].t + d.stops[d.stops.length - 1].dur : toMin(d.start);
@@ -3983,6 +4010,47 @@ function splitDays(stops) {
   for (let k = 0, i = 0; k < n; k++) { const size = Math.ceil((stops.length - i) / (n - k)); even.push(stops.slice(i, i + size)); i += size; }
   return even.every(a => a.length && fits(a)) ? even : greedy;
 }
+// 找出一天裡最不繞路的順序。第一站不動（多半是飯店或車站）；最後一站和第一站同一處時也不動；
+// 自己定了時間的站留在原本的位置。回傳新的站和少走的公里數，已經順路就回傳 null
+const DETOUR = 1.3;                                          // 直線換成路程的粗估，和交通時間用同一個倍數
+function smoothOrder(stops) {
+  const n = stops.length;
+  if (n < 3 || n > 11) return null;
+  const ll = stops.map(stopLL);
+  if (ll.some(x => !x)) return null;
+  const km = ll.map(a => ll.map(b => hav(a, b)));
+  const locked = stops.map((s, i) => i === 0 || !!s.time || (i === n - 1 && km[0][i] < 0.3));
+  if (locked.filter(x => !x).length < 2) return null;
+  // best[已走過的站][最後一站] = [最短距離, 前一站]
+  const best = new Map([[1, [[0, 0, -1]]]]);
+  for (let k = 1; k < n; k++) {
+    const next = new Map();
+    best.forEach((ends, mask) => ends.forEach(([last, d]) => {
+      for (let j = 1; j < n; j++) {
+        if (mask & (1 << j) || (locked[k] ? j !== k : locked[j])) continue;
+        const m = mask | (1 << j), list = next.get(m) || next.set(m, []).get(m);
+        const hit = list.find(e => e[0] === j), nd = d + km[last][j];
+        if (!hit) list.push([j, nd, last]);
+        else if (nd < hit[1]) { hit[1] = nd; hit[2] = last; }
+      }
+    }));
+    next.forEach((v, m) => best.set(m, v));
+  }
+  let mask = (1 << n) - 1, end = best.get(mask).reduce((a, b) => b[1] < a[1] ? b : a);
+  const short = end[1], order = [];
+  while (end) {
+    order.unshift(end[0]);
+    const prev = mask & ~(1 << end[0]), from = end[2];
+    end = from < 0 ? null : best.get(prev).find(e => e[0] === from);
+    mask = prev;
+  }
+  const now = km.reduce((a, row, i) => i < n - 1 ? a + row[i + 1] : a, 0);
+  if (now - short < 1e-6) return null;
+  return { stops: order.map(i => stops[i]), saved: (now - short) * DETOUR, ratio: (now - short) / now };
+}
+// 差距夠大才值得提醒：少走 2 km 以上，而且省下一成五以上
+const smoothHint = d => { const s = smoothOrder(d.stops); return s && s.saved >= 2 && s.ratio >= .15 ? s : null; };
+const smooth = stops => { const s = smoothOrder(stops); return s ? s.stops : stops; };
 const legText = l => l
   ? `${l.est && l.dist > 1e6 ? ICO.plane : ICO.car}${l.est ? '約 ' : ''}${fmtDrive(l.dur)} · ${fmtKm(l.dist)}`
   : ICO.car + '移動';
@@ -4985,6 +5053,20 @@ function dodgeClosed(days, at = 0) {
   }
   return out;
 }
+// 這一站自己定的時間，比前面排完、走到這裡的時間還早
+const lateText = x => x.late ? `前面排完，約 ${fmtDayT(x.late)} 才到得了這裡` : '';
+const lateHTML = x => x.late ? `${ICO.warn}<span>${lateText(x)}</span>` : '';
+// 一天排過半夜：從哪一站開始拆到下一天。最後一站的時間是自己定的，就當成本來就想待到那麼晚
+function overCut(d, sch) {
+  const n = d.stops.length;
+  if (n < 2 || sch[n - 1].fixed || dayEnd(d, sch) <= 1440) return 0;
+  const k = d.stops.findIndex((s, i) => i && sch[i].t + s.dur > 1320);
+  return k > 0 ? k : n - 1;
+}
+function overHTML(d, sch) {
+  const k = overCut(d, sch);
+  return k ? `${ICO.clock}<span>照這樣排會到${fmtDayT(dayEnd(d, sch))} 才結束</span><button type="button" data-act="splitday">第 ${k + 1} 站起拆到下一天</button>` : '';
+}
 const closedTotal = days => days.reduce((n, d, i) => n + shutIn(d, i), 0);
 // 自動排出來的行程：對調後說明文字留在第一天
 function dodgeNew(days, at = 0) {
@@ -5009,11 +5091,12 @@ function stopHTML(s, i, sch) {
     <div class="scard" data-act="focus" data-i="${i}">
       <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : ICO.pin}<span class="tnum">${i + 1}</span></div>
       <div class="sinfo">
-        <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtT(x.t)}</span></div>
+        <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtDayT(x.t)}</span></div>
         <div class="pills">
           <span class="pill">${fmtDur(s.dur)}</span>
           <a class="pill nav" href="${esc(mapsUrl(null, [s]))}" target="_blank" rel="noopener">導航到這裡</a>
         </div>
+        <p class="shut" data-late="${i}"${x.late ? '' : ' hidden'}>${lateHTML(x)}</p>
         ${shut ? `<p class="shut">${ICO.warn}<span>${shut}</span>${state.days.length > 1 ? `<button type="button" data-act="movestop" data-i="${i}">移到別天</button>` : ''}</p>` : ''}
         ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
       </div>
@@ -5040,7 +5123,7 @@ function dayHTML() {
       <input type="date" id="dayDate" value="${dt ? shiftDate(state.start, i) : ''}" aria-label="第 ${i + 1} 天的日期"></label>
     <div class="dhead-chips">
       <span class="chip-o drive">${ICO.car}自駕/交通</span>
-      <label class="chip-o" title="這天出發時間"><input type="time" id="dayStart" value="${esc(d.start)}" aria-label="出發時間"><span class="num" id="dayEnd">–${fmtT(dayEnd(d, sch))}</span></label>
+      <label class="chip-o" title="這天出發時間"><input type="time" id="dayStart" value="${esc(d.start)}" aria-label="出發時間"><span class="num" id="dayEnd">–${fmtDayT(dayEnd(d, sch))}</span></label>
       ${n ? `<a class="chip-o teal" href="${esc(segs[0].url)}" target="_blank" rel="noopener">Google 路線</a>` : ''}
     </div>
   </div>
@@ -5051,6 +5134,13 @@ function dayHTML() {
     h += `<div class="segs">${segs.map((s, k) =>
       `<a class="btn sm" href="${esc(s.url)}" target="_blank" rel="noopener">${ICO.map}第 ${k + 1} 段 · ${s.from}–${s.to} 站</a>`
     ).join('')}<small>跨距過長或跨國時，Google Maps 可能無法產生完整路線，建議分段開啟或改搭跨國航班。</small></div>`;
+  }
+
+  const over = overHTML(d, sch);
+  h += `<p class="shut easier" id="dayOver"${over ? '' : ' hidden'}>${over}</p>`;
+  const easier = smoothHint(d);
+  if (easier) {
+    h += `<p class="shut easier">${ICO.car}<span>這天的順序有點繞，換個順序約少走 ${fmtKm(easier.saved * 1000)}</span><button type="button" data-act="smooth">排順路</button></p>`;
   }
 
   if (n) {
@@ -5088,12 +5178,15 @@ function updateTimes() {
   $$('.stime', sheetBody).forEach(el => {
     const x = sch[+el.dataset.i];
     if (!x) return;
-    el.textContent = (x.fixed ? '' : '≈ ') + fmtT(x.t);
+    el.textContent = (x.fixed ? '' : '≈ ') + fmtDayT(x.t);
     el.classList.toggle('est', !x.fixed);
   });
+  $$('[data-late]', sheetBody).forEach(el => { const x = sch[+el.dataset.late]; if (x) { el.innerHTML = lateHTML(x); el.hidden = !x.late; } });
+  const over = $('#dayOver');
+  if (over) { over.innerHTML = overHTML(d, sch); over.hidden = !over.innerHTML; }
   $$('[data-leg]', sheetBody).forEach(el => { el.innerHTML = legText(legs[+el.dataset.leg]); });
   const end = $('#dayEnd');
-  if (end) end.textContent = '–' + fmtT(dayEnd(d, sch));
+  if (end) end.textContent = '–' + fmtDayT(dayEnd(d, sch));
 }
 
 function render(opts = {}) {
@@ -5130,11 +5223,15 @@ function undoTrip() {
   } };
 }
 
+const daysFull = () => state.days.length >= MAX_DAYS && !toast(`一趟最多排 ${MAX_DAYS} 天，要先刪掉一天才能再加`);
+const stopsFull = i => state.days[i].stops.length >= MAX_STOPS && !toast(`D${i + 1} 已經有 ${MAX_STOPS} 站，請加到別天`);
+
 function applyPreset(r) {
   const undo = state.days.length ? undoTrip() : null;
   const day = routeToDay(r);
-  const d = cur();
-  if (!ui.overview && d && !d.stops.length) state.days[state.active] = day;
+  const d = cur(), fill = !ui.overview && d && !d.stops.length;
+  if (!fill && daysFull()) return;
+  if (fill) state.days[state.active] = day;
   else { state.days.push(day); state.active = state.days.length - 1; }
   ui.overview = false;
   save();
@@ -5190,6 +5287,7 @@ function handleAct(b) {
     case 'overview': ui.overview = true; render(); return;
     case 'day': goDay(i); return;
     case 'newday':
+      if (daysFull()) return;
       state.days.push({ title: '自由行程', tip: '', start: '09:00', stops: [] });
       state.active = state.days.length - 1;
       ui.overview = false;
@@ -5260,6 +5358,24 @@ function handleAct(b) {
       toast(left ? `已對調日期，休館的站從 ${was} 個變成 ${left} 個` : '已對調日期，避開休館日了', false, undo);
       return;
     }
+    case 'smooth': {
+      const d = cur(), s = smoothOrder(d.stops);
+      if (!s) return;
+      const undo = undoTrip();
+      d.stops = s.stops;
+      save(); render({ keepScroll: true });
+      toast(`D${state.active + 1} 已排成順路，約少走 ${fmtKm(s.saved * 1000)}`, false, undo);
+      return;
+    }
+    case 'splitday': {
+      const d = cur(), k = overCut(d, schedule(d, dayLegs(d)));
+      if (!k || daysFull()) return;
+      const undo = undoTrip(), n = state.active;
+      state.days.splice(n + 1, 0, { title: `${d.title.slice(0, 56)}（續）`, tip: '', start: '09:00', stops: d.stops.splice(k) });
+      save(); render({ keepScroll: true });
+      toast(`後面 ${state.days[n + 1].stops.length} 站移到新的 D${n + 2}${n + 2 < state.days.length ? '，之後的天數往後一天' : ''}`, false, undo);
+      return;
+    }
     case 'share': share(); return;
     case 'clear': {
       if (!confirm('確定要清空所有行程嗎？')) return;
@@ -5314,6 +5430,7 @@ sheetBody.addEventListener('submit', async e => {
   const day = cur();
   if (found.length && (found[0].rank === 0 || found.length === 1)) { addBuiltin(found[0].id); return; }
 
+  if (stopsFull(state.active)) return;
   // 找不到庫裡的，直接建一個全球自定義點
   const stop = { name: v, note: '', time: '', q: v, dur: 120 };
   day.stops.push(stop);
@@ -5352,6 +5469,7 @@ function addBuiltin(id) {
   const day = cur();
   if (!day) return;
   if (day.stops.some(s => s.pid === id)) { toast('這個景點已經在這天了'); return; }
+  if (stopsFull(state.active)) return;
   day.stops.push(placeToStop(id));
   save(); render({ keepScroll: true });
   toast(`已加入 · ${PLACES[id].title || PLACES[id].name}`);
@@ -5514,6 +5632,7 @@ function addGooglePlace(name, addr, ll, fit) {
     toast(`這個地點已經在 D${di + 1} 了`);
     return;
   }
+  if (stopsFull(di)) return;
   const stop = pid ? placeToStop(pid) : {
     name, note: addr, time: '', q: addr ? `${name}, ${addr}` : name, dur: 120, lat: ll[0], lng: ll[1]
   };
@@ -5812,11 +5931,12 @@ function moveStop(from, i, to) {
   if (!s) return;
   let made = false;
   if (to === 'new') {
+    if (daysFull()) return;
     state.days.push({ title: '自由行程', tip: '', start: '09:00', stops: [] });
     to = state.days.length - 1;
     made = true;
   }
-  if (to === from || !state.days[to]) return;
+  if (to === from || !state.days[to] || stopsFull(to)) return;
   src.stops.splice(i, 1);
   state.days[to].stops.push(s);
   save();
@@ -5963,7 +6083,7 @@ mpanel.addEventListener('click', e => {
   clearHash();
   if (how !== 'add') return;
   const add = cleanDays(obj.days), at = state.days.length;
-  if (at + add.length > 14) { toast('加起來超過 14 天，放不下'); return; }
+  if (at + add.length > MAX_DAYS) { toast(`加起來超過 ${MAX_DAYS} 天，放不下`); return; }
   state.days = state.days.concat(add);
   state.cc = cleanCC(state.cc.concat(obj.cc || []));
   state.cities = cleanCities(state.cities.concat(obj.cities || []));
@@ -6089,7 +6209,7 @@ function inCat(p, c) {
 }
 function matchesSearch(p) {
   if (!ui.search) return true;
-  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
+  const hay = [p.name, p.title, p.desc, p.note, p.tag, p.area, p.q, p.qOld, ...p.cats, ...p.cc.map(c => COUNTRIES[c].name + ' ' + COUNTRIES[c].en),
     ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase();
   return hay.includes(ui.search.toLowerCase()) || placeAndName(p);
 }
@@ -6107,8 +6227,30 @@ function nameHit(p) {
     ...(p.city || []).map(c => CITIES[c] ? CITIES[c].name + ' ' + CITIES[c].en : '')].join(' ').toLowerCase().includes(q) || placeAndName(p);
 }
 // 目前的分類裡沒有對到名稱的，就改列全部分類（目的地選日本，也搜得到巴黎）；more 是其他分類還有幾個
+// 「我的目的地」離這一天的景點近的排前面；這天還空著就看選了哪些城市。
+// 人在探索頁時順序先固定住，加入景點後清單才不會在手指下跳動；換天或換目的地才重排
+let exNear = { key: '', km: null, label: '' };
+function nearToday() {
+  const key = [state.active, state.cc, state.cities].join('|');
+  if (ui.view === 'explore' && exNear.key === key) return exNear;
+  const d = cur();
+  const day = d ? d.stops.map(stopLL).filter(Boolean) : [];
+  const from = day.length ? day : state.cities.map(c => CITIES[c].ll);
+  exNear = { key, km: null, label: day.length ? ` D${state.active + 1} ` : '所選城市' };
+  if (from.length) {
+    exNear.km = new Map(Object.entries(PLACES).filter(([, p]) => p.ll && inCat(p, 'mine'))
+      .map(([id, p]) => [id, Math.min(...from.map(ll => hav(ll, p.ll)))]));
+  }
+  return exNear;
+}
+const kmText = km => km < 1 ? '1 km 內' : `約 ${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+
 function explorePlaces() {
-  const mine = filteredPlaces();
+  let mine = filteredPlaces();
+  if (ui.cat === 'mine') {
+    const { km } = nearToday();
+    if (km) mine = mine.slice().sort((a, b) => (km.get(a[0]) ?? 1e9) - (km.get(b[0]) ?? 1e9));
+  }
   if (!ui.search) return { list: mine, wide: false, more: 0 };
   const rank = a => a.map(x => [x, nameHit(x[1]) ? 0 : 1]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
   const all = Object.entries(PLACES).filter(([, p]) => matchesSearch(p));
@@ -6131,8 +6273,10 @@ function renderExplore() {
   }).join('');
 
   const { list: results, wide, more } = explorePlaces();
+  const near = ui.cat === 'mine' && !wide && exNear.km ? exNear : null;
   const catName = ui.cat === 'mine' ? '我的目的地' : (CATS.find(c => c[0] === ui.cat) || [])[1];
-  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個` : `找到 ${results.length} 個景點`;
+  $('#resultCount').textContent = wide ? `「${catName}」裡沒有這個地點，以下是全部分類找到的 ${results.length} 個`
+    : `找到 ${results.length} 個景點${near && results.length ? `，離${near.label}近的排前面` : ''}`;
   const grid = $('#cardGrid');
   if (!results.length) {
     grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><strong>${ui.search ? `內建景點沒有「${esc(ui.search)}」` : '找不到符合的內建景點'}</strong>行程頁可以搜尋並加入全世界的地點。
@@ -6159,6 +6303,7 @@ function renderExplore() {
         <div class="pc-meta">
           <span class="pill">${ICO.pin}${esc(getArea(p))}</span>
           <span class="pill">${ICO.clock}${esc(getDuration(p))}</span>
+          ${near && !inDay && near.km.has(id) ? `<span class="pill">${ICO.compass}離${near.label}${kmText(near.km.get(id))}</span>` : ''}
         </div>
         <div class="pc-act">
           ${action}
@@ -6182,6 +6327,7 @@ function addPlace(id) {
   }
   const d = cur();
   if (d.stops.some(s => s.pid === id)) { toast(`已經在 D${state.active + 1} 裡了`, true); return; }
+  if (stopsFull(state.active)) return;
   d.stops.push(placeToStop(id));
   ui.overview = false;
   save();
@@ -6327,7 +6473,7 @@ function tripText() {
   return tripName() + '\n\n' + state.days.map((d, i) => {
     const dt = dateOf(i), sch = schedule(d, dayLegs(d));
     return `D${i + 1}${dt ? ' ' + dt.short : ''} ${d.title}\n` + (d.stops.length
-      ? d.stops.map((s, k) => `${fmtT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
+      ? d.stops.map((s, k) => `${fmtDayT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
       : '還沒排景點');
   }).join('\n\n');
 }
@@ -6666,7 +6812,7 @@ function itemToStop(it) {
   const name = String(it.name).slice(0, 120), addr = String(it.addr || '').slice(0, 300);
   return { name, note: String(it.desc || addr).slice(0, 400), time: '', q: addr ? `${name}, ${addr}` : name, dur: 120, lat: it.ll[0], lng: it.ll[1] };
 }
-function daysFromPicks(tight) {       // tight：天數快超過 14 天上限時，改成每天固定排 4 站
+function daysFromPicks(tight) {       // tight：天數快超過上限時，改成每天固定排 4 站
   const days = [];
   wz.cities.forEach(cid => {
     const c = CITIES[cid], flag = COUNTRIES[c.cc].flag;
@@ -6680,7 +6826,7 @@ function daysFromPicks(tight) {       // tight：天數快超過 14 天上限時
     }
     const all = ord.map(itemToStop);
     const parts = tight ? Array.from({ length: Math.ceil(all.length / 4) }, (_, k) => all.slice(k * 4, k * 4 + 4)) : splitDays(all);
-    parts.forEach((stops, k) => days.push({
+    parts.map(smooth).forEach((stops, k) => days.push({
       title: `${flag} ${c.name}${parts.length > 1 ? `（${k + 1}）` : ''}`,
       tip: '', start: '09:00', stops
     }));
@@ -6698,10 +6844,10 @@ function finishWizard(withPlaces) {
   if (withPlaces && wz.sel.size) {
     const keep = isUntouchedExample() ? [] : state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面；沒動過的範例就換掉
     let days = daysFromPicks();
-    if (keep.length + days.length > 14) days = daysFromPicks(true);
-    lost = countStops(days.slice(Math.max(0, 14 - keep.length)));
-    if (lost && days[0]) days[0].tip = `一趟最多排 14 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
-    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, 14);
+    if (keep.length + days.length > MAX_DAYS) days = daysFromPicks(true);
+    lost = countStops(days.slice(Math.max(0, MAX_DAYS - keep.length)));
+    if (lost && days[0]) days[0].tip = `一趟最多排 ${MAX_DAYS} 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
+    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, MAX_DAYS);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
     ui.overview = false;
@@ -6710,6 +6856,7 @@ function finishWizard(withPlaces) {
   closePicker();
   render();
   if (added) toast(`已建立 ${added} 天行程，可以拖曳調整順序`, false, undo);
+  else if (lost) daysFull();
   if (added) tipsAfterNewTrip();
   else if (state.cc.length && !state.days.some(d => d.stops.length)) toast('可以一鍵自動排出草稿，或到「探索」挑景點');
 }
@@ -6886,7 +7033,7 @@ function autoDays() {
       const g = at ? near(at, rest, o => PLACES[o[0]].ll) : rest[0];
       rest = rest.filter(o => o !== g);
       at = PLACES[g[g.length - 1]].ll;
-      splitDays(g.map(id => placeToStop(id))).map(a => fillDay(a, spare)).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
+      splitDays(g.map(id => placeToStop(id))).map(a => smooth(fillDay(a, spare))).forEach(stops => days.push({ title: '', tip: '', start: '09:00', stops, rank: Math.max(...stops.map(s => placeRank(s.pid))) }));
     }
     return { x, days };
   }).filter(o => o.days.length);
