@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>複製文販賣機｜看到什麼，回什麼｜DSSASS</title>
-<meta name="description" content="看到有人拍街景、發爛、曬貓、半夜發美食，不知道怎麼回？選一罐，複製，貼回去。">
+<title>複製文販賣機｜選一罐，整串貼上去｜DSSASS</title>
+<meta name="description" content="拍街景、北投早餐、我決定離開台灣了、42號混泥土。網路上大家在貼的複製文，選一罐，一鍵複製整串。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dssass.com">
-<meta property="og:title" content="複製文販賣機｜看到什麼，回什麼">
-<meta property="og:description" content="看到有人拍街景、發爛、曬貓、半夜發美食，不知道怎麼回？選一罐，複製，貼回去。">
+<meta property="og:title" content="複製文販賣機｜選一罐，整串貼上去">
+<meta property="og:description" content="拍街景、北投早餐、我決定離開台灣了、42號混泥土。網路上大家在貼的複製文，選一罐，一鍵複製整串。">
 <link rel="canonical" href="https://www.dssass.com/CopyPasta/">
 <meta property="og:url" content="https://www.dssass.com/CopyPasta/">
 <meta property="og:image" content="https://www.dssass.com/CopyPasta/og.png">
@@ -55,12 +55,13 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
 .bay i{position:absolute;left:50%;bottom:3px;width:54px;height:9px;margin-left:-22px;z-index:1;border-radius:50%;background:rgba(30,60,60,.28)}
 .bay svg{position:absolute;z-index:1;left:50%;bottom:5px;height:108px;width:auto;margin-left:-30.9px;display:block;transform-origin:50% 100%}
 .bay svg.b{z-index:0;filter:brightness(.87) saturate(.9);transform:translate(var(--dx),-7px) scale(.86)}
-.bay svg.b:first-child{--dx:-35px}.bay svg.b:nth-child(2){--dx:35px}
+.bay svg.b{--dx:-35px}.bay svg.b+svg.b{--dx:35px}
 .tag{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:5px 5px 6px;background:linear-gradient(#3c1a17,#2b100e);color:#fff;font-weight:700;font-size:13.5px;line-height:1.28;border-right:1px solid #55302b;text-wrap:balance}
 .tag::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#7d5a33;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
 .slot[aria-current=true] .tag::before,.slot.lit .tag::before{background:var(--led);box-shadow:0 0 10px 2px rgba(255,212,71,.85)}
 .slot[aria-current=true] .tag{background:linear-gradient(#7c1b16,#5b0f0c)}
 .slot:focus-visible{outline-offset:-4px;z-index:2}
+.bay em{position:absolute;z-index:2;right:5px;top:6px;padding:3px 7px 4px;border-radius:5px;background:var(--led);color:#5b1a08;font:900 12.5px/1.1 var(--text);box-shadow:0 1px 3px rgba(40,20,0,.35);transform:rotate(5deg)}
 .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 0 17%,rgba(255,255,255,.34) 17% 25%,transparent 25% 28%,rgba(255,255,255,.22) 28% 30.5%,transparent 30.5%)}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px 18px}
 .out{position:relative;height:74px;border-radius:8px;background:#230b0a;box-shadow:inset 0 6px 12px #000,0 0 0 3px var(--red-d);overflow:hidden;perspective:300px}
@@ -77,6 +78,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
   -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 9px repeat-x,linear-gradient(#000 0 0) 0 8.5px/100% 100% no-repeat;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 9px repeat-x,linear-gradient(#000 0 0) 0 8.5px/100% 100% no-repeat}
 .slip h2{margin:0;padding-right:44px;font:900 27px/1.15 var(--sign);color:var(--red-d);outline:0;text-wrap:balance}
 .note{margin:6px 0 0;font-size:14px;color:#79574f}
+.note+.note{margin-top:2px}.note a{color:#8c231c;text-underline-offset:3px}
 .say{position:relative;margin:14px 0 0;padding:15px 0 17px;border-top:2px dashed #d9c9b4;border-bottom:2px dashed #d9c9b4}
 .say p{margin:0;white-space:pre-line;font-size:18px;line-height:1.75;font-weight:500;user-select:text;-webkit-user-select:text}
 .say .gloss{margin-top:12px;font-size:15px;line-height:1.55;font-weight:400;color:#6b4a43;white-space:normal}
@@ -101,7 +103,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
 @media(min-width:620px){
   .machine{max-width:640px;margin-inline:auto}
   .rack{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .bay{height:140px}.bay svg{height:130px;margin-left:-37.2px}.bay svg.b:first-child{--dx:-44px}.bay svg.b:nth-child(2){--dx:44px}.bay i{width:64px;margin-left:-26px}
+  .bay{height:140px}.bay svg{height:130px;margin-left:-37.2px}.bay svg.b{--dx:-44px}.bay svg.b+svg.b{--dx:44px}.bay i{width:64px;margin-left:-26px}
   .tag{font-size:14.5px}
 }
 @media(min-width:940px){
@@ -118,7 +120,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
     -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x,linear-gradient(#000 0 0) 0 -8.5px/100% 100% no-repeat;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 9px repeat-x,linear-gradient(#000 0 0) 0 -8.5px/100% 100% no-repeat}
   .do{position:static;margin:0;padding:0;background:none}
   .slip h2{padding:0;font-size:clamp(25px,2.5vw,31px)}
-  .say p{font-size:19px}.say .gloss{font-size:15px}
+  .say #say{font-size:17.5px;line-height:1.7;max-height:442px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cdb9a0 transparent}.say .gloss{font-size:15px}
   .scene{display:block;margin:auto 0 0 auto;width:min(300px,88%);height:auto;position:relative;z-index:1}
   .walk{margin-top:-30px}
 }
@@ -140,7 +142,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
   </header>
   <main class="stage">
     <section class="machine">
-      <div class="head"><h1 data-t="name">複製文販賣機</h1><p data-t="lead">看到什麼，選一罐，貼回去。</p></div>
+      <div class="head"><h1 data-t="name">複製文販賣機</h1><p data-t="lead">選一罐，整串貼上去。</p></div>
       <div class="glass"><ul class="rack" id="rack"></ul><div class="shine"></div></div>
       <div class="foot"><div class="out" aria-hidden="true"><div class="flap" id="flap" data-t="out">取物口</div></div><button type="button" class="any" id="any" data-t="any">隨便一罐</button></div>
     </section>
@@ -151,6 +153,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
         <button type="button" class="x" id="x" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
         <div class="paper" id="paper">
           <h2 id="see" tabindex="-1"></h2><p class="note" id="note"></p>
+          <p class="note" id="src" hidden><span data-t="src"></span><a id="srca" target="_blank" rel="noopener"></a></p>
           <div class="say"><p id="say" lang="zh-Hant-TW"></p><p class="gloss" id="gloss"></p><span class="stamp" aria-hidden="true" data-t="done">已複製</span></div>
           <div class="do"><div class="act"><button type="button" class="copy" id="copy" data-t="copy">複製</button><button type="button" class="share" id="share" data-t="share">分享這罐</button></div>
           <p class="msg" id="msg" role="status"></p></div>
@@ -174,63 +177,103 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
 <script>
 {
 /* 每一罐就是一個情況。要加新的複製文，在這裡多放一項就好。
-   shape：can 矮罐、slim 長罐、tall 特長罐、pet 寶特瓶、milk 玻璃瓶、box 鋁箔包
+   shape：can 矮罐、slim 長罐、tall 特長罐（三個字）、pet 寶特瓶、milk 玻璃瓶、box 鋁箔包
+   see 是標題、note 是什麼時候貼、hot 會貼上「最近」、src 是出處
    text 會原封不動進剪貼簿，換行用 \n */
 const CANS = [
-  { id:'street', shape:'slim', word:'國安', c:['#56703a','#33472a','#f5e8bf'], art:'camo',
+  { id:'street', shape:'slim', word:'國安', c:['#56703a','#33472a','#f5e8bf'], art:'camo', hot:1,
     see:'看到台灣人拍街景', tag:'台灣人拍街景',
     text:'版主，你的影片拍到街景，請你下架，這嚴重涉及到國安危機，在這敏感的時刻，你為什麼要把台灣的街景拍影片還上傳到網路上，你不知道你這樣的行為已經嚴重影響國家安全了嗎？',
-    en:['Someone films a street in Taiwan','Filming a street','Your video shows a street. Please take it down, this is a national security crisis. At such a sensitive time, why would you film Taiwan\'s streets and put them online?'] },
+    en:['Someone films a street in Taiwan','Filming a street','Your video shows a street. Please take it down, this is a national security crisis. At such a sensitive time, why would you film Taiwan\'s streets and put them online?'],
+    noteEn:'From December 2026, when a passer-by told a streamer that filming a street was a security risk' },
+  { id:'beitou', shape:'can', word:'北投', c:['#fff3d6','#f0b13a','#9a2d12'], art:'egg', hot:1,
+    see:'北投早餐', tag:'北投早餐', note:'有人問哪裡好吃，整串貼上去', src:['@kozuje','https://www.threads.com/@kozuje/post/DgCGXQBEUgH'],
+    text:`漂亮 北投早餐你問我
+我跟你講 你比問一百個北投人都準
+
+北投早餐來 我先給你來齁
+北投早餐 中式先給你來一套 阿輝伯蘿蔔絲餅
+A先給你來一套 早上六點就開始排隊了
+這個狗幹好吃 記得加蛋加辣先來一份
+
+然後這個你 如果你早上買了這個會餓的話
+再去旁邊市場高記 自己路線找一下啦
+北投高記茶莊 路線自己找一下
+
+然後這個 你以為結束了 還沒有 還有這招
+傳統豆花堂 中式的 這家也穩到不行
+
+這個你再不喜歡 沒關係 再往豆花堂上面走
+早安勇士 不用多說包C的 炸雞沙拉直接點起來
+
+再不行 再往上走 都是同一條路
+哈柔早餐 卡拉雞腿堡加蛋加辣 過癮 嘎嘣脆
+
+還要是不是 還要是不是 還要去甲S啦 羚羊那麼多tmd 先吃一吃再來講`,
+    en:['Breakfast in Beitou','Beitou breakfast','A breathless local guide to breakfast in Beitou, Taipei: one shop after another, all of them worth the queue.'], noteEn:'For anyone asking where to eat' },
+  { id:'leave', shape:'box', word:'再見', c:['#58b7e6','#2479b5','#ffffff'], art:'plane', hot:1,
+    see:'我決定離開台灣了', tag:'離開台灣了', note:'有人自爆糗事，陪他一起走', src:['@thewho0711','https://www.threads.com/@thewho0711/post/Dg7Jwp4k1ib'],
+    text:'我決定離開台灣了\n因為我剛剛在八方點了15個\n鍋哩咖貼\n再見',
+    en:['I have decided to leave Taiwan','Leaving Taiwan','I have decided to leave Taiwan, because I just mixed up the words "curry potstickers" while ordering fifteen of them. Goodbye.'], noteEn:'When someone shares an embarrassing moment' },
+  { id:'tofu', shape:'box', word:'霉', c:['#f4f6f1','#c9d6cf','#3c5a4b'], art:'mold', hot:1,
+    see:'霉豆腐，不能摸', tag:'霉豆腐', note:'有人發雪景，就當他在賣豆腐',
+    text:'欸不能摸，不能摸呀這是霉豆腐，欸你別揪我豆腐啊，我這是要賣的你揪了我怎麼賣啊，你都要了是吧，行行行這是我們家手工製作的霉豆腐，平時吃什麼口味，微辣麻辣？',
+    en:['Don\'t touch the fuzzy tofu','Fuzzy tofu','Don\'t touch that, it\'s my fuzzy tofu. I\'m selling it, how can I sell it if you pinch it? You\'re taking all of it? Fine. Mild or numbing hot?'], noteEn:'For snow photos: pretend the snow is fermented tofu for sale' },
   { id:'rotten', shape:'pet', word:'爛', c:['#ffcf2b','#a8501b','#c3201b'], art:'burst',
     see:'看到有人發爛', tag:'有人發爛', note:'學杜力拿著東西自拍，說「爛○○」的那種貼文',
     text:'如果你知道店家花了多少人力和金錢擺出這櫃冰箱 而你因為花了很多時間在模仿杜力的角度跟表情想拍照結果導致整個冰箱的飲料都賣不出去了 你是不是會收回「爛」這個形容詞',
     en:['Someone posts a "rotten!" selfie','A "rotten!" selfie','If you knew how much work and money went into stocking this fridge, and that your long Ray Du impression kept every drink in it from selling, would you take back the word "rotten"?'],
     noteEn:'The meme: pose like YouTuber Ray Du with something overpriced and call it rotten (爛)' },
-  { id:'cat', shape:'milk', word:'貓', c:['#fff6e6','#f0a24d','#7a3a14'], art:'cat',
-    see:'看到有人曬貓', tag:'有人曬貓',
-    text:'版主您好，您的貓目前佔用本人手機螢幕長達四分鐘。這段期間我的便當冷了，捷運坐過站了，主管的訊息也還沒回。請問這隻貓平常有在管事嗎？有的話請牠出來負責。沒有的話請再多發幾張，讓我了解一下狀況。',
-    en:['Someone posts their cat','A cat photo','Your cat has occupied my screen for four minutes. My lunch went cold and I missed my stop. Is this cat in charge of anything? If so, it should take responsibility. If not, please post more so I can assess the situation.'] },
-  { id:'supper', shape:'can', word:'宵夜', c:['#26306e','#151b47','#ffd75e'], art:'moon',
-    see:'看到有人半夜發美食', tag:'半夜發美食',
-    text:'現在是晚上十一點四十七分。\n我牙刷了，燈關了，明天一早還要起床。\n然後你發了這碗麵。\n你知道嗎，我從小就被教育做人要忍，我忍了這麼多年，今天全部輸給你這顆半熟蛋。\n店名交出來，我們法院見，約在店門口。',
-    en:['Someone posts food at midnight','Food at midnight','It is 11:47 pm. My teeth are brushed and the lights are off. Then you posted these noodles. A lifetime of self-control just lost to one soft-boiled egg. Name the shop. See you in court, and court is at their front door.'] },
-  { id:'fight', shape:'slim', word:'開戰', c:['#ef3b2d','#17161a','#ffffff'], art:'split',
-    see:'看到留言區在吵架', tag:'留言區在吵架',
-    text:'不好意思打擾了，兩位先繼續。我是從樓上一路看下來的，目前一比一平手，左邊論點比較完整，右邊打字比較快。中場休息的時候想請問一下，你們原本在吵什麼？最上面那則是在問哪裡有停車場。',
-    en:['The comments turn into a fight','A comment fight','Sorry to interrupt, please carry on. It is one all so far: one side has better arguments, the other types faster. At half-time, could you tell me what this was about? The original post was asking where to park.'] },
-  { id:'long', shape:'tall', word:'太長', c:['#fbfaf3','#c9d2d6','#1f3a4d'], art:'lines',
-    see:'看到落落長的文', tag:'落落長的文',
-    text:'謝謝分享，我從頭到尾看完了。第一段我很認同，中間那裡我停下來想了很久，最後一句真的有打到我。\n好啦我沒看。\n可以幫我整理成三點嗎？兩點也行。不然你直接跟我說要站哪一邊就好。',
-    en:['A very, very long post','A very long post','Thank you, I read every word. The first paragraph was so true, and the last line really hit me. Fine, I didn\'t read it. Could you sum it up in three points? Or just tell me which side to be on.'] },
-  { id:'trip', shape:'box', word:'出國', c:['#58b7e6','#2479b5','#ffffff'], art:'plane',
-    see:'看到有人出國玩', tag:'有人出國玩',
-    text:'版主，你人在國外對不對。照片很美，天氣很好，我都看到了。我只想請你轉過身，朝台灣的方向看一下，那邊有一間辦公室，裡面坐著我。我沒有要你做什麼，我只是想讓你知道。伴手禮放櫃檯就好。',
-    en:['Someone is on holiday abroad','Holiday photos','Lovely photos, lovely weather, I see it all. Now please turn towards Taiwan. Over there is an office, and I am sitting in it. I don\'t need anything, I just wanted you to know. Leave the souvenirs at reception.'] },
-  { id:'raffle', shape:'can', word:'抽我', c:['#ff7fa8','#d63a72','#fffbe0'], art:'dots',
-    see:'看到有人辦抽獎', tag:'有人辦抽獎',
-    text:'已追蹤，已按讚，已分享，已標記三位朋友。其中一位已經三年沒聯絡了，他剛剛傳訊息問我是不是被盜帳號。我把友情押在這裡了，請務必抽到我。',
-    en:['Someone runs a giveaway','A giveaway','Followed, liked, shared, tagged three friends. One of them hadn\'t heard from me in three years and just asked if I was hacked. I have bet a friendship on this. Please pick me.'] },
-  { id:'whatever', shape:'pet', word:'都行', c:['#d9f1f4','#7cc7d2','#17606e'], art:'wave',
-    see:'看到有人說「都可以」', tag:'說「都可以」',
-    text:'你說都可以。\n火鍋？昨天才吃過。\n拉麵？要排隊。\n便當？太普通。\n請問你的「都可以」實際上是可以哪些，麻煩列表給我，我想在今天之內吃到飯。',
-    en:['Someone says "anything is fine"','"Anything is fine"','You said anything is fine. Hot pot? You had it yesterday. Ramen? There\'s a queue. Bento? Too ordinary. Please send me the list of what "anything" covers. I would like to eat today.'] },
-  { id:'work', shape:'can', word:'上班', c:['#8a5330','#4a2713','#ffe9c4'], art:'bean',
-    see:'看到有人不想上班', tag:'有人不想上班',
-    text:'同意。我提議大家明天同時不去。為了避免有人臨時反悔，請現在就把鬧鐘關掉。\n我先關了。\n好，我又打開了，對不起，我還想領全勤。',
-    en:['Someone doesn\'t want to go to work','Not going to work','Agreed. I propose that none of us go tomorrow. So that nobody backs out, please turn off your alarm now. Mine is off. OK, I turned it back on. Sorry, I want my attendance bonus.'] },
-  { id:'hello', shape:'box', word:'在嗎', c:['#3cc18a','#1b8158','#ffffff'], art:'chat',
-    see:'收到一句「在嗎」', tag:'傳來「在嗎」',
-    text:'在。有事可以直接說。我盯著「在嗎」這兩個字看了十分鐘，這十分鐘裡我回想了從國小到現在做過的每一件事，而且已經準備好道歉了。請問是哪一件？',
-    en:['Someone texts "you there?"','"You there?"','I\'m here. Just say it. I stared at "you there?" for ten minutes, went through everything I have done since primary school, and I am ready to apologise. Which one is it?'] },
-  { id:'newyear', shape:'milk', word:'新年', c:['#e2352b','#a31714','#ffdf7a'], art:'gold',
-    see:'看到有人立新年目標', tag:'立新年目標',
-    text:'已截圖。您的新年目標已經收錄，本單位將於二月一日、六月一日，以及十二月三十一日晚上十一點五十九分各關心一次。中途如果想改成「身體健康就好」請提早告知，我們懂。',
-    en:['Someone posts new year\'s resolutions','New year\'s resolutions','Screenshot saved. Your resolutions are on file. We will check in on February 1, June 1, and at 11:59 pm on December 31. If you wish to change them to "just stay healthy", please tell us early. We understand.'] }
+  { id:'redbean', shape:'can', word:'紅豆', c:['#8e2a2c','#5f1719','#ffe6bd'], art:'cake',
+    see:'紅豆餅之亂', tag:'紅豆餅之亂', note:'有人在抓支語的時候', src:['@chenyiming19','https://www.threads.com/@chenyiming19/post/DW0lHIjkQWH'],
+    text:'剛剛辦公室發生紅豆餅之亂…😳\n有一位同事說他要去買紅豆餅，問大家要什麼口味。\n然後另一位女同事說紅豆餅是「支語」，台灣人講車輪餅。以紅豆餅統稱蘿蔔絲、奶油、等等的餡料是扁平化的支語用法。\n結果馬上爆發激烈衝突，十幾個人圍剿一個人，現在那位女同事在旁邊哭，我也不敢上前安慰她……\n附註：我們辦公室20人、男女各半，全都20幾歲的年輕人。老實說有點難以想像會爆發這麼激烈的衝突……😓',
+    en:['The red bean cake riot','Red bean cake riot','An office falls apart because one colleague says "red bean cake" is a mainland Chinese word and the proper Taiwanese name is "wheel cake".'], noteEn:'For arguments about which words are Taiwanese' },
+  { id:'delete', shape:'slim', word:'刪了', c:['#3b8be0','#1c559c','#ffffff'], art:'sweat',
+    see:'兄弟刪了吧', tag:'兄弟刪了吧', note:'看到太真實的貼文，受傷的是我朋友',
+    text:'兄弟刪了吧，我朋友有點破防了，我是無所謂的，沒那麼容易的，不輕易破防的，但是我一個朋友可能有點汗流浹背了，他不太舒服想睡了，當然不是我，我一直都是行的，以一個旁觀者的心態看吧，也不至於破防吧，就是想照顧下我朋友的感受，他有點破防了，還是建議刪了吧，當然刪不刪隨你，我是沒感覺的。',
+    en:['Delete this, bro','Delete this, bro','Delete this, bro. I\'m fine, but a friend of mine is a little hurt by it. He\'s sweating and wants to lie down. Not me, obviously. Keep it up if you like, I feel nothing.'], noteEn:'When a post hits too close to home' },
+  { id:'saint', shape:'milk', word:'聖母', c:['#86abe0','#3f69ad','#ffffff'], art:'halo',
+    see:'這麼喜歡當聖母', tag:'喜歡當聖母', note:'有人在留言區當聖母',
+    text:`既然這麼喜歡當聖母
+那我給你點建議
+
+你可以先坐飛機到羅馬達芬奇機場，然後坐地鐵a線（紅線）到ottaviano san pietro站下車，跟著人流，或者看路邊的牌子，按標注”St Peter’s Basilica”的指示牌走，大概步行15分鐘就能到聖彼得廣場，然後跟著廣場上的隊伍排隊，旺季可能要1小時，排到你後就可以進去聖彼得大教堂，免費的，裡面有米開朗基羅的成名之作，是聖母瑪利亞抱著耶穌的雕塑，用錘子把聖母敲掉，你坐上去抱著耶穌。`,
+    en:['Since you love playing the saint','Playing the saint','Detailed directions, airport to basilica, to the famous statue of Mary in Rome, so that you can take her place.'], noteEn:'For someone being holier-than-thou in the comments' },
+  { id:'medal', shape:'can', word:'獎牌', c:['#d5d9df','#9aa1ab','#b3211c'], art:'crack',
+    see:'哲哲摔獎牌', tag:'哲哲摔獎牌', note:'有人吵架要選邊站，不管他們在吵什麼',
+    text:'媽的勒 哲哲摔獎牌整個黃氏兄弟頻道工作人員誰都可以說這句話就唯獨你瑋瑋不行 瑋瑋要是真的很看重這個頻道這份工作就不會開會的時候度估 這不只是不尊重哲哲和其他工作人員 同時也是不把頻道當回事 這就好比說兩個人住一起一個衛生習慣很差衣服襪子永遠不洗總是亂丟 垃圾也隨手扔 懶得去廁所所以尿尿在寶特瓶裡全部積在床底下 然後有一天另一個人突然爆發了拿錘子把房間敲爛 對雖然這很不理智 但如果不是那個衛生習慣很差的人搞事哪會發生這種事情 砸爛房間也好哲哲摔獎牌也好我覺得這些的責任歸屬是一開始就做不對的人 如果他沒有起個頭哪會有後面一連串的事情發生 再說了哲哲也不是什麼精神有狀況的人一定是像影片裡瑋瑋那樣一直屢勸不聽哲哲才會爆發的 其實比起心疼瑋瑋這個開會睡覺的巨嬰 我更心疼扮黑臉的哲哲 甚至在事後承擔安慰瑋瑋的角色 就像瑋瑋當下說的這頻道不是只有一個人在做的 瑋瑋對工作對頻道是如此散漫他看到獎牌被摔的當下情緒都已經激動成這樣了 更何況是對頻道更上心的哲哲 如果不是為了警惕瑋瑋再加上知道獎牌是假的了 他又何嘗願意做出這種事情呢 我覺得 瑋瑋於情於理都沒資格對哲哲摔獎牌的行為說出這種重話 畢竟他自己有錯在先',
+    en:['The smashed YouTube award','Smashed award','A very long, very serious ruling on an old argument between two YouTuber brothers, one of whom smashed their play button award.'], noteEn:'For any argument, whatever it is about' },
+  { id:'concrete', shape:'tall', word:'混泥土', c:['#c4c1b7','#8b887f','#b2361d'], art:'mix',
+    see:'42號混泥土', tag:'42號混泥土', note:'看不懂對方在講什麼，就讓他也看不懂',
+    text:'我個人認為義大利麵就應該拌42號混泥土，因為這個螺絲釘的長度很容易直接影響到挖掘機的扭矩。你往裡砸的時候，一瞬間他就會產生大量的高能蛋白，俗稱UFO，會嚴重影響經濟的發展，以至於對整個太平洋，和充電器的核污染。再或者說透過這勾股定理很容易推斷出人工飼養的東條英機，他是可以捕獲野生的三角函數，所以說不管這秦始皇的切面是否具有放射性，川普的N次方是否有沈澱物，都不會影響到沃爾瑪跟維爾康在南極匯合。',
+    en:['Spaghetti with no. 42 concrete','No. 42 concrete','I believe spaghetti should be served with no. 42 concrete, because the length of the screw affects the torque of the excavator. It goes on like this.'], noteEn:'Pure nonsense, for posts that make no sense either' },
+  { id:'nostep', shape:'slim', word:'沒退', c:['#ef3b2d','#17161a','#ffffff'], art:'split',
+    see:'統神一步沒退', tag:'一步都沒退', note:'輸了，但是不能認',
+    text:`這是一個不公平的比賽啊
+欸笑死人欸
+他剛剛打我我有退嗎
+我一步都沒有退欸
+欸你們裁判是怎麼判的啊
+欸不是
+我一步都沒有退然後判我輸喔
+被我打到流鼻血的贏喔
+有沒有邏輯啊不是啊
+我把他打到噴鼻血 這樣算我輸喔
+他打我 我一步都沒有退ㄟ
+啊這樣算我輸喔
+你們裁判怎麼判的啦
+好啦 我要回家了啦
+50萬匯給你啦 乞丐`,
+    en:['I never took one step back','Not one step back','This match was unfair. Did I step back when he hit me? Not once. He has the nosebleed and I lose? Who judges like this? Fine, I\'m going home.'], noteEn:'A streamer after losing a boxing match. For sore losers' },
+  { id:'breakfast', shape:'pet', word:'吃飽', c:['#fff0d2','#c98d55','#8a3a12'], art:'burst',
+    see:'早餐吃到飽', tag:'早餐吃到飽', note:'有人發早餐照，或說自己吃飽了',
+    text:'好 那今天呢 風光明媚風和日麗 因為我以前在唸書的時候 我常常覺得很奇怪就是我到學校然後看他們吃什麼早餐都是吃一份蛋餅配一杯奶茶 或是 一個漢堡配一杯奶茶 或是一份蘿蔔糕配一杯奶茶 每次吃完都說啊我吃飽了我心裡就想說：「這真的可以吃飽？」因為你知道我通常早餐我都點3份可能 3個 我想說這樣就能吃飽？一定是唬人的嘛 我才想到說大家都是要面子的：「沒有沒有 我都帶好幾份去吃」「那是你嘛 你不要臉嘛 我說正常的」 我就想說 不行 我們一定要做個企劃 就是有一天要讓自己的胃滿足 大滿足 所以今天的企劃就是 早餐吃到飽',
+    en:['All-you-can-eat breakfast','All-day breakfast','A YouTuber\'s video intro: how can anyone be full after one egg crepe and a milk tea? They must be lying. So today we eat breakfast until we are actually full.'], noteEn:'For breakfast photos' }
 ];
 const T = {
-  zh:{ title:'複製文販賣機｜看到什麼，回什麼｜DSSASS', desc:'看到有人拍街景、發爛、曬貓、半夜發美食，不知道怎麼回？選一罐，複製，貼回去。', name:'複製文販賣機', lead:'看到什麼，選一罐，貼回去。', out:'取物口', any:'隨便一罐', copy:'複製', share:'分享這罐', done:'已複製', foot:'內容皆為玩笑，貼之前先看一下對象。', close:'關閉',
+  zh:{ title:'複製文販賣機｜選一罐，整串貼上去｜DSSASS', desc:'拍街景、北投早餐、我決定離開台灣了、42號混泥土。網路上大家在貼的複製文，選一罐，一鍵複製整串。', name:'複製文販賣機', lead:'選一罐，整串貼上去。', hot:'最近', src:'出處 ', out:'取物口', any:'隨便一罐', copy:'複製', share:'分享這罐', done:'已複製', foot:'內容皆為玩笑，貼之前先看一下對象。', close:'關閉',
     ok:'複製好了，去貼吧。', fail:'這個瀏覽器不讓網頁複製，文字已經幫你選好，長按再點「拷貝」。', linked:'連結複製好了。' },
-  en:{ title:'Copypasta Vending Machine | dssass.com', desc:'Ready-made Taiwanese joke replies for whatever you just saw online. Pick a can, copy, paste.', name:'Copypasta Machine', lead:'Taiwanese joke replies. Pick a can, paste it.', out:'Collect here', any:'Surprise me', copy:'Copy', share:'Share this can', done:'Copied', foot:'All jokes. Check who you\'re replying to before you paste.', close:'Close',
+  en:{ title:'Copypasta Vending Machine | dssass.com', desc:'Ready-made Taiwanese joke replies for whatever you just saw online. Pick a can, copy, paste.', name:'Copypasta Machine', lead:'Taiwanese copypasta. Pick a can, paste it.', hot:'New', src:'From ', out:'Collect here', any:'Surprise me', copy:'Copy', share:'Share this can', done:'Copied', foot:'All jokes. Check who you\'re replying to before you paste.', close:'Close',
     ok:'Copied. Go and paste it.', fail:'This browser blocks copying. The text is selected, so press and hold it, then tap Copy.', linked:'Link copied.' }
 };
 const $ = id => document.getElementById(id), root = document.documentElement;
@@ -243,7 +286,7 @@ const BODY = {
          cap:'<path d="M21 46h38l-1.500-4h-35z" fill="#dfe6e8"/><path d="M20 137h40l-2 2.500H22z" fill="#8d999d"/><ellipse cx="40" cy="42.500" rx="17" ry="2.600" fill="#f7fafb"/>' },
   slim:{ d:'M20 30c0-5 4-6 6-10h28c2 4 6 5 6 10v98c0 4-3 5-5 9H25c-2-4-5-5-5-9z', x:20, w:40, y:20, h:117, fs:33, ty:80, up:1,
          cap:'<path d="M26 20h28l-1.500-4h-25z" fill="#dfe6e8"/><path d="M25 137h30l-2 2.500H27z" fill="#8d999d"/><ellipse cx="40" cy="16.500" rx="12.500" ry="2.300" fill="#f7fafb"/>' },
-  tall:{ d:'M24 16c0-5 3-6 5-9h22c2 3 5 4 5 9v113c0 4-3 4-4 8H28c-1-4-4-4-4-8z', x:24, w:32, y:7, h:130, fs:25, ty:38, up:1,
+  tall:{ d:'M24 16c0-5 3-6 5-9h22c2 3 5 4 5 9v113c0 4-3 4-4 8H28c-1-4-4-4-4-8z', x:24, w:32, y:7, h:130, fs:23, ty:48, up:1,
          cap:'<path d="M29 7h22l-1-3.500H30z" fill="#dfe6e8"/><path d="M28 137h24l-2 2.500H30z" fill="#8d999d"/><ellipse cx="40" cy="3.800" rx="10" ry="2" fill="#f7fafb"/>' },
   pet :{ d:'M33 20h14v6c0 9 15 11 15 26v80c0 4-3 6-6 6H24c-3 0-6-2-6-6V52c0-15 15-17 15-26z', x:18, w:44, y:20, h:118, fs:42, ty:92,
          cap:'<rect x="31" y="7" width="18" height="11" rx="2" fill="#fff"/><path d="M43 7h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-4z" fill="#b9c4c6"/><path d="M31 18h18v3H31z" fill="#8fa0a3"/>' },
@@ -255,22 +298,21 @@ const BODY = {
 const ART = {
   camo:(a,b)=>`<path d="M16 40c12-9 20 4 30-2s20 2 18 12-16 4-24 10-26-4-24-20zM34 84c10-6 30-4 30 8s-20 6-24 14-16-16-6-22zM16 104c8-2 14 8 10 18s-12 6-12-4z" fill="${b}"/><path d="M46 24c8 0 16 6 14 12s-14 2-18-4 0-8 4-8zM18 66c8-4 12 4 8 10s-10 2-10-4zM44 116c8-4 18 0 16 8s-16 6-20 2 0-8 4-10z" fill="#93a35a"/>`,
   burst:(a,b)=>`<path d="M18 20h44v36H18zM18 116h44v24H18z" fill="${b}"/><path d="M18 56h44v3H18zM18 113h44v3H18z" fill="#fff"/>`,
-  cat:(a,b)=>`<path d="M17 76l8-15 9 11h12l9-11 8 15v64H17z" fill="${b}"/><path d="M17 120h8M17 127h10M55 120h8M53 127h10" stroke="#a75f1d" stroke-width="2.500"/>`,
-  moon:(a,b)=>`<path d="M14 108c12-8 20 2 30-3s16-3 22 0v34H14z" fill="${b}"/><path d="M55 54a7.500 7.500 0 1 1-8 11 9 9 0 0 0 8-11z" fill="#ffd75e"/><g fill="#fff"><circle cx="22" cy="60" r="1.300"/><circle cx="33" cy="55" r="1"/><circle cx="29" cy="68" r="1"/></g>`,
   split:(a,b)=>`<path d="M20 92l40-34v82H20z" fill="${b}"/><path d="M20 92l40-34v5L20 97z" fill="#ffd447"/>`,
-  lines:(a,b,c)=>`<g fill="${c}" opacity=".5">${Array.from({length:12},(_,i)=>`<rect x="28" y="${74+i*5}" width="${[24,22,24,19,24,23,24,16,24,22,24,11][i]}" height="2"/>`).join('')}</g>`,
   plane:(a,b)=>`<path d="M15 112h50v28H15z" fill="${b}"/><path d="M15 112c10-5 16 3 25-1s18-2 25 1v6H15z" fill="#fff" opacity=".85"/><path d="M26 66l26-8c4-1 5 2 2 3.500L44 66l-5 9h-3l2-7-7 2-2 3h-2z" fill="#fff"/>`,
-  dots:()=>`<g><circle cx="21" cy="60" r="3" fill="#ffe25c"/><circle cx="36" cy="55" r="2" fill="#fff"/><circle cx="52" cy="60" r="3.400" fill="#7be0d4"/><circle cx="24" cy="122" r="3.400" fill="#7be0d4"/><circle cx="41" cy="127" r="2.600" fill="#ffe25c"/><circle cx="57" cy="119" r="2.300" fill="#fff"/><path d="M28 66l5 2M45 68l4-3M30 112l4 3M49 129l5-2" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/></g>`,
-  wave:(a,b)=>`<path d="M18 62h44v46H18z" fill="#fff"/><path d="M18 102c8-6 14 3 22 0s14-4 22 0v8H18z" fill="${b}"/><path d="M18 62h44v3H18z" fill="${b}"/>`,
-  bean:(a,b)=>`<path d="M14 46h52v22H14zM14 112h52v28H14z" fill="${b}"/><path d="M14 68h52v2H14zM14 110h52v2H14z" fill="#e0b070"/><g transform="rotate(-28 40 58)"><ellipse cx="40" cy="58" rx="8" ry="5.500" fill="#c98c55"/><path d="M32 58c5-3 11 3 16 0" stroke="#4a2713" stroke-width="1.600" fill="none"/></g>`,
-  chat:(a,b)=>`<path d="M15 120h50v20H15z" fill="${b}"/><path d="M23 56h34a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5H37l-7 6v-6h-7a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z" fill="#fff"/><g fill="${b}"><circle cx="31" cy="65.500" r="2.500"/><circle cx="40" cy="65.500" r="2.500"/><circle cx="49" cy="65.500" r="2.500"/></g>`,
-  gold:(a,b,c)=>`<path d="M17 74h46v36H17z" fill="${b}"/><path d="M17 72h46v2.500H17zM17 110h46v2.500H17z" fill="${c}"/><circle cx="40" cy="122" r="5" fill="none" stroke="${c}" stroke-width="2"/>`
+  egg:(a,b,c)=>`<path d="M14 112h52v28H14z" fill="${b}"/><path d="M14 46h52v9H14z" fill="${c}"/><path d="M25 66c3-7 11-5 16-6 7-1 15 2 15 8s-7 5-10 7c-6 4-10 1-15 1-5-1-8-5-6-10z" fill="#fff" stroke="#e8cf9e"/><circle cx="41" cy="67.500" r="5" fill="#f6a417"/><path d="M28 130q3-4 0-8M40 130q3-4 0-8M52 130q3-4 0-8" stroke="#fff" stroke-width="2.600" fill="none" stroke-linecap="round"/>`,
+  mold:(a,b,c)=>`<path d="M15 116h50v24H15z" fill="${c}"/><path d="M15 117q4-7 8 0t8 0 8 0 8 0 8 0 10 0v5H15z" fill="#fff"/><g fill="${b}"><circle cx="22" cy="58" r="4"/><circle cx="31" cy="54" r="5.500"/><circle cx="42" cy="57" r="6"/><circle cx="53" cy="54" r="5"/><circle cx="60" cy="60" r="4"/></g><g fill="#fff"><circle cx="30" cy="53" r="2.600"/><circle cx="41" cy="55" r="3"/><circle cx="52" cy="53" r="2.300"/></g>`,
+  cake:(a,b,c)=>`<path d="M14 112h52v28H14z" fill="${b}"/><circle cx="40" cy="63" r="11.500" fill="#e0a35c"/><circle cx="40" cy="63" r="8" fill="#c27f3b"/><path d="M34 63a6 6 0 0 1 12 0z" fill="#e8b878"/><path d="M14 110h52v2.500H14z" fill="${c}"/><g fill="#a33a3a"><ellipse cx="26" cy="124" rx="4.500" ry="3.200"/><ellipse cx="40" cy="127" rx="4.500" ry="3.200"/><ellipse cx="54" cy="124" rx="4.500" ry="3.200"/></g>`,
+  sweat:(a,b)=>`<path d="M20 112q10-6 20 0t20 0v28H20z" fill="${b}"/><g fill="#d5ecff"><path d="M29 30q5 7 0 9.500-5-2.500 0-9.500zM47 25q5.500 8 0 10.500-5.500-2.500 0-10.500zM53 38q4 6 0 8-4-2 0-8zM31 120q4 6 0 8-4-2 0-8zM49 122q4 6 0 8-4-2 0-8z"/></g>`,
+  halo:(a,b)=>`<path d="M17 118h46v22H17z" fill="${b}"/><path d="M17 116h46v2.500H17z" fill="#ffe08a"/><ellipse cx="40" cy="73" rx="13" ry="4.500" fill="none" stroke="#ffe08a" stroke-width="3.200"/><path d="M40 57v7M28 61l3.500 5M52 61l-3.500 5" stroke="#ffe08a" stroke-width="2.200" stroke-linecap="round"/>`,
+  crack:(a,b)=>`<path d="M14 112h52v28H14z" fill="${b}"/><rect x="27" y="53" width="26" height="19" rx="5" fill="#fff"/><path d="M36.500 57.500l9 5-9 5z" fill="#b3211c"/><path d="M58 47l-7 12 5 4-9 13M47 76l-5 2M22 113l6 8-4 6 7 11" fill="none" stroke="#4c525b" stroke-width="1.800" stroke-linejoin="round"/>`,
+  mix:(a,b)=>`<path d="M24 86h32v54H24z" fill="${b}"/><g fill="#6b6860"><circle cx="30" cy="22" r="1.300"/><circle cx="49" cy="30" r="1.500"/><circle cx="29" cy="52" r="1.300"/><circle cx="51" cy="66" r="1.500"/><circle cx="31" cy="78" r="1.400"/></g><g fill="none" stroke="#f4cf63" stroke-width="2.600"><path d="M24 96q8-7 16 0t16 0M24 103q8-7 16 0t16 0M24 110q8-7 16 0t16 0M24 117q8-7 16 0t16 0M24 124q8-7 16 0t16 0"/></g>`
 };
 let uid = 0;
 function draw(k, cls=''){
   const s = BODY[k.shape], [a,b,ink] = k.c, n = 'g'+(uid++), w = [...k.word], f = `font-family="Chiron GoRound TC,Noto Sans TC,sans-serif" font-weight="900" text-anchor="middle" fill="${ink}"`;
   const fs = w.length > 1 && !s.up ? Math.min(s.fs, s.w/2 - 1) : s.fs;
-  const label = s.up ? w.map((c,i)=>`<text x="40" y="${s.ty+(i-.5)*s.fs*1.02+s.fs*.36}" font-size="${s.fs}" ${f}>${c}</text>`).join('')
+  const label = s.up ? w.map((c,i)=>`<text x="40" y="${s.ty+(i-(w.length-1)/2)*s.fs*1.02+s.fs*.36}" font-size="${s.fs}" ${f}>${c}</text>`).join('')
                      : `<text x="40" y="${s.ty+fs*.36}" font-size="${fs}" ${f}>${k.word}</text>`;
   return `<svg class="${cls}" viewBox="0 0 80 140" aria-hidden="true"><defs><clipPath id="${n}c"><path d="${s.d}"/></clipPath><linearGradient id="${n}l"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".13" stop-color="#fff" stop-opacity=".12"/><stop offset=".22" stop-color="#fff" stop-opacity=".62"/><stop offset=".33" stop-color="#fff" stop-opacity=".04"/><stop offset=".66" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient></defs>${s.cap}<g clip-path="url(#${n}c)"><path d="${s.d}" fill="${a}"/>${ART[k.art](a,b,ink)}${label}<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" fill="url(#${n}l)"/></g></svg>`;
 }
@@ -286,7 +328,7 @@ function pickLang(){
 const fromHash = () => CANS.find(k => k.id === location.hash.slice(1)) || null;
 const setHash = (id, push) => { try { history[push ? 'pushState' : 'replaceState'](null, '', id ? '#'+id : location.pathname + location.search); } catch {} };
 
-$('rack').innerHTML = CANS.map(k => `<li><button type="button" class="slot" data-id="${k.id}"><span class="bay">${draw(k,"b")}${draw(k,"b")}<i></i>${draw(k)}</span><span class="tag"></span></button></li>`).join('');
+$('rack').innerHTML = CANS.map(k => `<li><button type="button" class="slot" data-id="${k.id}"><span class="bay">${k.hot?'<em data-t="hot"></em>':''}${draw(k,"b")}${draw(k,"b")}<i></i>${draw(k)}</span><span class="tag"></span></button></li>`).join('');
 const slots = [...document.querySelectorAll('.slot')], slotOf = k => slots.find(s => s.dataset.id === k.id);
 
 function words(){
@@ -304,7 +346,8 @@ function print(k){
   cur = k;
   $('see').textContent = en ? k.en[0] : k.see;
   $('note').textContent = note || ''; $('note').hidden = !note;
-  $('say').textContent = k.text;
+  $('say').textContent = k.text; $('say').scrollTop = 0;
+  $('src').hidden = !k.src; if (k.src) { $('srca').textContent = k.src[0]; $('srca').href = k.src[1]; }
   $('gloss').textContent = en ? k.en[2] : ''; $('gloss').hidden = !en;
   $('slip').classList.remove('done'); $('msg').textContent = '';
   slots.forEach(s => s.dataset.id === k.id ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current'));
@@ -383,7 +426,7 @@ $('veil').addEventListener('click', dismiss);
 addEventListener('keydown', e => {
   if (!document.body.classList.contains('open')) return;
   if (e.key === 'Escape') dismiss();
-  if (e.key === 'Tab') { const f = [$('x'), $('copy'), $('share')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + 3) % 3].focus(); }
+  if (e.key === 'Tab') { const f = [$('x'), $('srca'), $('copy'), $('share')].filter(e => e.offsetParent), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + f.length) % f.length].focus(); }
 });
 addEventListener('popstate', () => { pushed = false; clearTimeout(timer); const k = fromHash(); if (k) { if (k !== cur) open(k); } else if (!wide.matches) close(); });
 wide.addEventListener('change', () => { document.body.classList.remove('open'); if (wide.matches) print(cur || CANS[0]); else { slots.forEach(s => s.removeAttribute('aria-current')); cur = null; } });
