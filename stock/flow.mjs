@@ -17,7 +17,7 @@
  * （Binance 持倉量歷史只提供最近 30 天，無法做有意義的樣本外檢驗）。
  * 參數是先訂好的整數，沒有掃描最佳化。
  */
-import {atr,runHSO,runLRC} from './strategies.mjs?v=7.10';
+import {atr,runHSO,runLRC} from './strategies.mjs?v=7.20';
 
 const SPOT_HOSTS=['https://data-api.binance.vision','https://api.binance.com'];
 const FUT='https://fapi.binance.com';
@@ -385,11 +385,11 @@ export async function renderFlow(ctx){
   const view=Math.min(cfg.view,A.bars.length),b=A.bars.slice(-view);
   const lbl=b.map(x=>x.date),flat=v=>b.map(()=>v);
   const tail=(bars,cvd)=>{const m=Math.min(view,bars.length);return [bars.slice(-m).map(x=>x.date),cvd.slice(-m)];};
-  const list=[['flow-price',lbl,[{label:'收盤',data:b.map(x=>x.close),color:'#2563eb'},{label:'區間上緣',data:flat(rg.hi),color:'#0f9f88'},{label:'中段',data:flat(rg.mid),color:'#94a3b8'},{label:'區間下緣',data:flat(rg.lo),color:'#e0445c'}]]];
-  if(A.spotCvd){const [d,v]=tail(A.spotBars,A.spotCvd);list.push(['flow-spot',d,[{label:'現貨 CVD',data:v,color:'#0f9f88'}]]);}
-  if(A.futCvd){const [d,v]=tail(A.futBars,A.futCvd);list.push(['flow-fut',d,[{label:'期貨 CVD',data:v,color:'#7c3aed'}]]);}
-  if(A.oi.length)list.push(['flow-oi',A.oi.map(x=>tpeDate(x.time)),[{label:'持倉量',data:A.oi.map(x=>x.value),color:'#c27c0e'}]]);
-  if(A.fundHist.length)list.push(['flow-fund',A.fundHist.map(x=>tpeDate(x.time)),[{label:'資金費率',data:A.fundHist.map(x=>x.rate*100),color:'#0891b2'}],{suffix:'%',dec:4}]);
+  const list=[['flow-price',lbl,[{label:'收盤',data:b.map(x=>x.close),color:'#5b9dff'},{label:'區間上緣',data:flat(rg.hi),color:'#3fb68b'},{label:'中段',data:flat(rg.mid),color:'#8b949e'},{label:'區間下緣',data:flat(rg.lo),color:'#e5625e'}]]];
+  if(A.spotCvd){const [d,v]=tail(A.spotBars,A.spotCvd);list.push(['flow-spot',d,[{label:'現貨 CVD',data:v,color:'#3fb68b'}]]);}
+  if(A.futCvd){const [d,v]=tail(A.futBars,A.futCvd);list.push(['flow-fut',d,[{label:'期貨 CVD',data:v,color:'#a78bfa'}]]);}
+  if(A.oi.length)list.push(['flow-oi',A.oi.map(x=>tpeDate(x.time)),[{label:'持倉量',data:A.oi.map(x=>x.value),color:'#e0a73a'}]]);
+  if(A.fundHist.length)list.push(['flow-fund',A.fundHist.map(x=>tpeDate(x.time)),[{label:'資金費率',data:A.fundHist.map(x=>x.rate*100),color:'#38bdd1'}],{suffix:'%',dec:4}]);
   plots(list);
   return A;
 }

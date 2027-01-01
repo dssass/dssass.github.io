@@ -1,19 +1,19 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.10';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.10';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.10';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.10';
-import {summarize,randomBaseline} from './validation.mjs?v=7.10';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.10';
-import {renderSMC,closeSignalModal,paOverlays} from './smc.mjs?v=7.10';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.10';
-import {renderFlow} from './flow.mjs?v=7.10';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.10';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.10';
-import {chanOverlays} from './chandraw.mjs?v=7.10';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.10';
-import {createDrawer} from './draw.mjs?v=7.10';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.20';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.20';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.20';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.20';
+import {summarize,randomBaseline} from './validation.mjs?v=7.20';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.20';
+import {renderSMC,closeSignalModal,paOverlays} from './smc.mjs?v=7.20';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.20';
+import {renderFlow} from './flow.mjs?v=7.20';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.20';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.20';
+import {chanOverlays} from './chandraw.mjs?v=7.20';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.20';
+import {createDrawer} from './draw.mjs?v=7.20';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -42,7 +42,7 @@ const state={page:'overview',prices:new Map(),csv:new Map(),source:new Map(),val
    eps:'',bps:'',fairPE:18,lowPE:12,highPE:25,fairPB:2,
    mcDays:90,mcTrials:1000,mcDrift:'auto',mcVol:'auto',mcSeed:42,
    initialized:false,loading:false,pending:false,pendingForce:false};
-const COLORS=['#2563eb','#0f9f88','#c27c0e','#e0445c','#7c3aed','#0891b2','#b45309','#65a30d'];
+const COLORS=['#5b9dff','#3fb68b','#e0a73a','#e5625e','#a78bfa','#38bdd1','#e08a4a','#9ccc4a'];
 const getTicker=()=>standardizeTicker($('symbol').value||'2330.TW');
 const period=()=> $('period').value;
 const mode=()=> $('dataMode').value;
@@ -145,7 +145,7 @@ async function run(force=false){
   if(!Object.keys(series).length)throw Error(errors.join('；')+'。可切換「示範數據」，或按下「匯入 CSV」使用自有資料。');
   if((state.page==='compare'||state.page==='portfolio')&&Object.keys(series).length<2)throw Error('至少需要成功載入 2 檔股票才能比較或計算投資組合。'+errors.join('；'));
   const src=state.source.get(symbols.find(s=>series[s]));
-  status(mode()==='demo'?'示範數據':state.page==='overview'?'':'已載入：'+Object.keys(series).length+' 檔');
+  status(mode()==='demo'?'示範數據':'');
   let msg=mode()==='demo'?'示範數據，非真實行情':'';
   if(fixed.length)msg+=(msg?'　':'')+'代碼已更正：'+fixed.join('、');
   if(errors.length)msg+=(msg?'　':'')+'讀取失敗：'+errors.join('；');
@@ -568,11 +568,11 @@ function drawPlot(canvas,dates,lines,opts){
  let min=Math.min(...all),max=Math.max(...all);if(min===max){min-=1;max+=1;}const margin=(max-min)*.08;min-=margin;max+=margin;
  const x=i=>pad.left+pw*i/Math.max(dates.length-1,1),y=v=>pad.top+(max-v)/(max-min)*ph;
  c.font='11px system-ui, sans-serif';c.lineWidth=1;
- for(let k=0;k<=4;k++){let v=min+(max-min)*k/4;let yy=y(v);c.strokeStyle='#e5eaf1';c.setLineDash([3,5]);c.beginPath();c.moveTo(pad.left,yy);c.lineTo(w-pad.right,yy);c.stroke();c.setLineDash([]);c.textAlign='right';c.fillStyle='#64748b';c.fillText((Math.abs(v)>=10000?Math.round(v).toLocaleString():fmt(v,opts.dec??(Math.abs(v)>100?1:2)))+(opts.suffix||''),pad.left-8,yy+4);}
- const stride=Math.max(1,Math.floor(dates.length/4));let ticks=[0,stride,stride*2,stride*3,dates.length-1];for(const i of new Set(ticks.filter(i=>i<dates.length))){c.textAlign='center';c.fillStyle='#64748b';c.fillText(dates[i]?.slice(2,10)||'',x(i),h-12);}
+ for(let k=0;k<=4;k++){let v=min+(max-min)*k/4;let yy=y(v);c.strokeStyle='rgba(255,255,255,.07)';c.setLineDash([3,5]);c.beginPath();c.moveTo(pad.left,yy);c.lineTo(w-pad.right,yy);c.stroke();c.setLineDash([]);c.textAlign='right';c.fillStyle='#8b949e';c.fillText((Math.abs(v)>=10000?Math.round(v).toLocaleString():fmt(v,opts.dec??(Math.abs(v)>100?1:2)))+(opts.suffix||''),pad.left-8,yy+4);}
+ const stride=Math.max(1,Math.floor(dates.length/4));let ticks=[0,stride,stride*2,stride*3,dates.length-1];for(const i of new Set(ticks.filter(i=>i<dates.length))){const end=i===dates.length-1;c.textAlign=end?'right':'center';c.fillStyle='#8b949e';c.fillText(dates[i]?.slice(2,10)||'',end?w-2:x(i),h-12);}
  lines.forEach(l=>{c.lineWidth=2;c.strokeStyle=l.color;c.beginPath();let started=false;l.data.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return;}if(!started){c.moveTo(x(i),y(v));started=true;}else c.lineTo(x(i),y(v));});c.stroke();});
- if(opts.markers){for(const e of opts.markers){if(!Number.isFinite(e.index)||!Number.isFinite(e.price))continue;const cx=x(e.index),cy=y(e.price),buy=e.kind==='buy';c.save();c.fillStyle=buy?'#0f9f88':'#e0445c';c.strokeStyle='#ffffff';c.lineWidth=1.2;c.beginPath();if(buy){c.moveTo(cx,cy-9);c.lineTo(cx-6,cy+3);c.lineTo(cx+6,cy+3);}else{c.moveTo(cx,cy+9);c.lineTo(cx-6,cy-3);c.lineTo(cx+6,cy-3);}c.closePath();c.fill();c.stroke();c.restore();}}
- let legX=pad.left;const MAX=w-pad.right;for(const line of lines){let tw=c.measureText(line.label).width+30;if(legX+tw>MAX)break;c.fillStyle=line.color;c.fillRect(legX,pad.top-20,13,3);c.textAlign='left';c.fillStyle='#334155';c.fillText(line.label,legX+19,pad.top-15);legX+=tw+10;}
+ if(opts.markers){for(const e of opts.markers){if(!Number.isFinite(e.index)||!Number.isFinite(e.price))continue;const cx=x(e.index),cy=y(e.price),buy=e.kind==='buy';c.save();c.fillStyle=buy?'#3fb68b':'#e5625e';c.strokeStyle='#0c0f12';c.lineWidth=1.2;c.beginPath();if(buy){c.moveTo(cx,cy-9);c.lineTo(cx-6,cy+3);c.lineTo(cx+6,cy+3);}else{c.moveTo(cx,cy+9);c.lineTo(cx-6,cy-3);c.lineTo(cx+6,cy-3);}c.closePath();c.fill();c.stroke();c.restore();}}
+ let legX=pad.left;const MAX=w-pad.right;for(const line of lines){let tw=c.measureText(line.label).width+30;if(legX+tw>MAX)break;c.fillStyle=line.color;c.fillRect(legX,pad.top-20,13,3);c.textAlign='left';c.fillStyle='#c9d1d8';c.fillText(line.label,legX+19,pad.top-15);legX+=tw+10;}
 }
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawAll,100);});
 async function loadCSV(file){
@@ -610,13 +610,13 @@ async function downloadCSV(){
 function saveInputs(ids){for(const [id,key] of Object.entries(ids)){const el=$(id);if(!el)continue;state[key]=el.type==='number'&&el.value!==''?Number(el.value):el.value;}}
 function setPage(name){
  if(name==='backtest'||name==='validate')name='overview'; // 策略回測／策略驗證暫時下架
- if(!titles[name])return;state.page=name;stopDesk();document.querySelector('meta[name="theme-color"]')?.setAttribute('content',name==='overview'?'#0c0f12':'#f4f6fa');document.body.dataset.page=name;if(name!=='smc')closeSignalModal();if(name!=='overview'){if(ovFull)ovSetFull(false);closeMore();$('ovBar').innerHTML='';}
+ if(!titles[name])return;state.page=name;stopDesk();document.body.dataset.page=name;if(name!=='smc')closeSignalModal();if(name!=='overview'){if(ovFull)ovSetFull(false);closeMore();$('ovBar').innerHTML='';}
  document.querySelectorAll('.navbtn').forEach(el=>{const active=el.dataset.page===name;el.classList.toggle('active',active);el.setAttribute('aria-current',active?'page':'false');});
  $('pageTitle').textContent=titles[name][0];$('pageDesc').textContent=titles[name][1];charts=[];run();
 }
 $('sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)setPage(b.dataset.page);});
 $('analyzeBtn').addEventListener('click',()=>run(true));$('refreshBtn').addEventListener('click',()=>run(true));
-$('dataMode').addEventListener('change',()=>run());$('period').addEventListener('change',()=>run());
+$('dataMode').addEventListener('change',()=>run());$('period').addEventListener('change',()=>run());$('riskFree').addEventListener('change',()=>run());
 // Symbol selector keyboard handling is registered below.
 $('csvFile').addEventListener('change',async e=>{try{await loadCSV(e.target.files?.[0]);}catch(err){addNotice('CSV 無法解析：'+err.message,'error');}e.target.value='';});
 $('workspace').addEventListener('change',e=>{
@@ -651,7 +651,8 @@ $('tfAuto').addEventListener('change',e=>{const on=e.target.checked;if(!on){stat
 document.querySelectorAll('[data-layck]').forEach(c=>c.addEventListener('change',()=>setLay(c.dataset.layck,c.checked)));
 $('morePop').addEventListener('click',e=>{const k=e.target.closest('[data-more]')?.dataset.more;if(k==='shot')ovShot?.();if(k==='csv')downloadCSV();});
 /** 代碼欄平常顯示目前的商品和名稱，點下去就是搜尋。 */
-function showSymbol(code){state.shown=code;const el=$('symbol');el.value=code;el.style.setProperty('--len',code.length);$('symName').textContent=nameOf(code);}
+const multiPage=()=>state.page==='compare'||state.page==='portfolio';
+function showSymbol(code){state.shown=code;const el=$('symbol');el.value=code;el.style.setProperty('--len',code.length);$('symName').textContent=multiPage()?'加入商品':nameOf(code);}
 
 // ===== 常見標的選擇器：全部在瀏覽器端運作，不需 AI / 額外付費服務 =====
 const STORE_FAV='alphaSimV6Favorites';
@@ -677,7 +678,7 @@ function showPicker(query=''){
  renderPicker();
 }
 function hidePicker(){
- if(picker.open&&state.page==='overview'&&state.shown)$('symbol').value=state.shown; // 打到一半關掉，恢復成目前的商品
+ if(picker.open&&state.shown)$('symbol').value=state.shown; // 打到一半關掉，恢復成目前的商品
  picker.open=false;$('tickerPicker').hidden=true;
  $('symbol').setAttribute('aria-expanded','false');
  $('tickerToggle').setAttribute('aria-expanded','false');
@@ -720,9 +721,9 @@ function chooseTicker(code){
 }
 $('tickerToggle').addEventListener('click',()=>picker.open?hidePicker():showPicker());
 $('tickerClose').addEventListener('click',()=>hidePicker());
-$('symbol').addEventListener('focus',()=>{if(state.page==='overview')$('symbol').select();if(!picker.open)showPicker();});
+$('symbol').addEventListener('focus',()=>{if(multiPage())$('symbol').value='';else $('symbol').select();if(!picker.open)showPicker();});
 $('symbol').addEventListener('click',()=>{if(!picker.open)showPicker();});
-document.querySelector('.symbol-entry').addEventListener('mousedown',e=>{if(state.page!=='overview'||e.target===$('symbol'))return;e.preventDefault();$('symbol').focus();});
+document.querySelector('.symbol-entry').addEventListener('mousedown',e=>{if(e.target===$('symbol'))return;e.preventDefault();$('symbol').focus();});
 $('symbol').addEventListener('input',()=>{if(!picker.open)showPicker();picker.query=$('symbol').value.trim();picker.category='all';picker.activeIndex=-1;renderPicker();});
 $('symbol').addEventListener('keydown',e=>{
  if(e.isComposing||e.keyCode===229)return; // 注音／倉頡選字中
@@ -739,7 +740,7 @@ $('symbol').addEventListener('keydown',e=>{
   let pick=null;
   if(picker.open&&picker.activeIndex>=0)pick=picker.results[picker.activeIndex];
   else if(picker.open&&picker.query&&!/^[A-Z0-9^.=_:-]+$/.test(typed))pick=picker.results[0]; // 中文名稱搜尋才自動選第一筆
-  if(pick)chooseTicker(pick.code);else{const code=getTicker();hidePicker();showSymbol(code);run(true);}if(state.page==='overview')$('symbol').blur();
+  if(pick)chooseTicker(pick.code);else if(picker.query)chooseTicker(picker.query);else hidePicker();$('symbol').blur();
  }
 });
 $('tickerCategories').addEventListener('click',e=>{
