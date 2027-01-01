@@ -1,19 +1,19 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.20';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.20';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.20';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.20';
-import {summarize,randomBaseline} from './validation.mjs?v=7.20';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.20';
-import {renderSMC,closeSignalModal,paOverlays} from './smc.mjs?v=7.20';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.20';
-import {renderFlow} from './flow.mjs?v=7.20';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.20';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.20';
-import {chanOverlays} from './chandraw.mjs?v=7.20';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.20';
-import {createDrawer} from './draw.mjs?v=7.20';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.30';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.30';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.30';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.30';
+import {summarize,randomBaseline} from './validation.mjs?v=7.30';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.30';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.30';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.30';
+import {renderFlow} from './flow.mjs?v=7.30';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.30';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.30';
+import {chanOverlays} from './chandraw.mjs?v=7.30';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.30';
+import {createDrawer} from './draw.mjs?v=7.30';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -109,7 +109,7 @@ async function fetchIntraday(t,interval,force=false){
 async function renderSMCPage(rows,symbol,quiet=false,force=false){
  if(state.riskSymbol!==symbol){state.riskSymbol=symbol;state.riskEntry='';state.riskStop='';state.riskTarget='';}
  const src=state.source.get(symbol);
- const ctx={mount:$('workspace'),symbol,state,quiet,popup:!quiet,daily:{rows,source:src?.source||'日線資料'},
+ const ctx={mount:$('workspace'),symbol,state,quiet,daily:{rows,source:src?.source||'日線資料'},
   fetchIntraday:iv=>fetchIntraday(symbol,iv,force&&!quiet),h:{escapeHTML},
   rerun:()=>renderSMCPage(rows,symbol,true).catch(e=>addNotice(e.message,'error')),
   rerender:()=>renderSMCPage(rows,symbol,true).catch(e=>addNotice(e.message,'error'))};
@@ -610,7 +610,7 @@ async function downloadCSV(){
 function saveInputs(ids){for(const [id,key] of Object.entries(ids)){const el=$(id);if(!el)continue;state[key]=el.type==='number'&&el.value!==''?Number(el.value):el.value;}}
 function setPage(name){
  if(name==='backtest'||name==='validate')name='overview'; // 策略回測／策略驗證暫時下架
- if(!titles[name])return;state.page=name;stopDesk();document.body.dataset.page=name;if(name!=='smc')closeSignalModal();if(name!=='overview'){if(ovFull)ovSetFull(false);closeMore();$('ovBar').innerHTML='';}
+ if(!titles[name])return;state.page=name;stopDesk();document.body.dataset.page=name;if(name!=='overview'){if(ovFull)ovSetFull(false);closeMore();$('ovBar').innerHTML='';}
  document.querySelectorAll('.navbtn').forEach(el=>{const active=el.dataset.page===name;el.classList.toggle('active',active);el.setAttribute('aria-current',active?'page':'false');});
  $('pageTitle').textContent=titles[name][0];$('pageDesc').textContent=titles[name][1];charts=[];run();
 }
@@ -633,6 +633,8 @@ $('workspace').addEventListener('click',e=>{
   case 'compareRun':state.compareSymbols=$('compareSymbols').value;return run();
   case 'jumpValidate':return setPage('validate');
   case 'flowRefresh':return run(true);
+  case 'pickSymbol':return chooseTicker(b.dataset.code);
+  case 'liveMode':$('dataMode').value='live';return run();
   case 'jumpBacktest':if(state.btStrategy!=='hso')state.btStrategy='lrc';return setPage('backtest');
   case 'backtestRun':if($('stratTf'))state.stratTf=$('stratTf').value;if($('lrcL'))state.lrcL=$('lrcL').checked;if($('lrcS'))state.lrcS=$('lrcS').checked;saveInputs({btStrategy:'btStrategy',btCost:'btCost',btFast:'btFast',btSlow:'btSlow',btEntry:'btEntry',btExit:'btExit',btLookback:'btLookback',btSwing:'btSwing'});return run();
   case 'portfolioRun':state.compareSymbols=$('compareSymbols').value;saveInputs({portMode:'portMode',portCost:'portCost'});return run();

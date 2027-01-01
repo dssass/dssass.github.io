@@ -2,17 +2,15 @@
  * 價格行為／SMC 工作區：K 棒圖＋結構、OB、FVG、斐波那契、諧波、背離、量價與共振檢查表。
  * 只描述歷史資料的技術狀態，不構成買賣建議。
  */
-import {analyze,toBars,pivots,structure,aggregateBars,normalizeBars,CANDLE_NAMES,CANDLE_BIAS,VOLUME_NAMES,silverBullet,decide} from './pa.mjs?v=7.20';
-import {LESSONS} from './lessons.mjs?v=7.20';
+import {analyze,toBars,pivots,structure,aggregateBars,normalizeBars,CANDLE_NAMES,CANDLE_BIAS,VOLUME_NAMES,silverBullet,decide} from './pa.mjs?v=7.30';
+import {LESSONS} from './lessons.mjs?v=7.30';
 
 const C={up:'#0f9f88',down:'#e0445c',blue:'#2563eb',amber:'#c27c0e',purple:'#7c3aed',grid:'#e5eaf1',axis:'#64748b',text:'#1e293b',muted:'#64748b',bg:'#f3f5f9'};
 const TF_LABEL={'1d':'日線','4h':'4 小時','1h':'1 小時','15m':'15 分'};
 export const LAYERS=[['structure','結構 HH/HL'],['events','BOS / CHoCH'],['ob','訂單塊 OB'],['fvg','失衡 FVG'],['fib','斐波那契'],['harm','諧波'],['div','MACD 背離'],['candles','反轉 K 棒'],['sweep','流動性掃蕩']];
 let view=null;           // 目前畫面資料（給重畫與滑鼠提示用）
-let resizeBound=false,expanded=false,keyBound=false,lastPopupKey='',signal=null;
+let resizeBound=false,expanded=false,keyBound=false,signal=null;
 const HORIZON=10;
-const POPUP_PREF='alphaSimSignalPopup';
-const popupEnabled=()=>{try{return localStorage.getItem(POPUP_PREF)!=='off';}catch{return true;}};
 const EXPAND_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/></svg>';
 const COLLAPSE_ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2v4H2M10 2v4h4M6 14v-4H2M10 14v-4h4"/></svg>';
 
@@ -59,9 +57,6 @@ export async function renderSMC(ctx){
   mount.innerHTML=pageHTML(A,mtf,src,tz,hourlyErr,ctx);
   bind(mount,ctx);
   requestAnimationFrame(()=>draw());
-  const key=symbol+'|'+tf+'|'+(state.dataMode||'');
-  if((ctx.popup||key!==lastPopupKey)&&popupEnabled())openSignalModal(h);
-  lastPopupKey=key;
   if(!resizeBound){resizeBound=true;let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(document.getElementById('smc-canvas'))draw();},120);});}
 }
 
@@ -98,7 +93,6 @@ function pageHTML(A,mtf,src,tz,hourlyErr,ctx){
    ${metric('MACD 動能',Number.isFinite(hist)?(hist>=0?'多方動能':'空方動能'):'—',macdState)}
   </div>
   <div class="two-col">${checkHTML(ck.long,1,e)}${checkHTML(ck.short,-1,e)}</div>
-  ${ck.noTrade.length?`<div class="notrade card"><strong>不做單</strong><ul>${ck.noTrade.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div>`:''}
   ${riskHTML(ck,A,state,e)}
   <details class="card smc-more"><summary>詳細標註</summary>
   <div class="two-col">${zonesHTML(A,e)}${eventsHTML(A,e)}</div>
@@ -234,8 +228,7 @@ function bind(mount,ctx){
     else{view.offset=null;view.count=Number(state.smcCount)||150;draw();}
   }));
   mount.querySelector('[data-expand]')?.addEventListener('click',()=>setExpanded(!expanded));
-  if(!keyBound){keyBound=true;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(document.getElementById('signal-modal')){closeSignalModal();return;}if(expanded)setExpanded(false);});}
-  mount.querySelector('[data-signal-open]')?.addEventListener('click',()=>openSignalModal(ctx.h));
+  if(!keyBound){keyBound=true;document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(expanded)setExpanded(false);});}
   document.body.classList.toggle('smc-lock',expanded&&!!mount.querySelector('#smc-card'));
 }
 function setExpanded(on){
@@ -428,34 +421,19 @@ function draw(){
   for(let k=0;k<ticks;k++){const i=s+Math.round((count-1)*(k+0.5)/ticks);const d=bars[i]?.date||'';c.fillText(d.length>10?d.slice(5,16):d.slice(2,10),x(i),H-6);}
 }
 
-// ---------- 訊號摘要視窗 ----------
+// ---------- 目前判斷（V7.3 起直接放在頁面最上面，不再跳出視窗） ----------
 const ACTION={long:{label:'偏多',cls:'long'},short:{label:'偏空',cls:'short'},flat:{label:'空手',cls:'flat'}};
 const pct=v=>Number.isFinite(v)?(v*100).toFixed(0)+'%':'—';
 const fR=v=>Number.isFinite(v)?`${v>=0?'+':''}${v.toFixed(2)}R`:'—';
 function signalStripHTML(e){
   if(!signal)return '';
-  const a=ACTION[signal.decision.action];
-  return `<section class="card signal-strip ${a.cls}"><div><small>SMC 狀態 · 教學用</small><strong>${a.label}</strong></div><button type="button" class="small-btn" data-signal-open>開啟</button></section>`;
+  const d=signal.decision,a=ACTION[d.action],no=signal.ck.noTrade;
+  const why=d.action==='flat'?d.reasons:[`做多 ${d.long} 項、做空 ${d.short} 項成立`];
+  const warn=d.action==='flat'?[]:no; // 空手的原因裡已經包含不做單條件
+  return `<section class="card signal-strip ${a.cls}"><div class="sig-now"><small>${e(TF_LABEL[signal.tf])}判斷 · ${e(signal.date)}</small><strong>${a.label}</strong></div>
+   <div class="sig-why"><ul>${why.map(x=>`<li>${e(x)}</li>`).join('')}${warn.map(x=>`<li class="no">不做單：${e(x)}</li>`).join('')}</ul></div>
+   <div class="sig-side"><span class="vtag bad">教學用 · 未通過驗證</span><button type="button" class="small-btn" data-smc="toOverview">看圖表</button></div></section>`;
 }
-function openSignalModal(h){
-  if(!signal)return;closeSignalModal();
-  const e=h.escapeHTML,sig=signal,a=ACTION[sig.decision.action];
-  const box=document.createElement('div');
-  box.id='signal-modal';box.className='modal-backdrop';
-  box.innerHTML=`<div class="modal-card ${a.cls} modal-sm" role="dialog" aria-modal="true" aria-labelledby="sig-title">
-   <div class="modal-head"><div><small>${e(sig.symbol)} · ${TF_LABEL[sig.tf]} · ${e(sig.date)}</small><h2 id="sig-title">SMC 狀態</h2></div><button type="button" class="modal-x" data-close aria-label="關閉">×</button></div>
-   <div class="sig-main"><div class="sig-badge ${a.cls}">${a.label}</div><span class="vtag bad">教學用 · 未通過驗證</span></div>
-   <div class="modal-actions"><label class="sig-pref"><input type="checkbox" data-pref ${popupEnabled()?'':'checked'}> 不再自動跳出</label><span class="modal-btns"><button type="button" class="small-btn" data-goto-overview>看 LRC／HSO</button><button type="button" class="primary-btn" data-close>關閉</button></span></div>
-  </div>`;
-  document.body.appendChild(box);document.body.classList.add('modal-open');
-  box.addEventListener('click',ev=>{
-    if(ev.target.closest('[data-goto-overview]')){closeSignalModal();document.querySelector('[data-page="overview"]')?.click();return;}
-    if(ev.target===box||ev.target.closest('[data-close]'))closeSignalModal();
-  });
-  box.querySelector('[data-pref]').addEventListener('change',ev=>{try{localStorage.setItem(POPUP_PREF,ev.target.checked?'off':'on');}catch{}});
-  box.querySelector('.modal-x').focus({preventScroll:true});
-}
-export function closeSignalModal(){document.getElementById('signal-modal')?.remove();document.body.classList.remove('modal-open');}
 
 // ---------- V6.14：圖表標註搬到個股總覽（tvchart 疊加層） ----------
 /** 分析結果 A（analyze 的輸出）畫到 tvchart：under＝K 棒下方、over＝上方、pane＝MACD 副圖。 */
