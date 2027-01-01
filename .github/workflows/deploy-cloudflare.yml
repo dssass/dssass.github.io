@@ -1,21 +1,24 @@
 name: Deploy to Cloudflare Pages
 
 # 推到 main 就部署到現有的 Cloudflare Pages 專案 dssass-site（www.dssass.com）
+# 開 PR 時只試跑「每一項一頁」的產生，不部署
 on:
   push:
     branches: [main]
+  pull_request:
+    paths: ['CopyPasta/**', 'tainanfood.html', 'sitemap.xml', '.github/**']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: cloudflare-pages
+  group: ${{ github.event_name == 'pull_request' && format('pages-check-{0}', github.ref) || 'cloudflare-pages' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -30,7 +33,18 @@ jobs:
           test -s "$RUNNER_TEMP/public/index.html"
           test -s "$RUNNER_TEMP/public/_redirects"
 
+      # 拍過的分享預覽圖存起來，下次只拍有變的
+      - uses: actions/cache@v4
+        with:
+          path: ~/pages-cache
+          key: pages-img-${{ hashFiles('CopyPasta/**', 'tainanfood.html', '.github/pages/**') }}
+          restore-keys: pages-img-
+
+      - name: Build a page for every can and shop
+        run: node .github/pages/build.mjs "$RUNNER_TEMP/public" ~/pages-cache
+
       - name: Deploy
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

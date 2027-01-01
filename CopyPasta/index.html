@@ -116,6 +116,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
 .walk{position:relative;margin-top:-34px;padding:62px 16px calc(22px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;color:#fff3e4;
   background:#9c4f40 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath fill='%23b35f4d' d='M1 1h46v22H1z'/%3E%3Cpath fill='%23a85545' d='M1 25h22v22H1z'/%3E%3Cpath fill='%23ad5a49' d='M25 25h22v22H25z'/%3E%3C/svg%3E");box-shadow:inset 0 7px 0 #d8d2c4,inset 0 10px 0 #a39c8d,inset 0 34px 26px -10px rgba(40,10,5,.45)}
 .walk p{margin:0 auto;display:inline-block;padding:7px 14px;border-radius:6px;background:rgba(52,18,12,.78);font-weight:500}
+.walk a{color:#ffe3a0;text-underline-offset:3px}
 .scene{display:none}
 
 @media(min-width:620px){
@@ -192,7 +193,7 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
     </div>
   </main>
 </div>
-<footer class="walk"><p data-t="foot">內容皆為玩笑，貼之前先看一下對象。</p></footer>
+<footer class="walk"><p><span data-t="foot">內容皆為玩笑，貼之前先看一下對象。</span> <a href="/CopyPasta/list" data-t="list">全部清單</a></p></footer>
 
 <script src="texts.js?v=1"></script>
 <script>
@@ -200,10 +201,10 @@ h1{margin:0;font:900 clamp(40px,12.6vw,64px)/1 var(--sign);letter-spacing:.01em}
 const CANS = [...window.COPYPASTA].sort((a, b) => (b.hot || 0) - (a.hot || 0));  // 內容都在 texts.js
 const CATS = ['all', 'hot', 'eat', 'fight', 'love', 'work', 'money', 'junk'];
 const T = {
-  zh:{ title:'複製文販賣機｜選一罐，整串貼上去｜DSSASS', desc:'拍街景、北投早餐、我決定離開台灣了、42號混泥土。網路上大家在貼的複製文，選一罐，一鍵複製整串。', name:'複製文販賣機', lead:'選一罐，整串貼上去。', hot:'最近', src:'出處 ', out:'取物口', any:'隨便一罐', copy:'複製', share:'分享這罐', done:'已複製', foot:'內容皆為玩笑，貼之前先看一下對象。', close:'關閉', find:n => `在 ${n} 罐裡找，或打你看到的情況`, none:'沒有這一罐，換個字找找', prev:'上一櫃', next:'下一櫃', clear:'清除', from:'Dcard 複製文圖書館',
+  zh:{ title:'複製文販賣機｜選一罐，整串貼上去｜DSSASS', desc:'拍街景、北投早餐、我決定離開台灣了、42號混泥土。網路上大家在貼的複製文，選一罐，一鍵複製整串。', name:'複製文販賣機', lead:'選一罐，整串貼上去。', hot:'最近', src:'出處 ', out:'取物口', any:'隨便一罐', copy:'複製', share:'分享這罐', done:'已複製', foot:'內容皆為玩笑，貼之前先看一下對象。', list:'全部清單', close:'關閉', find:n => `在 ${n} 罐裡找，或打你看到的情況`, none:'沒有這一罐，換個字找找', prev:'上一櫃', next:'下一櫃', clear:'清除', from:'Dcard 複製文圖書館',
     cats:{all:'全部', hot:'最近', eat:'吃的', fight:'吵架', love:'感情', work:'上班上課', money:'投資', junk:'幹話'},
     ok:'複製好了，去貼吧。', fail:'這個瀏覽器不讓網頁複製，文字已經幫你選好，長按再點「拷貝」。', linked:'連結複製好了。' },
-  en:{ title:'Copypasta Vending Machine | dssass.com', desc:'Ready-made Taiwanese joke replies for whatever you just saw online. Pick a can, copy, paste.', name:'Copypasta Machine', lead:'Taiwanese copypasta. Pick a can, paste it.', hot:'New', src:'From ', out:'Collect here', any:'Surprise me', copy:'Copy', share:'Share this can', done:'Copied', foot:'All jokes. Check who you\'re replying to before you paste.', close:'Close', find:n => `Search ${n} cans`, none:'No such can. Try another word.', prev:'Previous shelf', next:'Next shelf', clear:'Clear', from:'Dcard copypasta library',
+  en:{ title:'Copypasta Vending Machine | dssass.com', desc:'Ready-made Taiwanese joke replies for whatever you just saw online. Pick a can, copy, paste.', name:'Copypasta Machine', lead:'Taiwanese copypasta. Pick a can, paste it.', hot:'New', src:'From ', out:'Collect here', any:'Surprise me', copy:'Copy', share:'Share this can', done:'Copied', foot:'All jokes. Check who you\'re replying to before you paste.', list:'Full list', close:'Close', find:n => `Search ${n} cans`, none:'No such can. Try another word.', prev:'Previous shelf', next:'Next shelf', clear:'Clear', from:'Dcard copypasta library',
     cats:{all:'All', hot:'New', eat:'Food', fight:'Fights', love:'Love', work:'Work & school', money:'Money', junk:'Nonsense'},
     ok:'Copied. Go and paste it.', fail:'This browser blocks copying. The text is selected, so press and hold it, then tap Copy.', linked:'Link copied.' }
 };
@@ -212,6 +213,7 @@ const wide = matchMedia('(min-width:940px)'), calm = matchMedia('(prefers-reduce
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---- 畫飲料 ---- */
+/* 上線時 .github/pages/cans.mjs 會拿這一段去畫每一罐自己的網頁，到「狀態」那行為止；開頭和結尾的註解請保留 */
 const BODY = {
   can :{ d:'M14 56c0-5 5-6 7-10h38c2 4 7 5 7 10v72c0 4-4 5-6 9H20c-2-4-6-5-6-9z', x:14, w:52, y:46, h:91, fs:32, ty:92,
          cap:'<path d="M21 46h38l-1.500-4h-35z" fill="#dfe6e8"/><path d="M20 137h40l-2 2.500H22z" fill="#8d999d"/><ellipse cx="40" cy="42.500" rx="17" ry="2.600" fill="#f7fafb"/>' },
@@ -385,7 +387,7 @@ async function copy(){
   $('msg').textContent = T[lang][ok ? 'ok' : 'fail'];
 }
 async function share(){
-  const k = cur, url = `https://www.dssass.com/CopyPasta/?lang=${lang}#${k.id}`, name = title(k);
+  const k = cur, url = `https://www.dssass.com/CopyPasta/${k.id}`, name = title(k);
   if (navigator.share && matchMedia('(pointer:coarse)').matches) {
     try { await navigator.share({title:name, text:name, url}); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
