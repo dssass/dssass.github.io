@@ -3746,13 +3746,15 @@ function cleanStop(s) {
   return out;
 }
 
+// 一趟最多幾天、一天最多幾站。讀取行程時超過的會被丟掉，所以加的時候就要先擋
+const MAX_DAYS = 31, MAX_STOPS = 30;
 function cleanDays(days) {
   if (!Array.isArray(days)) return null;
-  return days.slice(0, 14).map(d => ({
+  return days.slice(0, MAX_DAYS).map(d => ({
     title: String((d && d.title) || '自由行程').slice(0, 60),
     tip: String((d && d.tip) || '').slice(0, 300),
     start: isTime(d && d.start) ? d.start : '09:00',
-    stops: (Array.isArray(d && d.stops) ? d.stops : []).slice(0, 30).map(cleanStop).filter(Boolean)
+    stops: (Array.isArray(d && d.stops) ? d.stops : []).slice(0, MAX_STOPS).map(cleanStop).filter(Boolean)
   }));
 }
 
@@ -3897,7 +3899,7 @@ function receiveTrip(obj) {
   if (JSON.stringify(theirs) === JSON.stringify(mine)) { clearHash(); toast('這份行程已經在你這裡了'); return; }
   if (!mine.some(d => d.stops.length) || isUntouchedExample()) { useShared(obj, '已載入朋友分享的行程'); return; }
   sharedObj = obj;
-  const a = tripPeek(theirs), b = tripPeek(mine), canAdd = mine.length + theirs.length <= 14;
+  const a = tripPeek(theirs), b = tripPeek(mine), canAdd = mine.length + theirs.length <= MAX_DAYS;
   openModal(`
     <div class="mhead">
       <div><small>朋友分享的行程</small><h2 id="mTitle">你已經有自己的行程了</h2></div>
@@ -5191,11 +5193,15 @@ function undoTrip() {
   } };
 }
 
+const daysFull = () => state.days.length >= MAX_DAYS && !toast(`一趟最多排 ${MAX_DAYS} 天，要先刪掉一天才能再加`);
+const stopsFull = i => state.days[i].stops.length >= MAX_STOPS && !toast(`D${i + 1} 已經有 ${MAX_STOPS} 站，請加到別天`);
+
 function applyPreset(r) {
   const undo = state.days.length ? undoTrip() : null;
   const day = routeToDay(r);
-  const d = cur();
-  if (!ui.overview && d && !d.stops.length) state.days[state.active] = day;
+  const d = cur(), fill = !ui.overview && d && !d.stops.length;
+  if (!fill && daysFull()) return;
+  if (fill) state.days[state.active] = day;
   else { state.days.push(day); state.active = state.days.length - 1; }
   ui.overview = false;
   save();
@@ -5251,6 +5257,7 @@ function handleAct(b) {
     case 'overview': ui.overview = true; render(); return;
     case 'day': goDay(i); return;
     case 'newday':
+      if (daysFull()) return;
       state.days.push({ title: '自由行程', tip: '', start: '09:00', stops: [] });
       state.active = state.days.length - 1;
       ui.overview = false;
@@ -5384,6 +5391,7 @@ sheetBody.addEventListener('submit', async e => {
   const day = cur();
   if (found.length && (found[0].rank === 0 || found.length === 1)) { addBuiltin(found[0].id); return; }
 
+  if (stopsFull(state.active)) return;
   // 找不到庫裡的，直接建一個全球自定義點
   const stop = { name: v, note: '', time: '', q: v, dur: 120 };
   day.stops.push(stop);
@@ -5422,6 +5430,7 @@ function addBuiltin(id) {
   const day = cur();
   if (!day) return;
   if (day.stops.some(s => s.pid === id)) { toast('這個景點已經在這天了'); return; }
+  if (stopsFull(state.active)) return;
   day.stops.push(placeToStop(id));
   save(); render({ keepScroll: true });
   toast(`已加入 · ${PLACES[id].title || PLACES[id].name}`);
@@ -5584,6 +5593,7 @@ function addGooglePlace(name, addr, ll, fit) {
     toast(`這個地點已經在 D${di + 1} 了`);
     return;
   }
+  if (stopsFull(di)) return;
   const stop = pid ? placeToStop(pid) : {
     name, note: addr, time: '', q: addr ? `${name}, ${addr}` : name, dur: 120, lat: ll[0], lng: ll[1]
   };
@@ -5882,11 +5892,12 @@ function moveStop(from, i, to) {
   if (!s) return;
   let made = false;
   if (to === 'new') {
+    if (daysFull()) return;
     state.days.push({ title: '自由行程', tip: '', start: '09:00', stops: [] });
     to = state.days.length - 1;
     made = true;
   }
-  if (to === from || !state.days[to]) return;
+  if (to === from || !state.days[to] || stopsFull(to)) return;
   src.stops.splice(i, 1);
   state.days[to].stops.push(s);
   save();
@@ -6033,7 +6044,7 @@ mpanel.addEventListener('click', e => {
   clearHash();
   if (how !== 'add') return;
   const add = cleanDays(obj.days), at = state.days.length;
-  if (at + add.length > 14) { toast('加起來超過 14 天，放不下'); return; }
+  if (at + add.length > MAX_DAYS) { toast(`加起來超過 ${MAX_DAYS} 天，放不下`); return; }
   state.days = state.days.concat(add);
   state.cc = cleanCC(state.cc.concat(obj.cc || []));
   state.cities = cleanCities(state.cities.concat(obj.cities || []));
@@ -6277,6 +6288,7 @@ function addPlace(id) {
   }
   const d = cur();
   if (d.stops.some(s => s.pid === id)) { toast(`已經在 D${state.active + 1} 裡了`, true); return; }
+  if (stopsFull(state.active)) return;
   d.stops.push(placeToStop(id));
   ui.overview = false;
   save();
@@ -6761,7 +6773,7 @@ function itemToStop(it) {
   const name = String(it.name).slice(0, 120), addr = String(it.addr || '').slice(0, 300);
   return { name, note: String(it.desc || addr).slice(0, 400), time: '', q: addr ? `${name}, ${addr}` : name, dur: 120, lat: it.ll[0], lng: it.ll[1] };
 }
-function daysFromPicks(tight) {       // tight：天數快超過 14 天上限時，改成每天固定排 4 站
+function daysFromPicks(tight) {       // tight：天數快超過上限時，改成每天固定排 4 站
   const days = [];
   wz.cities.forEach(cid => {
     const c = CITIES[cid], flag = COUNTRIES[c.cc].flag;
@@ -6793,10 +6805,10 @@ function finishWizard(withPlaces) {
   if (withPlaces && wz.sel.size) {
     const keep = isUntouchedExample() ? [] : state.days.filter(d => d.stops.length);     // 已經排好的行程保留，新的接在後面；沒動過的範例就換掉
     let days = daysFromPicks();
-    if (keep.length + days.length > 14) days = daysFromPicks(true);
-    lost = countStops(days.slice(Math.max(0, 14 - keep.length)));
-    if (lost && days[0]) days[0].tip = `一趟最多排 14 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
-    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, 14);
+    if (keep.length + days.length > MAX_DAYS) days = daysFromPicks(true);
+    lost = countStops(days.slice(Math.max(0, MAX_DAYS - keep.length)));
+    if (lost && days[0]) days[0].tip = `一趟最多排 ${MAX_DAYS} 天，有 ${lost} 個地點沒排進來，可以到「探索」再加。${days[0].tip}`;
+    state.days = keep.concat(dodgeNew(days, keep.length)).slice(0, MAX_DAYS);
     added = state.days.length - keep.length;
     state.active = Math.min(keep.length, state.days.length - 1);
     ui.overview = false;
@@ -6805,6 +6817,7 @@ function finishWizard(withPlaces) {
   closePicker();
   render();
   if (added) toast(`已建立 ${added} 天行程，可以拖曳調整順序`, false, undo);
+  else if (lost) daysFull();
   if (added) tipsAfterNewTrip();
   else if (state.cc.length && !state.days.some(d => d.stops.length)) toast('可以一鍵自動排出草稿，或到「探索」挑景點');
 }
