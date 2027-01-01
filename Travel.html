@@ -452,6 +452,7 @@ a { color: inherit; }
 .shut { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin: 8px 0 0; color: var(--alert); font-size: .82rem; font-weight: 800; line-height: 1.45; }
 .shut .ic { flex: 0 0 auto; width: 17px; height: 17px; margin: 0; color: var(--alert); }
 .shut span { flex: 0 1 auto; min-width: 0; }
+.shut[hidden] { display: none; }
 .shut.easier { margin: 12px 0 -2px; color: var(--ink-2); }
 .shut.easier .ic { color: var(--teal-ink); }
 .shut button { position: relative; border: 0; padding: 4px 2px; background: none; color: var(--teal-ink); font-size: .82rem; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
@@ -3668,6 +3669,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const pad = n => String(n).padStart(2, '0');
 const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : 540; };
 const fmtT = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+// 排到半夜以後要看得出是隔天，不能只寫 01:20
+const fmtDayT = m => { const k = Math.floor(Math.round(m) / 1440); return (k < 1 ? '' : k === 1 ? '隔天 ' : `第 ${k + 1} 天 `) + fmtT(m); };
 const isTime = t => {
   const m = /^(\d{1,2}):(\d{2})$/.exec(t || '');
   if (!m) return false;
@@ -3976,12 +3979,19 @@ function dayLegs(d) {
 function schedule(d, legs) {
   let t = toMin(d.start);
   return d.stops.map((s, i) => {
-    let fixed = false;
-    if (s.time) { t = toMin(s.time); fixed = true; }
+    let fixed = false, late = 0;
+    if (s.time) {
+      const day = Math.floor(t / 1440) * 1440, far = i > 0 && legs[i - 1] && legs[i - 1].dist > 1e6;
+      let at = day + toMin(s.time);
+      // 晚上的行程接凌晨的時間，或中間要搭飛機，才當成隔天；其他就是前面排太滿，來不及
+      if (i && at < t && (far || (t - day >= 1080 && at - day < 360))) at += 1440;
+      if (i && t - at >= 10 && !(legs[i - 1] && legs[i - 1].dist > 2e5)) late = t;    // 跨城市的交通時間估得粗，不提醒
+      t = at; fixed = true;
+    }
     const at = t;
     t += s.dur;
     if (i < d.stops.length - 1) t += legs[i] ? Math.round(legs[i].dur / 60) : 20;
-    return { t: at, fixed };
+    return { t: at, fixed, late };
   });
 }
 const dayEnd = (d, sch) => d.stops.length ? sch[sch.length - 1].t + d.stops[d.stops.length - 1].dur : toMin(d.start);
@@ -5043,6 +5053,20 @@ function dodgeClosed(days, at = 0) {
   }
   return out;
 }
+// 這一站自己定的時間，比前面排完、走到這裡的時間還早
+const lateText = x => x.late ? `前面排完，約 ${fmtDayT(x.late)} 才到得了這裡` : '';
+const lateHTML = x => x.late ? `${ICO.warn}<span>${lateText(x)}</span>` : '';
+// 一天排過半夜：從哪一站開始拆到下一天。最後一站的時間是自己定的，就當成本來就想待到那麼晚
+function overCut(d, sch) {
+  const n = d.stops.length;
+  if (n < 2 || sch[n - 1].fixed || dayEnd(d, sch) <= 1440) return 0;
+  const k = d.stops.findIndex((s, i) => i && sch[i].t + s.dur > 1320);
+  return k > 0 ? k : n - 1;
+}
+function overHTML(d, sch) {
+  const k = overCut(d, sch);
+  return k ? `${ICO.clock}<span>照這樣排會到${fmtDayT(dayEnd(d, sch))} 才結束</span><button type="button" data-act="splitday">第 ${k + 1} 站起拆到下一天</button>` : '';
+}
 const closedTotal = days => days.reduce((n, d, i) => n + shutIn(d, i), 0);
 // 自動排出來的行程：對調後說明文字留在第一天
 function dodgeNew(days, at = 0) {
@@ -5067,11 +5091,12 @@ function stopHTML(s, i, sch) {
     <div class="scard" data-act="focus" data-i="${i}">
       <div class="thumb"${s.pid ? ` data-img="${esc(s.pid)}"` : ''} style="--tc:${placeColor(p)}">${imgTag(s.pid)}${p ? iconFromTag(p.tag) : ICO.pin}<span class="tnum">${i + 1}</span></div>
       <div class="sinfo">
-        <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtT(x.t)}</span></div>
+        <div class="srow"><h4>${esc(s.name)}</h4><span class="stime${x.fixed ? '' : ' est'}" data-i="${i}">${x.fixed ? '' : '≈ '}${fmtDayT(x.t)}</span></div>
         <div class="pills">
           <span class="pill">${fmtDur(s.dur)}</span>
           <a class="pill nav" href="${esc(mapsUrl(null, [s]))}" target="_blank" rel="noopener">導航到這裡</a>
         </div>
+        <p class="shut" data-late="${i}"${x.late ? '' : ' hidden'}>${lateHTML(x)}</p>
         ${shut ? `<p class="shut">${ICO.warn}<span>${shut}</span>${state.days.length > 1 ? `<button type="button" data-act="movestop" data-i="${i}">移到別天</button>` : ''}</p>` : ''}
         ${s.note ? `<p class="snote">${esc(s.note)}</p>` : ''}
       </div>
@@ -5098,7 +5123,7 @@ function dayHTML() {
       <input type="date" id="dayDate" value="${dt ? shiftDate(state.start, i) : ''}" aria-label="第 ${i + 1} 天的日期"></label>
     <div class="dhead-chips">
       <span class="chip-o drive">${ICO.car}自駕/交通</span>
-      <label class="chip-o" title="這天出發時間"><input type="time" id="dayStart" value="${esc(d.start)}" aria-label="出發時間"><span class="num" id="dayEnd">–${fmtT(dayEnd(d, sch))}</span></label>
+      <label class="chip-o" title="這天出發時間"><input type="time" id="dayStart" value="${esc(d.start)}" aria-label="出發時間"><span class="num" id="dayEnd">–${fmtDayT(dayEnd(d, sch))}</span></label>
       ${n ? `<a class="chip-o teal" href="${esc(segs[0].url)}" target="_blank" rel="noopener">Google 路線</a>` : ''}
     </div>
   </div>
@@ -5111,6 +5136,8 @@ function dayHTML() {
     ).join('')}<small>跨距過長或跨國時，Google Maps 可能無法產生完整路線，建議分段開啟或改搭跨國航班。</small></div>`;
   }
 
+  const over = overHTML(d, sch);
+  h += `<p class="shut easier" id="dayOver"${over ? '' : ' hidden'}>${over}</p>`;
   const easier = smoothHint(d);
   if (easier) {
     h += `<p class="shut easier">${ICO.car}<span>這天的順序有點繞，換個順序約少走 ${fmtKm(easier.saved * 1000)}</span><button type="button" data-act="smooth">排順路</button></p>`;
@@ -5151,12 +5178,15 @@ function updateTimes() {
   $$('.stime', sheetBody).forEach(el => {
     const x = sch[+el.dataset.i];
     if (!x) return;
-    el.textContent = (x.fixed ? '' : '≈ ') + fmtT(x.t);
+    el.textContent = (x.fixed ? '' : '≈ ') + fmtDayT(x.t);
     el.classList.toggle('est', !x.fixed);
   });
+  $$('[data-late]', sheetBody).forEach(el => { const x = sch[+el.dataset.late]; if (x) { el.innerHTML = lateHTML(x); el.hidden = !x.late; } });
+  const over = $('#dayOver');
+  if (over) { over.innerHTML = overHTML(d, sch); over.hidden = !over.innerHTML; }
   $$('[data-leg]', sheetBody).forEach(el => { el.innerHTML = legText(legs[+el.dataset.leg]); });
   const end = $('#dayEnd');
-  if (end) end.textContent = '–' + fmtT(dayEnd(d, sch));
+  if (end) end.textContent = '–' + fmtDayT(dayEnd(d, sch));
 }
 
 function render(opts = {}) {
@@ -5335,6 +5365,15 @@ function handleAct(b) {
       d.stops = s.stops;
       save(); render({ keepScroll: true });
       toast(`D${state.active + 1} 已排成順路，約少走 ${fmtKm(s.saved * 1000)}`, false, undo);
+      return;
+    }
+    case 'splitday': {
+      const d = cur(), k = overCut(d, schedule(d, dayLegs(d)));
+      if (!k || daysFull()) return;
+      const undo = undoTrip(), n = state.active;
+      state.days.splice(n + 1, 0, { title: `${d.title.slice(0, 56)}（續）`, tip: '', start: '09:00', stops: d.stops.splice(k) });
+      save(); render({ keepScroll: true });
+      toast(`後面 ${state.days[n + 1].stops.length} 站移到新的 D${n + 2}${n + 2 < state.days.length ? '，之後的天數往後一天' : ''}`, false, undo);
       return;
     }
     case 'share': share(); return;
@@ -6434,7 +6473,7 @@ function tripText() {
   return tripName() + '\n\n' + state.days.map((d, i) => {
     const dt = dateOf(i), sch = schedule(d, dayLegs(d));
     return `D${i + 1}${dt ? ' ' + dt.short : ''} ${d.title}\n` + (d.stops.length
-      ? d.stops.map((s, k) => `${fmtT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
+      ? d.stops.map((s, k) => `${fmtDayT(sch[k].t)} ${s.name}${s.note ? `（${s.note.replace(/\s+/g, ' ')}）` : ''}`).join('\n')
       : '還沒排景點');
   }).join('\n\n');
 }
