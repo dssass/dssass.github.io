@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0f12">
   <meta name="description" content="Alpha-Sim 免費股票量化分析工作台：個股圖表、SMC、籌碼判讀、比較、投資組合、估值與情境模擬。無 AI，無付費 API。">
-  <title>Alpha-Sim 7.0｜股票量化分析工作台</title>
+  <title>Alpha-Sim 7.1｜股票量化分析工作台</title>
 <link rel="canonical" href="https://www.dssass.com/stock/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSSASS">
@@ -14,13 +14,13 @@
 <meta property="og:image" content="https://www.dssass.com/og-image.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./style.css?v=7.00">
-  <link rel="stylesheet" href="./desk.css?v=7.00">
+  <link rel="stylesheet" href="./style.css?v=7.10">
+  <link rel="stylesheet" href="./desk.css?v=7.10">
 </head>
 <body data-page="overview">
 <div class="layout">
   <header class="appbar">
-    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V7.0</small></div></div>
+    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V7.1</small></div></div>
     <nav id="sideNav" class="topnav" aria-label="功能分頁">
       <button data-page="overview" class="navbtn active"><span>◈</span> 個股總覽</button>
       <button data-page="smc" class="navbtn"><span><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 2v14M13 2v14"/><rect x="3" y="5" width="4" height="7" rx="1" fill="currentColor"/><rect x="11" y="7" width="4" height="5" rx="1"/></svg></span> 價格行為／SMC</button>
@@ -42,29 +42,46 @@
         <div class="field grow symbol-field" id="symbolField">
           <label for="symbol">股票／加密貨幣代碼</label>
           <div class="symbol-entry">
+            <svg class="sym-ico" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M12 12l3.5 3.5"/></svg>
             <input id="symbol" value="2330.TW" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tickerResults" placeholder="搜尋中文名稱或代碼，如 環球晶／6488／AAPL／比特幣">
+            <span class="sym-name" id="symName"></span>
             <button type="button" id="tickerToggle" class="ticker-toggle" aria-label="開啟常見標的清單" aria-expanded="false">常見標的 <span aria-hidden="true">▾</span></button>
           </div>
           <div class="ticker-picker" id="tickerPicker" hidden>
             <div class="ticker-picker-head"><strong>挑選分析標的</strong><span>可搜尋名稱或代碼</span><button type="button" id="tickerClose" class="picker-close" aria-label="關閉常見標的清單">✕</button></div>
             <div class="ticker-categories" id="tickerCategories" aria-label="標的分類"></div>
             <div id="tickerResults" class="ticker-results" role="listbox" aria-label="可選擇的標的"></div>
-            <div class="ticker-picker-foot">點一下標的即可分析。也可直接輸入其他代碼，按 Enter 或「開始分析」。★ 收藏僅儲存在本機瀏覽器。</div>
+            <div class="ticker-picker-foot">清單裡沒有的，直接輸入代碼再按 Enter。收藏只存在這個瀏覽器。</div>
           </div>
         </div>
+        <div class="ov-bar" id="ovBar"></div>
+        <div class="more" id="more">
+          <button type="button" class="tv-icon more-btn" id="moreBtn" title="更多設定" aria-label="更多設定" aria-expanded="false" aria-controls="morePop"><svg viewBox="0 0 18 18" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="9" r="1.5"/><circle cx="9" cy="9" r="1.5"/><circle cx="14.5" cy="9" r="1.5"/></svg></button>
+          <div class="more-pop" id="morePop">
+            <button type="button" class="tv-menu-done" id="moreDone">完成</button>
         <div class="field f-period"><label for="period">歷史期間</label><select id="period"><option value="1y">近 1 年</option><option value="2y" selected>近 2 年</option><option value="5y">近 5 年</option><option value="10y">近 10 年</option></select></div>
         <div class="field"><label for="riskFree">無風險利率（%）</label><input id="riskFree" type="number" min="0" max="20" step="0.5" value="2"></div>
         <div class="field"><label for="dataMode">資料模式</label><select id="dataMode"><option value="live">公開行情</option><option value="demo">示範數據</option></select></div>
+            <div class="more-ov">
+              <label class="more-ck"><input type="checkbox" id="tfAuto"><span>週期自動<small>股票看日線，加密貨幣看 4 小時</small></span></label>
+              <label class="more-ck"><input type="checkbox" data-layck="draw"><span>畫線工具</span></label>
+              <label class="more-ck"><input type="checkbox" data-layck="panel"><span>右側欄</span></label>
+              <label class="more-ck"><input type="checkbox" data-layck="dock"><span>下單時顯示部位、委託、成交</span></label>
+              <button type="button" class="more-row" data-more="shot">下載圖表圖片</button>
+              <div class="more-csv"><select id="csvTf" aria-label="匯出的 K 棒週期"><option value="1d">日線</option><option value="4h">4 小時</option><option value="1h">1 小時</option><option value="15m">15 分</option><option value="5m">5 分</option></select><button type="button" class="more-row" data-more="csv">匯出 CSV</button></div>
+            </div>
+          </div>
+        </div>
         <button class="primary-btn" id="analyzeBtn">開始分析 →</button>
       </section>
       
       <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
       <div id="workspace" class="workspace"></div>
-      <footer>Alpha-Sim 7.0 · 非投資建議 · 資料非即時</footer>
+      <footer>Alpha-Sim 7.1 · 非投資建議 · 資料非即時</footer>
     </main>
   </div>
 </div>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
-<script type="module" src="./app.js?v=7.00"></script>
+<script type="module" src="./app.js?v=7.10"></script>
 </body>
 </html>

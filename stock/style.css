@@ -429,11 +429,6 @@ body[data-page="overview"] footer{margin-top:12px}
 .tv-actions{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .tv-actions .primary-btn{height:36px;flex:1}
 .tv-actions .small-btn{height:36px}
-.tv-full{position:fixed;inset:0;z-index:1000;border-radius:0;border:0}
-.tv-full .tv-body{flex:1}
-.tv-full .tv-chart{height:calc(100vh - 47px);height:calc(100dvh - 47px)}
-.tv-full .tv-side{max-height:calc(100dvh - 47px)}
-body.tv-lock{overflow:hidden}
 @media(max-width:1100px){.tv-body{grid-template-columns:minmax(0,1fr) 250px}}
 @media(max-width:900px){
  .tv-body{grid-template-columns:minmax(0,1fr)}
@@ -441,8 +436,6 @@ body.tv-lock{overflow:hidden}
  .tv-quote,.tv-sec{border-bottom:0;border-right:1px solid var(--line)}
  .tv-sec:last-of-type{grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
  .tv-actions{grid-column:1/-1;border-top:1px solid var(--line)}
- .tv-full .tv-side{display:none}
- .tv-full .tv-chart{height:calc(100dvh - 90px)}
 }
 @media(max-width:770px){
  .tv-chart{height:min(70vh,520px);height:min(70dvh,520px)}

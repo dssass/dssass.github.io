@@ -6,8 +6,8 @@
  *  4. perCoinPeriod 分幣種 × 分時期期望值
  *  5. smcSeries／simSMC／riskBuckets SMC 停損與出場規則診斷（獨立變體，不取代原規則）
  */
-import {analyze,confluenceAt,decide} from './pa.mjs?v=7.00';
-import {atr as pineAtr} from './strategies.mjs?v=7.00';
+import {analyze,confluenceAt,decide} from './pa.mjs?v=7.10';
+import {atr as pineAtr} from './strategies.mjs?v=7.10';
 
 const mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
 const r3=v=>v==null||!Number.isFinite(v)?null:Math.round(v*1000)/1000;

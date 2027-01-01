@@ -4,8 +4,8 @@
  *  - bootstrapCI：逐筆 R 重抽樣的期望值 95% 信賴區間
  *  - randomBaseline：同方向、同持有長度、同風險倍數（以 ATR 計）、同一段期間的隨機進場對照組
  */
-import {analyze,confluenceAt,decide} from './pa.mjs?v=7.00';
-import {atr as pineAtr,rStats} from './strategies.mjs?v=7.00';
+import {analyze,confluenceAt,decide} from './pa.mjs?v=7.10';
+import {atr as pineAtr,rStats} from './strategies.mjs?v=7.10';
 
 /**
  * SMC 共振交易規則（2026/10/14 訂定）：

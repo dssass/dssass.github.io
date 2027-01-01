@@ -1,6 +1,6 @@
 /** 策略驗證報告頁＋各頁共用的「驗證等級」標籤。資料來自 validation-data.mjs（2026-10-14 計算）。 */
-import {VALIDATION as V} from './validation-data.mjs?v=7.00';
-import {robustHTML,bindRobust,ROBUST as RB} from './robust-view.mjs?v=7.00';
+import {VALIDATION as V} from './validation-data.mjs?v=7.10';
+import {robustHTML,bindRobust,ROBUST as RB} from './robust-view.mjs?v=7.10';
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=v=>v==null?'—':`${v>=0?'+':''}${v.toFixed(2)}R`;
