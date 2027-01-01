@@ -7,7 +7,7 @@
  *  - 流程表（月 K、週 K 範圍規則 → 流動性 → 掃流動性 → 圖表週期 → 下一步；周大侠策略筆記）
  * 只用已收盤的 K（confirmed 根），不構成投資建議。
  */
-import {BUY,SELL,px} from './chan.mjs?v=7.30';
+import {BUY,SELL,px} from './chan.mjs?v=7.40';
 export const SMC_X={obSearch:5,keepOb:4,keepBb:2,fvgMin:0.25,keepFvg:4,keepIfvg:2,idmLen:3,oteA:0.618,oteB:0.705,pdGap:22,pdWidth:6,nwOffset:8,invRecent:20};
 const nn=v=>v!==null&&v!==undefined&&Number.isFinite(v);
 

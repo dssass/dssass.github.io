@@ -2,8 +2,8 @@
  * 價格行為／SMC 工作區：K 棒圖＋結構、OB、FVG、斐波那契、諧波、背離、量價與共振檢查表。
  * 只描述歷史資料的技術狀態，不構成買賣建議。
  */
-import {analyze,toBars,pivots,structure,aggregateBars,normalizeBars,CANDLE_NAMES,CANDLE_BIAS,VOLUME_NAMES,silverBullet,decide} from './pa.mjs?v=7.30';
-import {LESSONS} from './lessons.mjs?v=7.30';
+import {analyze,toBars,pivots,structure,aggregateBars,normalizeBars,CANDLE_NAMES,CANDLE_BIAS,VOLUME_NAMES,silverBullet,decide} from './pa.mjs?v=7.40';
+import {LESSONS} from './lessons.mjs?v=7.40';
 
 const C={up:'#0f9f88',down:'#e0445c',blue:'#2563eb',amber:'#c27c0e',purple:'#7c3aed',grid:'#e5eaf1',axis:'#64748b',text:'#1e293b',muted:'#64748b',bg:'#f3f5f9'};
 const TF_LABEL={'1d':'日線','4h':'4 小時','1h':'1 小時','15m':'15 分'};

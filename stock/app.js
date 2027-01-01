@@ -1,19 +1,19 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.30';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.30';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.30';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.30';
-import {summarize,randomBaseline} from './validation.mjs?v=7.30';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.30';
-import {renderSMC,paOverlays} from './smc.mjs?v=7.30';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.30';
-import {renderFlow} from './flow.mjs?v=7.30';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.30';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.30';
-import {chanOverlays} from './chandraw.mjs?v=7.30';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.30';
-import {createDrawer} from './draw.mjs?v=7.30';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.40';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.40';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.40';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.40';
+import {summarize,randomBaseline} from './validation.mjs?v=7.40';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.40';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.40';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.40';
+import {renderFlow} from './flow.mjs?v=7.40';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.40';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.40';
+import {chanOverlays} from './chandraw.mjs?v=7.40';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.40';
+import {createDrawer} from './draw.mjs?v=7.40';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -612,8 +612,14 @@ function setPage(name){
  if(name==='backtest'||name==='validate')name='overview'; // 策略回測／策略驗證暫時下架
  if(!titles[name])return;state.page=name;stopDesk();document.body.dataset.page=name;if(name!=='overview'){if(ovFull)ovSetFull(false);closeMore();$('ovBar').innerHTML='';}
  document.querySelectorAll('.navbtn').forEach(el=>{const active=el.dataset.page===name;el.classList.toggle('active',active);el.setAttribute('aria-current',active?'page':'false');});
+ $('navNow').textContent=titles[name][0];closeNav();
  $('pageTitle').textContent=titles[name][0];$('pageDesc').textContent=titles[name][1];charts=[];run();
 }
+// 手機：上面只留目前的分頁，按下去展開全部七個
+function closeNav(){const bar=document.querySelector('.appbar');if(!bar.classList.contains('nav-open'))return false;bar.classList.remove('nav-open');$('navBtn').setAttribute('aria-expanded','false');return true;}
+$('navBtn').addEventListener('click',()=>{if(closeNav())return;closeMore();hidePicker();document.querySelector('.appbar').classList.add('nav-open');$('navBtn').setAttribute('aria-expanded','true');});
+document.addEventListener('click',e=>{if(!e.target.closest?.('#navBtn,#sideNav'))closeNav();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&closeNav()){e.preventDefault();$('navBtn').focus();}},true);
 $('sideNav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)setPage(b.dataset.page);});
 $('analyzeBtn').addEventListener('click',()=>run(true));$('refreshBtn').addEventListener('click',()=>run(true));
 $('dataMode').addEventListener('change',()=>run());$('period').addEventListener('change',()=>run());$('riskFree').addEventListener('change',()=>run());

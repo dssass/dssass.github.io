@@ -278,3 +278,25 @@ body:is([data-page="compare"],[data-page="portfolio"]) .sym-name{font-size:13.5p
  .pick-row{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}.pick-row .small-btn{min-width:0;padding:12px 6px}
 }
 @media(min-width:1171px){.metric-grid:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== V7.4 分頁選單：電腦是一排文字，窄螢幕收成一顆按鈕，展開後七個一次看完 ===== */
+.nav-btn{display:none}
+.topnav .navbtn>svg,.topnav .navbtn small{display:none}.topnav .navbtn span{font-size:13px;display:inline;line-height:inherit}
+.quiet-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:900px){
+ body .appbar{height:52px;flex-wrap:nowrap;padding:0 10px;gap:10px}
+ .appbar .brand>div{display:none}
+ .appbar.nav-open{z-index:60}.appbar .top-actions{margin-left:auto}
+ .nav-btn{display:grid;gap:1px;border:0;background:none;color:var(--text);text-align:left;padding:5px 8px;margin-left:-4px;border-radius:8px;min-height:44px;align-content:center}
+ .nav-btn small{font-size:10.5px;color:var(--muted);letter-spacing:.2px}.nav-btn span{display:flex;align-items:center;gap:6px;font-size:15px;line-height:1.2}
+ .nav-btn svg{transition:transform .15s}.nav-open .nav-btn{background:#1b2126}.nav-open .nav-btn svg{transform:rotate(180deg)}
+ .quiet-btn span{display:none}.appbar .quiet-btn{width:38px;height:38px;padding:0;justify-content:center;border:0;background:none}
+ #sideNav.topnav{display:none!important;position:absolute;left:8px;right:8px;top:calc(100% + 6px);height:auto;flex:none;overflow:visible;z-index:70;background:#14191d;border:1px solid #2f373e;border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:6px}
+ .nav-open #sideNav.topnav{display:grid!important;gap:2px!important}
+ #sideNav .navbtn{width:100%;padding:9px 12px;border:0;border-radius:8px;gap:14px;min-height:52px;color:var(--text)}
+ #sideNav .navbtn>svg{display:block;flex:0 0 auto;color:var(--muted)}#sideNav .navbtn span{display:block;font-size:14.5px;font-weight:600;line-height:1.35;white-space:normal}
+ #sideNav .navbtn small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
+ #sideNav .navbtn.active{background:#262d33}#sideNav .navbtn.active>svg{color:var(--up)}
+}
+@media(prefers-reduced-motion:reduce){.nav-btn svg{transition:none}}
+@media(min-width:601px) and (max-width:900px){.nav-open #sideNav.topnav{grid-template-columns:1fr 1fr}}
