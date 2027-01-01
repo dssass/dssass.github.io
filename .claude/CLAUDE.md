@@ -34,6 +34,14 @@
 4. 不要改 `localStorage` 的鍵名和格式，不然使用者存過的資料和遊戲進度會不見。`AllDark/`、`StateQuiz/`、`CodeBreak/`、`Chopsticks/`、`BrainLab/` 是舊遊戲網址的轉址頁，不要刪。`TVFit/`、`FridgeLife/`、`DayCount/` 是併進 `LifeKit/` 的舊網址轉址頁，舊分享連結和工具裡的分享按鈕都靠它們，也不要刪。
 5. 照「上線前檢查」做完再推到 main。
 
+## 每罐複製文、每家台南店自己的網頁（上線時自動產生）
+
+- 部署時 `.github/pages/build.mjs` 會讀 `CopyPasta/texts.js` 和 `tainanfood.html` 裡的店家清單，產生 `/CopyPasta/<id>`、`/CopyPasta/list`、`/tainanfood/<代號>`、`/tainanfood/<分類>`、`/tainanfood/all`、每一頁的分享預覽圖，並把網址加進 `sitemap.xml`。這些檔案不在 repo 裡，不要手動建立，也不要手動寫進 `sitemap.xml`。
+- 加新的複製文或店家：照舊只改 `texts.js` 或 `tainanfood.html`，下次上線就會多出它的頁面。
+- 複製文的網址是 `id`，上線後不要改。店家的網址代號由 Google 地圖連結算出來；要換連結又想留住舊網址，就在那家店加 `id: '原本的代號'`。
+- 改版面：複製文在 `.github/pages/cans.mjs`，台南美食在 `food.mjs`，插圖在 `art.mjs`。罐子的畫法直接讀 `CopyPasta/index.html` 裡「畫飲料」到「狀態」那一段，那兩行註解要保留。
+- 在本機看成果：`CHROME_PATH=<Chrome 的路徑> node .github/pages/build.mjs <輸出資料夾>`，不需要安裝套件。開 PR 時 GitHub Actions 也會試跑一次（不部署）。資料寫錯會讓部署停下來，網站維持原樣，錯誤訊息會說是哪一項。
+
 ## 上線前檢查
 
 - 手機（390 寬）和桌機（1280 寬）都打開看過：沒有左右捲動、沒有程式錯誤，主要功能實際操作過一次。
