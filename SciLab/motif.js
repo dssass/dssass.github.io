@@ -24,7 +24,7 @@ const MOTIF={
 19:t=>{const a=t*.8;return d_(60,45,17)+`<path d="M46 40Q54 32 62 38T75 40M49 55Q58 48 70 54" fill="none" stroke="#37474f" stroke-width="3"/>`+`<ellipse cx="60" cy="45" rx="50" ry="22" fill="none" stroke="#fff" stroke-width="1.4" opacity=".6"/>`+d_(60+50*C_(a),45+22*S_(a),6,G_)},
 20:t=>{const p=t%4,ok=p>2,q=cl((ok?p-2:p)*2.2,0,1),k=ok?'var(--ok)':'var(--hot)';return`<circle cx="60" cy="45" r="32" fill="none" stroke="${k}" stroke-width="4"/><path d="${ok?'M44 46L56 58L78 32':'M47 32L73 58M73 32L47 58'}" pathLength="1" stroke-dasharray="${N(q*100)/100} 2" fill="none" stroke="${k}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`},
 21:t=>{const L=['D＝M/V','F＝ma','2H₂＋O₂→2H₂O','P＝IV','v＝fλ','ΔH＝MSΔT','B＝VD','pH＝7'],w=[118,98,232,98,98,180,110,112],T=w.reduce((a,b)=>a+b,0);return[0,1].map(r=>{let x=-((t*(r?14:20)+r*170)%T);return[...L,...L].map((s,i)=>{const X=x;x+=w[i%8];return X>430||x<-10?'':`<text x="${N(X)}" y="${34+r*40}" font-size="${r?21:25}" font-weight="700" fill="var(--${r?'mute':'ink'})" opacity="${r?.55:1}">${s}</text>`}).join('')}).join('')}};
-function motifs(){document.querySelectorAll('svg.mo').forEach((g,i)=>{const f=MOTIF[g.dataset.m];if(!f)return;const I={t:i*.9+1,on:!still,vis:false,host:g,draw(){g.innerHTML=f(I.t)}};I.draw();g._i=I;LIVE.add(I);IO.observe(g)})}
+function motifs(){document.querySelectorAll('svg.mo').forEach((g,i)=>{const f=MOTIF[g.dataset.m];if(!f)return;const I={t:i*.9+1,on:!calm,vis:false,host:g,draw(){g.innerHTML=f(I.t)}};I.draw();g._i=I;LIVE.add(I);IO.observe(g)})}
 /* 首頁：磁針陣列，磁鐵跟著游標 */
 function field(cv){
  const c=cv.getContext('2d');let W0,H0,P=[],mx,my,px=0,py=0,ma=-.35,user=0,first=true;
@@ -32,11 +32,13 @@ function field(cv){
   for(let y=g/2;y<H0+g;y+=g)for(let x=g/2;x<W0+g;x+=g){const X=x+r.left,Y=y+r.top;if(X>T.left-g*.7&&X<T.right+(m?99:0)&&Y>T.top+20&&Y<T.bottom-(m?26:14))continue;P.push([x,y,rnd(x*3+y)*6.28,0])}
   home(0);if(first){mx=px;my=py;first=false}};
  const home=t=>{const m=W0<700;px=m?W0*(.5+.26*S_(t*.5)):W0*(.72+.16*S_(t*.43));py=m?H0*.86+14*C_(t*.7):H0*(.5+.26*S_(t*.61))};
- const I={t:0,on:!still,vis:true,host:cv,draw(){if(!cv.isConnected||!W0)return;if(performance.now()-user>2600)home(I.t);mx+=(px-mx)*.12;my+=(py-my)*.12;ma=-.35+.5*S_(I.t*.35);
+ const I={t:0,on:!calm,vis:true,host:cv,draw(){if(!cv.isConnected||!W0)return;if(performance.now()-user>2600)home(I.t);mx+=(px-mx)*.12;my+=(py-my)*.12;ma=-.35+.5*S_(I.t*.35);
   c.clearRect(0,0,W0,H0);const L=W0<700?34:52,ux=C_(ma),uy=S_(ma),A=[mx+ux*L,my+uy*L],B0=[mx-ux*L,my-uy*L];
-  for(const p of P){const a=(p[0]-A[0]),b=(p[1]-A[1]),d=p[0]-B0[0],e=p[1]-B0[1],r1=Math.hypot(a,b)**3+400,r2=Math.hypot(d,e)**3+400,fx=a/r1-d/r2,fy=b/r1-e/r2,T=Math.atan2(fy,fx);let q=T-p[2];q=Math.atan2(S_(q),C_(q));if(still)p[2]=T;else{p[3]=(p[3]+q*.14)*.8;p[2]+=p[3]}
+  for(const p of P){const a=(p[0]-A[0]),b=(p[1]-A[1]),d=p[0]-B0[0],e=p[1]-B0[1],r1=Math.hypot(a,b)**3+400,r2=Math.hypot(d,e)**3+400,fx=a/r1-d/r2,fy=b/r1-e/r2,T=Math.atan2(fy,fx);let q=T-p[2];q=Math.atan2(S_(q),C_(q));if(calm)p[2]=T;else{p[3]=(p[3]+q*.14)*.8;p[2]+=p[3]}
    const s=cl(Math.pow(Math.hypot(fx,fy)*9e4,.4)*.3,.22,1),R0=W0<700?11:14,X=C_(p[2]),Y=S_(p[2]);
    c.globalAlpha=s;[[1,'#ff6a4d'],[-1,'#dfe9e5']].forEach(([k,f])=>{c.fillStyle=f;c.beginPath();c.moveTo(p[0]+X*R0*k,p[1]+Y*R0*k);c.lineTo(p[0]-Y*3.4,p[1]+X*3.4);c.lineTo(p[0]+Y*3.4,p[1]-X*3.4);c.fill()})}
   c.globalAlpha=1;c.save();c.translate(mx,my);c.rotate(ma);const h=W0<700?11:16;c.fillStyle='#0c211b';c.fillRect(-L-14,-h-6,2*L+28,2*h+12);c.fillStyle='#3f8fe0';c.fillRect(-L-8,-h,L+8,2*h);c.fillStyle='#e8482f';c.fillRect(0,-h,L+8,2*h);c.fillStyle='#fff';c.font=`700 ${h*1.15}px "Noto Sans TC",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('S',-L+6,1);c.fillText('N',L-6,1);c.restore()}};
- cv.parentNode.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;user=performance.now();if(still){mx=px;my=py;I.draw()}});
+ /* 手指點一下或左右滑，磁鐵就跟過去；不讓它跑到標題和按鈕後面 */
+ const mv=e=>{const r=cv.getBoundingClientRect(),T=document.querySelector('.top').getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;if(W0<700)py=Math.max(py,Math.min(T.bottom-r.top+6,H0-24));else if(W0-(T.right-r.left)>200)px=Math.max(px,T.right-r.left+70);user=performance.now();if(calm){mx=px;my=py;I.draw()}};
+ cv.parentNode.addEventListener('pointermove',mv);cv.parentNode.addEventListener('pointerdown',mv);
  new ResizeObserver(()=>{size();I.draw()}).observe(cv);if(document.fonts)document.fonts.ready.then(()=>{if(cv.isConnected)size()});size();I.draw();cv._i=I;LIVE.add(I);IO.observe(cv)}

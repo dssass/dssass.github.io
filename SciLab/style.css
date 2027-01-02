@@ -92,6 +92,15 @@ th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);text-align:left
 .hd .ds{flex-wrap:wrap}
 @media(max-width:800px){.ls{grid-template-columns:1fr;margin-inline:-16px;border-inline:0;border-radius:0}.tabs{margin-inline:-16px;padding-inline:16px}.tabs button{flex:1;justify-content:center;padding:6px 8px}.tp{padding:12px 16px 18px}.tx{font-size:19px;line-height:1.75}.qs{font-size:18px}.dots{margin-bottom:6px}.fgs>.v{margin:0}.fgs .v svg.g{width:100%;margin:0}.cap{min-height:52px;padding-block:4px}}
 @media(max-width:480px){.tabs small{display:none}}
-@media(prefers-reduced-motion:reduce){.rg2 circle{animation:none}}
+.calm .rg2 circle{animation:none}
 [role=tabpanel][id$="0"]{padding-top:0}.tabs button{align-items:center}.vs:has(>:only-child){max-width:680px}
 @media(max-width:480px){.dots{flex-wrap:nowrap;gap:0}.dots li{flex:1 1 0;max-width:44px}.dots button{width:100%;padding:0}}
+/* 動畫 */
+#mot{position:absolute;right:12px;bottom:12px;z-index:2;min-height:44px;padding:0 14px;border:1.5px solid #7f9a90;border-radius:4px;background:#0c211bd9;color:#f2f7f4;font-size:15px;cursor:pointer}.hero{touch-action:pan-y}
+.bd.sl>*{animation:tin .32s cubic-bezier(.2,.7,.3,1) both}.bd.sl>*+*{animation-delay:.06s}@keyframes tin{from{opacity:0;transform:translateX(18px)}}
+.ex li{animation:tin .32s cubic-bezier(.2,.7,.3,1) both}.op .yes{animation:pop .36s ease-out}@keyframes pop{40%{transform:scale(1.03)}}.op .no{animation:shk .34s linear}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bar i{transition:width .6s ease-out}.cell{transition:transform .15s}.cell:active{transform:scale(.96)}.tp{overflow:hidden}
+.calm .bd.sl>*,.calm .ex li,.calm .op button{animation:none}
+@media(prefers-reduced-motion:reduce){.bd.sl>*,.ex li{animation-name:fad}.op button{animation:none!important}}@keyframes fad{from{opacity:0}}
+/* 手機：圖黏在上面，讀文字、按下一步時都看得到圖在動 */
+@media(max-width:800px) and (min-height:540px){.ls{overflow:visible}.stg{position:sticky;top:48px;z-index:4;box-shadow:0 6px 10px -8px #0006}.stg .cap{min-height:44px;padding-block:2px;font-size:15px}}

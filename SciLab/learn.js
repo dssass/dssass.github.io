@@ -222,5 +222,5 @@ function learn(I,v,host,onDone){
  const paint=st=>{b.className='ms'+(st?' '+st:'');b.innerHTML=`<span class="ic">${st==='ok'?TICK:FLAG}</span><div role="status"><strong>${q}</strong>${st?`<p>${tex(why)}</p>`:''}</div>${st==='ok'?'':'<button type="button">示範</button>'}`};
  paint(DONE.has(v.t)?'ok':'');
  let tm,demo=false;I.chg=()=>{clearTimeout(tm);if(demo)return;tm=setTimeout(()=>{if(!host.isConnected||DONE.has(v.t)||!ok())return;DONE.add(v.t);saveDone();paint('ok');burst(host);onDone&&onDone()},380)};
- b.addEventListener('click',e=>{if(!e.target.closest('button')||demo)return;demo=true;const a={...I.s},t0=performance.now(),D=still?1:900;v.ct.forEach(c=>{if(c.y!=='r'&&c.k in sol)I.set(c.k,sol[c.k])});
+ b.addEventListener('click',e=>{if(!e.target.closest('button')||demo)return;demo=true;const a={...I.s},t0=performance.now(),D=calm?1:900;v.ct.forEach(c=>{if(c.y!=='r'&&c.k in sol)I.set(c.k,sol[c.k])});
   const go1=n=>{const f=Math.min(1,(n-t0)/D),e2=1-(1-f)**3;v.ct.forEach(c=>{if(c.y==='r'&&c.k in sol)I.set(c.k,a[c.k]+(sol[c.k]-a[c.k])*e2)});if(f<1&&host.isConnected)requestAnimationFrame(go1);else{demo=false;if(!DONE.has(v.t))paint('see')}};requestAnimationFrame(go1)})}

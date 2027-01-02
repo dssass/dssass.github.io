@@ -32,17 +32,19 @@ const tex=s=>String(s).replace(/\$([^$]+)\$/g,(_,m)=>{if(!texC.has(m)){if(texC.s
 const S=(k,l,a,b,st,v,u='',f)=>({y:'r',k,l,a,b,st,v,u,f}), O=(k,l,o,v)=>({y:'o',k,l,o,v:v??Object.keys(o)[0]}), B=(k,l,v=false)=>({y:'b',k,l,v});
 const V=(t,ct,d,o={})=>({t,ct,d,h:o.h||260,a:!!o.a,go:o.go});
 const unit=(n,vol,sy,t,f)=>UNITS.push({n,vol,sy,t,f});
-let uid=0;const LIVE=new Set(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let uid=0;const LIVE=new Set(),CALM='scilab-calm',calm=(()=>{try{return localStorage.getItem(CALM)==='1'}catch(e){return false}})(),
+ /* calm：使用者在網站上按了暫停，全部停。still：手機或電腦設定「減少動態效果」時，只關掉彩紙和捲動特效；圖的動畫是教學內容，照樣播放，旁邊都有暫停鈕 */
+ still=calm||matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.classList.toggle('calm',calm);
 function mount(v,host){
  const s={};v.ct.forEach(c=>s[c.k]=c.v);const id='c'+(++uid);
  host.className='v';
- host.innerHTML=`<h3><span>${tex(v.t)}</span>${v.a?`<button class="pl" type="button">${still?'播放':'暫停'}</button>`:''}</h3><svg class="g" viewBox="0 0 420 ${v.h}" role="img" aria-label="${v.t.replace(/[$"<>]/g,'')}" aria-describedby="${id}o"></svg><div class="ct">`+
+ host.innerHTML=`<h3><span>${tex(v.t)}</span>${v.a?`<button class="pl" type="button">${calm?'播放':'暫停'}</button>`:''}</h3><svg class="g" viewBox="0 0 420 ${v.h}" role="img" aria-label="${v.t.replace(/[$"<>]/g,'')}" aria-describedby="${id}o"></svg><div class="ct">`+
  v.ct.map((c,i)=>c.y==='r'?`<div class="rg"><label for="${id+i}">${tex(c.l)}</label><output for="${id+i}"></output><b class="st"><button type="button" data-i="${i}" data-d="-1" aria-label="${c.l.replace(/[$<>]/g,'')}減少">−</button><input type="range" id="${id+i}" data-i="${i}" min="${c.a}" max="${c.b}" step="${c.st}" value="${c.v}"><button type="button" data-i="${i}" data-d="1" aria-label="${c.l.replace(/[$<>]/g,'')}增加">＋</button></b></div>`
  :c.y==='o'?`<div class="sg" role="group" aria-label="${c.l}"><span>${c.l}</span>${Object.entries(c.o).map(([a,b])=>`<button type="button" data-i="${i}" data-v="${a}" aria-pressed="${a===c.v}">${tex(b)}</button>`).join('')}</div>`
  :`<div class="sg b"><button type="button" data-i="${i}" aria-pressed="${c.v}">${c.l}</button></div>`).join('')+`</div><div class="out" id="${id}o"${v.a?'':' aria-live="polite"'}></div>`;
  const g=host.querySelector('svg.g'),out=host.querySelector('.out');let last=null;
  const vals=()=>v.ct.forEach((c,i)=>{if(c.y!=='r')return;const x=c.f?c.f(s[c.k]):s[c.k]+(c.u&&' '+c.u),r=host.querySelector('#'+id+i);host.querySelector(`output[for=${id+i}]`).textContent=x;r.setAttribute('aria-valuetext',x||s[c.k]);host.querySelectorAll(`[data-d][data-i='${i}']`).forEach(b=>b.disabled=b.dataset.d<0?s[c.k]<=c.a:s[c.k]>=c.b)});
- const inst={t:0,on:v.a&&!still,vis:false,draw(){const[a,b]=v.d(s,inst.t);g.innerHTML=a;if(b!==last){last=b;out.innerHTML=tex(G(b||''))}},s};
+ const inst={t:0,on:v.a&&!calm,vis:false,draw(){const[a,b]=v.d(s,inst.t);g.innerHTML=a;if(b!==last){last=b;out.innerHTML=tex(G(b||''))}},s};
  host.addEventListener('input',e=>{const c=v.ct[e.target.dataset.i];if(!c)return;s[c.k]=+e.target.value;vals();inst.draw();inst.chg()});
  host.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.className==='pl'){inst.on=!inst.on;b.textContent=inst.on?'暫停':'播放';return}
