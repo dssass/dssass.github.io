@@ -353,3 +353,12 @@ body:not([data-page="overview"]) #portOut{padding:0;margin:0;max-width:none;widt
 /* ===== V7.7 指標預設全部關閉：分析分頁沒有內容時的說明 ===== */
 .tv-none{display:grid;justify-items:start;gap:12px;padding:16px 14px;color:var(--muted);font-size:13px;line-height:1.6}.tv-none p{margin:0}
 .tv-leg-row .tv-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+
+/* ===== V7.8 多指標背離：只看四項，說明每次背離代表什麼 ===== */
+.tv-menu label.sub{margin-left:20px}
+.tv-leg-div{flex-wrap:nowrap;max-width:100%;overflow:hidden}.tv-leg-div span{overflow:hidden;text-overflow:ellipsis}.tv-leg-div .tv-leg-name{flex:0 0 auto}.tv-leg-div span b{margin-left:8px}
+.tv-divs li,.tv-divs li.up{border-left-color:#FFEB3B}.tv-divs li.dn{border-left-color:#7C6CF0}
+.tv-divs b small{font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}.tv-divs span{display:block;font-size:12px;line-height:1.5}
+.tv-divs em{display:block;font-style:normal;font-size:12px;line-height:1.5;color:#d5dadf}
+.tv-combo-h{margin:4px 0 -2px;font-size:12px;font-weight:600;color:#c9d1d8}.tv-side .tv-combo{grid-template-columns:auto 1fr;gap:5px 14px;line-height:1.5}.tv-combo dd{color:var(--muted)}.tv-combo .on{color:var(--text);font-weight:600}
+@media(max-width:770px){.tv-legend .tv-leg-row.tv-leg-div{display:flex}}
