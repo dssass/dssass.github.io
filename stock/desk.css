@@ -332,3 +332,20 @@ body:not([data-page="overview"]) #portOut{padding:0;margin:0;max-width:none;widt
  .is-port .multi-foot .field{flex-direction:column;align-items:stretch;gap:5px}.is-port .multi-foot .text-btn,.mchips .text-btn{min-height:40px}
  .multi-edit .field{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:5px}.multi-edit .field input{width:100%}.multi-edit .primary-btn{height:42px;width:100%}
 }
+
+/* ===== V7.6 指標選單：名稱下面一句白話說明；電腦兩欄，手機一欄 ===== */
+.tv-menu{width:min(560px,calc(100vw - 30px));max-height:min(78vh,620px);grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;gap:0 22px;padding:12px 16px 14px}
+.tv-menu-g:nth-of-type(4){grid-column:2;grid-row:2/span 2}
+.tv-menu-g b{margin:10px 0 2px}
+.tv-menu label{align-items:flex-start;gap:10px;padding:5px 6px;margin:0 -6px;line-height:1.35}
+.tv-menu label input{flex:0 0 auto;margin-top:1px}
+.tv-menu label small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.tv-menu label:has(input:disabled){opacity:.45;cursor:default}.tv-menu label:has(input:disabled):hover{background:none}
+.tv-pre{width:auto;margin-bottom:2px}.tv-pre button{flex:1;height:auto;padding:6px 4px;line-height:1.3}.tv-pre button small{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:1px}.tv-pre button[aria-pressed="true"] small{color:#b9c1c9}
+@media(max-width:770px){
+ .tv-menu{width:auto;max-height:72dvh;grid-template-columns:1fr;grid-template-rows:none;padding:14px 16px 22px}
+ .tv-menu-g:nth-of-type(4){grid-column:auto;grid-row:auto}.tv-menu-g b{margin-top:14px;font-size:12px}
+ .tv-menu label{padding:8px 6px;font-size:14.5px;gap:12px}.tv-menu label small{font-size:12.5px}
+ .tv-pre button{height:auto;padding:8px 4px;font-size:13.5px}.tv-pre button small{font-size:11.5px}
+}
+@media(min-width:771px) and (max-width:1060px){.tv-menu-wrap{position:static}.tv-menu{left:auto;right:10px;top:calc(100% + 1px)}}

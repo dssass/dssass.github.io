@@ -17,7 +17,7 @@
  * （Binance 持倉量歷史只提供最近 30 天，無法做有意義的樣本外檢驗）。
  * 參數是先訂好的整數，沒有掃描最佳化。
  */
-import {atr,runHSO,runLRC} from './strategies.mjs?v=7.50';
+import {atr,runHSO,runLRC} from './strategies.mjs?v=7.60';
 
 const SPOT_HOSTS=['https://data-api.binance.vision','https://api.binance.com'];
 const FUT='https://fapi.binance.com';

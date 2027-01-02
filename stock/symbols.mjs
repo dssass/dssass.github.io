@@ -1,4 +1,4 @@
-import {TW_RAW} from './tw-list.mjs?v=7.50';
+import {TW_RAW} from './tw-list.mjs?v=7.60';
 /**
  * 常見標的靜態清單：只包含名稱和 Yahoo 格式代碼，不代表可取得報價。
  * 類別為方便搜尋的人工分類，不是買賣建議或熱門程度排名。

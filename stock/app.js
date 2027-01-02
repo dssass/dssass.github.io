@@ -1,19 +1,19 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.50';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.50';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.50';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.50';
-import {summarize,randomBaseline} from './validation.mjs?v=7.50';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.50';
-import {renderSMC,paOverlays} from './smc.mjs?v=7.50';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.50';
-import {renderFlow} from './flow.mjs?v=7.50';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.50';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.50';
-import {chanOverlays} from './chandraw.mjs?v=7.50';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.50';
-import {createDrawer} from './draw.mjs?v=7.50';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.60';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.60';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.60';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.60';
+import {summarize,randomBaseline} from './validation.mjs?v=7.60';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.60';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.60';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.60';
+import {renderFlow} from './flow.mjs?v=7.60';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.60';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.60';
+import {chanOverlays} from './chandraw.mjs?v=7.60';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.60';
+import {createDrawer} from './draw.mjs?v=7.60';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -219,16 +219,17 @@ const tfSelect=()=>select('stratTf','週期',[['auto','自動'],['4h','4 小時'
 // ===== V6.12／V6.14 個股總覽：TradingView 風格（圖表為主）＋纏論、價格行為／SMC 指標 =====
 const IS_MOBILE=typeof matchMedia==='function'&&matchMedia('(max-width:770px)').matches;
 const OV_STORE=IS_MOBILE?'alphaSimOverviewLayersM':'alphaSimOverviewLayers';
+// 每項：[代號, 名稱, 一句白話說明]；說明寫它在圖上畫什麼，改畫法時要一起改
 const OV_GROUPS=[
- ['基本',[['vol','成交量'],['ema','EMA 21／55'],['lrc','LRC 通道'],['marks','LRC 交易標記'],['hso','HSO 均線'],['macd','MACD 副圖']]],
- ['PMA 均線｜Pulu',[['pma','7 條 EMA（12／144／169／288／338／576／676）'],['pmaFill','均線間填色（144-169、288-338、576-676）']]],
- ['SMC｜頂底分型 v5.1',[['chanBi','筆與中樞'],['chanBs','一二三類買賣點'],['chanNw','高低點保護'],['chanSmc','OB／FVG／IDM／OTE'],['chanRange','包含K線範圍'],['chanEq','等高點／等低點'],['chanFib','fib 0.5／0.618'],['chanPin','Pinbar'],['chanPlan','流程表（右側欄）']]]
+ ['基本',[['vol','成交量','每根 K 棒底下的量柱'],['ema','EMA 21／55','短期和中期兩條均線'],['lrc','LRC 通道','趨勢的中線和上下邊界'],['marks','LRC 進場標記','收盤突破通道後的進場位置'],['hso','HSO 均線','EMA 41、EMA 72、SMA 200'],['macd','MACD','漲跌動能，畫在圖表下方']]],
+ ['PMA 均線｜Pulu',[['pma','七條長短期均線','12、144、169、288、338、576、676'],['pmaFill','均線間填色','長期均線兩條一組，中間上色']]],
+ ['SMC｜頂底分型 v5.1',[['chanBi','筆與中樞','把漲跌連成折線，框出盤整區'],['chanBs','買賣點','一、二、三類買點和賣點'],['chanNw','高低點保護','目前趨勢的突破價和防守價'],['chanSmc','OB／FVG／IDM／OTE','訂單區塊、價格缺口、誘導點、回檔區'],['chanRange','包含 K 線範圍','一根大 K 包住前後 K 的高低區間'],['chanEq','等高點／等低點','兩次停在差不多價位的高點或低點'],['chanFib','Fib 0.5／0.618','最近一段漲跌的回檔價位'],['chanPin','Pinbar','影線特別長的 K 棒'],['chanPlan','流程表','由大到小的判斷步驟，在「分析」分頁']]]
 ];
 const OV_DEFAULT_PC={lrc:true,marks:true,vol:true,hso:false,chanBi:true,chanBs:true,chanNw:true,chanSmc:true,chanRange:true,chanEq:true,chanFib:true,chanPin:false,chanPlan:true,macd:false,ema:false,pma:false,pmaFill:true};
 // 預設只留 LRC、筆與中樞、買賣點（V7.1 起電腦也一樣），其餘標註在「指標」選單打開，或按「完整」一次全開
 const OV_DEFAULT={...OV_DEFAULT_PC,chanNw:false,chanSmc:false,chanRange:false,chanEq:false,chanFib:false,chanPin:false};
 const OV_PLAIN={...Object.fromEntries(Object.keys(OV_DEFAULT_PC).map(k=>[k,false])),vol:true,pmaFill:true,chanPlan:true};
-const OV_PRESETS=[['plain','K 線',OV_PLAIN],['usual','常用',OV_DEFAULT],['full','完整',OV_DEFAULT_PC]];
+const OV_PRESETS=[['plain','K 線',OV_PLAIN,'只看價格'],['usual','常用',OV_DEFAULT,'通道和買賣點'],['full','完整',OV_DEFAULT_PC,'再加 SMC 標註']];
 const ovLayers=(()=>{try{return {...OV_DEFAULT,...JSON.parse(localStorage.getItem(OV_STORE)||'{}')};}catch{return {...OV_DEFAULT};}})();
 const DESK_STORE='alphaSimDeskLayout';
 // v:2（V7.1）：預設先看自選清單，按「下單」才打開下單面板和部位；舊版每次都會自動存成「下單」，所以換版時重設一次
@@ -317,7 +318,7 @@ async function renderOverview(rows,symbol){
  const planHTML=plan?`<section class="tv-sec"><h3>流程表｜由大到小 <span>圖表 ${escapeHTML(plan.tf)}</span></h3>
    <dl class="tv-plan">${plan.rows.map(([k,v,t])=>`<dt>${escapeHTML(k)}</dt><dd class="${t}">${escapeHTML(v)}</dd>`).join('')}</dl>
    <p class="tv-note">規則整理自周大侠策略筆記；月 K、週 K 由日線合成。不是投資建議。</p></section>`:'';
- const menu=`<div class="tv-menu" id="tv-menu" ${ovMenuOpen?'':'hidden'}><button type="button" class="tv-menu-done">完成</button><div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d])=>`<button type="button" data-preset="${k}" aria-pressed="${Object.keys(d).every(x=>!!d[x]===!!ovLayers[x])}">${t}</button>`).join('')}</div>${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g"><b>${g}</b>${items.map(([k,t])=>`<label><input type="checkbox" data-layer="${k}" ${ovLayers[k]?'checked':''}><span>${t}</span></label>`).join('')}</div>`).join('')}</div>`;
+ const menu=`<div class="tv-menu" id="tv-menu" ${ovMenuOpen?'':'hidden'}><button type="button" class="tv-menu-done">完成</button><div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d,h])=>`<button type="button" data-preset="${k}" aria-pressed="${Object.keys(d).every(x=>!!d[x]===!!ovLayers[x])}">${t}<small>${h}</small></button>`).join('')}</div>${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g"><b>${g}</b>${items.map(([k,t,h])=>`<label><input type="checkbox" data-layer="${k}" ${ovLayers[k]?'checked':''} ${k==='pmaFill'&&!ovLayers.pma?'disabled':''}><span>${t}<small>${h}</small></span></label>`).join('')}</div>`).join('')}</div>`;
  const quote=`<section class="tv-quote">
      <div class="tv-quote-name">${escapeHTML(symbol)}${name?` · ${escapeHTML(name)}`:''}</div>
      <div class="dk-q"><div class="tv-price" id="dkLast">${fmtPrice(last.close)}</div><div class="tv-chg ${chg>=0?'good':'bad'}" id="dkChg">${chg>=0?'+':''}${fmtPrice(chg,last.close)}　${chg>=0?'+':''}${(chgP*100).toFixed(2)}%</div></div>
@@ -325,7 +326,7 @@ async function renderOverview(rows,symbol){
     </section>`;
  const tab=(k,t)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${deskUI.tab===k}">${t}</button>`;
  const lay=(k,t,d)=>`<button type="button" class="tv-icon dk-lay" data-lay="${k}" title="${t}" aria-label="${t}" aria-pressed="${deskUI[k]}">${svg(d,16)}</button>`;
- const bar=$('ovBar');
+ const bar=$('ovBar'),oldMenu=$('tv-menu'),menuTop=oldMenu?.scrollTop||0,menuAt=oldMenu?.contains(document.activeElement)?document.activeElement.dataset:null; // 勾選後選單會重畫，位置和焦點要留著
  bar.innerHTML=`<div class="tv-group" role="group" aria-label="K 棒週期">${tfBtn('5m','5分')}${tfBtn('15m','15分')}${tfBtn('1h','1H')}${tfBtn('4h','4H')}${tfBtn('1d','日')}</div>
    <div class="tv-sep"></div>
    <div class="tv-menu-wrap"><button type="button" class="tv-tf tv-ind" data-ov="menu" aria-expanded="${ovMenuOpen}" aria-controls="tv-menu">${ICON_IND}指標</button>${menu}</div>
@@ -417,6 +418,7 @@ async function renderOverview(rows,symbol){
   note:mode()==='demo'?'示範模式：價格是隨機產生的。':pairOf(symbol)?'市價每 3 秒取自 Binance。委託只在這個頁面開著時撮合。':isFut?'價格是 FinMind 的台指期日線，不是即時；日內圖顯示的是加權指數。委託只在這個頁面開著時撮合。':'價格來自免費行情，有延遲，每分鐘更新。委託只在這個頁面開著時撮合。',
   onPrice:(p,live)=>{const a=$('dkLast');if(!a)return;a.textContent=fmtPrice(p);const d=p-prev.close,k=d/prev.close,b=$('dkChg');b.className='tv-chg '+(d>=0?'good':'bad');b.textContent=`${d>=0?'+':''}${fmtPrice(d,p)}　${d>=0?'+':''}${(k*100).toFixed(2)}%`;if(live)$('dkMeta').textContent=`即時・Binance USDT 報價・比前一根${TF_NAME[useTf]}`;}});
  // ---- 事件 ----
+ if(ovMenuOpen){$('tv-menu').scrollTop=menuTop;if(menuAt)bar.querySelector(menuAt.layer?`[data-layer="${menuAt.layer}"]`:`[data-preset="${menuAt.preset}"]`)?.focus({preventScroll:true});}
  const root=$('tv-root'),menuEl=$('tv-menu'),menuBtn=bar.querySelector('[data-ov="menu"]');
  const needRerun=k=>(k.startsWith('chan')&&!['chanPin'].includes(k))||k==='macd'||k==='pma'||k==='pmaFill';
  const saveLayers=()=>{try{localStorage.setItem(OV_STORE,JSON.stringify(ovLayers));}catch{}};
