@@ -349,3 +349,7 @@ body:not([data-page="overview"]) #portOut{padding:0;margin:0;max-width:none;widt
  .tv-pre button{height:auto;padding:8px 4px;font-size:13.5px}.tv-pre button small{font-size:11.5px}
 }
 @media(min-width:771px) and (max-width:1060px){.tv-menu-wrap{position:static}.tv-menu{left:auto;right:10px;top:calc(100% + 1px)}}
+
+/* ===== V7.7 指標預設全部關閉：分析分頁沒有內容時的說明 ===== */
+.tv-none{display:grid;justify-items:start;gap:12px;padding:16px 14px;color:var(--muted);font-size:13px;line-height:1.6}.tv-none p{margin:0}
+.tv-leg-row .tv-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
