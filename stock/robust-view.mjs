@@ -1,5 +1,5 @@
 /** 策略驗證頁：穩健性補充分析（2026-10-15）。資料來自 robustness-data.mjs。 */
-import {ROBUST as X} from './robustness-data.mjs?v=7.60';
+import {ROBUST as X} from './robustness-data.mjs?v=7.70';
 
 const R=v=>v==null?'—':`${v>=0?'+':''}${v.toFixed(2)}R`;
 const R3=v=>v==null?'—':`${v>=0?'+':''}${v.toFixed(3)}R`;

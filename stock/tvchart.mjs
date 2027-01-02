@@ -63,6 +63,11 @@ export function createTVChart(wrap,opt){
     {const span=hi-lo;for(const p of o.fitPrices?.()||[])if(isNum(p)&&p>lo-span*0.45&&p<hi+span*0.45){lo=Math.min(lo,p);hi=Math.max(hi,p);}}
     if(!isFinite(lo)){lo=0;hi=1;}if(lo===hi){lo-=1;hi+=1;}
     const range=hi-lo;hi+=range*0.07;lo-=range*(o.volume?0.20:0.07);
+    // 掛在 K 棒上下方的標籤（o.tags：{i,p,need 像素,pos}）要放得下，也不要壓到左上角的說明
+    if(o.tags&&!v.yMan){const ph=Math.max(120,H-32-(o.pane?Math.round(H*(o.paneRatio||0.2)):0)),st=(W-70)/count,lw=legendEl?.offsetWidth||0,lh=legendEl?.offsetHeight||0,lo0=lo,hi0=hi,cap=(hi-lo)*0.6;
+      for(let r=0;r<2;r++)for(const t of o.tags){if(t.i<i0||t.i>i1)continue;
+        const k=Math.min(.45,(t.need+(!t.pos&&(t.i-s)*st<lw+30?lh:0))/ph);
+        if(t.pos)lo=Math.max(lo0-cap,Math.min(lo,(t.p-k*hi)/(1-k)));else hi=Math.min(hi0+cap,Math.max(hi,(t.p-k*lo)/(1-k)));}}
     if(v.yMan){lo=v.yMan.lo;hi=v.yMan.hi;}
     // 版面：右側價格軸、下方時間軸
     const labW=Math.max(c.measureText(fmtPrice(hi)).width,c.measureText(fmtPrice(lo)).width);
@@ -163,6 +168,7 @@ export function createTVChart(wrap,opt){
       c.fillStyle=C.crossBg;c.fillRect(bx,H-padB+1,tw,padB-2);c.fillStyle='#fff';c.textAlign='center';c.fillText(dl,bx+tw/2,H-9);
       setLegend(hi2);
     }else setLegend(N-1);
+    if(o.tags&&legendEl&&legendEl.offsetHeight!==v.legendH){v.legendH=legendEl.offsetHeight;req();} // 說明多一行時重排一次標籤
     o.onDraw?.(v.geo);
   }
   function fillBand(c,pts){
@@ -224,12 +230,17 @@ export function createTVChart(wrap,opt){
       if(lastTap&&t-lastTap.t<320){resetY();lastTap=null;}else lastTap={t,px:p.px,py:p.py};}
     if(drag?.moved)wrap.classList.remove('dragging');drag=null;};
   const onLeave=()=>{if(!drag){v.hover=null;req();}};
+  /** 滾輪縮放量跟著滾動距離走：滑鼠滾一格約 5%。觸控板一次會送出很多小訊號，照次數算會衝太快。 */
+  let wheelAcc=0;
+  const wheelStep=(ev,d)=>{let px=d*(ev.deltaMode===1?33:ev.deltaMode===2?300:1);if(ev.ctrlKey&&Math.abs(px)<50)px*=5;return Math.max(-120,Math.min(120,px))*Math.log(1.05)/100;};
   const onWheel=ev=>{
     ev.preventDefault();
     const pp=pos(ev);
-    if(v.geo&&(inAxis(pp)||ev.shiftKey||ev.altKey)){const g=v.geo;const f=(ev.deltaY||ev.deltaX)>0?1.1:1/1.1;yScale(f,inAxis(pp)?null:g.py2p(pp.py));return;}
+    if(v.geo&&(inAxis(pp)||ev.shiftKey||ev.altKey)){const g=v.geo;const f=Math.exp(wheelStep(ev,ev.deltaY||ev.deltaX));yScale(f,inAxis(pp)?null:g.py2p(pp.py));return;}
     if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)&&!ev.ctrlKey){if(v.geo){v.offset-=Math.round(ev.deltaX/v.geo.step);req();}return;}
-    zoom(ev.deltaY>0?1.12:1/1.12,pos(ev).px);
+    const z=wheelStep(ev,ev.deltaY);if(z*wheelAcc<0)wheelAcc=0; // 換方向就重新累計
+    wheelAcc=Math.max(-.3,Math.min(.3,wheelAcc+z));
+    if(Math.round(v.count*Math.exp(wheelAcc))!==v.count){zoom(Math.exp(wheelAcc),pos(ev).px);wheelAcc=0;}
   };
   const onDbl=ev=>{if(o.tool&&o.tool.tool!=='cursor')return;if(inAxis(pos(ev)))resetY();else reset();};
   wrap.addEventListener('pointerdown',onDown);wrap.addEventListener('pointermove',onMove);

@@ -1,19 +1,20 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.60';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.60';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.60';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.60';
-import {summarize,randomBaseline} from './validation.mjs?v=7.60';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.60';
-import {renderSMC,paOverlays} from './smc.mjs?v=7.60';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.60';
-import {renderFlow} from './flow.mjs?v=7.60';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.60';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.60';
-import {chanOverlays} from './chandraw.mjs?v=7.60';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.60';
-import {createDrawer} from './draw.mjs?v=7.60';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.70';
+import {computeDivergence,divergenceOverlay} from './divergence.mjs?v=7.70';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.70';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.70';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.70';
+import {summarize,randomBaseline} from './validation.mjs?v=7.70';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.70';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.70';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.70';
+import {renderFlow} from './flow.mjs?v=7.70';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.70';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.70';
+import {chanOverlays} from './chandraw.mjs?v=7.70';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.70';
+import {createDrawer} from './draw.mjs?v=7.70';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -221,15 +222,15 @@ const IS_MOBILE=typeof matchMedia==='function'&&matchMedia('(max-width:770px)').
 const OV_STORE=IS_MOBILE?'alphaSimOverviewLayersM':'alphaSimOverviewLayers';
 // 每項：[代號, 名稱, 一句白話說明]；說明寫它在圖上畫什麼，改畫法時要一起改
 const OV_GROUPS=[
- ['基本',[['vol','成交量','每根 K 棒底下的量柱'],['ema','EMA 21／55','短期和中期兩條均線'],['lrc','LRC 通道','趨勢的中線和上下邊界'],['marks','LRC 進場標記','收盤突破通道後的進場位置'],['hso','HSO 均線','EMA 41、EMA 72、SMA 200'],['macd','MACD','漲跌動能，畫在圖表下方']]],
+ ['基本',[['vol','成交量','每根 K 棒底下的量柱'],['ema','EMA 21／55','短期和中期兩條均線'],['lrc','LRC 通道','趨勢的中線和上下邊界'],['marks','LRC 進場標記','收盤突破通道後的進場位置'],['hso','HSO 均線','EMA 41、EMA 72、SMA 200'],['macd','MACD','漲跌動能，畫在圖表下方'],['div','多指標背離','價格和 10 種指標走勢不一致的地方']]],
  ['PMA 均線｜Pulu',[['pma','七條長短期均線','12、144、169、288、338、576、676'],['pmaFill','均線間填色','長期均線兩條一組，中間上色']]],
  ['SMC｜頂底分型 v5.1',[['chanBi','筆與中樞','把漲跌連成折線，框出盤整區'],['chanBs','買賣點','一、二、三類買點和賣點'],['chanNw','高低點保護','目前趨勢的突破價和防守價'],['chanSmc','OB／FVG／IDM／OTE','訂單區塊、價格缺口、誘導點、回檔區'],['chanRange','包含 K 線範圍','一根大 K 包住前後 K 的高低區間'],['chanEq','等高點／等低點','兩次停在差不多價位的高點或低點'],['chanFib','Fib 0.5／0.618','最近一段漲跌的回檔價位'],['chanPin','Pinbar','影線特別長的 K 棒'],['chanPlan','流程表','由大到小的判斷步驟，在「分析」分頁']]]
 ];
-const OV_DEFAULT_PC={lrc:true,marks:true,vol:true,hso:false,chanBi:true,chanBs:true,chanNw:true,chanSmc:true,chanRange:true,chanEq:true,chanFib:true,chanPin:false,chanPlan:true,macd:false,ema:false,pma:false,pmaFill:true};
-// 預設只留 LRC、筆與中樞、買賣點（V7.1 起電腦也一樣），其餘標註在「指標」選單打開，或按「完整」一次全開
-const OV_DEFAULT={...OV_DEFAULT_PC,chanNw:false,chanSmc:false,chanRange:false,chanEq:false,chanFib:false,chanPin:false};
-const OV_PLAIN={...Object.fromEntries(Object.keys(OV_DEFAULT_PC).map(k=>[k,false])),vol:true,pmaFill:true,chanPlan:true};
-const OV_PRESETS=[['plain','K 線',OV_PLAIN,'只看價格'],['usual','常用',OV_DEFAULT,'通道和買賣點'],['full','完整',OV_DEFAULT_PC,'再加 SMC 標註']];
+const OV_DEFAULT_PC={lrc:true,marks:true,vol:true,hso:false,chanBi:true,chanBs:true,chanNw:true,chanSmc:true,chanRange:true,chanEq:true,chanFib:true,chanPin:false,chanPlan:true,macd:false,ema:false,pma:false,pmaFill:true,div:false};
+const OV_USUAL={...OV_DEFAULT_PC,chanNw:false,chanSmc:false,chanRange:false,chanEq:false,chanFib:false,chanPin:false};
+// V7.7 起預設全部關閉，只看 K 線（均線間填色跟著 PMA，PMA 沒開就不會畫）
+const OV_DEFAULT={...Object.fromEntries(Object.keys(OV_DEFAULT_PC).map(k=>[k,false])),pmaFill:true};
+const OV_PRESETS=[['plain','K 線',OV_DEFAULT,'全部關閉'],['usual','常用',OV_USUAL,'通道和買賣點'],['full','完整',OV_DEFAULT_PC,'再加 SMC 標註']];
 const ovLayers=(()=>{try{return {...OV_DEFAULT,...JSON.parse(localStorage.getItem(OV_STORE)||'{}')};}catch{return {...OV_DEFAULT};}})();
 const DESK_STORE='alphaSimDeskLayout';
 // v:2（V7.1）：預設先看自選清單，按「下單」才打開下單面板和部位；舊版每次都會自動存成「下單」，所以換版時重設一次
@@ -318,7 +319,7 @@ async function renderOverview(rows,symbol){
  const planHTML=plan?`<section class="tv-sec"><h3>流程表｜由大到小 <span>圖表 ${escapeHTML(plan.tf)}</span></h3>
    <dl class="tv-plan">${plan.rows.map(([k,v,t])=>`<dt>${escapeHTML(k)}</dt><dd class="${t}">${escapeHTML(v)}</dd>`).join('')}</dl>
    <p class="tv-note">規則整理自周大侠策略筆記；月 K、週 K 由日線合成。不是投資建議。</p></section>`:'';
- const menu=`<div class="tv-menu" id="tv-menu" ${ovMenuOpen?'':'hidden'}><button type="button" class="tv-menu-done">完成</button><div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d,h])=>`<button type="button" data-preset="${k}" aria-pressed="${Object.keys(d).every(x=>!!d[x]===!!ovLayers[x])}">${t}<small>${h}</small></button>`).join('')}</div>${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g"><b>${g}</b>${items.map(([k,t,h])=>`<label><input type="checkbox" data-layer="${k}" ${ovLayers[k]?'checked':''} ${k==='pmaFill'&&!ovLayers.pma?'disabled':''}><span>${t}<small>${h}</small></span></label>`).join('')}</div>`).join('')}</div>`;
+ const menu=`<div class="tv-menu" id="tv-menu" ${ovMenuOpen?'':'hidden'}><button type="button" class="tv-menu-done">完成</button><div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d,h])=>`<button type="button" data-preset="${k}" aria-pressed="${Object.keys(d).every(x=>!!d[x]===!!ovLayers[x])}">${t}<small>${h}</small></button>`).join('')}</div>${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g"><b>${g}</b>${items.map(([k,t,h])=>`<label><input type="checkbox" data-layer="${k}" ${ovLayers[k]&&(k!=='pmaFill'||ovLayers.pma)?'checked':''} ${k==='pmaFill'&&!ovLayers.pma?'disabled':''}><span>${t}<small>${h}</small></span></label>`).join('')}</div>`).join('')}</div>`;
  const quote=`<section class="tv-quote">
      <div class="tv-quote-name">${escapeHTML(symbol)}${name?` · ${escapeHTML(name)}`:''}</div>
      <div class="dk-q"><div class="tv-price" id="dkLast">${fmtPrice(last.close)}</div><div class="tv-chg ${chg>=0?'good':'bad'}" id="dkChg">${chg>=0?'+':''}${fmtPrice(chg,last.close)}　${chg>=0?'+':''}${(chgP*100).toFixed(2)}%</div></div>
@@ -349,7 +350,7 @@ async function renderOverview(rows,symbol){
     ${actBox}
     <div class="dk-tabs" role="tablist">${tab('watch','自選')}${tab('info','分析')}${tab('order','下單<i id="dkCnt"></i>')}</div>
     <div class="dk-pane" data-pane="order" id="dkPanel"></div>
-    <div class="dk-pane" data-pane="info">${chanHTML}${nwHTML}${planHTML}</div>
+    <div class="dk-pane" data-pane="info">${chanHTML}${nwHTML}${planHTML||(chanHTML||nwHTML?'':'<div class="tv-none"><p>打開「買賣點」或「流程表」就有分析。</p><button type="button" class="small-btn" data-open-ind>選指標</button></div>')}</div>
     <div class="dk-pane" data-pane="watch" id="dkWatch"></div>
    </aside>
    <div class="dk-dock" id="dkDock"></div>
@@ -383,8 +384,10 @@ async function renderOverview(rows,symbol){
   if(ovLayers.ema)h+=`<div class="tv-leg-row"><span>EMA 21<b>${val(emaD[0],i)}</b></span><span>EMA 55<b>${val(emaD[1],i)}</b></span></div>`;
   if(ovLayers.pma)h+=`<div class="tv-leg-row"><span class="tv-leg-name">PMA</span>${PMA_DEF.map(([n,c],k)=>`<span>${n}<b style="color:${c}">${val(pmaData[k],i)}</b></span>`).join('')}</div>`;
   if(chan&&(ovLayers.chanBi||ovLayers.chanBs))h+=`<div class="tv-leg-row"><span class="tv-leg-name" style="color:${chan.layer.ink}">頂底分型 v5.1 · ${TF_NAME[useTf]}</span></div>`;
+  if(ovLayers.div)h+=`<div class="tv-leg-row"><span class="tv-leg-name">多指標背離</span><span><i class="tv-dot" style="background:#FFEB3B"></i> 可能轉強</span><span><i class="tv-dot" style="background:#7C6CF0"></i> 可能轉弱</span></div>`;
   return h;
  };
+ let divData=null;const divOverlay=()=>divergenceOverlay(divData??=computeDivergence(bars)); // 打開才算，算過就留著
  const chartOpts=()=>{
   const paLayers={};
   const pa=PA?paOverlays(PA,paLayers,useTf):null;
@@ -395,8 +398,8 @@ async function renderOverview(rows,symbol){
   bands:[...(ovLayers.lrc?[{upper:L.upper,lower:L.lower,color:'rgba(110,150,220,.06)'}]:[]),...pmaBands],
   markers:ovLayers.marks?markers:[],
   levels:lrcS.pos&&ovLayers.lrc?[{price:lrcS.entry,color:'#2563eb',label:'LRC 進場'},{price:lrcS.stop,color:'#e0445c',label:'LRC 停損'}]:[],
-  under:[pa?.under,ch?.under].filter(Boolean),over:[pa?.over,ch?.over].filter(Boolean),
-  pane:pa&&ovLayers.macd?pa.pane:null,paneRatio:0.2};
+  under:[pa?.under,ch?.under].filter(Boolean),over:[pa?.over,ch?.over,ovLayers.div?divOverlay().over:null].filter(Boolean),
+  tags:ovLayers.div?divOverlay().tags:null,pane:pa&&ovLayers.macd?pa.pane:null,paneRatio:0.2};
  };
  ovChart?.destroy();ovChart=null;
  ovFit();
@@ -431,9 +434,10 @@ async function renderOverview(rows,symbol){
  menuEl.querySelector('.tv-menu-done')?.addEventListener('click',()=>menuBtn.click());
  menuBtn.addEventListener('click',ev=>{ev.stopPropagation();closeMore();hidePicker();ovMenuOpen=menuEl.hidden;menuEl.hidden=!ovMenuOpen;menuBtn.setAttribute('aria-expanded',String(ovMenuOpen));});
  menuEl.addEventListener('click',ev=>ev.stopPropagation());
+ root.querySelector('[data-open-ind]')?.addEventListener('click',ev=>{ev.stopPropagation();window.scrollTo(0,0);if(menuEl.hidden)menuBtn.click();});
  bar.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{if(state.ovTf===b.dataset.tf)return;state.ovTf=b.dataset.tf;run();}));
- root.querySelector('[data-ov="in"]').addEventListener('click',()=>ovChart.zoom(1/1.35));
- root.querySelector('[data-ov="out"]').addEventListener('click',()=>ovChart.zoom(1.35));
+ root.querySelector('[data-ov="in"]').addEventListener('click',()=>ovChart.zoom(1/1.2));
+ root.querySelector('[data-ov="out"]').addEventListener('click',()=>ovChart.zoom(1.2));
  root.querySelector('[data-ov="reset"]').addEventListener('click',()=>ovChart.reset());
  bar.querySelector('[data-ov="full"]').addEventListener('click',()=>ovSetFull(!ovFull));
  bar.querySelector('[data-ov="undo"]').addEventListener('click',()=>ovDrawer.undo());
@@ -450,7 +454,7 @@ async function renderOverview(rows,symbol){
  root.addEventListener('pointerup',()=>{ovView={key:vkey,view:ovChart?.view()};});root.addEventListener('wheel',()=>setTimeout(()=>{ovView={key:vkey,view:ovChart?.view()};},60),{passive:true});
  clock();
  if(!ovKeyBound){ovKeyBound=true;
-  document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||state.page!=='overview'||ev.defaultPrevented)return;if(closeMore())return;const m=$('tv-menu');if(m&&!m.hidden){m.hidden=true;ovMenuOpen=false;return;}if(ovDrawer?.escape())return;if(ovFull)ovSetFull(false);});
+  document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||state.page!=='overview'||ev.defaultPrevented)return;if(closeMore())return;const m=$('tv-menu');if(m&&!m.hidden){m.hidden=true;ovMenuOpen=false;const t=document.querySelector('[data-ov="menu"]');t?.setAttribute('aria-expanded','false');t?.focus();return;}if(ovDrawer?.escape())return;if(ovFull)ovSetFull(false);});
   document.addEventListener('keydown',ev=>{if(state.page!=='overview'||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName||''))return;
    if((ev.key==='Delete'||ev.key==='Backspace')&&ovDrawer?.remove())ev.preventDefault();
    if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();ev.shiftKey?ovDrawer?.redo():ovDrawer?.undo();}});
