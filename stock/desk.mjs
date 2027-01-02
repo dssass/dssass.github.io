@@ -2,8 +2,8 @@
  * 交易終端介面（V7.0）：下單面板、部位／委託／成交、圖上可拖曳的委託線、即時價。
  * 全部是模擬交易，不連券商、不送真單。
  */
-import {Paper,roundTo,floorTo,CLS_NAME} from './paper.mjs?v=7.40';
-import {fmtPrice} from './tvchart.mjs?v=7.40';
+import {Paper,roundTo,floorTo,CLS_NAME} from './paper.mjs?v=7.50';
+import {fmtPrice} from './tvchart.mjs?v=7.50';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,cur)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:cur==='TWD'?0:2,maximumFractionDigits:cur==='TWD'?0:2}):'—';
 const sgn=(v,cur)=>Number.isFinite(v)?(v>0?'+':'')+money(v,cur):'—';

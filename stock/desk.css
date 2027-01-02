@@ -246,7 +246,7 @@ body:not([data-page="overview"]) .more-ov{display:none}
 .controls .field,.risk-grid .field{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-width:0;max-width:none}
 .controls .field label,.risk-grid .field label{font-size:12.5px;font-weight:500;white-space:nowrap}
 .controls .field input,.controls .field select,.risk-grid .field input,.risk-grid .field select{height:34px;width:112px;border-radius:7px;font-size:13px}
-.controls .field input[type=number]:not([placeholder]){width:84px}.controls .field select{width:auto;padding-right:6px}.controls .field input#compareSymbols{width:min(420px,60vw)}
+.controls .field input[type=number]:not([placeholder]){width:84px}.controls .field select{width:auto;padding-right:6px}
 .controls .primary-btn,.controls .small-btn{height:34px;padding:0 16px;border-radius:7px;font-size:13px}
 .chart-card,.table-card,.summary-card,.mtf,.check-card,.risk-card,.list-card,.lessons{padding:14px 16px}
 .card-head{margin-bottom:10px}.card-head h2{font-size:14px}
@@ -257,8 +257,8 @@ body:is([data-page="compare"],[data-page="portfolio"]) .sym-name{font-size:13.5p
 @media(max-width:770px){
  .controls.card{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .controls .field,.risk-grid .field{flex-direction:column;align-items:stretch;gap:5px;max-width:none}
- .controls .field input,.controls .field input[type=number]:not([placeholder]),.controls .field select,.controls .field input#compareSymbols,.risk-grid .field input,.risk-grid .field select{width:100%;height:40px;font-size:16px}
- .controls .field:has(#compareSymbols),.controls .layer-chips,.controls>.primary-btn{grid-column:1/-1}.controls .primary-btn,.controls .small-btn{height:42px}
+ .controls .field input,.controls .field input[type=number]:not([placeholder]),.controls .field select,.risk-grid .field input,.risk-grid .field select{width:100%;height:40px;font-size:16px}
+ .controls .layer-chips,.controls>.primary-btn{grid-column:1/-1}.controls .primary-btn,.controls .small-btn{height:42px}
 }
 .logo{background:linear-gradient(140deg,#2563eb,#0f9f88)}
 .fdot:not(.up):not(.down){background:#5d6771}
@@ -300,3 +300,35 @@ body:is([data-page="compare"],[data-page="portfolio"]) .sym-name{font-size:13.5p
 }
 @media(prefers-reduced-motion:reduce){.nav-btn svg{transition:none}}
 @media(min-width:601px) and (max-width:900px){.nav-open #sideNav.topnav{grid-template-columns:1fr 1fr}}
+
+/* ===== V7.5 比較、投資組合：商品一檔一顆，按 × 拿掉；權重寫在商品旁邊，改了就重算 ===== */
+.multi{display:grid;gap:10px}
+.mchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mchip{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 4px 0 13px;border:1px solid #2f373e;border-radius:10px;background:var(--card)}
+.mchip>i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.mchip-t{display:flex;align-items:baseline;gap:7px;min-width:0;white-space:nowrap}.mchip-t b{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis}.mchip-t small{font-size:11.5px;color:var(--muted)}.mchip-t small.amber{color:#e0b45c}
+.mchip.off{border-style:dashed}.mchip.off b{color:var(--muted)}
+.mchip button{flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--muted)}
+.mchip button:hover{background:#262d33;color:var(--text)}.mchip button[aria-disabled="true"]{opacity:.35}
+.mchip-w{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px;margin-left:4px}
+.mchip-w input{width:62px;height:32px;padding:0 8px;text-align:right;border:1px solid #2f373e;border-radius:7px;background:var(--card2);color:var(--text);font-size:13.5px;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.mchip-w input::-webkit-inner-spin-button{display:none}.mchip-w input:focus{border-color:var(--blue);outline:none}
+.multi-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:12.5px;color:var(--muted)}
+.multi-foot .field,.multi-edit .field{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-width:0}
+.multi .field label{font-size:12.5px;font-weight:500;white-space:nowrap}.multi .field input,.multi .field select{height:34px;border-radius:7px;font-size:13px}
+.multi-foot .field select{width:auto;padding-right:6px}.multi-foot .field input{width:72px}
+.mchips .text-btn{margin-left:6px}.mchips>li:last-child:not(.mchip){display:flex;align-items:center}.text-btn{border:0;background:none;padding:8px 0;color:#9cc3ff;font-size:12.5px}.text-btn:hover{text-decoration:underline}
+.multi-edit:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;align-items:center}.multi-edit .field input{width:min(440px,60vw)}.multi-edit .primary-btn{height:34px;border-radius:7px;font-size:13px}
+body:not([data-page="overview"]) #portOut{padding:0;margin:0;max-width:none;width:100%}
+#workspace.is-loading{opacity:.55;transition:opacity .15s .12s}
+@media(max-width:770px){
+ .is-port .mchips{display:grid;gap:0;border:1px solid #2f373e;border-radius:10px;background:var(--card)}
+ .is-port .mchip{border:0;border-radius:0;background:none;min-height:52px;padding-left:14px}.is-port .mchip+.mchip{border-top:1px solid var(--line)}
+ .is-port .mchip-t{flex:1}.is-port .mchip-t b{font-size:14.5px}.mchip-w input{width:72px;height:38px;font-size:16px}
+ .mchip button{width:40px;height:42px}
+ .is-compare .mchip-t{display:grid;gap:1px;line-height:1.25}.is-compare .mchip{min-height:50px;padding-right:2px;gap:10px}
+ .multi .field select,.multi .field input{height:40px;font-size:16px;width:100%}
+ .is-port .multi-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.is-port #weightSum{order:-2}.is-port .text-btn{order:-1;justify-self:end}
+ .is-port .multi-foot .field{flex-direction:column;align-items:stretch;gap:5px}.is-port .multi-foot .text-btn,.mchips .text-btn{min-height:40px}
+ .multi-edit .field{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:5px}.multi-edit .field input{width:100%}.multi-edit .primary-btn{height:42px;width:100%}
+}

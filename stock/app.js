@@ -1,19 +1,19 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.40';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.40';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.40';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.40';
-import {summarize,randomBaseline} from './validation.mjs?v=7.40';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.40';
-import {renderSMC,paOverlays} from './smc.mjs?v=7.40';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.40';
-import {renderFlow} from './flow.mjs?v=7.40';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.40';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.40';
-import {chanOverlays} from './chandraw.mjs?v=7.40';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.40';
-import {createDrawer} from './draw.mjs?v=7.40';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.50';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.50';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.50';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.50';
+import {summarize,randomBaseline} from './validation.mjs?v=7.50';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.50';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.50';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.50';
+import {renderFlow} from './flow.mjs?v=7.50';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.50';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.50';
+import {chanOverlays} from './chandraw.mjs?v=7.50';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.50';
+import {createDrawer} from './draw.mjs?v=7.50';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -118,9 +118,10 @@ async function renderSMCPage(rows,symbol,quiet=false,force=false){
 async function run(force=false){
  if(state.page==='validate'){renderValidation($('workspace'));status('驗證報告');addNotice('');return;}
  if(state.loading){state.pending=true;state.pendingForce=state.pendingForce||force;return;}
- stopDesk();ovDesk=null;state.loading=true;$('analyzeBtn').disabled=true;status('資料讀取中…');
+ stopDesk();ovDesk=null;if(state.page!=='overview')$('ovBar').innerHTML='';state.loading=true;$('analyzeBtn').disabled=true;status('資料讀取中…');
  const old=state.page==='overview'?$('tv-root'):null; // 個股總覽換週期、換代碼時，舊圖留著等新資料
  if(old){old.classList.add('is-loading');old.inert=true;}
+ else if($('multiList')?.dataset.page===state.page){$('workspace').classList.add('is-loading');$('workspace').inert=true;} // 比較、投資組合加減商品時也留著
  else $('workspace').innerHTML='<div class="card empty"><h2>正在準備分析…</h2><p>首次讀取免費行情可能需要幾秒鐘。</p></div>';
  try {
   let symbol=getTicker();showSymbol(symbol);
@@ -131,7 +132,7 @@ async function run(force=false){
    status(mode()==='demo'?'示範數據':'Binance 公開資料');addNotice('');return;
   }
   let symbols=(state.page==='compare'||state.page==='portfolio')?getAll(state.compareSymbols):[symbol];
-  if(state.page==='compare'||state.page==='portfolio'){symbols=[...new Set(symbols)];if(symbols.length<2||symbols.length>8)throw Error('比較或投資組合請輸入 2 至 8 檔股票');}
+  if(state.page==='compare'||state.page==='portfolio'){symbols=[...new Set(symbols)];if(symbols.length<2)throw Error('至少要 2 檔，從上面的「加入商品」再加一檔。');if(symbols.length>8)throw Error(`最多放 8 檔，現在有 ${symbols.length} 檔，先按 × 拿掉幾檔。`);}
   const loaded=await Promise.allSettled(symbols.map(s=>fetchRows(s,force)));
   const series={},errors=[],fixed=[];
   loaded.forEach((v,i)=>{
@@ -160,8 +161,8 @@ async function run(force=false){
    const valuation=mode()==='demo'?{error:'示範模式不包含真實財報或估值資料。'}:await fetchValuation(symbol);
    renderFundamental(single,symbol,valuation);
   }
- }catch(e){status('需調整資料');$('ovBar').innerHTML='';addNotice(e.message,'error');$('workspace').innerHTML=`<section class="card empty"><h2>目前無法完成分析</h2><p>${escapeHTML(e.message)}</p><div class="action-row">${btn('tryDemo','切換示範模式')}${btn('upload','匯入 CSV')}</div></section>`;}
- finally{state.loading=false;$('analyzeBtn').disabled=false;if(state.pending){const f=state.pendingForce;state.pending=false;state.pendingForce=false;queueMicrotask(()=>run(f));}}
+ }catch(e){status('需調整資料');$('ovBar').innerHTML='';addNotice('');$('workspace').innerHTML=`${multiPage()?multiHTML():''}<section class="card empty"><h2>目前無法完成分析</h2><p>${escapeHTML(e.message)}</p><div class="action-row">${btn('tryDemo','切換示範模式')}${btn('upload','匯入 CSV')}</div></section>`;}
+ finally{$('workspace').classList.remove('is-loading');$('workspace').inert=false;state.loading=false;$('analyzeBtn').disabled=false;if(state.pending){const f=state.pendingForce;state.pending=false;state.pendingForce=false;queueMicrotask(()=>run(f));}}
 }
 function strategyRules(name,params={}){
  if(name==='ma')return `短均線 MA${params.fast??20} 高於長均線 MA${params.slow??60} 為持有條件；由下轉上觸發進場，由上轉下（含相等）觸發退出。`;
@@ -487,13 +488,25 @@ async function renderStratBacktest(rows,symbol,options){
  ${list.length?table(['進場','方向','進場價','出場','出場價','原因','R'],list):''}`;
  plots([['r-curve',trades.map(t=>t.exitDate),[{label:'累積 R',data:curve,color:COLORS[0]}],{suffix:'R'}]]);
 }
+// ===== 比較、投資組合共用的商品清單：一檔一顆，按 × 拿掉；要一次改很多檔就用文字輸入 =====
+const ICON_X='<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>';
+/** loaded：成功讀到資料的代碼，順序就是圖上的線；其他的標「讀不到」。 */
+function multiHTML(loaded=[]){
+ const codes=[...new Set(getAll(state.compareSymbols))],port=state.page==='portfolio',few=codes.length<=2;
+ const byText='<button type="button" class="text-btn" data-action="multiText" aria-expanded="false" aria-controls="multiEdit">用文字輸入</button>';
+ const chip=t=>{const at=loaded.indexOf(t),name=nameOf(t),T=escapeHTML(t),N=escapeHTML(name||t);
+  return `<li class="mchip ${at<0?'off':''}">${!port&&at>=0?`<i style="background:${COLORS[at]}"></i>`:''}<span class="mchip-t"><b>${N}</b>${name?`<small>${T}</small>`:''}${at<0&&loaded.length?'<small class="amber">讀不到</small>':''}</span>${port&&at>=0?`<label class="mchip-w"><input id="weight-${T}" class="weight-input" data-symbol="${T}" type="number" inputmode="decimal" min="0" max="10000" value="${escapeHTML(state.weights[t])}" aria-label="${N} 的權重"><span>%</span></label>`:''}<button type="button" data-action="dropSymbol" data-code="${T}" aria-label="拿掉 ${N}" title="${few?'至少要留 2 檔':'拿掉'}" ${few?'aria-disabled="true"':''}>${ICON_X}</button></li>`;};
+ return `<section class="multi ${port?'is-port':'is-compare'}" id="multiList" data-page="${state.page}"><ul class="mchips" aria-label="${port?'組合裡的商品和權重':'比較中的商品'}">${codes.map(chip).join('')}${port?'':`<li>${byText}</li>`}</ul>
+ ${port?`<div class="multi-foot"><span id="weightSum"></span>${select('portMode','投資方式',[['hold','買進持有'],['monthly','每月再平衡']],state.portMode)}${field('portCost','再平衡成本 (bps)','number',state.portCost,'min="0" max="500"')}${byText}</div>`:''}
+ <div class="multi-edit" id="multiEdit" hidden>${field('compareSymbols','代碼用逗號分開，2 到 8 檔','text',state.compareSymbols,'class="grow" autocomplete="off" autocapitalize="characters" spellcheck="false"')}${btn('compareRun','套用',true)}</div></section>`;
+}
 function renderCompare(series){
  const aligned=align(series),{dates,symbols,values}=aligned;
- if(dates.length<65){$('workspace').innerHTML=card('共同交易日不足','');return;}
+ if(dates.length<65){$('workspace').innerHTML=multiHTML(symbols)+card('共同交易日不足','');return;}
  const rows=symbols.map((t,i)=>{const s=stats(values[i],rf());return [t,percent(s.total),percent(s.cagr),percent(s.volatility),percent(s.maxDD),fmt(s.sharpe)];});
  const returns=values.map(p=>pctChanges(p).slice(1));
  const corrRows=symbols.map((s,i)=>[s,...symbols.map((_,j)=>fmt(corr(returns[i],returns[j]),2))]);
- $('workspace').innerHTML=`<section class="controls card">${field('compareSymbols','比較股票代碼（逗號分隔、2–8 檔）','text',state.compareSymbols,'class="grow"')}${btn('compareRun','更新比較',true)}</section>${card('報酬比較',chart('compare-chart',true))}${table(['代碼','總報酬','年化報酬','年化波動','最大回撤','夏普比'],rows)}${table(['相關係數',...symbols],corrRows)}`;
+ $('workspace').innerHTML=`${multiHTML(symbols)}${card('報酬比較',chart('compare-chart',true))}${table(['代碼','總報酬','年化報酬','年化波動','最大回撤','夏普比'],rows)}${table(['相關係數',...symbols],corrRows)}`;
  plots([['compare-chart',dates,values.map((v,i)=>({label:symbols[i],data:v.map(x=>x/v[0]*100),color:COLORS[i]}))]]);
 }
 async function renderBacktest(rows,symbol){
@@ -513,17 +526,24 @@ async function renderBacktest(rows,symbol){
  $('workspace').innerHTML=`<section class="controls card">${select('btStrategy','交易策略',options,state.btStrategy)}${field('btCost','單次換倉成本 (bps)','number',state.btCost,'min="0" max="500"')}${state.btStrategy==='ma'?field('btFast','短均線天數','number',state.btFast,'min="2" max="200"')+field('btSlow','長均線天數','number',state.btSlow,'min="3" max="300"'):''}${state.btStrategy==='rsi'?field('btEntry','RSI 進場上限','number',state.btEntry,'min="0" max="100"')+field('btExit','RSI 出場下限','number',state.btExit,'min="0" max="100"'):''}${state.btStrategy==='channel'?field('btLookback','突破回看天數','number',state.btLookback,'min="2" max="250"'):''}${state.btStrategy==='smc'?field('btSwing','結構靈敏度（擺動點左右 K 數）','number',state.btSwing,'min="2" max="20"'):''}${btn('backtestRun','執行回測',true)}</section><div class="metric-grid">${choice.map(([a,b])=>metric(a,b)).join('')}</div>${card('買賣點',chart('signal-history-chart',true))}${card('策略 vs 買進持有',chart('backtest-chart',true))}${table(['績效','策略','買入持有'],[['累積報酬',percent(bt.strategyStats.total),percent(bt.holdStats.total)],['年化報酬',percent(bt.strategyStats.cagr),percent(bt.holdStats.cagr)],['年化波動',percent(bt.strategyStats.volatility),percent(bt.holdStats.volatility)],['最大回撤',percent(bt.strategyStats.maxDD),percent(bt.holdStats.maxDD)],['夏普比',fmt(bt.strategyStats.sharpe),fmt(bt.holdStats.sharpe)]])}${deals.length?table(['進場日','出場日','進場價','出場價','報酬'],deals.slice(0,20)):''}`;
  plots([['signal-history-chart',rows.map(x=>x.date),[{label:'收盤價',data:rows.map(x=>x.close),color:COLORS[0]}],{markers:signalInfo.changes}],['backtest-chart',rows.map(x=>x.date),[{label:'策略',data:bt.nav,color:COLORS[0]},{label:'買進持有',data:bt.hold,color:COLORS[1]}]]]);
 }
+let portAligned=null; // 改權重時直接用同一份資料重算，不用重讀
 function renderPortfolio(series){
- const aligned=align(series),{dates,symbols,values}=aligned;
- if(dates.length<65){$('workspace').innerHTML=card('共同交易日不足','');return;}
- for(const t of symbols)if(state.weights[t]===undefined)state.weights[t]=Math.round(100/symbols.length);
+ const aligned=align(series),{dates,symbols}=aligned;portAligned=null;
+ if(dates.length>=65)for(const t of symbols)if(state.weights[t]===undefined)state.weights[t]=Math.round(100/symbols.length);
+ if(dates.length<65){for(const t of symbols)state.weights[t]??='';$('workspace').innerHTML=multiHTML(symbols)+card('共同交易日不足','');return;}
+ portAligned=aligned;
+ $('workspace').innerHTML=`${multiHTML(symbols)}<div class="workspace" id="portOut"></div>`;
+ renderPortOut();
+}
+function renderPortOut(){
+ if(!portAligned||!$('portOut'))return;
+ const {dates,symbols,values}=portAligned;
  const totalWeight=symbols.reduce((s,t)=>s+Number(state.weights[t]||0),0);
- let result;try{result=portfolio(aligned,symbols.map(t=>Number(state.weights[t])),state.portMode,state.portCost);}catch(e){addNotice(e.message,'error');}
- const pStats=result?stats(result.nav,rf(),result.nav):null;
- const equal=values.map(v=>v.map(x=>x/v[0]));
- const lastWt=result?.actual.at(-1)||[];
- $('workspace').innerHTML=`<section class="controls card">${field('compareSymbols','投資股票代碼（2–8 檔）','text',state.compareSymbols,'class="grow"')}${select('portMode','投資模式',[['hold','買進持有'],['monthly','每月再平衡']],state.portMode)}${field('portCost','再平衡成本 (bps)','number',state.portCost,'min="0" max="500"')}${btn('portfolioRun','更新組合',true)}</section><section class="card summary-card"><div class="card-head"><h2>權重</h2></div>${symbols.map(t=>`<div class="weight-row"><label for="weight-${escapeHTML(t)}">${escapeHTML(t)}</label><input id="weight-${escapeHTML(t)}" class="weight-input" data-symbol="${escapeHTML(t)}" type="number" min="0" max="10000" value="${escapeHTML(state.weights[t])}"><span class="muted">%</span></div>`).join('')}${btn('weightsApply','套用權重',true)}</section>${result?`<div class="metric-grid">${metric('組合累積報酬',percent(pStats.total),'',colorClass(pStats.total))}${metric('組合年化報酬',percent(pStats.cagr))}${metric('年化波動率',percent(pStats.volatility))}${metric('最大回撤',percent(pStats.maxDD),'','bad')}${metric('夏普比率',fmt(pStats.sharpe))}</div>${card('組合淨值',chart('portfolio-chart',true))}${table(['標的','初始權重','最終權重','同期個股報酬'],symbols.map((t,i)=>[t,percent(result.weights[i],1),percent(lastWt[i],1),percent(values[i].at(-1)/values[i][0]-1)]) )}`:''}`;
- if(result)plots([['portfolio-chart',dates,[{label:'組合淨值',data:result.nav,color:COLORS[0]}]]]);
+ $('weightSum').textContent=Math.abs(totalWeight-100)<.005?'合計 100%':`合計 ${+totalWeight.toFixed(2)}%，自動換算成 100%`;
+ let result,err='';try{result=portfolio(portAligned,symbols.map(t=>Number(state.weights[t])),state.portMode,state.portCost);}catch(e){err=e.message;$('weightSum').textContent='';}
+ const pStats=result?stats(result.nav,rf(),result.nav):null,lastWt=result?.actual.at(-1)||[];
+ $('portOut').innerHTML=result?`<div class="metric-grid">${metric('組合累積報酬',percent(pStats.total),'',colorClass(pStats.total))}${metric('組合年化報酬',percent(pStats.cagr))}${metric('年化波動率',percent(pStats.volatility))}${metric('最大回撤',percent(pStats.maxDD),'','bad')}${metric('夏普比率',fmt(pStats.sharpe))}</div>${card('組合淨值',chart('portfolio-chart',true))}${table(['標的','初始權重','最終權重','同期個股報酬'],symbols.map((t,i)=>[t,percent(result.weights[i],1),percent(lastWt[i],1),percent(values[i].at(-1)/values[i][0]-1)]) )}`:`<div class="alert-band">${escapeHTML(err)}，至少一檔要大於 0，而且不能是負數。</div>`;
+ plots(result?[['portfolio-chart',dates,[{label:'組合淨值',data:result.nav,color:COLORS[0]}]]]:[]);
 }
 function renderFundamental(rows,symbol,valuation){
  const current=rows.at(-1).close,pe=valuation?.pe,pb=valuation?.pb,dy=valuation?.yieldPct;
@@ -630,6 +650,12 @@ $('workspace').addEventListener('change',e=>{
  if(e.target.id==='btStrategy'&&state.page==='backtest'){state.btStrategy=e.target.value;run();}
  if(e.target.id==='flowTf'&&state.page==='flow'){state.flowTf=e.target.value;run();}
 });
+$('workspace').addEventListener('input',e=>{ // 投資組合：打完就算好，不用再按套用
+ const el=e.target;if(!$('portOut')||!el.matches('.weight-input,#portMode,#portCost'))return;
+ if(el.matches('.weight-input'))state.weights[el.dataset.symbol]=Number(el.value);else saveInputs({portMode:'portMode',portCost:'portCost'});
+ renderPortOut();
+});
+$('workspace').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='compareSymbols')document.querySelector('[data-action="compareRun"]').click();});
 $('workspace').addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
  switch(b.dataset.action){
@@ -643,8 +669,8 @@ $('workspace').addEventListener('click',e=>{
   case 'liveMode':$('dataMode').value='live';return run();
   case 'jumpBacktest':if(state.btStrategy!=='hso')state.btStrategy='lrc';return setPage('backtest');
   case 'backtestRun':if($('stratTf'))state.stratTf=$('stratTf').value;if($('lrcL'))state.lrcL=$('lrcL').checked;if($('lrcS'))state.lrcS=$('lrcS').checked;saveInputs({btStrategy:'btStrategy',btCost:'btCost',btFast:'btFast',btSlow:'btSlow',btEntry:'btEntry',btExit:'btExit',btLookback:'btLookback',btSwing:'btSwing'});return run();
-  case 'portfolioRun':state.compareSymbols=$('compareSymbols').value;saveInputs({portMode:'portMode',portCost:'portCost'});return run();
-  case 'weightsApply':document.querySelectorAll('.weight-input').forEach(el=>{state.weights[el.dataset.symbol]=Number(el.value);});return run();
+  case 'dropSymbol':return dropSymbol(b.dataset.code,e.detail===0);
+  case 'multiText':{const on=$('multiEdit').hidden;$('multiEdit').hidden=!on;b.setAttribute('aria-expanded',on);if(on)$('compareSymbols').focus();return;}
   case 'valuationRun':saveInputs({eps:'eps',bps:'bps',lowPE:'lowPE',fairPE:'fairPE',highPE:'highPE',fairPB:'fairPB'});return run();
   case 'simulationRun':saveInputs({mcDays:'mcDays',mcTrials:'mcTrials',mcDrift:'mcDrift',mcVol:'mcVol',mcSeed:'mcSeed'});return run();
  }
@@ -658,6 +684,12 @@ document.addEventListener('click',e=>{if(!e.composedPath().includes($('more')))c
 $('tfAuto').addEventListener('change',e=>{const on=e.target.checked;if(!on){state.ovTf=ovTfOf(getTicker());return;}state.ovTf='auto';run();});
 document.querySelectorAll('[data-layck]').forEach(c=>c.addEventListener('change',()=>setLay(c.dataset.layck,c.checked)));
 $('morePop').addEventListener('click',e=>{const k=e.target.closest('[data-more]')?.dataset.more;if(k==='shot')ovShot?.();if(k==='csv')downloadCSV();});
+function dropSymbol(code,byKey){
+ const codes=[...new Set(getAll(state.compareSymbols))],at=codes.indexOf(code);
+ if(codes.length<=2){addNotice('至少要留 2 檔。先加入別的商品，再拿掉這檔。','warning');return;}
+ state.compareSymbols=codes.filter(x=>x!==code).join(', ');
+ run().then(()=>{if(byKey)document.querySelectorAll('[data-action="dropSymbol"]')[Math.min(at,codes.length-2)]?.focus();});
+}
 /** 代碼欄平常顯示目前的商品和名稱，點下去就是搜尋。 */
 const multiPage=()=>state.page==='compare'||state.page==='portfolio';
 function showSymbol(code){state.shown=code;const el=$('symbol');el.value=code;el.style.setProperty('--len',code.length);$('symName').textContent=multiPage()?'加入商品':nameOf(code);}
@@ -721,7 +753,7 @@ function chooseTicker(code){
  if(state.page==='compare'||state.page==='portfolio'){
   const selected=[...new Set(getAll(state.compareSymbols))];
   if(!selected.includes(symbol)){
-   if(selected.length>=8){addNotice('比較或投資組合最多 8 檔，請先從列表移除一檔。','warning');return;}
+   if(selected.length>=8){addNotice('最多放 8 檔，先按 × 拿掉一檔再加。','warning');return;}
    selected.push(symbol);state.compareSymbols=selected.join(', ');
   }
  }

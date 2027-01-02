@@ -1,5 +1,5 @@
 /** Alpha-Sim 6.2: browser-friendly, deterministic quantitative calculations. */
-import {macd as macdCalc,smcSignal} from './pa.mjs?v=7.40';
+import {macd as macdCalc,smcSignal} from './pa.mjs?v=7.50';
 export const YEAR = 252;
 export const avg = a => a.length ? a.reduce((s,v)=>s+v,0)/a.length : NaN;
 export function quantile(values, q) {
