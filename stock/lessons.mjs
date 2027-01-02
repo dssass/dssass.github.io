@@ -1,5 +1,5 @@
 /** 交易學堂章節：依教材觀念重新整理，並註明本網站的實際計算規則。 */
-const UP='#0f9f88',DN='#e0445c',AM='#c27c0e',BL='#2563eb',TX='#1e293b',MU='#64748b';
+const UP='#3fb68b',DN='#e5625e',AM='#e0a73a',BL='#5b9dff',TX='#e6e9ec',MU='#8b949e';
 
 const candleSVG=`<svg class="mini-diagram" viewBox="0 0 320 170" role="img" aria-label="K 棒結構示意：上影線、實體、下影線">
  <line x1="80" y1="18" x2="80" y2="150" stroke="${UP}" stroke-width="2"/><rect x="62" y="50" width="36" height="62" fill="${UP}" rx="2"/>

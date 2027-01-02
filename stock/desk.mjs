@@ -2,8 +2,8 @@
  * 交易終端介面（V7.0）：下單面板、部位／委託／成交、圖上可拖曳的委託線、即時價。
  * 全部是模擬交易，不連券商、不送真單。
  */
-import {Paper,roundTo,floorTo,CLS_NAME} from './paper.mjs?v=7.00';
-import {fmtPrice} from './tvchart.mjs?v=7.00';
+import {Paper,roundTo,floorTo,CLS_NAME} from './paper.mjs?v=7.60';
+import {fmtPrice} from './tvchart.mjs?v=7.60';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=(v,cur)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:cur==='TWD'?0:2,maximumFractionDigits:cur==='TWD'?0:2}):'—';
 const sgn=(v,cur)=>Number.isFinite(v)?(v>0?'+':'')+money(v,cur):'—';
@@ -25,7 +25,10 @@ const forms=new Map();let timers=[],session=0;
 export function stopDesk(){session++;timers.forEach(clearInterval);timers=[];}
 export const paperPrices=(mode,sym)=>{const P=books[mode==='demo'?'demo':'live'];const out=P.s.orders.filter(o=>o.sym===sym).map(o=>o.price);if(P.s.pos[sym])out.push(P.s.pos[sym].avg);return out;};
 
-export function mountDesk({panel,dock,layer,sym,name,last,mode,chart,notice,pick,latest,onPrice,inBar,note=''}){
+/** 目前有幾筆部位加委託，給「下單」分頁顯示。 */
+export const paperCount=mode=>{const s=books[mode==='demo'?'demo':'live'].s;return Object.keys(s.pos).length+s.orders.length;};
+
+export function mountDesk({panel,dock,layer,sym,name,last,mode,chart,notice,pick,latest,onPrice,inBar,onBook,note=''}){
   stopDesk();const my=session,P=books[mode==='demo'?'demo':'live'],pair=mode==='demo'?null:pairOf(sym);
   P.tick(sym,last);
   let sp=P.spec(sym,last),book=null,live=false,armed=null;
@@ -124,7 +127,7 @@ export function mountDesk({panel,dock,layer,sym,name,last,mode,chart,notice,pick
   function drawDock(){
     const s=P.s,cur=sp.tradable?sp.cur:'TWD',a=P.account(cur),pos=Object.entries(s.pos);
     const struct=JSON.stringify([pos.map(([k,p])=>[k,p.side,p.qty,p.avg]),s.orders,s.fills[0]?.id,cur]);
-    if(struct!==sig){sig=struct;
+    if(struct!==sig){sig=struct;onBook?.();
       const day=+new Date(new Date().setHours(0,0,0,0));
       dock.innerHTML=`
       <section><header><b>部位 <i>${pos.length}</i></b><button type="button" class="dk-b sm" data-all="close" ${pos.length?'':'disabled'}>全部平倉</button></header>

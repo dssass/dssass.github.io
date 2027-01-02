@@ -17,7 +17,7 @@
  * （Binance 持倉量歷史只提供最近 30 天，無法做有意義的樣本外檢驗）。
  * 參數是先訂好的整數，沒有掃描最佳化。
  */
-import {atr,runHSO,runLRC} from './strategies.mjs?v=7.00';
+import {atr,runHSO,runLRC} from './strategies.mjs?v=7.60';
 
 const SPOT_HOSTS=['https://data-api.binance.vision','https://api.binance.com'];
 const FUT='https://fapi.binance.com';
@@ -332,8 +332,8 @@ export async function renderFlow(ctx){
   const controls=extra=>`<section class="controls card compact-controls">${tfSel}<button class="small-btn" data-action="flowRefresh">重新讀取</button>${extra||''}</section>`;
   const pair=toBinance(symbol);
   if(demo||!pair)plots([]);
-  if(demo){mount.innerHTML=controls()+`<section class="card empty"><h2>示範模式不支援籌碼判讀</h2><p>這頁需要 Binance 的即時公開資料，請把「資料模式」切回「公開行情」。</p></section>`;return;}
-  if(!pair){mount.innerHTML=controls()+`<section class="card empty"><h2>籌碼判讀只支援加密貨幣</h2><p>CVD、持倉量、資金費率、訂單簿都來自 Binance 永續合約，請選擇加密貨幣（例如 BTC-USD、ETH-USD、SOL-USD）。</p></section>`;return;}
+  if(demo){mount.innerHTML=controls()+`<section class="card empty"><h2>示範模式不支援籌碼判讀</h2><p>這頁需要 Binance 的即時公開資料，目前選的是示範數據。</p><div class="action-row"><button type="button" class="primary-btn" data-action="liveMode">切回公開行情</button></div></section>`;return;}
+  if(!pair){mount.innerHTML=controls()+`<section class="card empty"><h2>要看哪個幣的籌碼？</h2><p>這頁看的是誰在買、誰在賣，資料來自 Binance，所以只支援加密貨幣。</p><div class="action-row pick-row">${[['BTC-USD','比特幣'],['ETH-USD','以太幣'],['SOL-USD','Solana']].map(([c,t])=>`<button type="button" class="small-btn" data-action="pickSymbol" data-code="${c}"><b>${t}</b><small>${c}</small></button>`).join('')}</div></section>`;return;}
   mount.innerHTML=controls()+`<div class="card empty"><h2>讀取 Binance ${esc(pair)}…</h2><p>K 線、持倉量、資金費率、訂單簿一起讀取，約需幾秒。</p></div>`;
   const data=await loadFlow(pair,tf,force);
   if(!data.raw.spot&&!data.raw.fut)throw Error(`Binance ${pair} 讀取失敗：${data.errors.spot||data.errors.fut}。可能是網路擋下 Binance，或這個幣在 Binance 沒有 USDT 交易對。`);
@@ -385,11 +385,11 @@ export async function renderFlow(ctx){
   const view=Math.min(cfg.view,A.bars.length),b=A.bars.slice(-view);
   const lbl=b.map(x=>x.date),flat=v=>b.map(()=>v);
   const tail=(bars,cvd)=>{const m=Math.min(view,bars.length);return [bars.slice(-m).map(x=>x.date),cvd.slice(-m)];};
-  const list=[['flow-price',lbl,[{label:'收盤',data:b.map(x=>x.close),color:'#2563eb'},{label:'區間上緣',data:flat(rg.hi),color:'#0f9f88'},{label:'中段',data:flat(rg.mid),color:'#94a3b8'},{label:'區間下緣',data:flat(rg.lo),color:'#e0445c'}]]];
-  if(A.spotCvd){const [d,v]=tail(A.spotBars,A.spotCvd);list.push(['flow-spot',d,[{label:'現貨 CVD',data:v,color:'#0f9f88'}]]);}
-  if(A.futCvd){const [d,v]=tail(A.futBars,A.futCvd);list.push(['flow-fut',d,[{label:'期貨 CVD',data:v,color:'#7c3aed'}]]);}
-  if(A.oi.length)list.push(['flow-oi',A.oi.map(x=>tpeDate(x.time)),[{label:'持倉量',data:A.oi.map(x=>x.value),color:'#c27c0e'}]]);
-  if(A.fundHist.length)list.push(['flow-fund',A.fundHist.map(x=>tpeDate(x.time)),[{label:'資金費率',data:A.fundHist.map(x=>x.rate*100),color:'#0891b2'}],{suffix:'%',dec:4}]);
+  const list=[['flow-price',lbl,[{label:'收盤',data:b.map(x=>x.close),color:'#5b9dff'},{label:'區間上緣',data:flat(rg.hi),color:'#3fb68b'},{label:'中段',data:flat(rg.mid),color:'#8b949e'},{label:'區間下緣',data:flat(rg.lo),color:'#e5625e'}]]];
+  if(A.spotCvd){const [d,v]=tail(A.spotBars,A.spotCvd);list.push(['flow-spot',d,[{label:'現貨 CVD',data:v,color:'#3fb68b'}]]);}
+  if(A.futCvd){const [d,v]=tail(A.futBars,A.futCvd);list.push(['flow-fut',d,[{label:'期貨 CVD',data:v,color:'#a78bfa'}]]);}
+  if(A.oi.length)list.push(['flow-oi',A.oi.map(x=>tpeDate(x.time)),[{label:'持倉量',data:A.oi.map(x=>x.value),color:'#e0a73a'}]]);
+  if(A.fundHist.length)list.push(['flow-fund',A.fundHist.map(x=>tpeDate(x.time)),[{label:'資金費率',data:A.fundHist.map(x=>x.rate*100),color:'#38bdd1'}],{suffix:'%',dec:4}]);
   plots(list);
   return A;
 }
