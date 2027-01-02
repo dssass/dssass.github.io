@@ -1,20 +1,21 @@
 // Replace this URL only if your separate Cloudflare API Worker has a different address.
 const API_BASE='https://alpha-sim-api.dssass.workers.dev';
-import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.80';
-import {computeDivergence,divergenceOverlay,divMeaning,DIV_MAIN,DIV_EXTRA,DIV_MEANING} from './divergence.mjs?v=7.80';
-import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.80';
-import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.80';
-import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.80';
-import {summarize,randomBaseline} from './validation.mjs?v=7.80';
-import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.80';
-import {renderSMC,paOverlays} from './smc.mjs?v=7.80';
-import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.80';
-import {renderFlow} from './flow.mjs?v=7.80';
-import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.80';
-import {computeStructure,computePlan} from './chanx.mjs?v=7.80';
-import {chanOverlays} from './chandraw.mjs?v=7.80';
-import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.80';
-import {createDrawer} from './draw.mjs?v=7.80';
+import {avg,quantile,std,pctChanges,movingAverage,rsi,signals,normalize,stats,align,corr,backtest,portfolio,monteCarlo,demoSeries,demoIntraday} from './analytics.mjs?v=7.90';
+import {C,ink,setTheme} from './theme.mjs?v=7.90';
+import {computeDivergence,divergenceOverlay,divMeaning,DIV_MAIN,DIV_EXTRA,DIV_MEANING} from './divergence.mjs?v=7.90';
+import {normalizeBars,aggregateBars,toBars,macd as paMacd} from './pa.mjs?v=7.90';
+import {createTVChart,fmtPrice,fmtVol} from './tvchart.mjs?v=7.90';
+import {runLRC,runHSO,withTime,grade} from './strategies.mjs?v=7.90';
+import {summarize,randomBaseline} from './validation.mjs?v=7.90';
+import {renderValidation,badgeFor,badgeHTML,badgeShortHTML} from './validate.mjs?v=7.90';
+import {renderSMC,paOverlays} from './smc.mjs?v=7.90';
+import {CATALOG,GROUPS,filterCatalog,standardizeTicker,TW_ALL} from './symbols.mjs?v=7.90';
+import {renderFlow} from './flow.mjs?v=7.90';
+import {computeChan,LAYER as CHAN_LAYER} from './chan.mjs?v=7.90';
+import {computeStructure,computePlan} from './chanx.mjs?v=7.90';
+import {chanOverlays} from './chandraw.mjs?v=7.90';
+import {mountDesk,stopDesk,paperPrices,paperCount,pairOf} from './desk.mjs?v=7.90';
+import {createDrawer} from './draw.mjs?v=7.90';
 
 const $ = (id) => document.getElementById(id);
 const escapeHTML = (value) => String(value??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -220,11 +221,12 @@ const tfSelect=()=>select('stratTf','週期',[['auto','自動'],['4h','4 小時'
 // ===== V6.12／V6.14 個股總覽：TradingView 風格（圖表為主）＋纏論、價格行為／SMC 指標 =====
 const IS_MOBILE=typeof matchMedia==='function'&&matchMedia('(max-width:770px)').matches;
 const OV_STORE=IS_MOBILE?'alphaSimOverviewLayersM':'alphaSimOverviewLayers';
-// 每項：[代號, 名稱, 一句白話說明]；說明寫它在圖上畫什麼，改畫法時要一起改
+// 每項：[代號, 名稱, 一句白話說明, 搜尋用的別名]；說明寫它在圖上畫什麼，改畫法時要一起改
 const OV_GROUPS=[
- ['基本',[['vol','成交量','每根 K 棒底下的量柱'],['ema','EMA 21／55','短期和中期兩條均線'],['lrc','LRC 通道','趨勢的中線和上下邊界'],['marks','LRC 進場標記','收盤突破通道後的進場位置'],['hso','HSO 均線','EMA 41、EMA 72、SMA 200'],['macd','MACD','漲跌動能，畫在圖表下方'],['div','多指標背離','和 RSI、MACD、OBV、MFI 走勢不一致'],['divHist','加看 Hist','MACD 柱狀，對動能變化較敏感'],['divCmf','加看 CMF','資金流向，和 OBV、MFI 同屬量價類']]],
- ['PMA 均線｜Pulu',[['pma','七條長短期均線','12、144、169、288、338、576、676'],['pmaFill','均線間填色','長期均線兩條一組，中間上色']]],
- ['SMC｜頂底分型 v5.1',[['chanBi','筆與中樞','把漲跌連成折線，框出盤整區'],['chanBs','買賣點','一、二、三類買點和賣點'],['chanNw','高低點保護','目前趨勢的突破價和防守價'],['chanSmc','OB／FVG／IDM／OTE','訂單區塊、價格缺口、誘導點、回檔區'],['chanRange','包含 K 線範圍','一根大 K 包住前後 K 的高低區間'],['chanEq','等高點／等低點','兩次停在差不多價位的高點或低點'],['chanFib','Fib 0.5／0.618','最近一段漲跌的回檔價位'],['chanPin','Pinbar','影線特別長的 K 棒'],['chanPlan','流程表','由大到小的判斷步驟，在「分析」分頁']]]
+ ['均線',[['ema','EMA 21／55','短期和中期兩條均線','移動平均 支撐 壓力'],['hso','HSO 均線','EMA 41、EMA 72、SMA 200','移動平均 支撐 壓力 年線'],['pma','PMA 七條均線（Pulu）','12、144、169、288、338、576、676','移動平均 維加斯 vegas pulu'],['pmaFill','均線間填色','長期均線兩條一組，中間上色','pma']]],
+ ['通道',[['lrc','LRC 通道','趨勢的中線和上下邊界','線性迴歸 趨勢 支撐 壓力 停損'],['marks','LRC 進場標記','收盤突破通道後的進場位置','買點 賣點 突破 訊號']]],
+ ['動能和成交量',[['vol','成交量','每根 K 棒底下的量柱','volume 量能'],['macd','MACD','漲跌動能，畫在圖表下方','趨勢 柱狀'],['div','多指標背離','和 RSI、MACD、OBV、MFI 走勢不一致','divergence 反轉 轉強 轉弱'],['divHist','加看 Hist','MACD 柱狀，對動能變化較敏感','背離'],['divCmf','加看 CMF','資金流向，和 OBV、MFI 同屬量價類','背離']]],
+ ['SMC 結構',[['chanBi','筆與中樞','把漲跌連成折線，框出盤整區','頂底分型 纏論 盤整'],['chanBs','買賣點','一、二、三類買點和賣點','頂底分型 纏論 訊號 進場'],['chanNw','高低點保護','目前趨勢的突破價和防守價','停損 支撐 壓力 結構'],['chanSmc','OB／FVG／IDM／OTE','訂單區塊、價格缺口、誘導點、回檔區','order block fvg 支撐 壓力 進場'],['chanRange','包含 K 線範圍','一根大 K 包住前後 K 的高低區間','inside bar 突破'],['chanEq','等高點／等低點','兩次停在差不多價位的高點或低點','流動性 雙頂 雙底 支撐 壓力'],['chanFib','Fib 0.5／0.618','最近一段漲跌的回檔價位','斐波那契 支撐 壓力 回撤'],['chanPin','Pinbar','影線特別長的 K 棒','錘子 反轉 型態'],['chanPlan','流程表','由大到小的判斷步驟，在「分析」分頁','多空 方向 下一步']]]
 ];
 const OV_DEFAULT_PC={lrc:true,marks:true,vol:true,hso:false,chanBi:true,chanBs:true,chanNw:true,chanSmc:true,chanRange:true,chanEq:true,chanFib:true,chanPin:false,chanPlan:true,macd:false,ema:false,pma:false,pmaFill:true,div:false,divHist:false,divCmf:false};
 const OV_USUAL={...OV_DEFAULT_PC,chanNw:false,chanSmc:false,chanRange:false,chanEq:false,chanFib:false,chanPin:false};
@@ -243,6 +245,10 @@ const saveDesk=()=>{try{localStorage.setItem(DESK_STORE,JSON.stringify(deskUI));
 const svg=(d,w=18)=>`<svg viewBox="0 0 18 18" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const DRAW_TOOLS=[['cursor','游標（選取、移動線條）','<path d="M9 2v14M2 9h14"/>'],['line','趨勢線','<path d="M4.5 13.5l9-9"/><circle cx="3.5" cy="14.5" r="1.5"/><circle cx="14.5" cy="3.5" r="1.5"/>'],['hline','水平線','<path d="M1.5 9h5M11.5 9h5"/><circle cx="9" cy="9" r="1.8"/>'],['fib','斐波那契回撤','<path d="M2 3h14M2 7h14M2 11h14M2 15h14"/>'],['rect','矩形','<rect x="3" y="4.5" width="12" height="9" rx=".5"/>'],['brush','筆刷','<path d="M15.5 2.5c-4 1.5-7 4.500-8 7.500l1.500 1.500c3-1 5.500-4.500 6.500-9zM6.500 11c-2 0-2.500 1.500-2.500 3-.5.8-1.500 1-1.500 1 3 1 5.500 0 5.500-2.500"/>'],['text','文字','<path d="M3.500 5V3.500h11V5M9 3.500v11M7 14.500h4"/>'],['ruler','量測價差','<path d="M2 12.500l10.500-10.500 3.500 3.500L5.500 16zM5 9.500l1.500 1.500M7.500 7l2 2M10 4.500l1.500 1.500"/>']];
 const DRAW_TOGGLES=[['magnet','磁鐵：貼齊開高低收','<path d="M4 3v6a5 5 0 0 0 10 0V3h-3v6a2 2 0 0 1-4 0V3zM4 6h3M11 6h3"/>'],['lock','鎖定線條','<rect x="4" y="8" width="10" height="7" rx="1"/><path d="M6 8V5.500a3 3 0 0 1 6 0V8"/>'],['hide','隱藏線條','<path d="M1.500 9S4 4.500 9 4.500 16.500 9 16.500 9 14 13.500 9 13.500 1.500 9 1.500 9z"/><circle cx="9" cy="9" r="2"/>']];
+let ovClose=null;
+/** 這根 K 棒還剩多久收盤，例如 02:37:03；只有即時更新的加密貨幣有。 */
+function ovCloseIn(){if(!ovClose)return '';const s=Math.floor(ovClose.at-Date.now()/1000);if(s<=0)return '';const p=n=>String(n).padStart(2,'0'),h=Math.floor(s/3600);return `${h?p(h)+':':''}${p(Math.floor(s%3600/60))}:${p(s%60)}`;}
+let ovCat='all',ovFind='';
 let ovDrawer=null,ovDesk=null,ovView=null,ovShot=null;
 let ovChart=null,ovFull=false,ovKeyBound=false,ovMenuOpen=false;
 const nameOf=code=>[...CATALOG,...TW_ALL].find(s=>s.code===code)?.name||'';
@@ -312,7 +318,7 @@ async function renderOverview(rows,symbol){
   const Lc=chan.layer,piv=Lc.piv,z=Lc.zs&&Lc.zs.active?Lc.zs:null,pv=Lc.pvBox;
   const sigs=[...Lc.sigs,...Lc.live].sort((a,b)=>a.t-b.t).slice(-5).reverse();
   chanHTML=`<section class="tv-sec">
-   <h3>SMC <span><i class="tv-dot" style="background:${Lc.ink}"></i>${TF_NAME[useTf]}${chan.lowerTf?`・下一層 ${TF_NAME[chan.lowerTf]}`:''}</span></h3>
+   <h3>SMC <span><i class="tv-dot" style="background:${ink(Lc.ink)}"></i>${TF_NAME[useTf]}${chan.lowerTf?`・下一層 ${TF_NAME[chan.lowerTf]}`:''}</span></h3>
    ${sigs.length?`<ul class="tv-sigs">${sigs.map(x=>`<li class="${x.buy?'buy':'sell'}${x.preview?' pre':''}"><b>${escapeHTML(x.txt)}</b><span>${escapeHTML(dateOf(x.t))}${x.preview?' · 分型確認時判斷，可能移動':''}</span></li>`).join('')}</ul>`:'<p class="tv-note">這段資料還沒有買賣點。</p>'}
    ${chanNote?`<p class="tv-note">${escapeHTML(chanNote)}</p>`:''}
   </section>`;
@@ -322,7 +328,7 @@ async function renderOverview(rows,symbol){
   nwHTML=`<section class="tv-sec"><h3>高低點保護</h3><dl class="tv-stats"><dt>結構方向</dt><dd class="${T===1?'good':T===-1?'bad':''}">${T===1?'多頭':T===-1?'空頭':'尚未確認'}</dd><dt>突破參考</dt><dd>${fmtPrice(T>=0?n.refHigh:n.refLow)}</dd><dt>保護位置</dt><dd>${fmtPrice(T===1?n.protLow:T===-1?n.protHigh:NaN)}</dd></dl></section>`;}
  // 多指標背離：最近三次各代表什麼，下面是組合對照
  const divData=ovLayers.div?computeDivergence(bars,[...DIV_MAIN,...Object.keys(DIV_EXTRA).filter(k=>ovLayers[k]).map(k=>DIV_EXTRA[k])]):null;
- const divDot=pos=>`<i class="tv-dot" style="background:${pos?'#FFEB3B':'#7C6CF0'}"></i>`;
+ const divDot=pos=>`<i class="tv-dot" style="background:var(--div-${pos?'pos':'neg'})"></i>`;
  let divHTML='';
  if(divData){const last3=divData.labels.slice(-3).reverse(),now=last3[0]?divMeaning(last3[0].names):[];
   divHTML=`<section class="tv-sec"><h3>多指標背離 <span>${TF_NAME[useTf]}</span></h3>
@@ -331,15 +337,30 @@ async function renderOverview(rows,symbol){
  const planHTML=plan?`<section class="tv-sec"><h3>流程表｜由大到小 <span>圖表 ${escapeHTML(plan.tf)}</span></h3>
    <dl class="tv-plan">${plan.rows.map(([k,v,t])=>`<dt>${escapeHTML(k)}</dt><dd class="${t}">${escapeHTML(v)}</dd>`).join('')}</dl>
    <p class="tv-note">規則整理自周大侠策略筆記；月 K、週 K 由日線合成。不是投資建議。</p></section>`:'';
- const menu=`<div class="tv-menu" id="tv-menu" ${ovMenuOpen?'':'hidden'}><button type="button" class="tv-menu-done">完成</button><div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d,h])=>`<button type="button" data-preset="${k}" aria-pressed="${ovIs(d)}">${t}<small>${h}</small></button>`).join('')}</div>${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g"><b>${g}</b>${items.map(([k,t,h])=>`<label${OV_NEED[k]?' class="sub"':''}><input type="checkbox" data-layer="${k}" ${ovOn(ovLayers,k)?'checked':''} ${OV_NEED[k]&&!ovLayers[OV_NEED[k]]?'disabled':''}><span>${t}<small>${h}</small></span></label>`).join('')}</div>`).join('')}</div>`;
+ // 指標視窗：上面搜尋，左邊分類，右邊清單（手機是底部抽屜，分類排成一列）
+ const menu=`<div class="tv-menu" id="tv-menu" role="dialog" aria-label="指標" ${ovMenuOpen?'':'hidden'}>
+   <header><strong>指標</strong><button type="button" class="tv-menu-done" aria-label="關閉指標視窗"><span>完成</span>${svg('<path d="M4.500 4.500l9 9M13.500 4.500l-9 9"/>')}</button></header>
+   <label class="tv-find">${svg('<circle cx="8" cy="8" r="5"/><path d="M12 12l3.500 3.500"/>',16)}<input type="search" id="ovFind" value="${escapeHTML(ovFind)}" placeholder="找指標，例如 均線、背離、停損" aria-label="搜尋指標" autocomplete="off" spellcheck="false"></label>
+   <div class="tv-cats" role="group" aria-label="分類">${[['all','全部'],['on','已打開'],...OV_GROUPS.map(([g])=>[g,g])].map(([k,t])=>`<button type="button" data-cat="${k}">${t}<i></i></button>`).join('')}</div>
+   <div class="tv-list">
+    <div class="tv-pre" role="group" aria-label="快速選擇">${OV_PRESETS.map(([k,t,d,h])=>`<button type="button" data-preset="${k}" aria-pressed="${ovIs(d)}">${t}<small>${h}</small></button>`).join('')}</div>
+    ${OV_GROUPS.map(([g,items])=>`<div class="tv-menu-g" data-g="${g}"><b>${g}</b>${items.map(([k,t,h,w=''])=>`<label${OV_NEED[k]?' class="sub"':''} data-find="${escapeHTML((t+' '+h+' '+w+' '+g).toLowerCase())}"><input type="checkbox" data-layer="${k}" ${ovOn(ovLayers,k)?'checked':''} ${OV_NEED[k]&&!ovLayers[OV_NEED[k]]?'disabled':''}><span>${t}<small>${h}</small></span></label>`).join('')}</div>`).join('')}
+    <p class="tv-nohit" hidden></p>
+   </div></div>`;
  const quote=`<section class="tv-quote">
-     <div class="tv-quote-name">${escapeHTML(symbol)}${name?` · ${escapeHTML(name)}`:''}</div>
+     <div class="tv-quote-name"><span>${escapeHTML(symbol)}${name?` · ${escapeHTML(name)}`:''}</span><button type="button" class="tv-star" id="ovStar">${svg('<path d="M9 2.200l2.100 4.300 4.700.7-3.400 3.300.8 4.700L9 13l-4.200 2.200.8-4.700L2.200 7.200l4.700-.7z"/>',17)}</button></div>
      <div class="dk-q"><div class="tv-price" id="dkLast">${fmtPrice(last.close)}</div><div class="tv-chg ${chg>=0?'good':'bad'}" id="dkChg">${chg>=0?'+':''}${fmtPrice(chg,last.close)}　${chg>=0?'+':''}${(chgP*100).toFixed(2)}%</div></div>
      <div class="tv-quote-meta" id="dkMeta">${escapeHTML(last.date)} · ${TF_NAME[useTf]}收盤</div>
     </section>`;
+ // 商品資料：都取自日線。52 週區間看現在的價格離高低點多遠
+ const day=rows.at(-1),dayPrev=rows.at(-2)||day,yr=rows.filter(r=>Date.parse(day.date.slice(0,10))-Date.parse(r.date.slice(0,10))<=365*864e5),hiOf=r=>r.high??r.close,loOf=r=>r.low??r.close;
+ const hi52=Math.max(...yr.map(hiOf)),lo52=Math.min(...yr.map(loOf)),pos52=hi52>lo52?Math.min(100,Math.max(0,(day.close-lo52)/(hi52-lo52)*100)):50,fullYr=Date.parse(day.date.slice(0,10))-Date.parse(rows[0].date.slice(0,10))>=350*864e5;
+ const detail=`<section class="tv-detail" aria-label="商品資料"><dl><dt>當日高</dt><dd>${fmtPrice(hiOf(day))}</dd><dt>當日低</dt><dd>${fmtPrice(loOf(day))}</dd><dt>前一日收盤</dt><dd>${fmtPrice(dayPrev.close)}</dd>${Number.isFinite(day.volume)&&day.volume>0?`<dt>成交量</dt><dd>${fmtVol(day.volume)}</dd>`:''}</dl>
+   <h4>${fullYr?'52 週區間':'資料期間的區間'}</h4><div class="tv-range"><span>${fmtPrice(lo52,day.close)}</span><i style="--p:${pos52.toFixed(1)}%"></i><span>${fmtPrice(hi52,day.close)}</span></div>
+   <p>${day.close>=hi52?'現在就在最高點。':`比最高點低 ${((1-day.close/hi52)*100).toFixed(1)}%，比最低點高 ${((day.close/lo52-1)*100).toFixed(1)}%。`}</p></section>`;
  const tab=(k,t)=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${deskUI.tab===k}">${t}</button>`;
  const lay=(k,t,d)=>`<button type="button" class="tv-icon dk-lay" data-lay="${k}" title="${t}" aria-label="${t}" aria-pressed="${deskUI[k]}">${svg(d,16)}</button>`;
- const bar=$('ovBar'),oldMenu=$('tv-menu'),menuTop=oldMenu?.scrollTop||0,menuAt=oldMenu?.contains(document.activeElement)?document.activeElement.dataset:null; // 勾選後選單會重畫，位置和焦點要留著
+ const bar=$('ovBar'),oldMenu=$('tv-menu'),menuTop=oldMenu?.querySelector('.tv-list').scrollTop||0,menuAt=oldMenu?.contains(document.activeElement)?document.activeElement.dataset:null; // 勾選後選單會重畫，位置和焦點要留著
  bar.innerHTML=`<div class="tv-group" role="group" aria-label="K 棒週期">${tfBtn('5m','5分')}${tfBtn('15m','15分')}${tfBtn('1h','1H')}${tfBtn('4h','4H')}${tfBtn('1d','日')}</div>
    <div class="tv-sep"></div>
    <div class="tv-menu-wrap"><button type="button" class="tv-tf tv-ind" data-ov="menu" aria-expanded="${ovMenuOpen}" aria-controls="tv-menu">${ICON_IND}指標</button>${menu}</div>
@@ -364,6 +385,7 @@ async function renderOverview(rows,symbol){
     <div class="dk-pane" data-pane="order" id="dkPanel"></div>
     <div class="dk-pane" data-pane="info">${chanHTML}${nwHTML}${divHTML}${planHTML||(chanHTML||nwHTML||divHTML?'':'<div class="tv-none"><p>打開「買賣點」、「多指標背離」或「流程表」就有分析。</p><button type="button" class="small-btn" data-open-ind>選指標</button></div>')}</div>
     <div class="dk-pane" data-pane="watch" id="dkWatch"></div>
+    ${detail}
    </aside>
    <div class="dk-dock" id="dkDock"></div>
   </div>
@@ -379,7 +401,7 @@ async function renderOverview(rows,symbol){
  const pmaData=ovLayers.pma?PMA_DEF.map(([n])=>pmaEma(bars.map(b=>b.close),n)):[];
  const pmaLines=pmaData.map((d,k)=>({data:d,color:PMA_DEF[k][1],width:1.2}));
  const emaD=ovLayers.ema?[21,55].map(n=>pmaEma(bars.map(b=>b.close),n)):[];
- const emaLines=emaD.map((d,k)=>({data:d,color:['#f1f3f5','#7d8790'][k],width:1.2}));
+ const emaLines=emaD.map((d,k)=>({data:d,color:[C.text,C.ema2][k],width:1.2}));
  const pmaBands=[];
  if(ovLayers.pma&&ovLayers.pmaFill)for(const [a,b] of [[1,2],[3,4],[5,6]]){
   const A=pmaData[a],B=pmaData[b],up=bars.map((_,i)=>A[i]!=null&&B[i]!=null&&A[i]>B[i]?A[i]:null),dn=bars.map((_,i)=>A[i]!=null&&B[i]!=null&&A[i]<=B[i]?B[i]:null);
@@ -395,7 +417,7 @@ async function renderOverview(rows,symbol){
   if(ovLayers.hso)h+=`<div class="tv-leg-row"><span class="tv-leg-name">HSO</span><span>EMA41<b style="color:#c27c0e">${val(H.ma1,i)}</b></span><span>EMA72<b style="color:#7c3aed">${val(H.ma2,i)}</b></span><span>SMA200<b style="color:#0891b2">${val(H.baseLine,i)}</b></span></div>`;
   if(ovLayers.ema)h+=`<div class="tv-leg-row"><span>EMA 21<b>${val(emaD[0],i)}</b></span><span>EMA 55<b>${val(emaD[1],i)}</b></span></div>`;
   if(ovLayers.pma)h+=`<div class="tv-leg-row"><span class="tv-leg-name">PMA</span>${PMA_DEF.map(([n,c],k)=>`<span>${n}<b style="color:${c}">${val(pmaData[k],i)}</b></span>`).join('')}</div>`;
-  if(chan&&(ovLayers.chanBi||ovLayers.chanBs))h+=`<div class="tv-leg-row"><span class="tv-leg-name" style="color:${chan.layer.ink}">頂底分型 v5.1 · ${TF_NAME[useTf]}</span></div>`;
+  if(chan&&(ovLayers.chanBi||ovLayers.chanBs))h+=`<div class="tv-leg-row"><span class="tv-leg-name" style="color:${ink(chan.layer.ink)}">頂底分型 v5.1 · ${TF_NAME[useTf]}</span></div>`;
   // 游標停在標籤附近時，同一行改成說明這次背離（維持一行高，圖表才不會跳）
   if(divData){const near=Math.max(1,Math.round(14/(ovChart?.geo()?.step||6)));let t=null;for(const q of divData.labels)if(Math.abs(q.i-i)<=near&&(!t||Math.abs(q.i-i)<Math.abs(t.i-i)))t=q;
    h+=`<div class="tv-leg-row tv-leg-div">${t?`<span>${divDot(t.pos)} ${t.pos?'可能轉強':'可能轉弱'}<b>${divMeaning(t.names).map(([,m])=>m).join('、')||(t.names.length===1?`只有 ${t.names[0]}`:t.names.join('、')+' 同時')+'背離'}</b></span>`:`<span class="tv-leg-name">多指標背離</span><span>${divDot(1)} 可能轉強</span><span>${divDot(0)} 可能轉弱</span>`}</div>`;}
@@ -406,7 +428,7 @@ async function renderOverview(rows,symbol){
   const paLayers={};
   const pa=PA?paOverlays(PA,paLayers,useTf):null;
   const ch=(chan||st)?chanOverlays({chan,st,tIndex,flags:{bi:ovLayers.chanBi,bs:ovLayers.chanBs,nw:ovLayers.chanNw,smc:ovLayers.chanSmc,range:ovLayers.chanRange,eq:ovLayers.chanEq,fib:ovLayers.chanFib,pin:ovLayers.chanPin}}):null;
-  return {bars,volume:ovLayers.vol&&hasVolume,legend,initialCount:Math.min(useTf==='4h'?220:180,Math.max(60,Math.floor(($('tv-chart')?.clientWidth||900)/6))),
+  return {bars,volume:ovLayers.vol&&hasVolume,legend,watermark:[`${symbol}, ${TF_NAME[useTf]}`,name],closeIn:ovCloseIn,initialCount:Math.min(useTf==='4h'?220:180,Math.max(60,Math.floor(($('tv-chart')?.clientWidth||900)/6))),
   rightBars:st&&(ovLayers.chanSmc||ovLayers.chanNw)?34:3,
   lines:[...(ovLayers.lrc?[{data:L.upper,color:'#0f9f88',width:1.3},{data:L.mid,color:'#94a3b8',width:1.1,dash:[5,4]},{data:L.lower,color:'#e0445c',width:1.3}]:[]),...(ovLayers.hso?hsoLines:[]),...emaLines,...pmaLines],
   bands:[...(ovLayers.lrc?[{upper:L.upper,lower:L.lower,color:'rgba(110,150,220,.06)'}]:[]),...pmaBands],
@@ -416,6 +438,7 @@ async function renderOverview(rows,symbol){
   tags:divLayer?.tags||null,pane:pa&&ovLayers.macd?pa.pane:null,paneRatio:0.2};
  };
  ovChart?.destroy();ovChart=null;
+ ovClose=mode()!=='demo'&&pairOf(symbol)?{sym:symbol,at:bars.at(-1).time+CHAN_LAYER[useTf].sec}:null;
  ovFit();
  const sec=CHAN_LAYER[useTf].sec,vkey=`${mode()}|${symbol}|${useTf}|${period()}`,rootEl=$('tv-root');
  ovDrawer=createDrawer({sym:symbol,bars,sec,fmt:fmtPrice,wrap:$('tv-chart'),redraw:()=>ovChart?.draw(),onState:t=>{
@@ -433,9 +456,9 @@ async function renderOverview(rows,symbol){
  ovDesk=mountDesk({panel:$('dkPanel'),dock:$('dkDock'),layer:$('dkLines'),sym:symbol,name,last:lastPx,mode:mode(),chart:()=>ovChart,notice:addNotice,pick:chooseTicker,onBook:showCount,
   latest:async t=>(await fetchRows(t,true)).rows.at(-1)?.close,inBar:()=>!isFut&&bars.at(-1).time+sec>Date.now()/1000&&(mode()==='demo'||!!pairOf(symbol)),
   note:mode()==='demo'?'示範模式：價格是隨機產生的。':pairOf(symbol)?'市價每 3 秒取自 Binance。委託只在這個頁面開著時撮合。':isFut?'價格是 FinMind 的台指期日線，不是即時；日內圖顯示的是加權指數。委託只在這個頁面開著時撮合。':'價格來自免費行情，有延遲，每分鐘更新。委託只在這個頁面開著時撮合。',
-  onPrice:(p,live)=>{const a=$('dkLast');if(!a)return;a.textContent=fmtPrice(p);const d=p-prev.close,k=d/prev.close,b=$('dkChg');b.className='tv-chg '+(d>=0?'good':'bad');b.textContent=`${d>=0?'+':''}${fmtPrice(d,p)}　${d>=0?'+':''}${(k*100).toFixed(2)}%`;if(live)$('dkMeta').textContent=`即時・Binance USDT 報價・比前一根${TF_NAME[useTf]}`;}});
+  onPrice:(p,live)=>{const a=$('dkLast');if(!a)return;{const w=document.querySelector(`[data-w="${CSS.escape(symbol)}"]`);if(w?.dataset.prev&&!isFut)watchRow(w,p);}a.textContent=fmtPrice(p);const d=p-prev.close,k=d/prev.close,b=$('dkChg');b.className='tv-chg '+(d>=0?'good':'bad');b.textContent=`${d>=0?'+':''}${fmtPrice(d,p)}　${d>=0?'+':''}${(k*100).toFixed(2)}%`;if(live)$('dkMeta').textContent=`即時・Binance USDT 報價・比前一根${TF_NAME[useTf]}`;}});
  // ---- 事件 ----
- if(ovMenuOpen){$('tv-menu').scrollTop=menuTop;if(menuAt)bar.querySelector(menuAt.layer?`[data-layer="${menuAt.layer}"]`:`[data-preset="${menuAt.preset}"]`)?.focus({preventScroll:true});}
+ if(ovMenuOpen){$('tv-menu').querySelector('.tv-list').scrollTop=menuTop;if(menuAt)bar.querySelector(menuAt.layer?`[data-layer="${menuAt.layer}"]`:`[data-preset="${menuAt.preset}"]`)?.focus({preventScroll:true});}
  const root=$('tv-root'),menuEl=$('tv-menu'),menuBtn=bar.querySelector('[data-ov="menu"]');
  const needRerun=k=>(k.startsWith('chan')&&!['chanPin'].includes(k))||['macd','pma','pmaFill','div','divHist','divCmf'].includes(k);
  const saveLayers=()=>{try{localStorage.setItem(OV_STORE,JSON.stringify(ovLayers));}catch{}};
@@ -443,10 +466,13 @@ async function renderOverview(rows,symbol){
  bar.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('change',()=>{
   const k=b.dataset.layer;ovLayers[k]=b.checked;
   saveLayers();bar.querySelectorAll('[data-preset]').forEach((x,i)=>{const d=OV_PRESETS[i][2];x.setAttribute('aria-pressed',String(ovIs(d)));});
-  if(needRerun(k)){ovMenuOpen=true;run();}else ovChart.update(opts());
+  if(needRerun(k)){ovMenuOpen=true;run();}else{ovChart.update(opts());menuFilter(true);}
  }));
  menuEl.querySelector('.tv-menu-done')?.addEventListener('click',()=>menuBtn.click());
- menuBtn.addEventListener('click',ev=>{ev.stopPropagation();closeMore();hidePicker();ovMenuOpen=menuEl.hidden;menuEl.hidden=!ovMenuOpen;menuBtn.setAttribute('aria-expanded',String(ovMenuOpen));});
+ menuBtn.addEventListener('click',ev=>{ev.stopPropagation();closeMore();hidePicker();ovMenuOpen=menuEl.hidden;menuEl.hidden=!ovMenuOpen;menuBtn.setAttribute('aria-expanded',String(ovMenuOpen));if(ovMenuOpen&&matchMedia('(hover:hover) and (min-width:771px)').matches)$('ovFind').focus();});
+ menuFilter();
+ $('ovFind').addEventListener('input',ev=>{ovFind=ev.target.value;menuFilter();});
+ menuEl.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{ovCat=b.dataset.cat;menuFilter();menuEl.querySelector('.tv-list').scrollTop=0;}));
  menuEl.addEventListener('click',ev=>ev.stopPropagation());
  root.querySelector('[data-open-ind]')?.addEventListener('click',ev=>{ev.stopPropagation();window.scrollTo(0,0);if(menuEl.hidden)menuBtn.click();});
  bar.querySelectorAll('[data-tf]').forEach(b=>b.addEventListener('click',()=>{if(state.ovTf===b.dataset.tf)return;state.ovTf=b.dataset.tf;run();}));
@@ -462,10 +488,12 @@ async function renderOverview(rows,symbol){
  root.querySelector('[data-tool-del]').addEventListener('click',()=>{if(!ovDrawer.remove())ovDrawer.clear();});
  bar.querySelectorAll('[data-lay]').forEach(b=>b.addEventListener('click',()=>setLay(b.dataset.lay,!deskUI[b.dataset.lay])));
  root.querySelectorAll('[data-days]').forEach(b=>b.addEventListener('click',()=>{const d=+b.dataset.days,t0=bars.at(-1).time-d*86400;ovChart.setCount(d?Math.max(15,bars.filter(x=>x.time>t0).length):bars.length);}));
- const showTab=k=>{deskUI.tab=k;saveDesk();root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));root.querySelectorAll('[data-pane]').forEach(p=>{p.hidden=p.dataset.pane!==k;});if(k==='watch')renderWatch();syncLay();ovChart?.draw();};
+ const showTab=k=>{deskUI.tab=k;saveDesk();root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===k)));root.querySelectorAll('[data-pane]').forEach(p=>{p.hidden=p.dataset.pane!==k;});root.querySelector('.tv-side').dataset.show=k;if(k==='watch')renderWatch();syncLay();ovChart?.draw();};
  root.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));showTab(deskUI.tab);
  // 重新整理或換指標時保留目前的縮放位置
  root.addEventListener('pointerup',()=>{ovView={key:vkey,view:ovChart?.view()};});root.addEventListener('wheel',()=>setTimeout(()=>{ovView={key:vkey,view:ovChart?.view()};},60),{passive:true});
+ const star=$('ovStar'),showStar=()=>{const on=picker.favorites.includes(symbol);star.setAttribute('aria-pressed',String(on));star.title=on?'從自選拿掉':'加到自選';star.setAttribute('aria-label',star.title);};
+ showStar();star.addEventListener('click',()=>{toggleFav(symbol);showStar();renderWatch();});
  clock();
  if(!ovKeyBound){ovKeyBound=true;
   document.addEventListener('keydown',ev=>{if(ev.key!=='Escape'||state.page!=='overview'||ev.defaultPrevented)return;if(closeMore())return;const m=$('tv-menu');if(m&&!m.hidden){m.hidden=true;ovMenuOpen=false;const t=document.querySelector('[data-ov="menu"]');t?.setAttribute('aria-expanded','false');t?.focus();return;}if(ovDrawer?.escape())return;if(ovFull)ovSetFull(false);});
@@ -477,17 +505,30 @@ async function renderOverview(rows,symbol){
  }
  if(ovFull)ovSetFull(true);
 }
-function clock(){const el=$('dkClock');if(!el)return;const d=new Date(),o=-d.getTimezoneOffset()/60;el.textContent=`${d.toLocaleTimeString('en-GB')} UTC${o>=0?'+':''}${o}`;}
-/** 自選清單：用常見標的裡按 ★ 的收藏；沒有收藏時先放幾檔常看的。 */
+/** 依分類和搜尋字過濾指標；keep＝只更新數字，剛關掉的那一項先留著，才不會在手指底下消失。 */
+function menuFilter(keep=false){
+ const m=$('tv-menu');if(!m)return;const q=ovFind.trim().toLowerCase().split(/\s+/).filter(Boolean),on=Object.keys(OV_DEFAULT).filter(k=>ovOn(ovLayers,k)).length;
+ m.querySelectorAll('[data-cat]').forEach(b=>{const k=b.dataset.cat;b.setAttribute('aria-pressed',String(k===ovCat));b.querySelector('i').textContent=k==='on'?on:k==='all'?'':OV_GROUPS.find(g=>g[0]===k)[1].length;});
+ if(keep)return;let n=0;
+ m.querySelectorAll('.tv-menu-g').forEach(g=>{let c=0;g.querySelectorAll('label').forEach(l=>{const show=q.length?q.every(w=>l.dataset.find.includes(w)):ovCat==='all'||(ovCat==='on'?l.querySelector('input').checked:g.dataset.g===ovCat);l.hidden=!show;if(show)c++;});g.hidden=!c;n+=c;});
+ m.querySelector('.tv-pre').hidden=!!q.length||ovCat!=='all';
+ const p=m.querySelector('.tv-nohit');p.hidden=n>0;p.textContent=q.length?`找不到「${ovFind.trim()}」，換個字試試。`:'還沒有打開指標，從「全部」挑一個。';
+}
+function clock(){if(state.page==='overview'&&ovCloseIn())ovChart?.draw();const el=$('dkClock');if(!el)return;const d=new Date(),o=-d.getTimezoneOffset()/60;el.textContent=`${d.toLocaleTimeString('en-GB')} UTC${o>=0?'+':''}${o}`;}
+/** 商品屬於哪一組，自選清單用來分段。 */
+const groupOf=c=>/\.TWO?$|^FUT:/.test(c)?'台股':/-USDT?$/.test(c)?'加密貨幣':/^\^/.test(c)?'指數':/=X$/.test(c)?'外匯':/=F$/.test(c)?'期貨':'美股';
+const shortName=c=>(nameOf(c)||c).replace(/（.*?）|\s+[A-Za-z].*$/g,'')||c;
+/** 自選清單：收藏的商品，一檔一行、依市場分段；沒有收藏時先放幾檔常看的。 */
 async function renderWatch(){
  const box=$('dkWatch');if(!box)return;
- const fav=picker.favorites,list=(fav.length?fav:['2330.TW','FUT:TX','BTC-USD','ETH-USD','AAPL']).slice(0,20),cur=getTicker();
- box.innerHTML=`<div class="dk-watch">${list.map(c=>`<button type="button" data-w="${escapeHTML(c)}" class="${c===cur?'on':''}"><span><b>${escapeHTML(nameOf(c)||c)}</b><small>${escapeHTML(c)}</small></span><span class="r"><b>…</b><small></small></span></button>`).join('')}</div><p class="dk-note">${fav.length?'日線最新收盤與漲跌。':'你還沒有收藏，先列幾檔常見的。'}搜尋商品時按 ☆ 可加入或移除。</p>`;
+ const fav=picker.favorites,list=(fav.length?fav:['2330.TW','FUT:TX','BTC-USD','ETH-USD','AAPL']).slice(0,20),cur=getTicker(),groups=[...new Set(list.map(groupOf))];
+ box.innerHTML=`<div class="dk-watch"><div class="dk-wh"><span>商品</span><span>最新價</span><span>漲跌</span><span>漲跌幅</span></div>${groups.map(g=>`${groups.length>1?`<h4>${g}</h4>`:''}${list.filter(c=>groupOf(c)===g).map(c=>`<button type="button" data-w="${escapeHTML(c)}" title="${escapeHTML(nameOf(c)||c)}　${escapeHTML(c)}"${c===cur?' class="on" aria-current="true"':''}><b>${escapeHTML(shortName(c))}</b><span>…</span><span></span><span></span></button>`).join('')}`).join('')}</div>${fav.length?'':'<p class="dk-note">先列幾檔常見的。按價格旁邊的星號，就能建立自己的清單。</p>'}`;
  box.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>chooseTicker(b.dataset.w)));
- const q=[...list],work=async()=>{while(q.length){const c=q.shift(),el=[...box.querySelectorAll('[data-w]')].find(b=>b.dataset.w===c)?.querySelector('.r');
-  try{const rs=(await fetchRows(c)).rows,a=rs.at(-1).close,b=rs.at(-2).close,k=a/b-1;if(el)el.innerHTML=`<b>${fmtPrice(a)}</b><small class="${k>=0?'good':'bad'}">${percent(k)}</small>`;}catch{if(el)el.innerHTML='<b>—</b><small>讀取失敗</small>';}}};
+ const q=[...list],work=async()=>{while(q.length){const c=q.shift(),el=[...box.querySelectorAll('[data-w]')].find(b=>b.dataset.w===c);
+  try{const rs=(await fetchRows(c)).rows,b=rs.at(-2).close;if(el){el.dataset.prev=b;watchRow(el,rs.at(-1).close);}}catch{if(el)el.children[1].textContent='讀取失敗';}}};
  await Promise.all([work(),work(),work()]);
 }
+function watchRow(el,p){const b=+el.dataset.prev,d=p-b,k=d/b,cls=k>=0?'good':'bad',[,x,y,z]=el.children;x.textContent=fmtPrice(p);y.textContent=`${d>=0?'+':''}${fmtPrice(d,p)}`;z.textContent=percent(k);y.className=z.className=cls;}
 async function renderStratBacktest(rows,symbol,options){
  const tf=stratTf(symbol);let sb,tfErr='';
  try{sb=await getStratBars(symbol,rows,tf);}catch(e){tfErr=`${TF_NAME[tf]}資料無法取得（${e.message}），改用日線。`;sb={bars:withTime(rows),note:''};}
@@ -608,12 +649,15 @@ function drawPlot(canvas,dates,lines,opts){
  let min=Math.min(...all),max=Math.max(...all);if(min===max){min-=1;max+=1;}const margin=(max-min)*.08;min-=margin;max+=margin;
  const x=i=>pad.left+pw*i/Math.max(dates.length-1,1),y=v=>pad.top+(max-v)/(max-min)*ph;
  c.font='11px system-ui, sans-serif';c.lineWidth=1;
- for(let k=0;k<=4;k++){let v=min+(max-min)*k/4;let yy=y(v);c.strokeStyle='rgba(255,255,255,.07)';c.setLineDash([3,5]);c.beginPath();c.moveTo(pad.left,yy);c.lineTo(w-pad.right,yy);c.stroke();c.setLineDash([]);c.textAlign='right';c.fillStyle='#8b949e';c.fillText((Math.abs(v)>=10000?Math.round(v).toLocaleString():fmt(v,opts.dec??(Math.abs(v)>100?1:2)))+(opts.suffix||''),pad.left-8,yy+4);}
- const stride=Math.max(1,Math.floor(dates.length/4));let ticks=[0,stride,stride*2,stride*3,dates.length-1];for(const i of new Set(ticks.filter(i=>i<dates.length))){const end=i===dates.length-1;c.textAlign=end?'right':'center';c.fillStyle='#8b949e';c.fillText(dates[i]?.slice(2,10)||'',end?w-2:x(i),h-12);}
+ for(let k=0;k<=4;k++){let v=min+(max-min)*k/4;let yy=y(v);c.strokeStyle=C.plotGrid;c.setLineDash([3,5]);c.beginPath();c.moveTo(pad.left,yy);c.lineTo(w-pad.right,yy);c.stroke();c.setLineDash([]);c.textAlign='right';c.fillStyle=C.axis;c.fillText((Math.abs(v)>=10000?Math.round(v).toLocaleString():fmt(v,opts.dec??(Math.abs(v)>100?1:2)))+(opts.suffix||''),pad.left-8,yy+4);}
+ const stride=Math.max(1,Math.floor(dates.length/4));let ticks=[0,stride,stride*2,stride*3,dates.length-1];for(const i of new Set(ticks.filter(i=>i<dates.length))){const end=i===dates.length-1;c.textAlign=end?'right':'center';c.fillStyle=C.axis;c.fillText(dates[i]?.slice(2,10)||'',end?w-2:x(i),h-12);}
  lines.forEach(l=>{c.lineWidth=2;c.strokeStyle=l.color;c.beginPath();let started=false;l.data.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return;}if(!started){c.moveTo(x(i),y(v));started=true;}else c.lineTo(x(i),y(v));});c.stroke();});
- if(opts.markers){for(const e of opts.markers){if(!Number.isFinite(e.index)||!Number.isFinite(e.price))continue;const cx=x(e.index),cy=y(e.price),buy=e.kind==='buy';c.save();c.fillStyle=buy?'#3fb68b':'#e5625e';c.strokeStyle='#0c0f12';c.lineWidth=1.2;c.beginPath();if(buy){c.moveTo(cx,cy-9);c.lineTo(cx-6,cy+3);c.lineTo(cx+6,cy+3);}else{c.moveTo(cx,cy+9);c.lineTo(cx-6,cy-3);c.lineTo(cx+6,cy-3);}c.closePath();c.fill();c.stroke();c.restore();}}
- let legX=pad.left;const MAX=w-pad.right;for(const line of lines){let tw=c.measureText(line.label).width+30;if(legX+tw>MAX)break;c.fillStyle=line.color;c.fillRect(legX,pad.top-20,13,3);c.textAlign='left';c.fillStyle='#c9d1d8';c.fillText(line.label,legX+19,pad.top-15);legX+=tw+10;}
+ if(opts.markers){for(const e of opts.markers){if(!Number.isFinite(e.index)||!Number.isFinite(e.price))continue;const cx=x(e.index),cy=y(e.price),buy=e.kind==='buy';c.save();c.fillStyle=buy?C.up:C.down;c.strokeStyle=C.bg;c.lineWidth=1.2;c.beginPath();if(buy){c.moveTo(cx,cy-9);c.lineTo(cx-6,cy+3);c.lineTo(cx+6,cy+3);}else{c.moveTo(cx,cy+9);c.lineTo(cx-6,cy-3);c.lineTo(cx+6,cy-3);}c.closePath();c.fill();c.stroke();c.restore();}}
+ let legX=pad.left;const MAX=w-pad.right;for(const line of lines){let tw=c.measureText(line.label).width+30;if(legX+tw>MAX)break;c.fillStyle=line.color;c.fillRect(legX,pad.top-20,13,3);c.textAlign='left';c.fillStyle=C.label;c.fillText(line.label,legX+19,pad.top-15);legX+=tw+10;}
 }
+function themeBtn(){const b=$('themeBtn'),t=C.light?'換成深色':'換成淺色';b.title=t;b.setAttribute('aria-label',t);}
+setTheme(document.documentElement.dataset.theme,false);themeBtn();
+$('themeBtn').addEventListener('click',()=>{setTheme(C.light?'dark':'light');themeBtn();if(state.page==='overview')run();else drawAll();});
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(drawAll,100);});
 async function loadCSV(file){
  if(!file)return;
@@ -721,6 +765,7 @@ function readCodes(key){
  try {const data=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(data)?data.filter(x=>typeof x==='string').slice(0,30):[];}
  catch{return [];}
 }
+function toggleFav(code){picker.favorites=picker.favorites.includes(code)?picker.favorites.filter(x=>x!==code):[...picker.favorites,code];saveCodes(STORE_FAV,picker.favorites);}
 function saveCodes(key,values){try{localStorage.setItem(key,JSON.stringify(values));}catch{/* 瀏覽器禁用儲存時仍可正常操作 */}}
 const picker={open:false,category:'all',query:'',activeIndex:-1,results:[],
   favorites:readCodes(STORE_FAV),recent:readCodes(STORE_RECENT)};
@@ -810,8 +855,7 @@ $('tickerCategories').addEventListener('click',e=>{
 $('tickerResults').addEventListener('click',e=>{
  const star=e.target.closest?.('[data-favorite]');
  if(star){const code=star.dataset.favorite;
-  picker.favorites=picker.favorites.includes(code)?picker.favorites.filter(x=>x!==code):[...picker.favorites,code];
-  saveCodes(STORE_FAV,picker.favorites);renderPicker();return;
+  toggleFav(code);renderPicker();if(state.page==='overview')renderWatch();return;
  }
  const b=e.target.closest?.('[data-pick]');if(b)chooseTicker(b.dataset.pick);
 });

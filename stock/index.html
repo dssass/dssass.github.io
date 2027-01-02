@@ -2,9 +2,10 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0c0f12">
+  <meta name="theme-color" content="#ffffff">
+  <script>/* 畫第一格之前先決定淺色或深色，才不會閃一下 */(function(){var t="light";try{t=localStorage.getItem("alphaSimTheme")||t}catch(e){}document.documentElement.dataset.theme=t==="dark"?"dark":"light"})()</script>
   <meta name="description" content="Alpha-Sim 免費股票量化分析工作台：個股圖表、SMC、籌碼判讀、比較、投資組合、估值與情境模擬。無 AI，無付費 API。">
-  <title>Alpha-Sim 7.8｜股票量化分析工作台</title>
+  <title>Alpha-Sim 7.9｜股票量化分析工作台</title>
 <link rel="canonical" href="https://www.dssass.com/stock/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DSSASS">
@@ -14,13 +15,13 @@
 <meta property="og:image" content="https://www.dssass.com/og-image.jpg">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./style.css?v=7.80">
-  <link rel="stylesheet" href="./desk.css?v=7.80">
+  <link rel="stylesheet" href="./style.css?v=7.90">
+  <link rel="stylesheet" href="./desk.css?v=7.90">
 </head>
 <body data-page="overview">
 <div class="layout">
   <header class="appbar">
-    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V7.8</small></div></div>
+    <div class="brand"><a class="logo" href="/" aria-label="回到 DSSASS 首頁" title="回到 DSSASS 首頁" style="text-decoration:none">α</a><div><strong>Alpha-Sim</strong><small>V7.9</small></div></div>
     <button type="button" class="nav-btn" id="navBtn" aria-expanded="false" aria-controls="sideNav"><small>Alpha-Sim</small><span><b id="navNow">個股總覽</b><svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span></button>
     <nav id="sideNav" class="topnav" aria-label="功能分頁">
       <button data-page="overview" class="navbtn active" title="K 線圖、指標、畫線、模擬下單"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3v12h13"/><path d="M5 11.500l3-3.5 2.5 2L15 5"/></svg><span>個股總覽<small>K 線圖、指標、畫線、模擬下單</small></span></button>
@@ -31,7 +32,7 @@
       <button data-page="fundamental" class="navbtn" title="用本益比、淨值比估價格"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.500h7l3 3v10H4z"/><path d="M6.5 8h5M6.5 10.500h5M6.5 13h3"/></svg><span>基本面與估值<small>用本益比、淨值比估價格</small></span></button>
       <button data-page="simulation" class="navbtn" title="模擬未來可能的價格範圍"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9H7M7 9c3 0 3-5.5 8.5-5.500M7 9h8.500M7 9c3 0 3 5.5 8.5 5.5"/></svg><span>情境模擬<small>模擬未來可能的價格範圍</small></span></button>
     </nav>
-    <div class="top-actions"><span id="sourceState" class="source-pill">等待讀取</span><button id="refreshBtn" class="quiet-btn" title="更新行情" aria-label="更新行情"><svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.8-4.3"/><path d="M15 2.5v3.2h-3.2"/></svg><span>更新行情</span></button></div>
+    <div class="top-actions"><span id="sourceState" class="source-pill">等待讀取</span><button id="themeBtn" type="button" class="quiet-btn theme-btn"><svg class="i-moon" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10.600A6.300 6.300 0 1 1 7.400 3a5 5 0 0 0 7.600 7.600z"/></svg><svg class="i-sun" viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M9 1.800v1.600M9 14.600v1.600M1.800 9h1.600M14.600 9h1.600M3.900 3.900l1.100 1.100M13 13l1.100 1.100M3.900 14.100L5 13M13 5l1.100-1.100"/></svg></button><button id="refreshBtn" class="quiet-btn" title="更新行情" aria-label="更新行情"><svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 9a6 6 0 1 1-1.8-4.3"/><path d="M15 2.5v3.2h-3.2"/></svg><span>更新行情</span></button></div>
   </header>
   <div class="main-wrap">
     <main class="main">
@@ -78,11 +79,11 @@
       
       <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
       <div id="workspace" class="workspace"></div>
-      <footer>Alpha-Sim 7.8 · 非投資建議 · 資料非即時</footer>
+      <footer>Alpha-Sim 7.9 · 非投資建議 · 資料非即時</footer>
     </main>
   </div>
 </div>
 <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
-<script type="module" src="./app.js?v=7.80"></script>
+<script type="module" src="./app.js?v=7.90"></script>
 </body>
 </html>

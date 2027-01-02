@@ -10,6 +10,7 @@
  *  - 下一個轉折出現之前，新的背離會取代上一個同方向的標記
  * 與原腳本的差異：沒有外部指標、均線、警示；負背離的深藍在深色背景看不到，改成藍紫。
  */
+import {C as PAL} from './theme.mjs?v=7.90';
 export const DIV={prd:5,maxpp:10,maxbars:100,keepPivots:20,maxDraw:400};
 const NAMES=['MACD','Hist','RSI','Stoch','CCI','MOM','OBV','VWMACD','CMF','MFI'];
 /** 固定會看的四個，和可以加開的兩個。 */
@@ -19,7 +20,7 @@ const ORDER=[...DIV_MAIN,'Hist','CMF',...NAMES];
 export const DIV_MEANING=[[['RSI','MACD'],'價格與趨勢動能減弱'],[['RSI','OBV'],'價格動能與成交量出現背離'],[['MACD','MFI'],'趨勢動能與量價強度出現背離'],[['OBV','MFI'],'兩種量價指標同時背離'],[DIV_MAIN,'多項技術指標共同發出警訊']];
 /** 這次背離符合哪幾列；四項都有時只取最後一列。 */
 export function divMeaning(names){const hit=DIV_MEANING.filter(([set])=>set.every(n=>names.includes(n)));return hit.some(([set])=>set===DIV_MAIN)?hit.slice(-1):hit;}
-const POS='#FFEB3B',NEG='#7C6CF0',POS_TX='#000',NEG_TX='#fff';
+const POS_TX='#000',NEG_TX='#fff';
 
 // ---------- 指標（和 Pine 內建函式同樣的起算方式）----------
 const ok=Number.isFinite,NA=NaN;
@@ -90,12 +91,12 @@ const FONT='600 10.5px Inter,"Noto Sans TC",system-ui,sans-serif',ROW=12.5;
 export function divergenceOverlay(D){
   return {tags:D.labels.map(t=>({i:t.i,p:t.p,pos:t.pos,need:t.rows.length*ROW+14})),over(c,g){
     const {x,y,i0,i1}=g;c.save();c.lineWidth=2;
-    for(const l of D.lines){if(l.i2<i0-1||l.i1>i1+1)continue;c.strokeStyle=l.pos?POS:NEG;c.beginPath();c.moveTo(x(l.i1),y(l.p1));c.lineTo(x(l.i2),y(l.p2));c.stroke();}
+    for(const l of D.lines){if(l.i2<i0-1||l.i1>i1+1)continue;c.strokeStyle=l.pos?PAL.divPos:PAL.divNeg;c.beginPath();c.moveTo(x(l.i1),y(l.p1));c.lineTo(x(l.i2),y(l.p2));c.stroke();}
     c.font=FONT;c.textAlign='center';c.textBaseline='middle';
     for(const t of D.labels){if(t.i<i0||t.i>i1)continue; // 和 tvchart 留空間的範圍一致，才不會壓到說明
      
       const w=Math.max(...t.rows.map(r=>c.measureText(r).width))+10,h=t.rows.length*ROW+5,xx=x(t.i),yy=y(t.p),top=t.pos?yy+6:yy-6-h;
-      c.fillStyle=t.pos?POS:NEG;c.beginPath();c.roundRect?c.roundRect(xx-w/2,top,w,h,3):c.rect(xx-w/2,top,w,h);c.fill();
+      c.fillStyle=t.pos?PAL.divPos:PAL.divNeg;c.beginPath();c.roundRect?c.roundRect(xx-w/2,top,w,h,3):c.rect(xx-w/2,top,w,h);c.fill();
       c.beginPath();c.moveTo(xx,yy);c.lineTo(xx-4,t.pos?top:top+h);c.lineTo(xx+4,t.pos?top:top+h);c.closePath();c.fill();
       c.fillStyle=t.pos?POS_TX:NEG_TX;t.rows.forEach((r,k)=>c.fillText(r,xx,top+3+ROW*(k+.5)));}
     c.restore();

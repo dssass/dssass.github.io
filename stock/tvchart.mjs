@@ -3,8 +3,7 @@
  * 互動：十字游標、拖曳平移、滾輪縮放（以游標為中心）、雙擊回到最新。
  * 只負責畫圖，不計算任何訊號。
  */
-const C={up:'#3fb68b',down:'#e5625e',upVol:'rgba(63,182,139,.38)',downVol:'rgba(229,98,94,.38)',
-  grid:'rgba(255,255,255,.045)',axis:'#8b949e',axisLine:'#20262c',cross:'#5d6771',crossBg:'#39424b',text:'#e6e9ec',bg:'#0c0f12'};
+import {C} from './theme.mjs?v=7.90';
 const FONT='11px Inter,"Noto Sans TC",system-ui,sans-serif';
 const isNum=v=>v!==null&&v!==undefined&&Number.isFinite(v);
 
@@ -101,6 +100,10 @@ export function createTVChart(wrap,opt){
     c.strokeStyle=C.axisLine;c.beginPath();c.moveTo(plotW+.5,0);c.lineTo(plotW+.5,H);c.moveTo(0,H-padB+.5);c.lineTo(W,H-padB+.5);c.stroke();
 
     c.save();c.beginPath();c.rect(0,padT,plotW,plotH);c.clip();
+    // 浮水印：商品和週期，淡到不影響看 K 棒
+    if(o.watermark&&plotW>300){const [a,b]=o.watermark,fs=Math.min(64,plotW/Math.max(8,a.length*.72));c.fillStyle=C.mark;c.textAlign='center';
+      c.font=`600 ${fs}px Inter,"Noto Sans TC",system-ui,sans-serif`;c.fillText(a,plotW/2,padT+plotH*.46);
+      if(b){c.font=`500 ${Math.max(13,fs*.34)}px Inter,"Noto Sans TC",system-ui,sans-serif`;c.fillText(b,plotW/2,padT+plotH*.46+fs*.62);}c.font=FONT;}
     for(const f of o.under||[])f(c,v.geo);
     // 成交量（主圖底部 18%）
     if(o.volume){
@@ -156,7 +159,9 @@ export function createTVChart(wrap,opt){
     // 右軸標籤：價位線、最新價
     const axisTag=(p,bg,fg='#fff')=>{const yy=y(p);if(yy<padT||yy>padT+plotH)return;c.fillStyle=bg;c.fillRect(plotW+1,yy-9,padR-2,18);c.fillStyle=fg;c.textAlign='left';c.fillText(fmtPrice(p),plotW+7,yy+4);};
     for(const L of o.levels||[])if(isNum(L.price))axisTag(L.price,L.color);
-    c.font='600 11px Inter,"Noto Sans TC",system-ui,sans-serif';axisTag(mk,lastCol,'#07110d');c.font=FONT;
+    c.font='600 11px Inter,"Noto Sans TC",system-ui,sans-serif';axisTag(mk,lastCol,C.onMark);c.font=FONT;
+    // 最新價下面：這根 K 棒還剩多久收盤
+    {const t=o.closeIn?.(),yy=y(mk);if(t&&yy>=padT&&yy<=padT+plotH-24){c.fillStyle=lastCol;c.fillRect(plotW+1,yy+9,padR-2,15);c.fillStyle=C.onMark;c.textAlign='left';c.fillText(t,plotW+7,yy+20);}}
 
     // 十字游標
     const h=v.hover;

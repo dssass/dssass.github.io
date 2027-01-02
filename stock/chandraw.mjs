@@ -2,7 +2,8 @@
  * 把 chan.mjs／chanx.mjs 的結果畫到 tvchart 上（V6.14）。
  * 圖層、顏色、文字照 Pine 腳本：買點綠 #16A34A、賣點紅 #DC2626、BB／IFVG 紫 #A855F7、IDM／OTE 金 #F59E0B。
  */
-import {BUY,SELL,px} from './chan.mjs?v=7.80';
+import {BUY,SELL,px} from './chan.mjs?v=7.90';
+import {ink as tone} from './theme.mjs?v=7.90';
 const BB='#A855F7',GOLD='#F59E0B',RANGE='#3B82F6',EQ='#F59E0B',MUTE='#94A3B8';
 const FONT='11px Inter,"Noto Sans TC",system-ui,sans-serif',BOLD='600 12px Inter,"Noto Sans TC",system-ui,sans-serif';
 export function rgba(hex,transp=0){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${(1-transp/100).toFixed(3)})`;}
@@ -36,7 +37,7 @@ function makeLabeler(c,g){
  * flags：bi, bs, nw, smc, range, eq, fib, pin
  */
 export function chanOverlays(R){
-  const {chan,st,flags}=R,L=chan?.layer,ink=L?.ink||'#E6C229',ti=R.tIndex;
+  const {chan,st,flags}=R,L=chan?.layer,ink=tone(L?.ink||'#E6C229'),ti=R.tIndex;
   const under=(c,g)=>{
     const {x,y,plotW,i0,i1,step}=g,xr=plotW;
     c.save();

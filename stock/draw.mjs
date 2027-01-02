@@ -2,7 +2,8 @@
  * 畫線工具（V7.0）：趨勢線、水平線、矩形、斐波那契、筆刷、文字、量測。
  * 座標存「時間＋價格」，換週期或縮放後位置不變；依商品存在瀏覽器。
  */
-const KEY='alphaSimDrawings',COL='#7fb2ff',SEL='#ffffff',FONT='12px Inter,"Noto Sans TC",system-ui,sans-serif';
+import {C} from './theme.mjs?v=7.90';
+const KEY='alphaSimDrawings',FONT='12px Inter,"Noto Sans TC",system-ui,sans-serif';
 const FIB=[0,0.236,0.382,0.5,0.618,0.786,1];
 const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');return d&&typeof d==='object'?d:{};}catch{return {};}};
 const prefs={magnet:false,lock:false,hide:false};
@@ -44,7 +45,7 @@ export function createDrawer({sym,bars,sec,fmt,wrap,redraw,onState}){
   function setTool(t){tool=t;if(t!=='cursor'){sel=-1;ruler=null;}else cur=null;wrap.style.touchAction=t==='cursor'?'':'none';wrap.classList.toggle('drawing',t!=='cursor');emit();redraw();}
 
   function shape(c,g,d,on){
-    const P=d.pts.map(q=>xy(q,g)),col=on?SEL:COL;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=on?2:1.5;c.font=FONT;c.textAlign='left';c.setLineDash([]);
+    const P=d.pts.map(q=>xy(q,g)),col=on?C.sel:C.draw;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=on?2:1.5;c.font=FONT;c.textAlign='left';c.setLineDash([]);
     if(d.type==='hline'){const y=Math.round(P[0][1])+.5;c.beginPath();c.moveTo(0,y);c.lineTo(g.plotW,y);c.stroke();c.fillText(fmt(d.pts[0].p),6,y-5);return;}
     if(d.type==='text'){c.fillText(d.text,P[0][0],P[0][1]+4);if(on){c.lineWidth=1;c.strokeRect(P[0][0]-4,P[0][1]-11,c.measureText(d.text).width+8,21);}return;}
     if(d.type==='brush'){c.lineJoin='round';c.beginPath();P.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();return;}
@@ -57,8 +58,8 @@ export function createDrawer({sym,bars,sec,fmt,wrap,redraw,onState}){
     if(d.type==='ruler'){const dp=d.pts[1].p-d.pts[0].p,up=dp>=0,k=up?'63,182,139':'229,98,94',n=Math.round(t2i(d.pts[1].t)-t2i(d.pts[0].t));
       c.fillStyle=`rgba(${k},.16)`;c.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);c.strokeStyle=`rgb(${k})`;c.lineWidth=1;c.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
       const s=`${up?'+':''}${fmt(dp,d.pts[0].p)}（${up?'+':''}${(dp/d.pts[0].p*100).toFixed(2)}%）  ${n} 根`,w=c.measureText(s).width+16,mx=Math.max(4,Math.min(g.plotW-w-4,(a[0]+b[0])/2-w/2)),my=up?Math.max(g.padT+4,Math.min(a[1],b[1])-28):Math.min(g.padT+g.plotH-26,Math.max(a[1],b[1])+6);
-      c.fillStyle=`rgb(${k})`;c.fillRect(mx,my,w,22);c.fillStyle='#07110d';c.fillText(s,mx+8,my+15);}
-    if(on&&d.type!=='ruler')for(const q of P){c.fillStyle='#0c0f12';c.beginPath();c.arc(q[0],q[1],4.5,0,7);c.fill();c.lineWidth=1.5;c.stroke();}
+      c.fillStyle=`rgb(${k})`;c.fillRect(mx,my,w,22);c.fillStyle=C.onMark;c.fillText(s,mx+8,my+15);}
+    if(on&&d.type!=='ruler')for(const q of P){c.fillStyle=C.bg;c.beginPath();c.arc(q[0],q[1],4.5,0,7);c.fill();c.lineWidth=1.5;c.stroke();}
   }
   const api={
     draw(c,g){c.save();if(!prefs.hide)items.forEach((d,k)=>shape(c,g,d,k===sel));if(cur)shape(c,g,cur,false);if(ruler)shape(c,g,ruler,false);c.restore();},
